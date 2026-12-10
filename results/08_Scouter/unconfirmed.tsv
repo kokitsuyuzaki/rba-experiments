@@ -1,0 +1,5 @@
+item	reason
+GEARS 前処理の正規化方法（log1p(CP10k) 等）	expm1 行和が一定でない; GEARS 側の処理を未確認
+原著 Scouter 実行時の torch/scanpy/GPU 以外の版	原著は版を記録していない
+Fig. 2 パネル文字（凡例 a–n vs SD b–o）	出版版 Figure 画像未確認（文献監査 §4）
+biolord / GEARS の再学習による再現	今回は公開予測値の再評価のみ（再学習は次の作業）

@@ -1,0 +1,110 @@
+condition	n_genes	n_genes_unseen_in_train	n_singles_missing_in_train	control_in_training_scope	additive_single_applicable	single_reason	additive_regression_estimable	subgroup	seed	info_scope
+KLF1+MAP2K6	2	2	2	True	False	single_missing	False	Seen 1/2	4	train
+ETS2+TGFBR2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+SGK1+TBX3	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+MEIS1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+KLF1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+IKZF3+MAP2K6	2	1	1	True	False	single_missing	False	Seen 2/2	4	train
+TBX3	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+LHX1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FOXA1+KLF1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+TBX2+TBX3	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+KLF1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+SLC4A1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+CEBPE+KLF1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+SLC6A9	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+OSR2+UBASH3B	2	0	0	True	True		True	Seen 2/2	4	train
+UBASH3B+ZBTB25	2	0	0	True	True		True	Seen 2/2	4	train
+AHR	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FOXO4	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+BAK1+KLF1	2	2	2	True	False	single_missing	False	Seen 1/2	4	train
+POU3F2	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+IER5L+LYL1	2	2	2	True	False	single_missing	False	Seen 0/2	4	train
+CEBPE+ZC3HAV1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+UBASH3A+UBASH3B	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+MAP2K3+MAP2K6	2	1	1	True	False	single_missing	False	Seen 2/2	4	train
+MEIS1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+MAPK1+PRTG	2	2	2	True	False	single_missing	False	Seen 2/2	4	train
+IER5L	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+COL2A1+KLF1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+BAK1+TMSB4X	2	2	2	True	False	single_missing	False	Seen 1/2	4	train
+BPGM+SAMD1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+FOXL2+POU3F2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+HOXB9	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+IKZF3+MAPK1	2	1	1	True	False	single_missing	False	Seen 2/2	4	train
+ELMSAN1+LHX1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+HOXB9	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+CLDN6	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+SAMD1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+BCL2L11+TGFBR2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+AHR+KLF1	2	2	2	True	False	single_missing	False	Seen 0/2	4	train
+CEBPA+CEBPB	2	0	0	True	True		True	Seen 2/2	4	train
+PTPN12+UBASH3A	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+FOXF1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+C3orf72	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FOXL2+MEIS1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+LYL1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+MAPK1+TGFBR2	2	2	2	True	False	single_missing	False	Seen 1/2	4	train
+KIAA1804	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+TBX3	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+PTPN12+PTPN9	2	0	0	True	True		True	Seen 2/2	4	train
+KLF1+SET	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+KMT2A	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+BAK1+BCL2L11	2	1	1	True	False	single_missing	False	Seen 2/2	4	train
+CNN1+UBASH3A	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+ISL2	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+CEBPA+KLF1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+IGDCC3+TGFBR2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+SAMD1+ZBTB1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+TMSB4X	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FOXA3+HOXB9	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+CLDN6	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+IRF1+SET	2	0	0	True	True		True	Seen 2/2	4	train
+ELMSAN1+MAP2K3	2	0	0	True	True		True	Seen 2/2	4	train
+ARID1A	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+UBASH3A	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+HOXC13+ZC3HAV1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+IER5L	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FOXF1+HOXB9	2	2	2	True	False	single_missing	False	Seen 0/2	4	train
+CNN1+UBASH3B	2	0	0	True	True		True	Seen 2/2	4	train
+ZC3HAV1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+DUSP9+IGDCC3	2	0	0	True	True		True	Seen 2/2	4	train
+CBL+PTPN12	2	0	0	True	True		True	Seen 2/2	4	train
+ATL1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+NIT1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+DUSP9+KLF1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+SAMD1+UBASH3B	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+TGFBR2	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FEV+ISL2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+CLDN6+KLF1	2	2	2	True	False	single_missing	False	Seen 0/2	4	train
+CBFA2T3+POU3F2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+FOXA1+HOXB9	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+SAMD1+TGFBR2	2	2	2	True	False	single_missing	False	Seen 0/2	4	train
+SAMD1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+CBL+TGFBR2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+FOXF1+FOXL2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+UBASH3A	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+AHR+FEV	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+KLF1+TGFBR2	2	2	2	True	False	single_missing	False	Seen 0/2	4	train
+ISL2	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+CEBPB+LYL1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+FOXF1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FOSB+IKZF3	2	0	0	True	True		True	Seen 2/2	4	train
+PRTG+TGFBR2	2	2	2	True	False	single_missing	False	Seen 1/2	4	train
+PRDM1	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+FOSB+PTPN12	2	0	0	True	True		True	Seen 2/2	4	train
+PTPN12+SAMD1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+FOXL2+HOXB9	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+BPGM+ZBTB1	2	0	0	True	True		True	Seen 2/2	4	train
+SNAI1+ZBTB10	2	0	0	True	True		True	Seen 2/2	4	train
+TGFBR2	1	1	1	True	False	single_missing	False	Seen 0/1	4	train
+CBFA2T3+PRDM1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+FOXA3+FOXF1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+C19orf26+TGFBR2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+CEBPA+ZC3HAV1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+DLX2+ZBTB10	2	0	0	True	True		True	Seen 2/2	4	train
+FOXA1+FOXF1	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+CBL+UBASH3A	2	1	1	True	False	single_missing	False	Seen 1/2	4	train
+DLX2+SNAI1	2	0	0	True	True		True	Seen 2/2	4	train
+IGDCC3+PRTG	2	1	1	True	False	single_missing	False	Seen 2/2	4	train
+C3orf72+FOXL2	2	1	1	True	False	single_missing	False	Seen 1/2	4	train

@@ -1,0 +1,108 @@
+condition	n_genes	n_genes_unseen_in_train	n_singles_missing_in_train	control_in_training_scope	additive_single_applicable	single_reason	additive_regression_estimable	subgroup	gears_condition
+CBL+PTPN9	2	2	2	True	False	single_missing	False	combo_seen0	CBL+PTPN9
+DUSP9	1	1	1	True	False	single_missing	False	unseen_single	DUSP9+ctrl
+MAP2K6+SPI1	2	1	1	True	False	single_missing	False	combo_seen1	MAP2K6+SPI1
+PTPN12+UBASH3B	2	0	0	True	True		True	combo_seen2	UBASH3B+PTPN12
+BCORL1	1	1	1	True	False	single_missing	False	unseen_single	BCORL1+ctrl
+MEIS1	1	1	1	True	False	single_missing	False	unseen_single	MEIS1+ctrl
+CBL	1	1	1	True	False	single_missing	False	unseen_single	CBL+ctrl
+FOXA1+KLF1	2	0	0	True	True		True	combo_seen2	KLF1+FOXA1
+TBX2+TBX3	2	0	0	True	True		True	combo_seen2	TBX3+TBX2
+SLC4A1	1	1	1	True	False	single_missing	False	unseen_single	SLC4A1+ctrl
+DUSP9+MAPK1	2	1	1	True	False	single_missing	False	combo_seen1	DUSP9+MAPK1
+COL2A1	1	1	1	True	False	single_missing	False	unseen_single	COL2A1+ctrl
+CEBPE+KLF1	2	0	0	True	True		True	combo_seen2	CEBPE+KLF1
+OSR2+UBASH3B	2	1	1	True	False	single_missing	False	combo_seen1	UBASH3B+OSR2
+UBASH3B+ZBTB25	2	0	0	True	True		True	combo_seen2	UBASH3B+ZBTB25
+DUSP9+ETS2	2	1	1	True	False	single_missing	False	combo_seen1	DUSP9+ETS2
+FOXL2+ZNF318	2	1	1	True	False	single_missing	False	combo_seen1	ZNF318+FOXL2
+PTPN9+UBASH3B	2	1	1	True	False	single_missing	False	combo_seen1	UBASH3B+PTPN9
+S1PR2	1	1	1	True	False	single_missing	False	unseen_single	S1PR2+ctrl
+CELF2	1	1	1	True	False	single_missing	False	unseen_single	CELF2+ctrl
+CEBPA+JUN	2	1	1	True	False	single_missing	False	combo_seen1	JUN+CEBPA
+CDKN1A	1	1	1	True	False	single_missing	False	unseen_single	CDKN1A+ctrl
+MEIS1	1	1	1	True	False	single_missing	False	unseen_single	ctrl+MEIS1
+MAPK1+PRTG	2	1	1	True	False	single_missing	False	combo_seen1	MAPK1+PRTG
+IKZF3+MAP2K3	2	0	0	True	True		True	combo_seen2	MAP2K3+IKZF3
+COL2A1+KLF1	2	1	1	True	False	single_missing	False	combo_seen1	KLF1+COL2A1
+OSR2+PTPN12	2	1	1	True	False	single_missing	False	combo_seen1	PTPN12+OSR2
+CEBPE+ETS2	2	0	0	True	True		True	combo_seen2	ETS2+CEBPE
+FOXL2+POU3F2	2	1	1	True	False	single_missing	False	combo_seen1	POU3F2+FOXL2
+DUSP9+PRTG	2	2	2	True	False	single_missing	False	combo_seen0	DUSP9+PRTG
+CKS1B	1	1	1	True	False	single_missing	False	unseen_single	CKS1B+ctrl
+BCL2L11+TGFBR2	2	1	1	True	False	single_missing	False	combo_seen1	BCL2L11+TGFBR2
+AHR+KLF1	2	0	0	True	True		True	combo_seen2	AHR+KLF1
+CEBPA+CEBPB	2	1	1	True	False	single_missing	False	combo_seen1	CEBPB+CEBPA
+PRTG	1	1	1	True	False	single_missing	False	unseen_single	PRTG+ctrl
+CNN1+ETS2	2	0	0	True	True		True	combo_seen2	ETS2+CNN1
+C3orf72	1	1	1	True	False	single_missing	False	unseen_single	C3orf72+ctrl
+CNN1+MAPK1	2	0	0	True	True		True	combo_seen2	CNN1+MAPK1
+FOXL2+MEIS1	2	2	2	True	False	single_missing	False	combo_seen0	FOXL2+MEIS1
+FOXL2	1	1	1	True	False	single_missing	False	unseen_single	FOXL2+ctrl
+CEBPE+FOSB	2	0	0	True	True		True	combo_seen2	FOSB+CEBPE
+PTPN12+PTPN9	2	1	1	True	False	single_missing	False	combo_seen1	PTPN12+PTPN9
+CEBPB+FOSB	2	1	1	True	False	single_missing	False	combo_seen1	FOSB+CEBPB
+CDKN1A	1	1	1	True	False	single_missing	False	unseen_single	ctrl+CDKN1A
+BAK1+BCL2L11	2	1	1	True	False	single_missing	False	combo_seen1	BCL2L11+BAK1
+FOXA3+HOXB9	2	0	0	True	True		True	combo_seen2	FOXA3+HOXB9
+ARID1A	1	1	1	True	False	single_missing	False	unseen_single	ARID1A+ctrl
+COL2A1	1	1	1	True	False	single_missing	False	unseen_single	ctrl+COL2A1
+CEBPE+CNN1	2	0	0	True	True		True	combo_seen2	CEBPE+CNN1
+HOXC13+ZC3HAV1	2	0	0	True	True		True	combo_seen2	ZC3HAV1+HOXC13
+CBL+CNN1	2	1	1	True	False	single_missing	False	combo_seen1	CBL+CNN1
+PTPN12+ZBTB10	2	1	1	True	False	single_missing	False	combo_seen1	ZBTB10+PTPN12
+CBL+UBASH3B	2	1	1	True	False	single_missing	False	combo_seen1	CBL+UBASH3B
+CEBPB+PTPN12	2	1	1	True	False	single_missing	False	combo_seen1	CEBPB+PTPN12
+BCL2L11	1	1	1	True	False	single_missing	False	unseen_single	BCL2L11+ctrl
+OSR2	1	1	1	True	False	single_missing	False	unseen_single	OSR2+ctrl
+SPI1	1	1	1	True	False	single_missing	False	unseen_single	ctrl+SPI1
+CEBPB+MAPK1	2	1	1	True	False	single_missing	False	combo_seen1	CEBPB+MAPK1
+ETS2+MAPK1	2	0	0	True	True		True	combo_seen2	ETS2+MAPK1
+DUSP9+IGDCC3	2	1	1	True	False	single_missing	False	combo_seen1	DUSP9+IGDCC3
+CEBPB	1	1	1	True	False	single_missing	False	unseen_single	CEBPB+ctrl
+CBL+PTPN12	2	1	1	True	False	single_missing	False	combo_seen1	CBL+PTPN12
+CEBPB+OSR2	2	2	2	True	False	single_missing	False	combo_seen0	CEBPB+OSR2
+PRTG	1	1	1	True	False	single_missing	False	unseen_single	ctrl+PRTG
+S1PR2+SGK1	2	1	1	True	False	single_missing	False	combo_seen1	SGK1+S1PR2
+DUSP9+KLF1	2	1	1	True	False	single_missing	False	combo_seen1	DUSP9+KLF1
+CDKN1B	1	1	1	True	False	single_missing	False	unseen_single	CDKN1B+ctrl
+FEV+ISL2	2	0	0	True	True		True	combo_seen2	FEV+ISL2
+JUN	1	1	1	True	False	single_missing	False	unseen_single	JUN+ctrl
+CBFA2T3+POU3F2	2	0	0	True	True		True	combo_seen2	POU3F2+CBFA2T3
+FOXA1+HOXB9	2	0	0	True	True		True	combo_seen2	FOXA1+HOXB9
+ZBTB10	1	1	1	True	False	single_missing	False	unseen_single	ZBTB10+ctrl
+CEBPE+SPI1	2	1	1	True	False	single_missing	False	combo_seen1	CEBPE+SPI1
+PTPN13	1	1	1	True	False	single_missing	False	unseen_single	PTPN13+ctrl
+CBL+TGFBR2	2	1	1	True	False	single_missing	False	combo_seen1	CBL+TGFBR2
+FOXA1+FOXL2	2	1	1	True	False	single_missing	False	combo_seen1	FOXA1+FOXL2
+FOXF1+FOXL2	2	1	1	True	False	single_missing	False	combo_seen1	FOXF1+FOXL2
+ETS2+PRTG	2	1	1	True	False	single_missing	False	combo_seen1	ETS2+PRTG
+PTPN9	1	1	1	True	False	single_missing	False	unseen_single	PTPN9+ctrl
+CEBPB+LYL1	2	1	1	True	False	single_missing	False	combo_seen1	LYL1+CEBPB
+DUSP9+SNAI1	2	1	1	True	False	single_missing	False	combo_seen1	DUSP9+SNAI1
+CEBPB	1	1	1	True	False	single_missing	False	unseen_single	ctrl+CEBPB
+PRTG+TGFBR2	2	1	1	True	False	single_missing	False	combo_seen1	TGFBR2+PRTG
+PRDM1	1	1	1	True	False	single_missing	False	unseen_single	PRDM1+ctrl
+FOSB+OSR2	2	1	1	True	False	single_missing	False	combo_seen1	FOSB+OSR2
+FOXL2+HOXB9	2	1	1	True	False	single_missing	False	combo_seen1	FOXL2+HOXB9
+PTPN9	1	1	1	True	False	single_missing	False	unseen_single	ctrl+PTPN9
+OSR2	1	1	1	True	False	single_missing	False	unseen_single	ctrl+OSR2
+ELMSAN1+ZBTB10	2	1	1	True	False	single_missing	False	combo_seen1	ZBTB10+ELMSAN1
+CEBPB+JUN	2	2	2	True	False	single_missing	False	combo_seen0	JUN+CEBPB
+SNAI1+ZBTB10	2	1	1	True	False	single_missing	False	combo_seen1	ZBTB10+SNAI1
+FOXL2	1	1	1	True	False	single_missing	False	unseen_single	ctrl+FOXL2
+CEBPB+CEBPE	2	1	1	True	False	single_missing	False	combo_seen1	CEBPE+CEBPB
+CBFA2T3+PRDM1	2	1	1	True	False	single_missing	False	combo_seen1	PRDM1+CBFA2T3
+FOXA3+FOXL2	2	1	1	True	False	single_missing	False	combo_seen1	FOXA3+FOXL2
+CDKN1B+CDKN1C	2	2	2	True	False	single_missing	False	combo_seen0	CDKN1C+CDKN1B
+CDKN1A+CDKN1C	2	2	2	True	False	single_missing	False	combo_seen0	CDKN1C+CDKN1A
+SPI1	1	1	1	True	False	single_missing	False	unseen_single	SPI1+ctrl
+EGR1	1	1	1	True	False	single_missing	False	unseen_single	EGR1+ctrl
+DLX2+ZBTB10	2	1	1	True	False	single_missing	False	combo_seen1	ZBTB10+DLX2
+CBL+UBASH3A	2	1	1	True	False	single_missing	False	combo_seen1	CBL+UBASH3A
+DLX2+SNAI1	2	0	0	True	True		True	combo_seen2	SNAI1+DLX2
+IGDCC3+PRTG	2	1	1	True	False	single_missing	False	combo_seen1	IGDCC3+PRTG
+CDKN1C	1	1	1	True	False	single_missing	False	unseen_single	CDKN1C+ctrl
+CDKN1B	1	1	1	True	False	single_missing	False	unseen_single	ctrl+CDKN1B
+CDKN1A+CDKN1B	2	2	2	True	False	single_missing	False	combo_seen0	CDKN1B+CDKN1A
+C3orf72+FOXL2	2	2	2	True	False	single_missing	False	combo_seen0	C3orf72+FOXL2

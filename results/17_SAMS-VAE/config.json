@@ -1,0 +1,37 @@
+{
+  "paper": "17 SAMS-VAE",
+  "target": "Fig. 4 left (norman-ood)",
+  "fracs": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "split_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "train_seed": 0,
+  "max_steps": 30000,
+  "n_layers": 1,
+  "eval": {
+    "perturbseq": true,
+    "ate_n_particles": 2500,
+    "iwelbo_particles": 100,
+    "batch_size": 128
+  },
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5,
+  "official_code": "insitro/sams-vae@10d781c9595b38e434f00b5670c1deb15ffaf632"
+}

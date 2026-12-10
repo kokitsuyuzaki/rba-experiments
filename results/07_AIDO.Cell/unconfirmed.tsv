@@ -1,0 +1,5 @@
+item
+Table 4 column -> subgroup mapping (paper gives no definition; RBA: 1 Unseen=unseen_single, 0/2=combo_seen2, 1/2=combo_seen1, 2/2=combo_seen0)
+whether AIDO.Cell used scFoundation's h5ad / split seed 1 / top-20 DE (assumed, following 'same perturbation formulation to scFoundation')
+AIDO.Cell embedding layer, frozen vs finetune, injection point, epochs, selected HP
+whether AIDO's GEARS / scFoundation+GEARS rows were re-run by the AIDO authors with which seed

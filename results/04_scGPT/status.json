@@ -3,15 +3,15 @@
  "method": "scGPT",
  "cohort": "initial",
  "state": "環境構築中",
- "environment": "",
- "data": "",
- "split": "",
+ "environment": "rba-scgpt: python3.9, torch 1.13.0+cu117, torchtext 0.14.0, cell-gears 0.0.2, pyg 2.3.0, flash-attn 1.0.1 (build pending; CUDA 11.7.1 nvcc user-level)",
+ "data": "GEARS Norman (Dataverse 6154020; md5 0b7f5cd2) symlinked to /data/rba/processed/04_scGPT/norman; whole-human ckpt (run name = paper load_model) anonymously retrieved",
+ "split": "cell-gears 0.0.2 simulation seed 1 precheck: test 116 = seen0 9 / seen1 52 / seen2 18 / unseen_single 37 (matches expectation); train 138 / val 30 conditions",
  "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
+ "additive_single": "combo_seen2 applicable 14/18 (train), 18/18 (train+val); seen0/seen1/unseen_single 0",
+ "additive_regression": "same as Single (14/18 train, 18/18 train+val)",
  "claim_audit": "",
  "blocker": "",
  "running_jobs": [],
  "gpu_estimate": {},
- "updated": "2026-12-10T12:43:45"
+ "updated": "2026-12-10T13:16:30"
 }

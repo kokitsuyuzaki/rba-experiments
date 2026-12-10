@@ -1,0 +1,28 @@
+figure	panel	method	value_digitized	errbar_halfwidth	pixel_y_center	axis_calibration	note
+Fig3B	both_singles_seen	GEARS	0.621	0.042	3856	y=1.0@3111.5,0.8@3504 (1962.5 px/unit)	bar top; caps 3773.5/3937
+Fig3B	both_singles_seen	scLAMBDA	0.767	0.013	3568	same	caps 3543.5/3593.5
+Fig3B	both_singles_seen	TxPert	0.829	0.003	3448	same	caps 3442.5/3452.5
+Fig3B	both_singles_seen	General_baseline	0.822	NA	3461.5	same	black dashed line
+Fig3B	both_singles_seen	Batch_only	0.485	NA	4122.5	same	violet dashed line
+Fig3B	both_singles_seen	Experimental_reproducibility	0.951	NA	3207	same	pink dashed line
+Fig11	overall	GEARS	0.558	NA	1234	y=0.9@674.5,0.8@838 (1635 px/unit)	
+Fig11	overall	scLAMBDA	0.694	NA	1011	same	
+Fig11	overall	TxPert	0.706	NA	991	same	
+Fig11	overall	General_baseline	0.663	NA	1061.5	same	
+Fig11	overall	Batch_only	~0.50	NA	NA	same	not detected automatically; visual
+Fig11	overall	Experimental_reproducibility	0.903	NA	670	same	
+Fig11	both_singles_seen	GEARS	0.600	NA	1151	y=0.9@729.5,0.7@1010.5 (1405 px/unit)	
+Fig11	both_singles_seen	scLAMBDA	0.769	0.008	914	same	
+Fig11	both_singles_seen	TxPert	0.843	0.009	809	same	caps 797/822
+Fig11	both_singles_seen	General_baseline	0.832	NA	824.5	same	
+Fig11	both_singles_seen	Experimental_reproducibility	0.945	NA	666	same	
+Fig11	one_single_seen	GEARS	0.574	NA	1216	y=0.9@683.5,0.7@1010.5 (1635 px/unit)	
+Fig11	one_single_seen	scLAMBDA	0.724	NA	972	same	
+Fig11	one_single_seen	TxPert	0.744	NA	938	same	
+Fig11	one_single_seen	General_baseline	0.682	NA	1040.5	same	not pure additive (unseen single -> global delta)
+Fig11	one_single_seen	Experimental_reproducibility	0.911	NA	666	same	
+Fig11	no_single_seen	GEARS	0.635	NA	1257	y=0.90@595.5,0.65@1219.5 (2496 px/unit)	
+Fig11	no_single_seen	scLAMBDA	0.802	NA	841	same	
+Fig11	no_single_seen	TxPert	0.756	NA	954	same	
+Fig11	no_single_seen	General_baseline	0.683	NA	1137	same	global deltas only
+Fig11	no_single_seen	Experimental_reproducibility	0.872	NA	666	same	

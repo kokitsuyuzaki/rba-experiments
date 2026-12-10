@@ -2,16 +2,31 @@
  "id": "11",
  "method": "TxPert",
  "cohort": "initial",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
- "reproduction": "",
+ "state": "Baseline Audit実行中",
+ "environment": "rba-txpert 作成済み (python 3.12, torch 2.6.0+cu124, pyg 2.6.1, lightning 2.5.1, scanpy 1.11.1, anndata 0.11.4)",
+ "data": "GEARS 版 Norman から TxPert 形式キャッシュ作成済み (89,357 cells x 5,045 genes, 277 conditions; batch=GEM group / 単一 batch の2版)",
+ "split": "GEARS simulation split (cell-gears 0.1.2, seed 1-5) 再生成済み。Phase 1 と md5 一致",
+ "reproduction": "TxPert 本体: 実行不能（Norman 用 config/ckpt/学習ループ非公開、最良モデルは非公開 KG 依存）",
  "additive_single": "",
  "additive_regression": "",
  "claim_audit": "",
  "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
+ "running_jobs": [
+  {
+   "cmd": "run_eval.py x 10 (gem/nobatch x seeds1-5), CPU",
+   "log": "/data/rba/logs/11_TxPert/eval_*.log",
+   "tmux": "11_eval_gem, 11_eval_nobatch",
+   "pid": "",
+   "start": "2026-12-10T13:03",
+   "done_when": "/data/rba/logs/11_TxPert/eval_*_done.txt に10行"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": 0,
+  "peak_ram_gb": 12.7,
+  "ckpt_gb": 0,
+  "total_gpu_hours": 0
+ },
+ "updated": "2026-12-10T13:10:00"
 }

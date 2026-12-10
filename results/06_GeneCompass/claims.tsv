@@ -1,0 +1,9 @@
+claim_id	metric	subgroup	additive_model	n_applicable	n_total	delta (M(A)-M(D))	ci_low	ci_high	ci_method	sig_direction	rank_reversal_point_estimate	equivalence_margin	tost_result	verdict	note
+C1	top20_DE_MSE	all	Additive-Single						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）
+C1	top20_DE_MSE	all	Additive-Regression						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）
+C2	spearman_change	two-gene	Additive-Single						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）
+C2	spearman_change	two-gene	Additive-Regression						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）
+C3	wrong_direction_count	two-gene	Additive-Single						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）
+C3	wrong_direction_count	two-gene	Additive-Regression						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）
+C4	deviation_top20	two-gene	Additive-Single						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）
+C4	deviation_top20	two-gene	Additive-Regression						-	-	-	not set (v0.3)	-	判定不能（再現不能）	原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）

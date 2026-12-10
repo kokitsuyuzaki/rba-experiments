@@ -1,0 +1,92 @@
+diff --git a/tutorials/Fig3_AB_PerturbPred.py b/tutorials/Fig3_AB_PerturbPred.py
+index aea25cd..76c68fc 100644
+--- a/tutorials/Fig3_AB_PerturbPred.py
++++ b/tutorials/Fig3_AB_PerturbPred.py
+@@ -49,10 +49,11 @@ warnings.filterwarnings("ignore")
+ 
+ # %%
+ 
++# [RBA patch] paths and run-control via environment variables; all hyperparameters unchanged
+ hyperparameter_defaults = dict(
+-    seed=0,
++    seed=int(os.environ.get("RBA_SEED", 0)),
+     data_name="norman", #"norman" #"adamson" #"k562_1900_100_re_ctrl_sample"
+-    load_model="/scratch/ssd004/datasets/cellxgene/save/cellxgene_census_human-May23-08-36-2023",
++    load_model=os.environ.get("RBA_LOAD_MODEL", "/data/rba/models/04_scGPT/scGPT_human"),  # [RBA patch] public whole-human = cellxgene_census_human-May23-08-36-2023
+     #"../save/scGPT_human",
+     max_seq_len=1536,
+     lr=1e-4,
+@@ -62,7 +63,7 @@ hyperparameter_defaults = dict(
+     nhead=8,
+     n_bins=0,
+     dropout=0,
+-    epochs=15,
++    epochs=int(os.environ.get("RBA_EPOCHS", 15)),
+     early_stop=10,
+     decoder_activation=None,
+     decoder_adaptive_bias=False,
+@@ -122,7 +123,8 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+ 
+ 
+ # %%
+-save_dir = Path(f"./save/dev_perturb_{data_name}-{time.strftime('%b%d-%H-%M')}/")
++save_dir = Path(os.environ["RBA_SAVE_DIR"])  # [RBA patch]
++RBA_MAX_TRAIN_BATCHES = int(os.environ.get("RBA_MAX_TRAIN_BATCHES", 0))  # [RBA patch] >0 only for smoke tests
+ save_dir.mkdir(parents=True, exist_ok=True)
+ print(f"saving to {save_dir}")
+ 
+@@ -141,7 +143,7 @@ if data_name.startswith("k562_1900_"):
+     pert_data.load(data_path=data_dir)
+     dataset_processed = pert_data.dataset_processed
+ else:
+-    pert_data = PertData("/scratch/ssd004/scratch/chloexq/perturb_analysis")
++    pert_data = PertData(os.environ.get("RBA_DATA_DIR", "/data/rba/processed/04_scGPT"))  # [RBA patch]
+     pert_data.load(data_name=data_name)
+ 
+ pert_data.prepare_split(split=split, seed=1)
+@@ -323,6 +325,8 @@ def train(model: nn.Module, train_loader: torch.utils.data.DataLoader) -> None:
+ 
+     num_batches = len(train_loader)
+     for batch, batch_data in enumerate(train_loader):
++        if RBA_MAX_TRAIN_BATCHES and batch >= RBA_MAX_TRAIN_BATCHES:  # [RBA patch] smoke test only
++            break
+         batch_size = len(batch_data.y)
+         batch_data.to(device)
+         x: torch.Tensor = batch_data.x  # (batch_size * n_genes, 2)
+@@ -501,6 +505,10 @@ for epoch in range(1, config.epochs + 1):
+ 
+     elapsed = time.time() - epoch_start_time
+     logger.info(f"| end of epoch {epoch:3d} | time: {elapsed:5.2f}s | ")
++    logger.info(f"[RBA] epoch {epoch} peak_vram_gb {torch.cuda.max_memory_allocated() / 1e9:.2f} "
++                f"reserved_gb {torch.cuda.max_memory_reserved() / 1e9:.2f}")  # [RBA patch]
++    with open(save_dir / "val_metrics_by_epoch.jsonl", "a") as f:  # [RBA patch]
++        f.write(json.dumps({"epoch": epoch, "seconds": elapsed, **{k: float(v) for k, v in val_metrics.items()}}) + "\n")
+ 
+     # if val_loss < best_val_loss:
+     #     best_val_loss = val_loss
+@@ -656,6 +664,16 @@ test_metrics = compute_perturbation_metrics(
+ )
+ print(test_metrics)
+ 
++# [RBA patch] save per-condition mean predictions / truths (what compute_perturbation_metrics uses) for re-evaluation
++def _rba_save(res, fname):
++    pc = res["pert_cat"]; conds = np.unique(pc)
++    np.savez_compressed(save_dir / fname, conditions=conds,
++                        pred_mean=np.stack([res["pred"][pc == c].mean(0) for c in conds]).astype(np.float32),
++                        truth_mean=np.stack([res["truth"][pc == c].mean(0) for c in conds]).astype(np.float32),
++                        n_cells=np.array([(pc == c).sum() for c in conds]))
++_rba_save(test_res, "test_condition_means.npz")
++_rba_save(eval_perturb(pert_data.dataloader["val_loader"], best_model, device), "val_condition_means.npz")
++
+ # save the dicts in json
+ with open(f"{save_dir}/test_metrics.json", "w") as f:
+     json.dump(test_metrics, f)
+@@ -689,6 +707,8 @@ for name, pert_list in pert_data.subgroup["test_subgroup"].items():
+         for m in metrics_non_dropout:
+             subgroup_analysis[name][m].append(non_dropout_res[pert][m])
+ 
++with open(save_dir / "test_subgroup_raw.json", "w") as f:  # [RBA patch]
++    json.dump({n: {m: [float(x) for x in v] for m, v in r.items()} for n, r in subgroup_analysis.items()}, f)
+ for name, result in subgroup_analysis.items():
+     for m in result.keys():
+         mean_value = np.mean(subgroup_analysis[name][m])

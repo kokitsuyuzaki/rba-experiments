@@ -1,0 +1,4 @@
+item	status
+Fig. 9 の naive linear model の定義・コード	未確認（コードに無い）。Phase 4 候補
+原著の GPU 種別・run あたり時間	未記載。RBA の実測は status.json / run_log.jsonl
+IWELBO による加法モデルとの比較	定義不能。確率的加法モデルを作る案は事前登録外（ユーザー承認が必要, 文献監査 §17.3）

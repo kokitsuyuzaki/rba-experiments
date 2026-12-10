@@ -1,0 +1,41 @@
+claim_id	metric	subgroup	additive_model	n_applicable	n_total	delta	ci_low	ci_high	ci_method	sig_direction	rank_reversal_point_estimate	equivalence_margin	tost_result	verdict	note
+C1	MSE	Seen 2/2	Additive-Single	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C1	MSE	Seen 2/2	Additive-Regression	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C1	MSE	Seen 0/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	MSE	Seen 0/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	MSE	Seen 1/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	MSE	Seen 1/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	MSE	Seen 0/1	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	MSE	Seen 0/1	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	Pearson	Seen 2/2	Additive-Single	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C1	Pearson	Seen 2/2	Additive-Regression	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C1	Pearson	Seen 0/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	Pearson	Seen 0/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	Pearson	Seen 1/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	Pearson	Seen 1/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	Pearson	Seen 0/1	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C1	Pearson	Seen 0/1	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	MSE	Seen 2/2	Additive-Single	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C3	MSE	Seen 2/2	Additive-Regression	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C3	MSE	Seen 0/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	MSE	Seen 0/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	MSE	Seen 1/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	MSE	Seen 1/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	MSE	Seen 0/1	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	MSE	Seen 0/1	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	Pearson	Seen 2/2	Additive-Single	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C3	Pearson	Seen 2/2	Additive-Regression	14	18.0				paired condition bootstrap (planned)			not set (v0.3)		保留（scLong 再現実行待ち）	報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない
+C3	Pearson	Seen 0/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	Pearson	Seen 0/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	Pearson	Seen 1/2	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	Pearson	Seen 1/2	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	Pearson	Seen 0/1	Additive-Single	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C3	Pearson	Seen 0/1	Additive-Regression	0										判定不能（加法比較不能）	train / train+val とも適用 0 件
+C2	MSE	Seen 0/2	Additive-Single	0										判定不能（加法比較不能）	
+C2	MSE	Seen 0/2	Additive-Regression	0										判定不能（加法比較不能）	
+C2	MSE	Seen 0/1	Additive-Single	0										判定不能（加法比較不能）	
+C2	MSE	Seen 0/1	Additive-Regression	0										判定不能（加法比較不能）	
+C2	Pearson	Seen 0/2	Additive-Single	0										判定不能（加法比較不能）	
+C2	Pearson	Seen 0/2	Additive-Regression	0										判定不能（加法比較不能）	
+C2	Pearson	Seen 0/1	Additive-Single	0										判定不能（加法比較不能）	
+C2	Pearson	Seen 0/1	Additive-Regression	0										判定不能（加法比較不能）	

@@ -1,0 +1,38 @@
+diff -ru scLong/GEARS/gears_reduce/gears_ddp.py scLong_rba/GEARS/gears_reduce/gears_ddp.py
+--- scLong/GEARS/gears_reduce/gears_ddp.py	2026-12-10 12:42:35.128746249 +0000
++++ scLong_rba/GEARS/gears_reduce/gears_ddp.py	2026-12-10 12:48:49.483805318 +0000
+@@ -26,6 +26,8 @@
+ from .scfm_utils import *
+ 
+ torch.manual_seed(0)
++RBA_LOSS_SCALE = float(os.environ.get('RBA_LOSS_SCALE', '1'))  # RBA patch
++RBA_MAX_STEPS = int(os.environ.get('RBA_MAX_STEPS', '0'))  # RBA patch: >0 only for timing tests
+ 
+ import warnings
+ warnings.filterwarnings("ignore")
+@@ -408,6 +410,8 @@
+             for step, batch in enumerate(train_loader):
+                 if test and (step+1 > 2 * GRADIENT_ACCUMULATION):
+                     break
++                if RBA_MAX_STEPS and step >= RBA_MAX_STEPS:  # RBA patch: timing tests only
++                    break
+                 batch.to(self.device)
+                 y = batch.y
+                 if (step+1) % GRADIENT_ACCUMULATION != 0:
+@@ -417,6 +421,8 @@
+                                     ctrl = self.ctrl_expression, 
+                                     dict_filter = self.dict_filter,
+                                     direction_lambda = self.config['direction_lambda'])
++                        # RBA patch: single-GPU emulation of 4-GPU DDP gradient averaging (RBA_LOSS_SCALE=0.25)
++                        loss = loss * RBA_LOSS_SCALE
+                     
+                         loss.backward()
+                 elif (step+1) % GRADIENT_ACCUMULATION == 0:
+@@ -425,6 +431,7 @@
+                                 ctrl = self.ctrl_expression, 
+                                 dict_filter = self.dict_filter,
+                                 direction_lambda = self.config['direction_lambda'])
++                    loss = loss * RBA_LOSS_SCALE  # RBA patch (see above)
+                 
+                     loss.backward()
+                     nn.utils.clip_grad_value_(self.model.parameters(), clip_value=1.0)

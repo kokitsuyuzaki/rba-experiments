@@ -1,0 +1,8 @@
+item	original	rba	reason	impact
+python	3.7.16 (anaconda defaults)	3.7.12	3.7.16 は defaults チャネルのみ。conda-forge の 3.7 系を使用	小（同一マイナー版）
+pytorch / pyg 取得元	conda pytorch=1.13.1 cu11.7 cudnn8.5 / conda pyg=2.3.0	pip torch 1.13.1+cu117 (CUDA 11.7) / pip torch_geometric 2.3.0	conda (pytorch-cuda=11.7) が solve 不能。同一版の pip wheel	小（同一版）。GPU は L40S (sm_89)
+cell-gears 0.0.4	environment.yml に pip で記載	未インストール	attnpert/*.py・run_attnpert.py は gears を import しない	なし
+GPU	未記載（原著に GPU 機種の記載なし）	620.70.06, NVIDIA L40S		数値の非決定性
+縮約 GO graph (data/norman/go.csv)	著者 SharePoint 配布ファイル	公式 attnpert.utils.get_go_auto で gene2go_all.pkl (GEARS Dataverse 6153417) から生成	SharePoint はログイン要求（取得しない方針）。README は自動生成を公式手順として記載	GO coverage 0.6198 vs Supp Table 1 0.632: gene2go の版が著者と異なる可能性
+gene2vec.npy	著者 SharePoint 配布ファイル（欠損遺伝子は多変量正規から乱数補完, seed なし）	公式 gene2vec_example.py を np.random.seed(0) の下で実行	同上	Gene2Vec coverage 0.6787 vs Supp Table 1 0.689。欠損遺伝子の乱数埋め込みは著者と異なる
+control ペアリング (cell_graphs.pkl)	PertData.load 時に unseeded np.random.randint	同コードを np.random.seed(0) の下で実行（gene2vec_example.py 内の PertData.load）	再現性のため	原著でも 1 回だけ乱数で決まる。著者の割当とは異なる

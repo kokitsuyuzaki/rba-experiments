@@ -2,16 +2,40 @@
  "id": "03",
  "method": "AttentionPert",
  "cohort": "initial",
- "state": "環境構築中",
- "environment": "",
- "data": "",
- "split": "",
- "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
- "claim_audit": "",
- "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T13:00:00"
+ "state": "原著再現実行中",
+ "environment": "rba-attentionpert: python 3.7.12 (原著3.7.16), torch 1.13.1+cu117 / torch_geometric 2.3.0 (pip wheel; 原著conda), numpy 1.21.5, scanpy 1.9.3, pandas 1.3.5。cell-gears 0.0.4 は未使用のため未導入。GPU実行(sm_89)はsmokeテストで確認予定",
+ "data": "GEARS版Norman(Dataverse 6154020, md5一致)。gene2go_all.pkl=GEARS Dataverse 6153417, Gene2Vec=GitHub。著者SharePoint(縮約GO graph/gene2vec.npy)はログイン要求で未取得→公式コード(get_go_auto, gene2vec_example.py)で再生成(seed 0)。coverage: Gene2Vec 0.679 vs Supp 0.689, GO 0.620 vs 0.632",
+ "split": "公式attnpert DataSplitter(GOフィルタなし)でSplit1-5生成、Supp Table 2と全split一致(seen0/1/2 = 9/52/18, 7/52/18, 2/39/23, 6/44/21, 10/58/16; train-val遺伝子78)。valはbest epoch選択のみ",
+ "reproduction": "Ctrl: 公式評価関数で Table1+Supp Table3 の全Ctrl値(MSE(DE)/ρΔ, 15セル×2)が報告値と3桁一致(Split4 seen0 ρΔ報告-5.609は誤植: 再現-0.0001)。AttentionPert(公式実装): GPUキュー待ち(smoke→split1-5)。CPA/GEARS: 実行コードなし→報告値参照",
+ "additive_single": "seen2/2のみ適用可: train 72/96 (split別14/18,13/18,17/23,15/21,13/16), train+val 96/96。seen0/2・1/2は全split 0件=判定不能(加法比較不能)。適用集合上MSE(DE) 0.040-0.104 (train), ρΔ 0.90-0.92",
+ "additive_regression": "適用集合はSingleと同一(デザインフルランク)。λ=CVで選択。train MSE(DE) 0.026-0.058, ρΔ 0.89-0.91",
+ "claim_audit": "seen0/2, seen1/2: 判定不能（加法比較不能）。seen2/2: AttentionPert再現待ち（参考: 原著報告のAttentionPert全条件MSE 0.088-0.205 に対し加法は適用集合上 0.026-0.104。部分集合比較はAttentionPert再現後）",
+ "blocker": "GPUキュー待ち（12_scLAMBDA実行中、約20ジョブ待ち）",
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 03_AttentionPert smoke_split1_ep1 -- run_split.sh 1 1 1 preds_smoke",
+   "log": "/data/rba/logs/03_AttentionPert/smoke_split1_ep1.log",
+   "tmux": "03_smoke",
+   "pid": "",
+   "start": "2026-12-10T13:29 (QUEUED)",
+   "done_when": "log に '# end: ... rc=0'"
+  },
+  {
+   "cmd": "queue_after_smoke.sh S → gpu_run.sh 03_AttentionPert splitS -- run_split.sh S 5 20 preds (S=1..5)",
+   "log": "/data/rba/logs/03_AttentionPert/split{1..5}.log",
+   "tmux": "03_split1..03_split5",
+   "pid": "",
+   "start": "smoke 完了後に QUEUED",
+   "done_when": "各 log に '# end: ... rc=0' と /data/rba/runs/03_AttentionPert/preds/split{S}_rep{0..4}.npz 25 ファイル。その後 notebook を再実行"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": null,
+  "ckpt_gb": 0.0,
+  "total_gpu_hours": null,
+  "note": "smoke未実行のため未実測。原著コードは毎epoch train/val全体を評価。チェックポイントは保存しない(deepcopyのみ)。CPU側: cell_graphs.pkl 5.6GB, 作成12分"
+ },
+ "updated": "2026-12-10T13:40:00"
 }

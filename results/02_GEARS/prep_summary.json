@@ -1,0 +1,106 @@
+{
+ "gears_version": "0.1.1",
+ "gears_file": "/data/conda/envs/rba-gears/lib/python3.10/site-packages/gears/__init__.py",
+ "default_pert_graph": false,
+ "n_pert_names": 3127,
+ "n_cells_after_go_filter": 89357,
+ "n_genes": 5045,
+ "conditions_after_filter": 277,
+ "h5ad_md5": "0b7f5cd203a27ff6e54c242213885ccc",
+ "load_seconds": 165.2,
+ "splits": {
+  "1": {
+   "set_sizes_conditions": {
+    "test": 107,
+    "train": 139,
+    "val": 31
+   },
+   "test_subgroup_sizes": {
+    "combo_seen0": 9,
+    "combo_seen1": 43,
+    "combo_seen2": 19,
+    "unseen_single": 36
+   },
+   "split_pkl": "./data/norman/splits/norman_simulation_1_0.75.pkl",
+   "split_pkl_md5": "6770e798e9dead21b10dbbb96d197706",
+   "subgroup_pkl_md5": "8cda8419f52ad32130110c5c94a7936d"
+  },
+  "2": {
+   "set_sizes_conditions": {
+    "test": 117,
+    "train": 140,
+    "val": 20
+   },
+   "test_subgroup_sizes": {
+    "combo_seen0": 12,
+    "combo_seen1": 52,
+    "combo_seen2": 16,
+    "unseen_single": 37
+   },
+   "split_pkl": "./data/norman/splits/norman_simulation_2_0.75.pkl",
+   "split_pkl_md5": "9283ef2c56476821cb1450165139bfbd",
+   "subgroup_pkl_md5": "5df0c3707e5bd2f5de5ff4e8c1aeb3a1"
+  },
+  "3": {
+   "set_sizes_conditions": {
+    "test": 109,
+    "train": 133,
+    "val": 35
+   },
+   "test_subgroup_sizes": {
+    "combo_seen0": 4,
+    "combo_seen1": 51,
+    "combo_seen2": 19,
+    "unseen_single": 35
+   },
+   "split_pkl": "./data/norman/splits/norman_simulation_3_0.75.pkl",
+   "split_pkl_md5": "9f5af1db07a7d33512075f6b80caf65e",
+   "subgroup_pkl_md5": "85f46a5efbe4dbccc660eea002b6bf83"
+  },
+  "4": {
+   "set_sizes_conditions": {
+    "test": 111,
+    "train": 140,
+    "val": 26
+   },
+   "test_subgroup_sizes": {
+    "combo_seen0": 4,
+    "combo_seen1": 52,
+    "combo_seen2": 18,
+    "unseen_single": 37
+   },
+   "split_pkl": "./data/norman/splits/norman_simulation_4_0.75.pkl",
+   "split_pkl_md5": "e1a9d3db0300d4a48f14f1efadd2ffaf",
+   "subgroup_pkl_md5": "ad8320e1bd233c5158dbac46d8ca8f61"
+  },
+  "5": {
+   "set_sizes_conditions": {
+    "test": 117,
+    "train": 131,
+    "val": 29
+   },
+   "test_subgroup_sizes": {
+    "combo_seen0": 3,
+    "combo_seen1": 56,
+    "combo_seen2": 18,
+    "unseen_single": 40
+   },
+   "split_pkl": "./data/norman/splits/norman_simulation_5_0.75.pkl",
+   "split_pkl_md5": "f2a19679324087df278fd9701af6308e",
+   "subgroup_pkl_md5": "ca2f1c9363a0b1c0310bcf3f04ee347d"
+  }
+ },
+ "n_cells_raw": 91205,
+ "conditions_removed_by_go_filter": [
+  "IER5L+ctrl",
+  "KIAA1804+ctrl",
+  "LYL1+IER5L",
+  "RHOXF2BB+SET",
+  "RHOXF2BB+ZBTB25",
+  "RHOXF2BB+ctrl",
+  "ctrl+IER5L"
+ ],
+ "go_graph_edges": 673899,
+ "go_graph_seconds": 37.3,
+ "go_graph_file": "/data/rba/processed/02_GEARS/data/go_essential_norman.csv"
+}

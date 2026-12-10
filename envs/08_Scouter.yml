@@ -1,0 +1,28 @@
+# 08 Scouter — environment for the official Scouter package (scouter-learn) + RBA additive baselines.
+# Original pins: none (setup.py lower bounds only: python>=3.10, torch>=2.0, anndata>=0.10, pandas>=2.2,
+# numpy>=1.26, scanpy>=1.10, scikit-learn>=1.5, scipy>=1.14, seaborn>=0.13, matplotlib>=3.9).
+# Python 3.11 chosen because the Zenodo deposit contains cpython-311 .pyc files (authors' interpreter).
+# Library versions: contemporaneous with scouter-learn 0.1.10 (2024-11) / repo fix bf763aa (2025-01).
+# torch 2.4.1+cu121 (L40S, sm_89 supported). Scouter itself is installed from the git clone at commit fe2a73b.
+name: rba-scouter
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.4.1+cu121
+      - numpy==1.26.4
+      - pandas==2.2.3
+      - scipy==1.14.1
+      - anndata==0.10.9
+      - scanpy==1.10.4
+      - scikit-learn==1.5.2
+      - seaborn==0.13.2
+      - matplotlib==3.9.2
+      - tqdm
+      - requests
+      - h5py
+      - ipykernel
+      - pytest

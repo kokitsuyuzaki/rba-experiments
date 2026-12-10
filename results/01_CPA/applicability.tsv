@@ -1,0 +1,27 @@
+figure_table	subgroup	split_or_seed	info_scope	n_test	n_single_applicable	n_regression_estimable	rate_single	rate_regression
+Fig5D	OOD doubles	split2	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split3	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split4	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split5	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split6	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split7	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split8	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split9	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split10	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split11	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split12	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split13	train	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split14	train	11	11	11	1.0	1.0
+Fig5D	OOD doubles	split2	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split3	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split4	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split5	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split6	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split7	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split8	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split9	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split10	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split11	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split12	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split13	train_test	10	10	10	1.0	1.0
+Fig5D	OOD doubles	split14	train_test	11	11	11	1.0	1.0

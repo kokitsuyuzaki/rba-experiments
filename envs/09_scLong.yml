@@ -1,0 +1,40 @@
+# 09 scLong (github.com/BaiDing1234/scLong @ 41b7202). Original: sclong.yml (Python 3.9.19, pytorch 2.3.1 + pytorch-cuda 11.8,
+#   numpy 1.26.4, pandas 2.2.1, scipy 1.11.4, networkx 3.2.1; pip: anndata 0.10.8, scanpy 1.10.1, torch-geometric 2.5.3,
+#   cell-gears 0.1.2, einops 0.8.0, local-attention 1.9.1, dcor 0.6, statsmodels 0.14.2, scikit-learn 1.5.0, ...).
+# Choices: same versions for every package the perturbation task imports (GEARS/gears_reduce, performer_pytorch_cont).
+#   torch 2.3.1 installed as the cu118 pip wheel (same version/CUDA as the original conda build; conda channel not used to
+#   avoid mixing the Tsinghua mirror channels of the original yml). Packages of other downstream tasks
+#   (jax/flax/scvi-tools/scib/transformers/...) are omitted. cell-gears 0.1.2 is installed as in the original yml, but the
+#   perturbation script uses the bundled fork GEARS/gears_reduce (version.py says 0.0.2), not the package.
+# Additions (not in original): openpyxl (read Source Data xlsx), pytest, ipykernel.
+name: rba-sclong
+channels:
+  - conda-forge
+dependencies:
+  - python=3.9.19
+  - pip
+  - numpy=1.26.4
+  - pandas=2.2.1
+  - scipy=1.11.4
+  - networkx=3.2.1
+  - h5py=3.11.0
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu118
+    - torch==2.3.1+cu118
+    - anndata==0.10.8
+    - scanpy==1.10.1
+    - torch-geometric==2.5.3
+    - cell-gears==0.1.2
+    - einops==0.8.0
+    - local-attention==1.9.1
+    - dcor==0.6
+    - statsmodels==0.14.2
+    - scikit-learn==1.5.0
+    - matplotlib==3.9.0
+    - seaborn==0.13.2
+    - tqdm==4.66.4
+    - numba==0.59.1
+    - llvmlite==0.42.0
+    - requests==2.32.2
+    - openpyxl==3.1.5
+    - pytest==8.3.3

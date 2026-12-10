@@ -1,0 +1,18 @@
+{
+  "python": "3.10.22",
+  "executable": "/data/conda/envs/rba-scgenept/bin/python",
+  "git": "a03e3f5",
+  "host": "ip-172-31-3-199",
+  "numpy": "1.26.4",
+  "pandas": "2.2.3",
+  "scipy": "1.14.1",
+  "scanpy": "1.10.3",
+  "anndata": "0.10.9",
+  "torch": "2.1.2+cu121",
+  "torch_geometric": "2.5.3",
+  "scgpt": "0.2.1",
+  "cuda_available": false,
+  "torch_cuda": "12.1",
+  "gpu": null,
+  "nvidia_driver": "620.70.06"
+}

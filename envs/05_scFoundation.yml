@@ -1,0 +1,35 @@
+# scFoundation GEARS fork (biomap-research/scFoundation @ 397631c, GEARS/). The repo has no requirements file.
+# Pins: Reporting Summary "GEARS==0.1.0 ... scanpy==1.9.1"; Plot.ipynb kernel Python 3.10.10.
+# torch / PyG / CUDA versions of the original are not documented (unconfirmed). Chosen: torch 2.1.2+cu121
+# (CUDA 12.1 supports L40S sm_89; torch 1.x/cu11.3 era builds lack sm_89 kernels) and PyG 2.3.1
+# (last minor where `torch_geometric.data.DataLoader` used by the fork still exists).
+# cell-gears is NOT installed: the fork's local `gears/` package is imported from GEARS/ (README says the PyPI
+# package is only used to pull dependencies), installing it could shadow/confuse the import.
+name: rba-scfoundation
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.23
+  - pandas=1.5
+  - scipy=1.10
+  - scikit-learn=1.2
+  - scanpy=1.9.1
+  - anndata=0.8
+  - h5py
+  - networkx=3.1
+  - statsmodels=0.13
+  - matplotlib=3.6   # scanpy 1.9.1 fails to import with matplotlib>=3.7 (metaclass conflict)
+  - seaborn=0.12
+  - tqdm
+  - requests
+  - einops
+  - omegaconf=2.3
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu121
+    - torch==2.1.2+cu121
+    - torchvision==0.16.2+cu121
+    - torch_geometric==2.3.1
+    - dcor==0.6
+    - matplotlib-venn

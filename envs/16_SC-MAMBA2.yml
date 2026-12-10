@@ -1,0 +1,57 @@
+# 16 SC-MAMBA2 (bioRxiv 10.1101/2024.09.30.615775). Pins follow the official requirements.txt
+# (github.com/xtalpi-xic/SC-MAMBA2 @ 7f169a1) for the packages the perturbation pipeline imports.
+# Deviations (recorded in docs/audits/16_SC-MAMBA2.md):
+#  - Python version is not stated by the authors -> 3.10 (scgpt 0.2.1 requires <3.11; mamba-ssm wheels exist for cp310).
+#  - mamba-ssm 2.2.2 / causal-conv1d 1.4.0: the official prebuilt release wheels (cu122, torch2.1, cxx11abiFALSE),
+#    i.e. exactly what `pip install mamba-ssm==2.2.2` downloads in its setup.py for torch 2.1 + CUDA 12; not built from source.
+#  - transformers 4.45.0.dev0 (unreleased dev build) -> 4.44.2 (last release before 4.45; only AutoTokenizer import is used).
+#  - flash_attn 1.0.4 and faiss-gpu 1.7.2 omitted: not imported by the perturbation code path (scgpt imports flash_attn in try/except).
+#  - Packages unrelated to the perturbation pipeline (jax/flax/cellxgene-census/tiledbsoma/episcanpy/...) are not pinned
+#    unless pulled in by scgpt 0.2.1 dependencies.
+#  - requirements.txt is internally inconsistent: chex==0.1.86 requires numpy>=1.24.1 but numpy==1.23.2 is pinned
+#    (pip ResolutionImpossible, 1st attempt 2026-12-10). numpy 1.23.2 is kept; the jax/flax/chex/optax/orbax-checkpoint
+#    pins (only needed through scgpt->orbax, not used by the perturbation code) are left to the resolver.
+name: rba-sc-mamba2
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+    - numpy==1.23.2
+    - pandas==2.2.2
+    - scipy==1.13.1
+    - torch==2.1.2
+    - triton==2.1.0
+    - torchtext==0.16.2
+    - torchdata==0.7.1
+    - torch_geometric==2.5.3
+    - cell-gears==0.0.2
+    - scanpy==1.10.1
+    - anndata==0.10.7
+    - scikit-learn==1.5.0
+    - scikit-misc==0.3.1
+    - networkx==3.3
+    - einops==0.8.0
+    - ninja==1.11.1.1
+    - packaging==23.2
+    - tokenizers==0.19.1
+    - transformers==4.44.2
+    - matplotlib==3.9.0
+    - seaborn==0.13.2
+    - numba==0.59.1
+    - llvmlite==0.42.0
+    - umap-learn==0.5.6
+    - leidenalg==0.10.2
+    - igraph==0.11.5
+    - datasets==2.19.1
+    - scvi-tools==0.20.3
+    - scib==1.1.5
+    - orbax==0.1.7
+    - pytorch-lightning==1.9.5
+    - torchmetrics==1.4.0.post0
+    - scgpt==0.2.1
+    - wandb==0.17.0
+    - tqdm==4.66.4
+    - https://github.com/Dao-AILab/causal-conv1d/releases/download/v1.4.0/causal_conv1d-1.4.0+cu122torch2.1cxx11abiFALSE-cp310-cp310-linux_x86_64.whl
+    - https://github.com/state-spaces/mamba/releases/download/v2.2.2/mamba_ssm-2.2.2+cu122torch2.1cxx11abiFALSE-cp310-cp310-linux_x86_64.whl

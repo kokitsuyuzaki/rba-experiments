@@ -1,0 +1,41 @@
+panel	metric	method	value	ytop
+Average	pearson_delta	GEARS	0.5099	354.503906
+Average	pearson_delta	scFoundation	0.4865	355.800781
+Average	pearson_delta	scGPT	0.5926	349.917969
+Average	pearson_delta	SC-MAMBA2	0.6129	348.792969
+Average	pearson_delta_de	GEARS	0.716	343.082031
+Average	pearson_delta_de	scFoundation	0.5099	354.503906
+Average	pearson_delta_de	scGPT	0.7222	342.738281
+Average	pearson_delta_de	SC-MAMBA2	0.7491	341.25
+Seen0	pearson_delta	GEARS	0.5381	352.941406
+Seen0	pearson_delta	scFoundation	0.5381	352.9375
+Seen0	pearson_delta	scGPT	0.5706	351.136719
+Seen0	pearson_delta	SC-MAMBA2	0.5906	350.03125
+Seen0	pearson_delta_de	GEARS	0.7749	339.820312
+Seen0	pearson_delta_de	scFoundation	0.428	359.039062
+Seen0	pearson_delta_de	scGPT	0.6721	345.515625
+Seen0	pearson_delta_de	SC-MAMBA2	0.8426	336.070312
+Seen1	pearson_delta	GEARS	0.5634	351.539062
+Seen1	pearson_delta	scFoundation	0.4453	358.082031
+Seen1	pearson_delta	scGPT	0.6385	347.378906
+Seen1	pearson_delta	SC-MAMBA2	0.6533	346.554688
+Seen1	pearson_delta_de	GEARS	0.8493	335.699219
+Seen1	pearson_delta_de	scFoundation	0.4812	356.09375
+Seen1	pearson_delta_de	scGPT	0.7704	340.066406
+Seen1	pearson_delta_de	SC-MAMBA2	0.755	340.921875
+Seen2	pearson_delta	GEARS	0.5774	350.761719
+Seen2	pearson_delta	scFoundation	0.5399	352.839844
+Seen2	pearson_delta	scGPT	0.7447	341.492188
+Seen2	pearson_delta	SC-MAMBA2	0.8004	338.40625
+Seen2	pearson_delta_de	GEARS	0.6758	345.308594
+Seen2	pearson_delta_de	scFoundation	0.7074	343.558594
+Seen2	pearson_delta_de	scGPT	0.8896	333.464844
+Seen2	pearson_delta_de	SC-MAMBA2	0.9064	332.53125
+Single Unseen	pearson_delta	GEARS	0.3605	362.777344
+Single Unseen	pearson_delta	scFoundation	0.4226	359.339844
+Single Unseen	pearson_delta	scGPT	0.4167	359.664062
+Single Unseen	pearson_delta	SC-MAMBA2	0.4073	360.1875
+Single Unseen	pearson_delta_de	GEARS	0.564	351.503906
+Single Unseen	pearson_delta_de	scFoundation	0.4229	359.320312
+Single Unseen	pearson_delta_de	scGPT	0.5566	351.914062
+Single Unseen	pearson_delta_de	SC-MAMBA2	0.4924	355.472656

@@ -1,0 +1,160 @@
+Binary files src/scFoundation/GEARS/gears/__pycache__/__init__.cpython-310.pyc and work/GEARS/gears/__pycache__/__init__.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/gears/__pycache__/data_utils.cpython-310.pyc and work/GEARS/gears/__pycache__/data_utils.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/gears/__pycache__/gears.cpython-310.pyc and work/GEARS/gears/__pycache__/gears.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/gears/__pycache__/inference.cpython-310.pyc and work/GEARS/gears/__pycache__/inference.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/gears/__pycache__/model.cpython-310.pyc and work/GEARS/gears/__pycache__/model.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/gears/__pycache__/pertdata.cpython-310.pyc and work/GEARS/gears/__pycache__/pertdata.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/gears/__pycache__/utils.cpython-310.pyc and work/GEARS/gears/__pycache__/utils.cpython-310.pyc differ
+diff -ruN src/scFoundation/GEARS/gears/gears.py work/GEARS/gears/gears.py
+--- src/scFoundation/GEARS/gears/gears.py	2026-12-10 12:42:08.943938404 +0000
++++ work/GEARS/gears/gears.py	2026-12-10 13:16:57.597509506 +0000
+@@ -407,9 +407,18 @@
+ 
+             scheduler.step()
+             # Evaluate model performance on train and val set
+-            train_res = evaluate(train_loader, self.model, self.config['uncertainty'], self.device)
++            if os.environ.get('RBA_SKIP_TRAIN_EVAL') == '1':
++                # RBA 07 (compute saving, log-only): the per-epoch train-set evaluation is only printed, never used for
++                # model selection. Skip its forward passes but consume the torch RNG exactly as iterating the shuffled
++                # train_loader would (iterator base seed + sampler permutation), so later epochs see the same shuffles.
++                _it = iter(train_loader)
++                _ = list(_it._sampler_iter)
++                del _it
++                train_metrics = {'mse': float('nan'), 'mse_de': float('nan')}
++            else:
++                train_res = evaluate(train_loader, self.model, self.config['uncertainty'], self.device)
++                train_metrics, _ = compute_metrics(train_res)
+             val_res = evaluate(val_loader, self.model, self.config['uncertainty'], self.device)
+-            train_metrics, _ = compute_metrics(train_res)
+             val_metrics, _ = compute_metrics(val_res)
+ 
+             # Print epoch performance
+@@ -452,6 +461,13 @@
+         print_sys("Start Testing...")
+         test_res = evaluate(test_loader, self.best_model, self.config['uncertainty'], self.device)   
+         test_metrics, test_pert_res = compute_metrics(test_res)    
++        # RBA 07: save per-perturbation test metrics and mean predictions/truths (for Baseline Audit); no effect on training
++        _pc = test_res['pert_cat']
++        _mean_pred = {p_: test_res['pred'][_pc == p_].mean(0) for p_ in np.unique(_pc)}
++        _mean_truth = {p_: test_res['truth'][_pc == p_].mean(0) for p_ in np.unique(_pc)}
++        with open(os.path.join(result_dir, 'rba_test_results.pkl'), 'wb') as _f:
++            pickle.dump({'test_metrics': test_metrics, 'test_pert_res': test_pert_res, 'mean_pred': _mean_pred,
++                         'mean_truth': _mean_truth, 'subgroup': self.subgroup, 'set2conditions': self.set2conditions}, _f)
+         log = "Best performing model: Test Top 20 DE MSE: {:.4f}"
+         print_sys(log.format(test_metrics['mse_de']))
+         
+diff -ruN src/scFoundation/GEARS/gears/model.py work/GEARS/gears/model.py
+--- src/scFoundation/GEARS/gears/model.py	2026-12-10 12:42:08.943938404 +0000
++++ work/GEARS/gears/model.py	2026-12-10 12:47:04.777349313 +0000
+@@ -114,6 +114,12 @@
+             self.singlecell_model = MAEAutobinencoder(args, hidden_size=hidden_size)
+             self.pretrained = True
+             print('Single cell model load success! model type: MAEAutobin')
++        elif args['model_type'] == 'aidocell':
++            # RBA 07: independent re-implementation of AIDO.Cell(100M)+GEARS (frozen AIDO.Cell per-gene embeddings)
++            from modules.aido_cell import AIDOCellEncoder
++            self.singlecell_model = AIDOCellEncoder(args, hidden_size=hidden_size)
++            self.pretrained = True
++            print('Single cell model load success! model type: AIDO.Cell (GB.Cell-100M)')
+         elif args['model_type'] == 'API':
+             def API(x):
+                 return torch.rand(x.shape[0], x.shape[1]-1,hidden_size).to(x.device)
+diff -ruN src/scFoundation/GEARS/modules/aido_cell.py work/GEARS/modules/aido_cell.py
+--- src/scFoundation/GEARS/modules/aido_cell.py	1970-01-01 00:00:00.000000000 +0000
++++ work/GEARS/modules/aido_cell.py	2026-12-10 12:47:15.760411631 +0000
+@@ -0,0 +1,95 @@
++"""RBA 07 AIDO.Cell: independent re-implementation of "AIDO.Cell(100M) + GEARS" (Ho et al. 2024, §3.4, Table 4).
++
++The original integration code is not public. Following the paper ("AIDO.Cell takes as input a cell and provides a
++latent representation for each gene in the cell. This representation is used to parameterize the nodes of GEARs";
++"We followed the same perturbation formulation to scFoundation"), this module replaces scFoundation's
++MAEAutobinencoder in the scFoundation GEARS fork (GEARS/gears/model.py, model_type='maeautobin') with the frozen
++AIDO.Cell (GB.Cell-100M) encoder. Output: per-gene last hidden state (B, 19264, 640).
++
++Input preprocessing = official GB.Cell preprocessing (ModelGenerator huggingface/gb.cell/gb_cell/utils/preprocessing.py,
++modelgenerator/backbones/backbones.py GenBioCellFoundation.forward):
++  X = log1p(counts / sum(counts) * 1e4); depth tokens = max(log10(total), 5) (x2); clamp(max=20); bfloat16.
++The scFoundation Norman h5ad stores log1p(normalised) values, so counts are replaced by expm1(X) (normalisation is
++scale invariant, so this equals the official preprocessing applied to the CP10k-scaled cell) and the depth tokens use
++the raw total_count appended by the fork (pre_in[:, -1]).  [RBA assumption, documented in docs/audits/07_AIDO.Cell.md]
++
++Optional exact cache: AIDO.Cell is frozen and GEARS' input cells are always control cells, so embeddings can be
++precomputed once per control cell (AIDO_CACHE env var -> directory with fingerprints.npy + emb.npy (bf16 as int16)).
++"""
++import os
++import sys
++import numpy as np
++import torch
++from torch import nn
++
++GB_CELL_SRC = os.environ.get('GB_CELL_SRC', '/data/rba/cache/07_AIDO.Cell/src/ModelGenerator/huggingface/gb.cell')
++AIDO_PATH = os.environ.get('AIDO_PATH', '/data/rba/models/07_AIDO.Cell/GB.Cell-100M')
++_CACHE = {}
++
++
++def aido_preprocess(pre_in):
++    """pre_in: (B, 19264 + 1) = [log1p-normalised expression, total_count] -> (B, 19266) bf16 model input."""
++    x = pre_in[:, :-1].float()
++    total_count = pre_in[:, -1:].float()
++    counts = torch.expm1(x)
++    X = torch.log1p(counts / counts.sum(dim=1, keepdim=True) * 10000)
++    depth = torch.maximum(torch.log10(total_count), torch.tensor(5.0, device=x.device))
++    X = torch.cat((X, depth, depth), dim=1)
++    X = torch.clamp(X, max=20)
++    return X.to(torch.bfloat16)
++
++
++def fingerprint(pre_in):
++    """Deterministic float64 fingerprint of an input row (used to look up cached control-cell embeddings)."""
++    g = torch.Generator(device='cpu').manual_seed(12345)
++    w = torch.rand(pre_in.shape[1], generator=g, dtype=torch.float64).to(pre_in.device)
++    return pre_in.double() @ w
++
++
++class AIDOCellEncoder(nn.Module):
++    def __init__(self, config, hidden_size=None):
++        super().__init__()
++        if GB_CELL_SRC not in sys.path:
++            sys.path.insert(0, GB_CELL_SRC)
++        from gb_cell.models import CellFoundationModel, CellFoundationConfig
++        cfg = CellFoundationConfig.from_pretrained(AIDO_PATH)
++        self.m = CellFoundationModel.from_pretrained(AIDO_PATH, config=cfg).to(torch.bfloat16)
++        for p in self.m.parameters():
++            p.requires_grad = False
++        self.out_dim = cfg.hidden_size
++        assert hidden_size is None or hidden_size == self.out_dim, \
++            f"gears.hidden_size ({hidden_size}) should be equal to AIDO.Cell hidden size ({self.out_dim})"
++        cdir = os.environ.get('AIDO_CACHE')
++        if cdir and not _CACHE:
++            # kept in a module-level dict (not on the module) so GEARS' deepcopy(model) never copies the memmap
++            fp = np.load(os.path.join(cdir, 'fingerprints.npy'))
++            order = np.argsort(fp)
++            _CACHE['fp'] = torch.tensor(fp[order], dtype=torch.float64)
++            _CACHE['idx'] = torch.tensor(order)
++            _CACHE['emb'] = np.load(os.path.join(cdir, 'emb.npy'), mmap_mode='r')  # int16 view of bf16 (N, 19264, 640)
++            print(f'AIDO.Cell embedding cache: {cdir} n={len(fp)}', flush=True)
++
++    @torch.no_grad()
++    def embed(self, pre_in, micro_batch=None):
++        X = aido_preprocess(pre_in)
++        outs = []
++        mb = micro_batch or X.shape[0]
++        for i in range(0, X.shape[0], mb):
++            xb = X[i:i + mb]
++            out = self.m(input_ids=xb, attention_mask=torch.ones(xb.shape, device=xb.device),
++                         output_hidden_states=False, return_dict=True).last_hidden_state
++            outs.append(out[:, :-2, :])  # drop the two depth tokens (as in GenBioCellFoundation.forward)
++        return torch.cat(outs, 0)
++
++    def forward(self, pre_in):
++        if not _CACHE:
++            return self.embed(pre_in).float()
++        f = fingerprint(pre_in).cpu()
++        pos = torch.searchsorted(_CACHE['fp'], f).clamp(max=len(_CACHE['fp']) - 1)
++        ok = (_CACHE['fp'][pos] - f).abs() <= 1e-9 * f.abs().clamp(min=1)
++        if not bool(ok.all()):
++            raise RuntimeError('input cell not in AIDO.Cell embedding cache (inputs must be control cells)')
++        rows = _CACHE['idx'][pos].numpy()
++        arr = np.stack([_CACHE['emb'][r] for r in rows])  # int16
++        t = torch.from_numpy(arr).view(torch.bfloat16).to(pre_in.device)
++        return t.float()

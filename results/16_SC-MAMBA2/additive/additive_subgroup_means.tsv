@@ -1,0 +1,5 @@
+info_scope	method	subgroup	pearson_delta_mean	pearson_delta_count	pearson_delta_de_mean	pearson_delta_de_count
+train	Additive-Regression	Seen2	0.90137446	14	0.9699946	14
+train	Additive-Single	Seen2	0.90754014	14	0.96698534	14
+train+val	Additive-Regression	Seen2	0.90863734	18	0.96978885	18
+train+val	Additive-Single	Seen2	0.91193324	18	0.9655849	18

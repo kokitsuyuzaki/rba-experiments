@@ -2,16 +2,16 @@
  "id": "01",
  "method": "CPA",
  "cohort": "initial",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
+ "state": "小規模テスト中",
+ "environment": "rba-cpa: python 3.7, torch 1.10.1+cu113（原著 1.10.0+cu102 から最小更新、sm_89 対応のため）, scanpy 1.8.2, anndata 0.7.8, numpy 1.21.5, sklearn 1.0.2。torch の libtorch_cpu.so の execstack フラグを除去（ホスト glibc が拒否するため）。CPA = facebookresearch/CPA@50e283a を PYTHONPATH で使用",
+ "data": "cpa_binaries.tar の Norman2019_prep_new.h5ad（108,497×5,000, log1p normalize_total, split1–25, DEG 20/条件）を Range 取得。split2–14 の OOD 組合せは Norman19.ipynb cell 50 の印字と 13/13 完全一致。sha256 は provenance.tsv",
+ "split": "split2–14（h5ad の obs 列そのまま）。OOD 131 組合せ（各 split 10、split14 のみ 11）、全組合せの構成遺伝子は単独条件あり（105 遺伝子、47 遺伝子は両向き）",
  "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
+ "additive_single": "baseline 評価済（適用率 131/131）。CPA 再現待ち",
+ "additive_regression": "baseline 評価済（推定可能 131/131, rank 106/106, λ=0.1 全 split）。CPA 再現待ち",
  "claim_audit": "",
  "blocker": "",
  "running_jobs": [],
  "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
+ "updated": "2026-12-10T12:59:19"
 }

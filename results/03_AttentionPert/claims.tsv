@@ -1,0 +1,25 @@
+claim_id	metric	subgroup	additive_model	info_scope	n_applicable	n_total	ci_method	equivalence_margin	tost_result	verdict	sig_direction	note
+C1/C2/C3	mse_de	combo_seen0	Additive-Single	train	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C2/C3	mse_de	combo_seen0	Additive-Regression	train	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C2/C3	pearson_delta_all	combo_seen0	Additive-Single	train	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C2/C3	pearson_delta_all	combo_seen0	Additive-Regression	train	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	mse_de	combo_seen1	Additive-Single	train	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	mse_de	combo_seen1	Additive-Regression	train	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	pearson_delta_all	combo_seen1	Additive-Single	train	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	pearson_delta_all	combo_seen1	Additive-Regression	train	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	mse_de	combo_seen2	Additive-Single	train	72	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	
+C1/C3	mse_de	combo_seen2	Additive-Regression	train	72	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	
+C1/C3	pearson_delta_all	combo_seen2	Additive-Single	train	72	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	
+C1/C3	pearson_delta_all	combo_seen2	Additive-Regression	train	72	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	
+C1/C2/C3	mse_de	combo_seen0	Additive-Single	train+val	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C2/C3	mse_de	combo_seen0	Additive-Regression	train+val	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C2/C3	pearson_delta_all	combo_seen0	Additive-Single	train+val	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C2/C3	pearson_delta_all	combo_seen0	Additive-Regression	train+val	0	34	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	mse_de	combo_seen1	Additive-Single	train+val	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	mse_de	combo_seen1	Additive-Regression	train+val	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	pearson_delta_all	combo_seen1	Additive-Single	train+val	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	pearson_delta_all	combo_seen1	Additive-Regression	train+val	0	245	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	判定不能（加法比較不能）	no_applicable	全 split で構成遺伝子の単独摂動（および当該遺伝子を含む条件）が学習情報範囲に無い。代入はしない
+C1/C3	mse_de	combo_seen2	Additive-Single	train+val	96	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	
+C1/C3	mse_de	combo_seen2	Additive-Regression	train+val	96	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	
+C1/C3	pearson_delta_all	combo_seen2	Additive-Single	train+val	96	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	
+C1/C3	pearson_delta_all	combo_seen2	Additive-Regression	train+val	96	96	t over splits (seed-averaged A, paired on applicable set)	未設定	実施せず	未判定（AttentionPert 再現待ち）	pending	

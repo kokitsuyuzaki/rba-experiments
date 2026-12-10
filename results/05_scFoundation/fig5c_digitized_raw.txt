@@ -1,0 +1,9 @@
+red(scFoundation)	x=109	width=31	rgb=(208, 92, 75)	top_px=83	value=0.0842
+red(scFoundation)	x=187	width=31	rgb=(208, 92, 75)	top_px=21	value=0.1171
+red(scFoundation)	x=264	width=31	rgb=(208, 92, 75)	top_px=136	value=0.0560
+red(scFoundation)	x=342	width=31	rgb=(208, 92, 75)	top_px=115	value=0.0672
+blue(Baseline)	x=140	width=31	rgb=(94, 176, 196)	top_px=123	value=0.0629
+blue(Baseline)	x=218	width=31	rgb=(94, 176, 196)	top_px=107	value=0.0714
+blue(Baseline)	x=295	width=31	rgb=(94, 176, 196)	top_px=173	value=0.0364
+blue(Baseline)	x=373	width=31	rgb=(94, 176, 196)	top_px=166	value=0.0401
+calib: spine=86 ticks_px=['241.0', '203.0', '166.0', '128.0', '90.0', '53.0', '15.0'] resid=3.79e-04

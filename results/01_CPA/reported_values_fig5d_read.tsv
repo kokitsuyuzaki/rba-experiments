@@ -1,0 +1,25 @@
+figure	metric	method	stat	reported_value	read_precision	source_image	read_method
+Fig5D	R2_mean_DE	CPA	Q1	0.841	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel: box edge rows, linear calibration on gridlines 0.0(y=556.5) and 1.0(y=46.5); scripts/papers/01_CPA/read_boxplot_pixels.py
+Fig5D	R2_mean_DE	CPA	median	0.914	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel (median line)
+Fig5D	R2_mean_DE	CPA	Q3	0.955	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean_DE	CPA	whisker_low	0.674	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel (seaborn whisker = lowest datum >= Q1-1.5IQR; showfliers=False)
+Fig5D	R2_mean_DE	CPA	whisker_high	1.00	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean_DE	linear	Q1	0.821	±0.002	figures/reference/Fig4d_nb_cell13_1.png	pixel; same data as cell22 orange box (cell22 reads 0.822)
+Fig5D	R2_mean_DE	linear	median	0.938	±0.002	figures/reference/Fig4d_nb_cell13_1.png	pixel
+Fig5D	R2_mean_DE	linear	Q3	0.969	±0.002	figures/reference/Fig4d_nb_cell13_1.png	pixel
+Fig5D	R2_mean_DE	linear	whisker_low	0.616	±0.002	figures/reference/Fig4d_nb_cell13_1.png	pixel
+Fig5D	R2_mean_DE	linear	whisker_high	0.996	±0.002	figures/reference/Fig4d_nb_cell13_1.png	pixel
+Fig5D	R2_mean_DE	random	Q1	0.472	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean_DE	random	median	0.782	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean_DE	random	Q3	0.873	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean_DE	random	whisker_low	-0.087	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean_DE	random	whisker_high	0.977	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean	linear	Q1	0.988	±0.001	figures/reference/Fig4d_nb_cell13_1.png	pixel
+Fig5D	R2_mean	linear	median	0.991	±0.002	figures/reference/Fig4d_nb_cell13_1.png	visual (median line overlaps box edges)
+Fig5D	R2_mean	linear	Q3	0.993	±0.001	figures/reference/Fig4d_nb_cell13_1.png	pixel
+Fig5D	R2_mean	linear	whisker_low	0.976	±0.001	figures/reference/Fig4d_nb_cell13_1.png	pixel
+Fig5D	R2_mean	CPA	median	0.99	±0.005	figures/reference/Fig4d_nb_cell15_0.png	visual only (box too thin to resolve); whisker_low ~0.97
+Fig5D	R2_mean	random	Q1	0.969	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean	random	median	0.976	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean	random	Q3	0.978	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel
+Fig5D	R2_mean	random	whisker_low	0.940	±0.004	figures/reference/Fig4d_nb_cell22_0.png	pixel

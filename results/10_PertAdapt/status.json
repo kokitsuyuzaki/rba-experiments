@@ -1,17 +1,11 @@
-{
- "id": "10",
- "method": "PertAdapt",
- "cohort": "initial",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
- "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
- "claim_audit": "",
- "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
-}
+{"id": "10", "method": "PertAdapt", "cohort": "initial", "state": "小規模テスト中",
+ "environment": "rba-pertadapt: python 3.12.12, torch 2.9.1+cu130, PyG 2.7.0, scanpy 1.12, anndata 0.12.6, numpy 2.4.2; pandas 2.3（原著 3.0.1 は anndata 0.12.6 と conda で両立不能のため変更）",
+ "data": "著者 OneDrive 匿名共有（ログインなし）から Norman h5ad・go.csv・go_mask・models.ckpt 取得。models.ckpt と go.csv は 05 scFoundation 公式版と md5 一致。h5ad は scFoundation figshare 版と X・条件・top-20 DE が一致",
+ "split": "公式 DataSplitter seed1: test 109（seen0 10 / seen1 60 / seen2 14 / unseen single 25）, val 17, train 99（ctrl 含む）。seed2-5 も生成（配布スクリプトは seed1 のみ）",
+ "reproduction": "No-Change（公式評価関数・同一対照ペア）seed1 = Overall 0.380/0.722（報告 0.380/0.726）。PertAdapt 本体は GPU 計測ジョブ待ち（未実行）",
+ "additive_single": "seed1 seen2 適用 9/14（train）, 14/14（train+val）; MSE 0.033 / Pearson 0.876（train）",
+ "additive_regression": "seed1 seen2 推定可能 9/14（train）; λ=0.1（train 内 CV）; MSE 0.019 / Pearson 0.879",
+ "claim_audit": "PertAdapt 再現値待ち（同一部分集合比較が必要）", "blocker": "GPU キュー待ち（profile_bs4_fp32）",
+ "running_jobs": [{"cmd": "scripts/papers/10_PertAdapt/profile_step.py 4 30 0", "log": "/data/rba/logs/10_PertAdapt/profile_bs4_fp32.log", "tmux": "10_profile_bs4", "pid": "", "start": "2026-12-10T13:38 (queued)", "done_when": "RESULT 行"}],
+ "gpu_estimate": {"epoch_minutes": null, "peak_vram_gb": null, "peak_ram_gb": 29.2, "ckpt_gb": null, "total_gpu_hours": null},
+ "updated": "2026-12-10T13:50:00"}

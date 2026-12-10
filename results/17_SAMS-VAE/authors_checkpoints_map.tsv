@@ -1,0 +1,26 @@
+ckpt	run	model	f	split	enc_unique	mf	ate_test	iwelbo
+norman_ood/checkpoints/astral-sweep-262/checkpoints/best-epoch=134-step=19980-val_loss=1802.56.ckpt	astral-sweep-262	sams_vae_mean_field	0.75	3	False	False	0.7413673365915447	-1759.1612548828125
+norman_ood/checkpoints/blooming-sweep-244/checkpoints/best-epoch=117-step=17464-val_loss=1801.69.ckpt	blooming-sweep-244	sams_vae_correlated	0.75	0	False	False	0.715686667423319	-1761.9097900390625
+norman_ood/checkpoints/cosmic-sweep-49/checkpoints/best-epoch=117-step=17346-val_loss=1802.13.ckpt	cosmic-sweep-49	svae+	0.75	1	True		-0.0063492930111963	-1788.689453125
+norman_ood/checkpoints/curious-sweep-250/checkpoints/best-epoch=123-step=18228-val_loss=1801.38.ckpt	curious-sweep-250	cpa_vae	0.75	1	False	False	0.7008436791584278	-1782.5150146484375
+norman_ood/checkpoints/curious-sweep-262/checkpoints/best-epoch=126-step=18796-val_loss=1803.43.ckpt	curious-sweep-262	sams_vae_correlated	0.75	3	False	False	0.749483026986688	-1759.1864013671875
+norman_ood/checkpoints/daily-sweep-127/checkpoints/best-epoch=111-step=16352-val_loss=1796.13.ckpt	daily-sweep-127	conditional_vae	0.75	2	False		0.7377330536680965	-1802.975341796875
+norman_ood/checkpoints/daily-sweep-250/checkpoints/best-epoch=138-step=20433-val_loss=1802.67.ckpt	daily-sweep-250	sams_vae_mean_field	0.75	1	False	False	0.7146499450203023	-1782.330810546875
+norman_ood/checkpoints/decent-sweep-46/checkpoints/best-epoch=112-step=16724-val_loss=1800.67.ckpt	decent-sweep-46	svae+	0.75	0	True		0.0328138065927291	-1769.1207275390625
+norman_ood/checkpoints/distinctive-sweep-256/checkpoints/best-epoch=141-step=20732-val_loss=1797.17.ckpt	distinctive-sweep-256	sams_vae_mean_field	0.75	2	False	False	0.7469727739283187	-1800.1837158203125
+norman_ood/checkpoints/eager-sweep-268/checkpoints/best-epoch=122-step=18327-val_loss=1800.64.ckpt	eager-sweep-268	sams_vae_correlated	0.75	4	False	False	0.7194580406605489	-1760.95361328125
+norman_ood/checkpoints/fearless-sweep-55/checkpoints/best-epoch=118-step=17612-val_loss=1802.25.ckpt	fearless-sweep-55	svae+	0.75	3	True		-0.0383314958684841	-1765.3680419921875
+norman_ood/checkpoints/flowing-sweep-256/checkpoints/best-epoch=127-step=18688-val_loss=1797.97.ckpt	flowing-sweep-256	sams_vae_correlated	0.75	2	False	False	0.7488929692584109	-1800.05859375
+norman_ood/checkpoints/fluent-sweep-58/checkpoints/best-epoch=112-step=16837-val_loss=1799.68.ckpt	fluent-sweep-58	svae+	0.75	4	True		0.0369471748115225	-1766.377197265625
+norman_ood/checkpoints/fresh-sweep-124/checkpoints/best-epoch=117-step=17346-val_loss=1801.41.ckpt	fresh-sweep-124	conditional_vae	0.75	1	False		0.7224813163175718	-1784.439697265625
+norman_ood/checkpoints/fresh-sweep-244/checkpoints/best-epoch=117-step=17464-val_loss=1799.58.ckpt	fresh-sweep-244	cpa_vae	0.75	0	False	False	0.6576619943786535	-1762.2501220703125
+norman_ood/checkpoints/honest-sweep-250/checkpoints/best-epoch=119-step=17640-val_loss=1803.56.ckpt	honest-sweep-250	sams_vae_correlated	0.75	1	False	False	0.732791937677383	-1782.0928955078125
+norman_ood/checkpoints/hopeful-sweep-262/checkpoints/best-epoch=116-step=17316-val_loss=1801.03.ckpt	hopeful-sweep-262	cpa_vae	0.75	3	False	False	0.7825315804056561	-1759.71728515625
+norman_ood/checkpoints/laced-sweep-130/checkpoints/best-epoch=107-step=15984-val_loss=1801.34.ckpt	laced-sweep-130	conditional_vae	0.75	3	False		0.7324624920334045	-1762.168212890625
+norman_ood/checkpoints/legendary-sweep-133/checkpoints/best-epoch=114-step=17135-val_loss=1798.81.ckpt	legendary-sweep-133	conditional_vae	0.75	4	False		0.7195442508933348	-1763.8883056640625
+norman_ood/checkpoints/lively-sweep-256/checkpoints/best-epoch=125-step=18396-val_loss=1795.78.ckpt	lively-sweep-256	cpa_vae	0.75	2	False	False	0.7474012958428569	-1800.3460693359375
+norman_ood/checkpoints/playful-sweep-268/checkpoints/best-epoch=146-step=21903-val_loss=1799.83.ckpt	playful-sweep-268	sams_vae_mean_field	0.75	4	False	False	0.7123651689463634	-1760.6905517578125
+norman_ood/checkpoints/skilled-sweep-268/checkpoints/best-epoch=121-step=18178-val_loss=1798.35.ckpt	skilled-sweep-268	cpa_vae	0.75	4	False	False	0.7266471650986713	-1761.1529541015625
+norman_ood/checkpoints/stellar-sweep-244/checkpoints/best-epoch=139-step=20720-val_loss=1801.04.ckpt	stellar-sweep-244	sams_vae_mean_field	0.75	0	False	False	0.6901890477543395	-1761.754150390625
+norman_ood/checkpoints/super-sweep-52/checkpoints/best-epoch=115-step=16936-val_loss=1797.00.ckpt	super-sweep-52	svae+	0.75	2	True		0.0039528720665155	-1806.5814208984373
+norman_ood/checkpoints/vague-sweep-121/checkpoints/best-epoch=117-step=17464-val_loss=1799.77.ckpt	vague-sweep-121	conditional_vae	0.75	0	False		0.6988260565264455	-1764.1541748046875

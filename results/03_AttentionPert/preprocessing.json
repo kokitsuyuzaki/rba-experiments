@@ -1,0 +1,26 @@
+{
+  "expression_scale": "GEARS \u524d\u51e6\u7406\u6e08\u307f\u5024\u3092\u305d\u306e\u307e\u307e\u4f7f\u7528\uff08log \u6b63\u898f\u5316\u5024\u3068\u8003\u3048\u3089\u308c\u308b\u3002\u6b63\u898f\u5316\u624b\u9806\u306f GEARS \u5074\u306b\u59d4\u8b72\u3055\u308c\u672c\u8ad6\u6587\u306b\u8a18\u8f09\u306a\u3057\uff09",
+  "gene_filter": "\u306a\u3057\uff08GEARS \u524d\u51e6\u7406\u7248\u306e 5,045 \u907a\u4f1d\u5b50\uff09\u3002GO \u30d5\u30a3\u30eb\u30bf\u3082\u884c\u308f\u306a\u3044 (attnpert PertData.load)",
+  "n_cells": 91205,
+  "n_genes": 5045,
+  "dtype": "float32",
+  "sparse": "csr_matrix",
+  "max": 8.904580116271973,
+  "min": 0.0,
+  "is_integer_first2000": false,
+  "n_conditions": 284,
+  "n_ctrl_cells": 7353,
+  "n_single_labels": 152,
+  "n_combo": 131,
+  "n_pert_genes": 105,
+  "pert_genes_all_in_expression_genes": true,
+  "uns_keys": [
+    "non_dropout_gene_idx",
+    "non_zeros_gene_idx",
+    "rank_genes_groups_cov_all",
+    "top_non_dropout_de_20",
+    "top_non_zero_de_20"
+  ],
+  "source_of_definition": "attnpert/pertdata.py load(); Supp \u00a71.1, Supp Table 1",
+  "supp_table1": "Norman: 91,205 cells, 5,045 genes, 105 single, 131 two-gene"
+}

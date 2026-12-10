@@ -1,0 +1,161 @@
+{
+ "cell_gears_version": "unknown",
+ "n_cells_raw": 91205,
+ "n_cells_after_go_filter": 89357,
+ "removed_by_go_filter": [
+  "IER5L+ctrl",
+  "KIAA1804+ctrl",
+  "LYL1+IER5L",
+  "RHOXF2BB+SET",
+  "RHOXF2BB+ZBTB25",
+  "RHOXF2BB+ctrl",
+  "ctrl+IER5L"
+ ],
+ "seeds": {
+  "1": {
+   "files": {
+    "norman_simulation_1_0.75.pkl": "6770e798e9dead21b10dbbb96d197706",
+    "norman_simulation_1_0.75_subgroup.pkl": "8cda8419f52ad32130110c5c94a7936d"
+   },
+   "n": {
+    "test": {
+     "single": 36,
+     "combo2": 71,
+     "ctrl": 0
+    },
+    "train": {
+     "single": 99,
+     "combo2": 39,
+     "ctrl": 1
+    },
+    "val": {
+     "single": 13,
+     "combo2": 18,
+     "ctrl": 0
+    }
+   },
+   "subgroup_n": {
+    "combo_seen0": 9,
+    "combo_seen1": 43,
+    "combo_seen2": 19,
+    "unseen_single": 36
+   }
+  },
+  "2": {
+   "files": {
+    "norman_simulation_2_0.75.pkl": "9283ef2c56476821cb1450165139bfbd",
+    "norman_simulation_2_0.75_subgroup.pkl": "5df0c3707e5bd2f5de5ff4e8c1aeb3a1"
+   },
+   "n": {
+    "test": {
+     "single": 37,
+     "combo2": 80,
+     "ctrl": 0
+    },
+    "train": {
+     "single": 102,
+     "combo2": 37,
+     "ctrl": 1
+    },
+    "val": {
+     "single": 9,
+     "combo2": 11,
+     "ctrl": 0
+    }
+   },
+   "subgroup_n": {
+    "combo_seen0": 12,
+    "combo_seen1": 52,
+    "combo_seen2": 16,
+    "unseen_single": 37
+   }
+  },
+  "3": {
+   "files": {
+    "norman_simulation_3_0.75.pkl": "9f5af1db07a7d33512075f6b80caf65e",
+    "norman_simulation_3_0.75_subgroup.pkl": "85f46a5efbe4dbccc660eea002b6bf83"
+   },
+   "n": {
+    "test": {
+     "single": 35,
+     "combo2": 74,
+     "ctrl": 0
+    },
+    "train": {
+     "single": 100,
+     "combo2": 32,
+     "ctrl": 1
+    },
+    "val": {
+     "single": 13,
+     "combo2": 22,
+     "ctrl": 0
+    }
+   },
+   "subgroup_n": {
+    "combo_seen0": 4,
+    "combo_seen1": 51,
+    "combo_seen2": 19,
+    "unseen_single": 35
+   }
+  },
+  "4": {
+   "files": {
+    "norman_simulation_4_0.75.pkl": "e1a9d3db0300d4a48f14f1efadd2ffaf",
+    "norman_simulation_4_0.75_subgroup.pkl": "ad8320e1bd233c5158dbac46d8ca8f61"
+   },
+   "n": {
+    "test": {
+     "single": 37,
+     "combo2": 74,
+     "ctrl": 0
+    },
+    "train": {
+     "single": 99,
+     "combo2": 40,
+     "ctrl": 1
+    },
+    "val": {
+     "single": 12,
+     "combo2": 14,
+     "ctrl": 0
+    }
+   },
+   "subgroup_n": {
+    "combo_seen0": 4,
+    "combo_seen1": 52,
+    "combo_seen2": 18,
+    "unseen_single": 37
+   }
+  },
+  "5": {
+   "files": {
+    "norman_simulation_5_0.75.pkl": "f2a19679324087df278fd9701af6308e",
+    "norman_simulation_5_0.75_subgroup.pkl": "ca2f1c9363a0b1c0310bcf3f04ee347d"
+   },
+   "n": {
+    "test": {
+     "single": 40,
+     "combo2": 77,
+     "ctrl": 0
+    },
+    "train": {
+     "single": 98,
+     "combo2": 32,
+     "ctrl": 1
+    },
+    "val": {
+     "single": 10,
+     "combo2": 19,
+     "ctrl": 0
+    }
+   },
+   "subgroup_n": {
+    "combo_seen0": 3,
+    "combo_seen1": 56,
+    "combo_seen2": 18,
+    "unseen_single": 40
+   }
+  }
+ }
+}

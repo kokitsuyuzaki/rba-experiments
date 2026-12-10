@@ -2,16 +2,55 @@
  "id": "07",
  "method": "AIDO.Cell",
  "cohort": "initial",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
- "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
- "claim_audit": "",
- "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
+ "state": "原著再現実行中",
+ "environment": "rba-aido-cell: Python 3.10, torch 2.6.0+cu124, flash-attn 2.7.4.post1, PyG 2.6.1, transformers 4.46.3, scanpy 1.10.4（ModelGenerator Dockerfile 準拠）",
+ "data": "scFoundation 版 Norman (figshare 24049200, md5 f9c76065... 一致) 展開済み; go.csv (Dropbox) 取得済み; GB.Cell-100M 取得済み",
+ "split": "scFoundation fork load() 経路 (GO filter: IER5L 2条件除外) seed1: train 99 / val 17 / test 109 条件; test seen0 10 / seen1 60 / seen2 14 / unseen_single 25（scFoundation Plot.ipynb と一致）",
+ "reproduction": "区分: GEARS=公式実装の最小限の修正(予定), AIDO.Cell+GEARS=非公開部分の独自再実装(本番未投入: 了承待ち), scFoundation+GEARS=報告値のみ（原著の報告値を参照した比較）。再現値は未着",
+ "additive_single": "combo_seen2: train 9/14 (64%), train+val 14/14; 他サブグループ 0 件。MSE(top20 DE) train 0.0321 (n=9), train+val 0.0303 (n=14)",
+ "additive_regression": "combo_seen2: train 9/14 (λ=0.1, rank 68/68), train+val 14/14; MSE train 0.0184 (n=9), train+val 0.0172 (n=14)",
+ "claim_audit": "未実行（AIDO 再現待ち）。1/2・2/2・1 Unseen は 判定不能（加法比較不能）が確定",
+ "blocker": "GPU キュー待ち（timing/smoke 未実行）。AIDO 本番 1 設定は timing 後に統括了承を得て投入（brief §9）。HP スイープ 4 設定は実行しない（統括決定、部分スイープの逸脱として記録）。scFoundation+GEARS 行は 05 の再利用不可（環境・対照割当が異なる）→ 当面は報告値のみ、07 での実行は GPU 混雑解消後に判断",
+ "running_jobs": [
+  {
+   "cmd": "bench_aido.py (AIDO forward timing)",
+   "log": "/data/rba/logs/07_AIDO.Cell/bench_aido.log",
+   "tmux": "07_bench",
+   "pid": "",
+   "start": "queued 2026-12-10T13:03",
+   "done_when": "log に '# end'"
+  },
+  {
+   "cmd": "smoke.py aidocell 640 6 5 0.01 20",
+   "log": "/data/rba/logs/07_AIDO.Cell/smoke_aido.log",
+   "tmux": "07_smoke_aido",
+   "pid": "",
+   "start": "queued 13:17",
+   "done_when": "'# end' + RESULT/ESTIMATE 行"
+  },
+  {
+   "cmd": "smoke.py none 128 10 1 0.001 30",
+   "log": "/data/rba/logs/07_AIDO.Cell/smoke_gears.log",
+   "tmux": "07_smoke_gears",
+   "pid": "",
+   "start": "queued 13:17",
+   "done_when": "'# end'"
+  },
+  {
+   "cmd": "train_run.sh gears_baseline_seed1 --epochs=20 --batch_size=10 --test_batch_size=32 --hidden_size=128",
+   "log": "/data/rba/logs/07_AIDO.Cell/gears_baseline_seed1.log",
+   "tmux": "07_gears_base",
+   "pid": "",
+   "start": "queued 13:25",
+   "done_when": "/data/rba/runs/07_AIDO.Cell/gears_baseline_seed1/rba_test_results.pkl"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": "未実測（FLOP 概算 84–168 分/epoch, train 評価省略）",
+  "peak_vram_gb": null,
+  "peak_ram_gb": "~30（cell_graphs.pkl 13 GB 読込; prep 実測 29 GB）",
+  "ckpt_gb": "~0.45（AIDO 凍結重みを含む state_dict）",
+  "total_gpu_hours": "AIDO 1 設定 22–44 h、4 設定 90–180 h; GEARS baseline 数時間（未実測）"
+ },
+ "updated": "2026-12-10T13:32:21"
 }

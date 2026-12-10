@@ -1,0 +1,4 @@
+item	detail
+gene2go_all.pkl / Gene2Vec 処理の同一性	著者 SharePoint 版と比較不能。coverage が Supp Table 1 と約 1 ポイント異なる（§5 AUX）
+CPA / GEARS の実行設定	原著に batch size 128 以外の記載なし。実行スクリプトなし
+Supp Table 3 Split 4 Ctrl ρΔ(all) seen0/2 = −5.609	値域外。再現値から誤植と判断（原値は未確認）

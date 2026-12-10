@@ -1,0 +1,7 @@
+item	original	used	reason	impact
+scikit-learn	1.5.0	1.7.2	pip 依存解決で更新（geares は TheilSenRegressor/metrics のみ使用）	低（未検証）
+data preprocessing env	rba-genecompass	rba-gears (anndata 0.11.4, scanpy 1.10.4)	conda 作成待ちの間に CPU 前処理を実行	verify_de_env.py で DE リスト・X の同一性を確認（§6）
+GeneCompass embedding	id_only_emb.pickle 等（非公開）	なし（GeneCompass arm 未実行）	非公開・生成手順不明	原著手法の再現不能
+cell filter (cell.pkl)	GeneCompass 前処理の細胞選択（非公開）	全細胞	非公開	DE 遺伝子・分割内細胞数が原著と異なる可能性
+expression of 3040-gene data	norman_already_pre/perturb_processed.h5ad（非公開）	GEARS X の列部分集合（再正規化なし）	非公開	未確認
+GEARS comparator settings	論文に記載なし	cell-gears 0.0.3, hidden 64, 10 epochs, bs 16/64（GeneCompass 側 config・gears_work.py に合わせた）	未記載	未確認

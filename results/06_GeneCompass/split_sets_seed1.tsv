@@ -1,0 +1,278 @@
+set	condition	test_subgroup	n_genes	n_cells
+test	CBL+PTPN9	combo_seen0	2	234
+test	DUSP9+ctrl	unseen_single	1	662
+test	MAP2K6+SPI1	combo_seen1	2	242
+test	UBASH3B+PTPN12	combo_seen2	2	260
+test	BCORL1+ctrl	unseen_single	1	456
+test	MEIS1+ctrl	unseen_single	1	292
+test	CBL+ctrl	unseen_single	1	538
+test	KLF1+FOXA1	combo_seen2	2	323
+test	TBX3+TBX2	combo_seen2	2	969
+test	SLC4A1+ctrl	unseen_single	1	853
+test	DUSP9+MAPK1	combo_seen1	2	247
+test	COL2A1+ctrl	unseen_single	1	247
+test	CEBPE+KLF1	combo_seen2	2	389
+test	UBASH3B+OSR2	combo_seen1	2	677
+test	UBASH3B+ZBTB25	combo_seen2	2	224
+test	DUSP9+ETS2	combo_seen1	2	698
+test	ZNF318+FOXL2	combo_seen1	2	197
+test	UBASH3B+PTPN9	combo_seen1	2	282
+test	S1PR2+ctrl	unseen_single	1	446
+test	CELF2+ctrl	unseen_single	1	388
+test	JUN+CEBPA	combo_seen1	2	70
+test	CDKN1A+ctrl	unseen_single	1	144
+test	ctrl+MEIS1	unseen_single	1	390
+test	MAPK1+PRTG	combo_seen1	2	380
+test	MAP2K3+IKZF3	combo_seen2	2	220
+test	KLF1+COL2A1	combo_seen1	2	251
+test	PTPN12+OSR2	combo_seen1	2	283
+test	ETS2+CEBPE	combo_seen2	2	320
+test	POU3F2+FOXL2	combo_seen1	2	286
+test	DUSP9+PRTG	combo_seen0	2	238
+test	CKS1B+ctrl	unseen_single	1	189
+test	BCL2L11+TGFBR2	combo_seen1	2	382
+test	AHR+KLF1	combo_seen2	2	412
+test	CEBPB+CEBPA	combo_seen1	2	75
+test	PRTG+ctrl	unseen_single	1	285
+test	ETS2+CNN1	combo_seen2	2	785
+test	C3orf72+ctrl	unseen_single	1	217
+test	CNN1+MAPK1	combo_seen2	2	325
+test	FOXL2+MEIS1	combo_seen0	2	177
+test	FOXL2+ctrl	unseen_single	1	303
+test	FOSB+CEBPE	combo_seen2	2	142
+test	PTPN12+PTPN9	combo_seen1	2	295
+test	FOSB+CEBPB	combo_seen1	2	85
+test	ctrl+CDKN1A	unseen_single	1	131
+test	BCL2L11+BAK1	combo_seen1	2	153
+test	FOXA3+HOXB9	combo_seen2	2	301
+test	ARID1A+ctrl	unseen_single	1	182
+test	ctrl+COL2A1	unseen_single	1	227
+test	CEBPE+CNN1	combo_seen2	2	194
+test	ZC3HAV1+HOXC13	combo_seen2	2	543
+test	CBL+CNN1	combo_seen1	2	288
+test	ZBTB10+PTPN12	combo_seen1	2	230
+test	CBL+UBASH3B	combo_seen1	2	326
+test	CEBPB+PTPN12	combo_seen1	2	266
+test	BCL2L11+ctrl	unseen_single	1	463
+test	OSR2+ctrl	unseen_single	1	407
+test	ctrl+SPI1	unseen_single	1	336
+test	CEBPB+MAPK1	combo_seen1	2	337
+test	ETS2+MAPK1	combo_seen2	2	432
+test	DUSP9+IGDCC3	combo_seen1	2	323
+test	CEBPB+ctrl	unseen_single	1	240
+test	CBL+PTPN12	combo_seen1	2	257
+test	CEBPB+OSR2	combo_seen0	2	188
+test	ctrl+PRTG	unseen_single	1	296
+test	SGK1+S1PR2	combo_seen1	2	312
+test	DUSP9+KLF1	combo_seen1	2	320
+test	CDKN1B+ctrl	unseen_single	1	268
+test	FEV+ISL2	combo_seen2	2	272
+test	JUN+ctrl	unseen_single	1	235
+test	POU3F2+CBFA2T3	combo_seen2	2	202
+test	FOXA1+HOXB9	combo_seen2	2	266
+test	ZBTB10+ctrl	unseen_single	1	145
+test	CEBPE+SPI1	combo_seen1	2	175
+test	PTPN13+ctrl	unseen_single	1	226
+test	CBL+TGFBR2	combo_seen1	2	156
+test	FOXA1+FOXL2	combo_seen1	2	179
+test	FOXF1+FOXL2	combo_seen1	2	173
+test	ETS2+PRTG	combo_seen1	2	354
+test	PTPN9+ctrl	unseen_single	1	164
+test	LYL1+CEBPB	combo_seen1	2	159
+test	DUSP9+SNAI1	combo_seen1	2	168
+test	ctrl+CEBPB	unseen_single	1	182
+test	TGFBR2+PRTG	combo_seen1	2	208
+test	PRDM1+ctrl	unseen_single	1	273
+test	FOSB+OSR2	combo_seen1	2	324
+test	FOXL2+HOXB9	combo_seen1	2	87
+test	ctrl+PTPN9	unseen_single	1	199
+test	ctrl+OSR2	unseen_single	1	451
+test	ZBTB10+ELMSAN1	combo_seen1	2	161
+test	JUN+CEBPB	combo_seen0	2	52
+test	ZBTB10+SNAI1	combo_seen1	2	85
+test	ctrl+FOXL2	unseen_single	1	241
+test	CEBPE+CEBPB	combo_seen1	2	111
+test	PRDM1+CBFA2T3	combo_seen1	2	109
+test	FOXA3+FOXL2	combo_seen1	2	113
+test	CDKN1C+CDKN1B	combo_seen0	2	79
+test	CDKN1C+CDKN1A	combo_seen0	2	80
+test	SPI1+ctrl	unseen_single	1	170
+test	EGR1+ctrl	unseen_single	1	261
+test	ZBTB10+DLX2	combo_seen1	2	74
+test	CBL+UBASH3A	combo_seen1	2	50
+test	SNAI1+DLX2	combo_seen2	2	107
+test	IGDCC3+PRTG	combo_seen1	2	108
+test	CDKN1C+ctrl	unseen_single	1	165
+test	ctrl+CDKN1B	unseen_single	1	145
+test	CDKN1B+CDKN1A	combo_seen0	2	98
+test	C3orf72+FOXL2	combo_seen0	2	49
+train	TSC22D1+ctrl		1	376
+train	ctrl		0	7353
+train	CEBPE+RUNX1T1		2	1030
+train	MAML2+ctrl		1	508
+train	ctrl+CEBPE		1	566
+train	SGK1+TBX3		2	243
+train	ctrl+FOXA1		1	335
+train	FOXA3+FOXA1		2	181
+train	ETS2+IGDCC3		2	365
+train	GLB1L2+ctrl		1	378
+train	MAP2K6+IKZF3		2	251
+train	BAK1+ctrl		1	534
+train	FEV+ctrl		1	173
+train	MAP2K3+SLC38A2		2	297
+train	ctrl+ETS2		1	656
+train	ctrl+FEV		1	474
+train	ctrl+SET		1	278
+train	TBX3+ctrl		1	289
+train	LHX1+ctrl		1	342
+train	RREB1+ctrl		1	281
+train	ZNF318+ctrl		1	541
+train	ctrl+ZBTB25		1	247
+train	MAP4K5+ctrl		1	300
+train	UBASH3B+ctrl		1	470
+train	SLC6A9+ctrl		1	441
+train	MIDN+ctrl		1	256
+train	DLX2+ctrl		1	316
+train	CBFA2T3+ctrl		1	288
+train	HES7+ctrl		1	122
+train	SET+CEBPE		2	529
+train	IGDCC3+ZBTB25		2	99
+train	AHR+ctrl		1	479
+train	FOXO4+ctrl		1	189
+train	ctrl+CBFA2T3		1	243
+train	ctrl+RUNX1T1		1	356
+train	POU3F2+ctrl		1	312
+train	ctrl+CNN1		1	400
+train	IGDCC3+MAPK1		2	293
+train	MAP2K3+ctrl		1	458
+train	MAP4K3+ctrl		1	299
+train	ZBTB25+ctrl		1	343
+train	ZC3HAV1+CEBPE		2	346
+train	UBASH3B+UBASH3A		2	426
+train	MAP2K3+MAP2K6		2	458
+train	PTPN1+ctrl		1	342
+train	RUNX1T1+ctrl		1	275
+train	PTPN12+ctrl		1	194
+train	TP73+ctrl		1	218
+train	ctrl+MAP7D1		1	358
+train	FOSB+ctrl		1	502
+train	MAPK1+ctrl		1	279
+train	IRF1+ctrl		1	331
+train	TMSB4X+BAK1		2	267
+train	BPGM+SAMD1		2	240
+train	IKZF3+ctrl		1	374
+train	HOXB9+ctrl		1	356
+train	ctrl+HOXC13		1	192
+train	MAPK1+IKZF3		2	264
+train	ctrl+UBASH3B		1	513
+train	ctrl+HOXB9		1	256
+train	ETS2+ctrl		1	375
+train	CLDN6+ctrl		1	281
+train	FOXA3+ctrl		1	409
+train	CEBPE+ctrl		1	473
+train	KIF18B+KIF2C		2	83
+train	ctrl+SAMD1		1	178
+train	COL1A1+ctrl		1	257
+train	PTPN12+UBASH3A		2	255
+train	FOXF1+ctrl		1	448
+train	FEV+MAP7D1		2	246
+train	PLK4+ctrl		1	97
+train	BPGM+ctrl		1	393
+train	LYL1+ctrl		1	360
+train	ctrl+MAP2K6		1	378
+train	SGK1+ctrl		1	446
+train	MAPK1+TGFBR2		2	389
+train	ctrl+DLX2		1	290
+train	MAP2K6+ctrl		1	363
+train	ctrl+TBX3		1	270
+train	CNN1+ctrl		1	236
+train	ctrl+CEBPA		1	258
+train	HNF4A+ctrl		1	202
+train	MAP7D1+ctrl		1	277
+train	PTPN12+SNAI1		2	244
+train	KMT2A+ctrl		1	185
+train	CNN1+UBASH3A		2	144
+train	IGDCC3+ctrl		1	284
+train	ISL2+ctrl		1	272
+train	TGFBR2+IGDCC3		2	262
+train	TMSB4X+ctrl		1	462
+train	KIF2C+ctrl		1	270
+train	ctrl+CLDN6		1	263
+train	ctrl+KIF2C		1	248
+train	IRF1+SET		2	367
+train	CSRNP1+ctrl		1	354
+train	CEBPE+CEBPA		2	240
+train	ctrl+UBASH3A		1	315
+train	NCL+ctrl		1	197
+train	ctrl+BAK1		1	637
+train	ctrl+IKZF3		1	209
+train	FOXF1+HOXB9		2	173
+train	UBASH3B+CNN1		2	355
+train	ZC3HAV1+ctrl		1	436
+train	SET+ctrl		1	512
+train	FOSB+UBASH3B		2	363
+train	SNAI1+UBASH3B		2	256
+train	ctrl+STIL		1	141
+train	HOXC13+ctrl		1	151
+train	ATL1+ctrl		1	305
+train	CEBPE+PTPN12		2	317
+train	CEBPA+ctrl		1	322
+train	NIT1+ctrl		1	165
+train	SAMD1+UBASH3B		2	209
+train	TGFBR2+ctrl		1	209
+train	SAMD1+TGFBR2		2	59
+train	FOXA1+ctrl		1	426
+train	SAMD1+ctrl		1	252
+train	ctrl+MAPK1		1	381
+train	UBASH3A+ctrl		1	371
+train	AHR+FEV		2	264
+train	ETS2+IKZF3		2	388
+train	ctrl+ISL2		1	213
+train	ctrl+SLC38A2		1	280
+train	PTPN12+ZBTB25		2	257
+train	ctrl+SNAI1		1	160
+train	HOXA13+ctrl		1	230
+train	ctrl+FOXF1		1	267
+train	ctrl+PTPN12		1	164
+train	SAMD1+PTPN12		2	292
+train	HK2+ctrl		1	249
+train	ctrl+IGDCC3		1	223
+train	ctrl+TGFBR2		1	328
+train	FOXA3+FOXF1		2	146
+train	ZC3HAV1+CEBPA		2	124
+train	KIF18B+ctrl		1	212
+train	SNAI1+ctrl		1	220
+train	FOXA1+FOXF1		2	237
+train	PLK4+STIL		2	66
+train	STIL+ctrl		1	127
+val	KLF1+MAP2K6		2	222
+val	TGFBR2+ETS2		2	275
+val	ctrl+ELMSAN1		1	430
+val	KLF1+ctrl		1	997
+val	ctrl+KLF1		1	644
+val	KLF1+BAK1		2	323
+val	ctrl+TBX2		1	295
+val	C19orf26+ctrl		1	480
+val	LHX1+ELMSAN1		2	547
+val	ZBTB1+ctrl		1	315
+val	ARRDC3+ctrl		1	405
+val	SET+KLF1		2	541
+val	MAP2K6+ELMSAN1		2	365
+val	KLF1+CEBPA		2	308
+val	SAMD1+ZBTB1		2	164
+val	ctrl+ZBTB1		1	287
+val	MAP2K3+ELMSAN1		2	484
+val	ctrl+C19orf26		1	270
+val	CNNM4+ctrl		1	376
+val	TBX2+ctrl		1	269
+val	KLF1+CLDN6		2	215
+val	ELMSAN1+ctrl		1	353
+val	SGK1+TBX2		2	287
+val	ETS2+MAP7D1		2	265
+val	KLF1+TGFBR2		2	263
+val	FEV+CBFA2T3		2	153
+val	CITED1+ctrl		1	169
+val	FOSB+IKZF3		2	204
+val	FOSB+PTPN12		2	291
+val	BPGM+ZBTB1		2	283
+val	TGFBR2+C19orf26		2	274

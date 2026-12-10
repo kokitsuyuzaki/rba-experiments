@@ -1,0 +1,36 @@
+# 07 AIDO.Cell (Ho et al. 2024 bioRxiv) — Phase 2/3 environment.
+# Table 4 (Norman, AIDO.Cell(100M)+GEARS) code is not public. Re-implemented on top of scFoundation's GEARS fork
+# (github.com/biomap-research/scFoundation GEARS/, commit 397631c; fork = cell-gears 0.0.2 + modifications, deps unpinned:
+#  "Install PyG, and then do pip install cell-gears").
+# AIDO.Cell / GB.Cell side follows ModelGenerator (commit bda6f2d) Dockerfile/pyproject: Python 3.10, torch==2.6.0 (CUDA 12.4),
+# flash_attn==2.7.4.post1, torch_geometric==2.6.1, transformers<5 (HF config saved with 4.38.0.dev0).
+# omegaconf/einops/torchvision/dcor/statsmodels are needed only to import the scFoundation fork (maeautobin path).
+name: rba-aido-cell
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.26
+  - pandas=2.2
+  - scipy=1.14
+  - scikit-learn=1.5
+  - scanpy=1.10
+  - anndata
+  - networkx=3.3
+  - statsmodels
+  - tqdm
+  - matplotlib
+  - seaborn
+  - pytest
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu124
+    - torch==2.6.0+cu124
+    - torchvision==0.21.0+cu124
+    - torch_geometric==2.6.1
+    - transformers==4.46.3
+    - safetensors
+    - einops
+    - omegaconf
+    - dcor
+    - https://github.com/Dao-AILab/flash-attention/releases/download/v2.7.4.post1/flash_attn-2.7.4.post1+cu12torch2.6cxx11abiFALSE-cp310-cp310-linux_x86_64.whl

@@ -1,0 +1,108 @@
+--- src/SC-MAMBA2/reproduce/Fig4_PerturbPred.py	2026-12-10 12:43:00.588875241 +0000
++++ work/SC-MAMBA2/reproduce/Fig4_PerturbPred_rba.py	2026-12-10 13:37:30.762638058 +0000
+@@ -2,7 +2,6 @@
+ import copy
+ import json
+ import os
+-os.environ['CUDA_VISIBLE_DEVICES'] = '4'
+ import sys
+ import time
+ import warnings
+@@ -21,13 +20,15 @@
+ from torchtext._torchtext import Vocab as VocabPybind
+ from torchtext.vocab import Vocab
+ from types import SimpleNamespace
++import wandb
++wandb.init(mode="disabled")
+ 
+-from scmamba.model import MambaGenerator
++from scmamba2.model import MambaGenerator
+ 
+-import scmamba
+-from scmamba.loss import masked_mse_loss, masked_relative_error
+-from scmamba.tokenizer.gene_tokenizer import GeneVocab
+-from scmamba.utils import map_raw_id_to_vocab_id, set_seed, compute_perturbation_metrics
++import scmamba2 as scmamba
++from scmamba2.loss import masked_mse_loss, masked_relative_error
++from scmamba2.tokenizer.gene_tokenizer import GeneVocab
++from scmamba2.utils import map_raw_id_to_vocab_id, set_seed, compute_perturbation_metrics
+ 
+ 
+ matplotlib.rcParams["savefig.transparent"] = False
+@@ -42,7 +43,7 @@
+     seed=0,
+     data_name="norman", #"norman" #"adamson" #"k562_1900_100_re_ctrl_sample"
+     # load_model="/home/bowen.zhao/work/scMamba_fine_tuning/save/2024_whole_body/",
+-    load_model='/mnt/nas/data/personal/fan.zhang/2_Transcript/scMamba_exp/model_save/exp20-SC-MAMBA-24-BI-Smart-Flip-Share-Wholebody-2023-epoch6',
++    load_model='/data/rba/models/16_SC-MAMBA2',
+     #"../save/scGPT_human",
+     mapping_23_to_24 = False,
+     max_seq_len=6000,
+@@ -103,7 +104,7 @@
+ 
+ 
+ # %%
+-save_dir = Path(f"./save/dev_perturb_mamba_2024wholebody_6epoch_1gpu_{data_name}-{time.strftime('%b%d-%H-%M')}/")
++save_dir = Path(os.environ.get('RBA_SAVE_DIR', f"./save/dev_perturb_mamba_2024wholebody_6epoch_1gpu_{data_name}-{time.strftime('%b%d-%H-%M')}/"))
+ save_dir.mkdir(parents=True, exist_ok=True)
+ print(f"saving to {save_dir}")
+ 
+@@ -132,7 +133,7 @@
+             .drop(['feature_id','feature_name'], axis=1) \
+             .set_index('gene_id')
+ else:
+-    pert_data = PertData("./data")
++    pert_data = PertData("/data/rba/processed/16_SC-MAMBA2/data")
+     pert_data.load(data_name=data_name)
+ 
+ # %%
+@@ -199,7 +200,7 @@
+ model = MambaGenerator(
+     ntokens,
+     embsize,
+-    nhead,
++    int(os.environ.get('RBA_MAMBA_LAYER', 24)),
+     d_hid,
+     nlayers,
+     nlayers_cls=n_layers_cls,
+@@ -267,6 +268,8 @@
+ 
+     num_batches = len(train_loader)
+     for batch, batch_data in enumerate(train_loader):
++        if os.environ.get('RBA_MAX_BATCHES') and batch >= int(os.environ['RBA_MAX_BATCHES']):
++            break
+         batch_size = len(batch_data.y)
+         batch_data.to(device)
+         x: torch.Tensor = batch_data.x  # (batch_size * n_genes, 2)
+@@ -360,7 +363,7 @@
+ 
+ # %%
+ def eval_perturb(
+-    loader: DataLoader, model: TransformerGenerator, device: torch.device
++    loader: DataLoader, model: MambaGenerator, device: torch.device
+ ) -> Dict:
+     """
+     Run model in inference mode using a given data loader
+@@ -477,7 +480,7 @@
+ 
+ # %%
+ def predict(
+-    model: TransformerGenerator, pert_list: List[str], pool_size: Optional[int] = None
++    model: MambaGenerator, pert_list: List[str], pool_size: Optional[int] = None
+ ) -> Dict:
+     """
+     Predict the gene expression values for the given perturbations.
+@@ -610,6 +613,13 @@
+ deeper_res = deeper_analysis(pert_data.adata, test_res)
+ non_dropout_res = non_dropout_analysis(pert_data.adata, test_res)
+ 
++import pickle
++pickle.dump({k: test_res[k] for k in ('pert_cat',)}, open(save_dir / 'test_pert_cat.pkl', 'wb'))
++np.savez_compressed(save_dir / 'test_res.npz', **{k: v.astype(np.float32) if k != 'pert_cat' else v for k, v in test_res.items()})
++pickle.dump(deeper_res, open(save_dir / 'deeper_res.pkl', 'wb'))
++pickle.dump(pert_data.subgroup, open(save_dir / 'subgroup.pkl', 'wb'))
++logger.info(f'peak_vram_gb {torch.cuda.max_memory_allocated() / 1e9:.2f}')
++
+ metrics = ["pearson_delta", "pearson_delta_de"]
+ metrics_non_dropout = [
+     "pearson_delta_top20_de_non_dropout",

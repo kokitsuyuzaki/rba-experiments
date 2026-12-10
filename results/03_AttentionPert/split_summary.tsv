@@ -1,0 +1,6 @@
+split	train_n	train_single	train_combo	train_cells	val_n	val_single	val_combo	val_cells	test_n	test_single	test_combo	test_cells	combo_seen0	combo_seen1	combo_seen2	unseen_single	trainval_genes	supp_t2_seen0/1/2	match_supp_t2
+1	138	101	36	51283	30	14	16	8024	116	37	79	31898	9	52	18	37	78	(9, 52, 18)	True
+2	141	104	36	50333	31	13	18	9726	112	35	77	31146	7	52	18	35	78	(7, 52, 18)	True
+3	149	103	45	52120	36	14	22	10409	99	35	64	28676	2	39	23	35	78	(2, 39, 23)	True
+4	144	100	43	50142	31	14	17	8878	109	38	71	32185	6	44	21	38	78	(6, 44, 21)	True
+5	133	99	33	49908	27	13	14	8237	124	40	84	33060	10	58	16	40	78	(10, 58, 16)	True

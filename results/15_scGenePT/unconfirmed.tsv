@@ -1,0 +1,8 @@
+item	detail
+正規化の詳細	GEARS 処理版 Norman の正規化（log1p(CP10k) 等）は未確認（gears_split_check §6 と同じ）
+Table 2 の test two-gene 69	再生成・公開 pickle・tutorial は 79（9/52/18）。69 は誤記の可能性（未確認）
+論文値を生んだ評価経路	train.py（最終 epoch）か evaluate-perturbation.py（best model）か。§8 で両方を評価し報告値との近さを比較（判断は報告書）
+Table 3/16 全体値の集計方法	116 条件の単純平均と仮定。原著のサブグループ値との整合性は scGPT 以外で取れない（文献監査 §10）
+表中 ± の定義	95% interval（半幅か SD か不明）
+GEARS / random / non-ctrl-mean	コード・設定非公開。再実行していない（報告値のみ）
+control 対応付けの RNG	cell_graphs.pkl 作成時の RNG 状態が原著と異なりうる

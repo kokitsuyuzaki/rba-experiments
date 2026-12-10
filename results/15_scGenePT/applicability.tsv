@@ -1,0 +1,9 @@
+group	n_test_conditions	n_single_applicable	single_rate	n_regression_estimable	regression_rate	info_scope	figure_table	split_or_seed
+combo_seen0	9	0	0.0	0	0.0	train	Table 5/17, 3/16	split seed 1
+combo_seen1	52	0	0.0	0	0.0	train	Table 5/17, 3/16	split seed 1
+combo_seen2	18	14	0.7777777777777778	14	0.7777777777777778	train	Table 5/17, 3/16	split seed 1
+unseen_single	37	0	0.0	0	0.0	train	Table 5/17, 3/16	split seed 1
+combo_seen0	9	0	0.0	0	0.0	train+val	Table 5/17, 3/16	split seed 1
+combo_seen1	52	0	0.0	0	0.0	train+val	Table 5/17, 3/16	split seed 1
+combo_seen2	18	18	1.0	18	1.0	train+val	Table 5/17, 3/16	split seed 1
+unseen_single	37	0	0.0	0	0.0	train+val	Table 5/17, 3/16	split seed 1

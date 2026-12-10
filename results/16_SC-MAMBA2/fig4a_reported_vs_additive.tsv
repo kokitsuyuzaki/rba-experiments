@@ -1,0 +1,49 @@
+panel	metric	method	value	n_conditions	source	ci_low	ci_high
+Average	pearson_delta	GEARS	0.5099		reported (read from Fig. 4a vector graphics)		
+Average	pearson_delta	scFoundation	0.4865		reported (read from Fig. 4a vector graphics)		
+Average	pearson_delta	scGPT	0.5926		reported (read from Fig. 4a vector graphics)		
+Average	pearson_delta	SC-MAMBA2	0.6129		reported (read from Fig. 4a vector graphics)		
+Average	pearson_delta_de	GEARS	0.716		reported (read from Fig. 4a vector graphics)		
+Average	pearson_delta_de	scFoundation	0.5099		reported (read from Fig. 4a vector graphics)		
+Average	pearson_delta_de	scGPT	0.7222		reported (read from Fig. 4a vector graphics)		
+Average	pearson_delta_de	SC-MAMBA2	0.7491		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta	GEARS	0.5381		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta	scFoundation	0.5381		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta	scGPT	0.5706		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta	SC-MAMBA2	0.5906		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta_de	GEARS	0.7749		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta_de	scFoundation	0.428		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta_de	scGPT	0.6721		reported (read from Fig. 4a vector graphics)		
+Seen0	pearson_delta_de	SC-MAMBA2	0.8426		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta	GEARS	0.5634		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta	scFoundation	0.4453		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta	scGPT	0.6385		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta	SC-MAMBA2	0.6533		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta_de	GEARS	0.8493		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta_de	scFoundation	0.4812		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta_de	scGPT	0.7704		reported (read from Fig. 4a vector graphics)		
+Seen1	pearson_delta_de	SC-MAMBA2	0.755		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta	GEARS	0.5774		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta	scFoundation	0.5399		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta	scGPT	0.7447		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta	SC-MAMBA2	0.8004		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta_de	GEARS	0.6758		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta_de	scFoundation	0.7074		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta_de	scGPT	0.8896		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta_de	SC-MAMBA2	0.9064		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta	GEARS	0.3605		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta	scFoundation	0.4226		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta	scGPT	0.4167		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta	SC-MAMBA2	0.4073		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta_de	GEARS	0.564		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta_de	scFoundation	0.4229		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta_de	scGPT	0.5566		reported (read from Fig. 4a vector graphics)		
+Single Unseen	pearson_delta_de	SC-MAMBA2	0.4924		reported (read from Fig. 4a vector graphics)		
+Seen2	pearson_delta	Additive-Regression (train)	0.9013744628571427	14.0	RBA additive	0.874374182892857	0.9275897666428571
+Seen2	pearson_delta_de	Additive-Regression (train)	0.9699945892857142	14.0	RBA additive	0.9539121951785714	0.9826853315892856
+Seen2	pearson_delta	Additive-Single (train)	0.9075401392857143	14.0	RBA additive	0.8818361417321429	0.9318738932857145
+Seen2	pearson_delta_de	Additive-Single (train)	0.9669853928571428	14.0	RBA additive	0.9545949788392857	0.9778911976607143
+Seen2	pearson_delta	Additive-Regression (train+val)	0.9086373616666668	18.0	RBA additive	0.8840016097916666	0.9318266292916666
+Seen2	pearson_delta_de	Additive-Regression (train+val)	0.9697889161111113	18.0	RBA additive	0.9548629994583335	0.98147834575
+Seen2	pearson_delta	Additive-Single (train+val)	0.9119332250000001	18.0	RBA additive	0.8902230957222222	0.9327357066944444
+Seen2	pearson_delta_de	Additive-Single (train+val)	0.9655848266666668	18.0	RBA additive	0.9549837933472222	0.9752148125833333

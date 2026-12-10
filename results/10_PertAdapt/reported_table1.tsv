@@ -1,0 +1,10 @@
+model	overall_mse	overall_pearson	seen0_mse	seen0_pearson	seen1_mse	seen1_pearson	seen2_mse	seen2_pearson	source
+No-Change	0.380	0.726	0.443	0.538	0.413	0.679	0.377	0.769	bioRxiv v1 Table 1 (p.7); identical in Bioinformatics btag307 Table 1 per literature audit
+Linear Model	0.231	0.780	0.336	0.561	0.237	0.745	0.122	0.877	same
+GEARS	0.229	0.770	0.240	0.600	0.245	0.732	0.158	0.849	same
+scGPT	0.221	0.765	0.231	0.599	0.228	0.739	0.141	0.844	same
+GeneCompass	0.195	0.773	0.226	0.605	0.221	0.729	0.144	0.837	same
+scFoundation	0.210	0.776	0.234	0.603	0.211	0.746	0.128	0.859	same
+AIDO.Cell	0.192	0.781	0.232	0.611	0.201	0.753	0.124	0.870	same
+scFoundation+Ours	0.156	0.789	0.207	0.614	0.156	0.754	0.070	0.902	same
+AIDO.Cell+Ours	0.159	0.786	0.206	0.612	0.160	0.756	0.080	0.890	same

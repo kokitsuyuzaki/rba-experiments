@@ -1,0 +1,7 @@
+item	original	rba	impact
+environment	env/conda-linux-64.lock (Linux)	同一 lock から作成 + ipykernel のみ追加	なし（GPU 種別のみ異なる: L40S）
+training orchestration	wandb sweep + redun (launch_sweep.py)	同じ hyperparameter の単独 config を train.py(train()) で逐次実行（use_wandb=False, CSVLogger）	学習・評価コードは同一。wandb ロガーの有無のみ
+evaluation	evaluate_wandb_experiment (perturbseq, ATE 2500 particles, batch 128)	evaluate_local_experiment（同一設定）。align_adatas を素通しのラッパーで包み、ATE 行列を保存	指標の計算は同一
+grid	n_layers {1,2,4} × encode_unique × mean_field の全 grid を学習し、図は n_layers=1 を使用	図に使われた n_layers=1, mean_field_encoder=False, encode_unique=False（SVAE+ のみ True）の 100 run のみ学習	図の値には影響しない（n_layers の選択は著者が f=1.0 の val IWELBO を見て行った選択をそのまま採用）
+GPU nondeterminism	seed 0, 1 run/設定	seed 0, 1 run/設定	GPU 演算の非決定性により数値は完全一致しない
+Additive-Regression の ATE	—	ŷ(P) − ŷ(ctrl)（= Σβ̂）。Additive-Single は ŷ(P) − ȳ_ctrl,train	加法モデル側の定義。結果を見る前に決定

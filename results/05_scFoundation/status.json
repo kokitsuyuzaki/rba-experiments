@@ -2,16 +2,25 @@
  "id": "05",
  "method": "scFoundation",
  "cohort": "initial",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
+ "state": "小規模テスト中",
+ "environment": "rba-scfoundation: py3.10, torch 2.1.2+cu121, PyG 2.3.1, scanpy 1.9.1, numpy 1.23.5, matplotlib 3.6.3（原著の torch/PyG 版は未記載）",
+ "data": "Norman(scFoundation版, figshare 44477939, md5一致)・重み(公式SharePoint匿名, sha256=HFミラーと一致)・go.csv(Dropbox) 取得済み",
+ "split": "GEARS simulation seed1 (fork DataSplitter, GO-filtered 225 conds): test seen0 10 / seen1 60 / seen2 14 / unseen_single 25 = Plot.ipynb と完全一致。初回実行パス(GO filter なし)では 10/55/15/26 で不一致→不使用",
  "reproduction": "",
  "additive_single": "",
  "additive_regression": "",
  "claim_audit": "",
  "blocker": "",
- "running_jobs": [],
+ "running_jobs": [
+  {
+   "cmd": "profile_both.sh (20 train+20 eval steps; scFoundation & GEARS baseline)",
+   "log": "/data/rba/logs/05_scFoundation/profile.log",
+   "tmux": "05_profile",
+   "pid": "",
+   "start": "2026-12-10T13:34",
+   "done_when": "log に # end"
+  }
+ ],
  "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
+ "updated": "2026-12-10T13:34:25"
 }

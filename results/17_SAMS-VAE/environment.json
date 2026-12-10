@@ -1,0 +1,16 @@
+{
+  "python": "3.9.16",
+  "executable": "/data/conda/envs/rba-sams-vae/bin/python",
+  "git": "a03e3f55731d76a2b67f38066f20d114efbca6e7",
+  "host": "ip-172-31-3-199",
+  "numpy": "1.24.3",
+  "pandas": "2.0.1",
+  "scipy": "1.10.1",
+  "anndata": "0.9.1",
+  "torch": "2.0.1",
+  "pytorch_lightning": "2.0.2",
+  "pyro": "1.8.4+9ed468d",
+  "sklearn": "1.2.2",
+  "nvidia_driver": "NVIDIA L40S, 620.70.06",
+  "official_repo_commit": "10d781c9595b38e434f00b5670c1deb15ffaf632"
+}

@@ -1,0 +1,7 @@
+item	detail
+評価集合	Fig.5c–f / S9 が全 230 摂動（train 含む）か simulation test か per-perturbation leave-out か
+Fig.5 の embedding 種別	公開 config は id_only。論文図がどれかは不明
+768→64 次元変換	記述なし
+deviation の真値	コードは median、bioRxiv 本文は average。摂動間集計（平均/合計）も未記載
+Spearman の点集合	top20 non-dropout DEG と仮定
+GEARS 比較条件	版・遺伝子集合・epoch・hidden

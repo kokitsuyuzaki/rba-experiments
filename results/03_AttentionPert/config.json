@@ -1,0 +1,33 @@
+{
+  "dataset": "GEARS-processed Norman 2019 (Dataverse 6154020, perturb_processed.h5ad md5 0b7f5cd2...), no GO filter (AttentionPert PertData)",
+  "split": "attnpert DataSplitter simulation, train_gene_set_size=0.75, combo_seen2_train_frac=0.75, val=0.9/0.9 re-split",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "repeats_per_split": 5,
+  "epochs": 20,
+  "batch_size": 128,
+  "metrics_primary": {
+    "mse_de": "mse_top20_de_non_dropout (non_dropout_analysis)",
+    "pearson_delta_all": "pearson_delta (deeper_analysis)"
+  },
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "additive_mode": "set",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5,
+  "regression_cv_seed": 0,
+  "bootstrap_reps": 10000,
+  "bootstrap_seed": 0
+}

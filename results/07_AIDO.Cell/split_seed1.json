@@ -1,0 +1,33 @@
+{
+ "seed": 1,
+ "n_cells_after_go_filter": 84143,
+ "n_conditions": 225,
+ "sets": {
+  "test": {
+   "n_conditions": 109,
+   "n_cells": 33483
+  },
+  "train": {
+   "n_conditions": 99,
+   "n_cells": 45359
+  },
+  "val": {
+   "n_conditions": 17,
+   "n_cells": 5301
+  }
+ },
+ "test_subgroup": {
+  "combo_seen0": 10,
+  "combo_seen1": 60,
+  "combo_seen2": 14,
+  "unseen_single": 25
+ },
+ "val_subgroup": {
+  "combo_seen0": 0,
+  "combo_seen1": 5,
+  "combo_seen2": 4,
+  "unseen_single": 8
+ },
+ "perturb_processed_md5": "7a159ec4f01eb6a53ec0eef3d94a08e1",
+ "code": "scFoundation GEARS fork 397631c (+RBA patch, data path unchanged), PertData.prepare_split(simulation, seed, 0.75)"
+}

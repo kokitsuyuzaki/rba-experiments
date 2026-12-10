@@ -1,0 +1,13 @@
+group	n_test_conditions	n_single_applicable	single_rate	n_regression_estimable	regression_rate	info_scope	figure_table	split_or_seed
+combo_seen0	9	0	0.0	0	0.0	train	Fig5/S9 two-gene (E1 test)	sim seed1
+combo_seen1	43	0	0.0	0	0.0	train	Fig5/S9 two-gene (E1 test)	sim seed1
+combo_seen2	19	15	0.7894736842105263	15	0.7894736842105263	train	Fig5/S9 two-gene (E1 test)	sim seed1
+test	71	15	0.2112676056338028	15	0.2112676056338028	train	Fig5/S9 two-gene (E2 all 128, by set)	sim seed1
+train	39	39	1.0	39	1.0	train	Fig5/S9 two-gene (E2 all 128, by set)	sim seed1
+val	18	5	0.2777777777777778	5	0.2777777777777778	train	Fig5/S9 two-gene (E2 all 128, by set)	sim seed1
+combo_seen0	9	0	0.0	0	0.0	train+val	Fig5/S9 two-gene (E1 test)	sim seed1
+combo_seen1	43	0	0.0	0	0.0	train+val	Fig5/S9 two-gene (E1 test)	sim seed1
+combo_seen2	19	19	1.0	19	1.0	train+val	Fig5/S9 two-gene (E1 test)	sim seed1
+test	71	19	0.2676056338028169	19	0.2676056338028169	train+val	Fig5/S9 two-gene (E2 all 128, by set)	sim seed1
+train	39	39	1.0	39	1.0	train+val	Fig5/S9 two-gene (E2 all 128, by set)	sim seed1
+val	18	18	1.0	18	1.0	train+val	Fig5/S9 two-gene (E2 all 128, by set)	sim seed1

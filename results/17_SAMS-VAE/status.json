@@ -2,16 +2,33 @@
  "id": "17",
  "method": "SAMS-VAE",
  "cohort": "added",
- "state": "環境構築中",
- "environment": "",
- "data": "",
- "split": "",
+ "state": "原著再現実行中",
+ "environment": "rba-sams-vae: 公式 explicit lock から作成（Python 3.9.16, PyTorch 2.0.1+cu117, Lightning 2.0.2, Pyro 1.8.4）。lock の numba 0.53.1 と numpy 1.24.3 が非互換で scanpy は import 不可（sams_vae は scanpy 不使用のため影響なし）",
+ "data": "Norman sc-pert (figshare 34027562) 取得済み。著者 S3 の norman.h5ad（匿名 HTTPS で取得、認証情報不使用）と md5/sha256 が完全一致 → 前処理差なし。著者の per-run 指標 CSV と f=0.75 の best checkpoint 25 個も匿名取得",
+ "split": "公式 _get_split_labels で 5 split × 5 f を再生成。各 split test=33 組合せ（guide_identity 132 = 遺伝子組合せ 131 + TGFBR2_IGDCC3 の guide 違い 2 種）。全組合せで両単独が train に存在",
  "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
+ "additive_single": "実行済み（CPU）: ATE-Pearson(test) 0.885±0.014（train, f に依らず一定）",
+ "additive_regression": "実行済み（CPU）: f=0:0.885, 0.25:0.834, 0.5:0.861, 0.75:0.871, 1.0:0.939（train）",
  "claim_audit": "",
- "blocker": "",
- "running_jobs": [],
+ "blocker": "GPU 共有キュー待ち。smoke（時間実測）完了後に 100 run の学習ジョブを投入する（一度投入した 4 ジョブは時間実測前のため取り消し）",
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 17_SAMS-VAE smoke -- (scripts/papers/17_SAMS-VAE/*.py)",
+   "log": "/data/rba/logs/17_SAMS-VAE/smoke.log",
+   "tmux": "17_smoke",
+   "pid": "",
+   "start": "QUEUED 2026-12-10T13:20:32",
+   "done_when": "'# end: ... rc=0' in log"
+  },
+  {
+   "cmd": "scripts/gpu_run.sh 17_SAMS-VAE authors_eval -- (scripts/papers/17_SAMS-VAE/*.py)",
+   "log": "/data/rba/logs/17_SAMS-VAE/authors_eval.log",
+   "tmux": "17_authors_eval",
+   "pid": "",
+   "start": "QUEUED 2026-12-10T13:20:32",
+   "done_when": "'# end: ... rc=0' in log"
+  }
+ ],
  "gpu_estimate": {},
- "updated": "2026-12-10T12:42:15"
+ "updated": "2026-12-10T13:38:19"
 }

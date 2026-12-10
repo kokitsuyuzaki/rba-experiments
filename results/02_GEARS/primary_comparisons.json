@@ -1,0 +1,6 @@
+{"written": "2026-12-10T13:02:58+00:00", "note": "GEARS 本番結果・加法モデルとの比較結果を見る前に記入（加法モデルの per-seed MSE は additive.py の動作確認で表示済み、GEARS の値は未取得）",
+ "primary": [
+  {"id": "P1", "claim": "C1: GEARS improves performance by more than 30% across all cases (Fig. 2f)", "figure": "Fig. 2f", "metric": "mse_top20_de_non_dropout (normalized by No-Perturb)", "subgroup": "combo_seen2 (= paper '0 unseen of 2')", "comparison": "GEARS vs Additive-Single and GEARS vs Additive-Regression separately, on the additive-applicable subset, info scope = train", "uncertainty": "95% t-interval of per-split mean difference over 5 splits (seed 1-5)"}
+ ],
+ "secondary": ["same with info scope train+val", "pearson_delta (Fig. 2c metric)", "frac_opposite_direction_top20_non_dropout (Fig. 2d metric)", "mse_de", "pearson_delta_top20_de_non_dropout", "combo_seen1 / combo_seen0: additive not applicable (0 conditions) -> 判定不能（加法比較不能）"],
+ "multiplicity": "secondary comparisons are not multiplicity-adjusted"}

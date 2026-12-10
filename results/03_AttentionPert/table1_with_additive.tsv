@@ -1,0 +1,29 @@
+subgroup	method	set	n	MSE(DE) reported	MSE(DE) reproduced	MSE(DE) reproduced SD	rhoΔ reported	rhoΔ reproduced	note
+combo_seen0	Ctrl	all	9	0.503	0.5033125877380371		0.013	0.012733272722873258	
+combo_seen0	CPA	all	9	0.243			0.517		
+combo_seen0	GEARS	all	9	0.219			0.558		
+combo_seen0	AttentionPert	all	9	0.159			0.574		
+combo_seen0	Additive-Single [train]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen0	Additive-Regression [train]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen0	Additive-Single [train+val]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen0	Additive-Regression [train+val]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen1	Ctrl	all	52	0.689	0.6887179613113403		0.016	0.016356583052393067	
+combo_seen1	CPA	all	52	0.388			0.577		
+combo_seen1	GEARS	all	52	0.221			0.595		
+combo_seen1	AttentionPert	all	52	0.193			0.617		
+combo_seen1	Additive-Single [train]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen1	Additive-Regression [train]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen1	Additive-Single [train+val]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen1	Additive-Regression [train+val]	-	0						判定不能（加法比較不能）: 適用可能条件 0
+combo_seen2	Ctrl	all	18	0.604	0.6036330461502075		-0.016	-0.016005726540999344	
+combo_seen2	CPA	all	18	0.321			0.573		
+combo_seen2	GEARS	all	18	0.13			0.657		
+combo_seen2	AttentionPert	all	18	0.097			0.684		
+combo_seen2	Ctrl	applicable_Single_train	14		0.4787091314792633			-0.009087180049988075	
+combo_seen2	Additive-Single [train]	applicable_Single_train	14		0.05635972321033478			0.9075401607123776	
+combo_seen2	Ctrl	applicable_Regression_train	14		0.4787091314792633			-0.009087180049988075	
+combo_seen2	Additive-Regression [train]	applicable_Regression_train	14		0.02642475813627243			0.901374459681185	
+combo_seen2	Ctrl	applicable_Single_train+val	18		0.6036330461502075			-0.016005726540999344	
+combo_seen2	Additive-Single [train+val]	applicable_Single_train+val	18		0.06961175054311752			0.9119332502214965	
+combo_seen2	Ctrl	applicable_Regression_train+val	18		0.6036330461502075			-0.016005726540999344	
+combo_seen2	Additive-Regression [train+val]	applicable_Regression_train+val	18		0.04313167557120323			0.9086373808007546	

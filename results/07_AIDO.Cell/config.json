@@ -1,0 +1,25 @@
+{
+  "dataset": "Norman 2019, scFoundation-processed h5ad (figshare 24049200, file 44477939), 19,264 genes, log1p-normalised",
+  "split": "scFoundation GEARS fork PertData.prepare_split('simulation', seed=1, train_gene_set_size=0.75) via load() path (GO filter)",
+  "seeds": [
+    1
+  ],
+  "metric": "fork inference.compute_metrics mse_de (top-20 rank_genes_groups_cov_all), mean over conditions per subgroup",
+  "table4_column_map": {
+    "1 Unseen": "unseen_single",
+    "0/2 Unseen": "combo_seen2",
+    "1/2 Unseen": "combo_seen1",
+    "2/2 Unseen": "combo_seen0"
+  },
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5
+}

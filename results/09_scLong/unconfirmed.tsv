@@ -1,0 +1,5 @@
+item	detail
+細胞数 train/val/test	論文 58,134/6,792/26,279 vs 再生成 seed1 51,283/8,024/31,898。No-Change MSE は seed1 で一致
+No-Change Seen 0/1	報告 0.912 vs 再計算 0.303（他 3 区分は一致）。原因不明
+ALM の未見遺伝子カテゴリ	Seen 0/2,1/2,0/1 の ALM 値の計算方法は論文・SI・コードに記載なし
+ALM Seen 2/2	報告 ALM 0.135/0.846 は RBA Additive-Single (train+val, 全18条件) 0.069/0.964 と大きく異なる。ALM の学習データ・定義は不明

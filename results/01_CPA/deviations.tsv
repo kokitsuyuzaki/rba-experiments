@@ -1,0 +1,6 @@
+item	original	rba	reason
+torch	1.10.0+cu102	1.10.1+cu113	cu102 has no sm_80+ kernels (L40S sm_89)
+torch shared lib	-	PT_GNU_STACK PF_X cleared in libtorch_cpu.so (scripts/papers/01_CPA/clear_execstack.py)	host glibc refuses executable stack
+seml/sacred/MongoDB wrapper	seml/norman_splits.py via SLURM	scripts/papers/01_CPA/train_split.py (same API call & hparams)	cluster-specific infrastructure
+PYTHONHASHSEED	unset	0	determinism; affects only set-iteration order before OneHotEncoder (sorted) -> no effect expected
+hardware / wall-clock limit	unknown GPU; max_minutes=240	L40S; max_minutes=240 kept	number of epochs depends on speed; recorded per split

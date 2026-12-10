@@ -1,0 +1,25 @@
+metric	method	value	sd	n_cond	source
+MSE	GEARS	0.1301207031410445	0.006750497954260038	18	reported (5 runs)
+MSE	Geneformer	0.1956978038068863	0.01503321575988726	18	reported (5 runs)
+MSE	scGPT	0.126107505766824	0.006900187288786715	18	reported (5 runs)
+MSE	scFoundation	0.1191989421597507	0.0007343378541045739	18	reported (5 runs)
+MSE	UCE	0.206434381882733	0.003420887177610217	18	reported (5 runs)
+MSE	scLong	0.1232904784059933	0.01187926099040968	18	reported (5 runs)
+MSE	ALM (original)	0.135		18	reported
+MSE	No-Change	0.604		18	reported
+MSE	AdditiveSingle (trainval)	0.06945363789523161		18	RBA (deterministic)
+MSE	AdditiveSingle (train)	0.05759821529721948		14	RBA (deterministic); applicable subset only - not comparable to 18-condition values
+MSE	AdditiveRegression (trainval)	0.04392072731821398		18	RBA (deterministic)
+MSE	AdditiveRegression (train)	0.027769839036798614		14	RBA (deterministic); applicable subset only - not comparable to 18-condition values
+Pearson	GEARS	0.8553524278219156	0.01485733002683162	18	reported (5 runs)
+Pearson	Geneformer	0.8055960026395768	0.03404264661505129	18	reported (5 runs)
+Pearson	scGPT	0.876863714473306	0.0171312304451715	18	reported (5 runs)
+Pearson	scFoundation	0.8091751806221905	0.0331299889945096	18	reported (5 runs)
+Pearson	UCE	0.8320617929650312	0.005341555533528787	18	reported (5 runs)
+Pearson	scLong	0.8842763480571574	0.0076045499137073	18	reported (5 runs)
+Pearson	ALM (original)	0.846		18	reported
+Pearson	No-Change	-0.016		18	reported
+Pearson	AdditiveSingle (trainval)	0.9638635090652635		18	RBA (deterministic)
+Pearson	AdditiveSingle (train)	0.9644823396879659		14	RBA (deterministic); applicable subset only - not comparable to 18-condition values
+Pearson	AdditiveRegression (trainval)	0.9678915867858949		18	RBA (deterministic)
+Pearson	AdditiveRegression (train)	0.9672733018798558		14	RBA (deterministic); applicable subset only - not comparable to 18-condition values

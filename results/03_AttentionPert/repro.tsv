@@ -1,0 +1,181 @@
+figure_table	metric	subgroup	split_or_seed	method	reported	reported_sd	reproduced	reproduced_sd	n_rep_reported	n_rep_reproduced	implementation	note	abs_diff	rel_diff	within_5pct	within_10pct	within_20pct	within_2sd_reported
+main Table 1	mse_de	combo_seen0	1	Ctrl	0.503		0.5033125877380371		1	1	official eval code		0.0003125877380371067	0.000621446795302399	True	True	True	
+main Table 1	rel_mse_de	combo_seen0	1	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+main Table 1	pearson_delta_all	combo_seen0	1	Ctrl	0.013		0.012733272722873258		1	1	official eval code		-0.0002667272771267413	-0.02051748285590318	True	True	True	
+main Table 1	mse_de	combo_seen1	1	Ctrl	0.689		0.6887179613113403		1	1	official eval code		-0.0002820386886596138	-0.00040934497628390974	True	True	True	
+main Table 1	rel_mse_de	combo_seen1	1	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+main Table 1	pearson_delta_all	combo_seen1	1	Ctrl	0.016		0.016356583052393067		1	1	official eval code		0.0003565830523930662	0.022286440774566634	True	True	True	
+main Table 1	mse_de	combo_seen2	1	Ctrl	0.604		0.6036330461502075		1	1	official eval code		-0.0003669538497924618	-0.0006075394864113607	True	True	True	
+main Table 1	rel_mse_de	combo_seen2	1	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+main Table 1	pearson_delta_all	combo_seen2	1	Ctrl	-0.016		-0.016005726540999344		1	1	official eval code		-5.726540999343582e-06	-0.0003579088124589739	True	True	True	
+main Table 1	mse_de	combo_seen0	1	CPA	0.243	0.032			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	rel_mse_de	combo_seen0	1	CPA	48.3	6.3			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	pearson_delta_all	combo_seen0	1	CPA	0.517	0.026			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	mse_de	combo_seen1	1	CPA	0.388	0.01			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	rel_mse_de	combo_seen1	1	CPA	56.3	1.4			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	pearson_delta_all	combo_seen1	1	CPA	0.577	0.005			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	mse_de	combo_seen2	1	CPA	0.321	0.026			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	rel_mse_de	combo_seen2	1	CPA	53.2	4.3			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	pearson_delta_all	combo_seen2	1	CPA	0.573	0.005			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	mse_de	combo_seen0	1	GEARS	0.219	0.011			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	rel_mse_de	combo_seen0	1	GEARS	43.5	2.2			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	pearson_delta_all	combo_seen0	1	GEARS	0.558	0.016			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	mse_de	combo_seen1	1	GEARS	0.221	0.007			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	rel_mse_de	combo_seen1	1	GEARS	32.1	0.9			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	pearson_delta_all	combo_seen1	1	GEARS	0.595	0.015			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	mse_de	combo_seen2	1	GEARS	0.13	0.007			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	rel_mse_de	combo_seen2	1	GEARS	21.6	1.1			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	pearson_delta_all	combo_seen2	1	GEARS	0.657	0.027			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+main Table 1	mse_de	combo_seen0	1	AttentionPert	0.159	0.012			5	0	official (+ prediction-capture wrapper)							
+main Table 1	rel_mse_de	combo_seen0	1	AttentionPert	31.6	2.5			5	0	official (+ prediction-capture wrapper)							
+main Table 1	pearson_delta_all	combo_seen0	1	AttentionPert	0.574	0.016			5	0	official (+ prediction-capture wrapper)							
+main Table 1	mse_de	combo_seen1	1	AttentionPert	0.193	0.003			5	0	official (+ prediction-capture wrapper)							
+main Table 1	rel_mse_de	combo_seen1	1	AttentionPert	28.0	0.4			5	0	official (+ prediction-capture wrapper)							
+main Table 1	pearson_delta_all	combo_seen1	1	AttentionPert	0.617	0.005			5	0	official (+ prediction-capture wrapper)							
+main Table 1	mse_de	combo_seen2	1	AttentionPert	0.097	0.008			5	0	official (+ prediction-capture wrapper)							
+main Table 1	rel_mse_de	combo_seen2	1	AttentionPert	16.1	1.4			5	0	official (+ prediction-capture wrapper)							
+main Table 1	pearson_delta_all	combo_seen2	1	AttentionPert	0.684	0.013			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	2	Ctrl	0.798		0.798480749130249		1	1	official eval code		0.0004807491302489808	0.0006024425191089984	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen0	2	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen0	2	Ctrl	-0.02		-0.020381322145590738		1	1	official eval code		-0.0003813221455907373	-0.019066107279536865	True	True	True	
+Supp Table 3	mse_de	combo_seen1	2	Ctrl	0.689		0.688846230506897		1	1	official eval code		-0.00015376949310297316	-0.0002231777838940104	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen1	2	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen1	2	Ctrl	0.007		0.0073695250523408504		1	1	official eval code		0.0003695250523408503	0.05278929319155004	False	True	True	
+Supp Table 3	mse_de	combo_seen2	2	Ctrl	0.575		0.5748811960220337		1	1	official eval code		-0.00011880397796626418	-0.00020661561385437252	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen2	2	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen2	2	Ctrl	0.007		0.006790356391065868		1	1	official eval code		-0.0002096436089341321	-0.029949086990590297	True	True	True	
+Supp Table 3	mse_de	combo_seen0	2	CPA	0.546	0.004			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	2	CPA	68.4	0.5			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	2	CPA	0.576	0.009			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	2	CPA	0.38	0.008			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	2	CPA	55.1	1.2			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	2	CPA	0.584	0.011			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	2	CPA	0.191	0.02			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	2	CPA	33.1	3.5			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	2	CPA	0.637	0.005			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	2	GEARS	0.403	0.032			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	2	GEARS	50.4	4.0			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	2	GEARS	0.591	0.023			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	2	GEARS	0.241	0.011			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	2	GEARS	35.0	1.7			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	2	GEARS	0.621	0.01			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	2	GEARS	0.101	0.004			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	2	GEARS	17.6	0.6			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	2	GEARS	0.643	0.014			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	2	AttentionPert	0.329	0.021			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen0	2	AttentionPert	41.2	2.6			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen0	2	AttentionPert	0.592	0.011			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen1	2	AttentionPert	0.22	0.01			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen1	2	AttentionPert	31.9	1.5			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen1	2	AttentionPert	0.623	0.015			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen2	2	AttentionPert	0.088	0.007			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen2	2	AttentionPert	15.4	1.2			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen2	2	AttentionPert	0.679	0.007			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	3	Ctrl	0.951		0.9508522152900696		1	1	official eval code		-0.0001477847099303764	-0.0001553992743747386	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen0	3	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen0	3	Ctrl	0.01		0.00980312792080831		1	1	official eval code		-0.00019687207919169038	-0.019687207919169038	True	True	True	
+Supp Table 3	mse_de	combo_seen1	3	Ctrl	0.656		0.6555595993995667		1	1	official eval code		-0.00044040060043337714	-0.0006713423787094164	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen1	3	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen1	3	Ctrl	0.003		0.002868257632872098		1	1	official eval code		-0.0001317423671279021	-0.04391412237596736	True	True	True	
+Supp Table 3	mse_de	combo_seen2	3	Ctrl	0.762		0.762151837348938		1	1	official eval code		0.00015183734893797762	0.00019926161277949818	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen2	3	Ctrl	100.0		100.00000762939453		1	1	official eval code		7.62939453125e-06	7.62939453125e-08	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen2	3	Ctrl	0.012		0.01176101384652469		1	1	official eval code		-0.00023898615347531064	-0.01991551278960922	True	True	True	
+Supp Table 3	mse_de	combo_seen0	3	CPA	0.542	0.067			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	3	CPA	57.0	7.1			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	3	CPA	0.569	0.07			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	3	CPA	0.3	0.031			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	3	CPA	45.8	4.7			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	3	CPA	0.59	0.011			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	3	CPA	0.287	0.018			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	3	CPA	37.6	2.4			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	3	CPA	0.639	0.017			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	3	GEARS	0.532	0.076			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	3	GEARS	56.0	8.0			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	3	GEARS	0.593	0.047			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	3	GEARS	0.208	0.018			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	3	GEARS	31.7	2.7			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	3	GEARS	0.585	0.016			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	3	GEARS	0.146	0.009			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	3	GEARS	19.2	1.1			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	3	GEARS	0.651	0.018			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	3	AttentionPert	0.532	0.1			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen0	3	AttentionPert	55.9	10.5			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen0	3	AttentionPert	0.532	0.058			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen1	3	AttentionPert	0.198	0.014			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen1	3	AttentionPert	30.1	2.2			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen1	3	AttentionPert	0.584	0.021			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen2	3	AttentionPert	0.137	0.012			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen2	3	AttentionPert	18.0	1.5			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen2	3	AttentionPert	0.651	0.024			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	4	Ctrl	0.63		0.6295512318611145		1	1	official eval code		-0.0004487681388855025	-0.0007123303791833372	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen0	4	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen0	4	Ctrl	-5.609		-5.6088793412129835e-05		1	1	official eval code		5.6089439112065875	0.9999900002151163	False	False	False	
+Supp Table 3	mse_de	combo_seen1	4	Ctrl	0.607		0.6065025925636292		1	1	official eval code		-0.0004974074363708336	-0.0008194521192270736	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen1	4	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen1	4	Ctrl	0.008		0.007599171667504719		1	1	official eval code		-0.0004008283324952811	-0.05010354156191013	False	True	True	
+Supp Table 3	mse_de	combo_seen2	4	Ctrl	0.727		0.7268222570419312		1	1	official eval code		-0.00017774295806882723	-0.0002444882504385519	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen2	4	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen2	4	Ctrl	0.007		0.007440508960561966		1	1	official eval code		0.00044050896056196595	0.06292985150885227	False	True	True	
+Supp Table 3	mse_de	combo_seen0	4	CPA	0.385	0.018			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	4	CPA	61.2	2.8			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	4	CPA	0.538	0.014			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	4	CPA	0.285	0.0			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	4	CPA	47.0	0.1			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	4	CPA	0.634	0.007			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	4	CPA	0.203	0.012			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	4	CPA	27.9	1.6			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	4	CPA	0.663	0.002			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	4	GEARS	0.375	0.04			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	4	GEARS	59.5	6.4			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	4	GEARS	0.461	0.035			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	4	GEARS	0.22	0.018			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	4	GEARS	36.2	3.0			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	4	GEARS	0.583	0.022			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	4	GEARS	0.139	0.024			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	4	GEARS	19.1	3.4			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	4	GEARS	0.621	0.034			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	4	AttentionPert	0.275	0.037			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen0	4	AttentionPert	43.7	5.9			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen0	4	AttentionPert	0.516	0.016			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen1	4	AttentionPert	0.193	0.01			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen1	4	AttentionPert	31.8	1.7			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen1	4	AttentionPert	0.622	0.004			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen2	4	AttentionPert	0.099	0.002			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen2	4	AttentionPert	13.6	0.3			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen2	4	AttentionPert	0.697	0.008			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	5	Ctrl	0.637		0.6373371481895447		1	1	official eval code		0.0003371481895446671	0.0005292750228330723	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen0	5	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen0	5	Ctrl	0.006		0.0057793968877134		1	1	official eval code		-0.00022060311228659993	-0.036767185381099986	True	True	True	
+Supp Table 3	mse_de	combo_seen1	5	Ctrl	0.67		0.6703320145606995		1	1	official eval code		0.0003320145606994229	0.0004955441204468998	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen1	5	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen1	5	Ctrl	0.013		0.012585114457412689		1	1	official eval code		-0.0004148855425873104	-0.03191427250671618	True	True	True	
+Supp Table 3	mse_de	combo_seen2	5	Ctrl	0.722		0.7215532064437866		1	1	official eval code		-0.00044679355621335404	-0.0006188276401847009	True	True	True	
+Supp Table 3	rel_mse_de	combo_seen2	5	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
+Supp Table 3	pearson_delta_all	combo_seen2	5	Ctrl	0.018		0.017876948956944985		1	1	official eval code		-0.00012305104305501344	-0.006836169058611858	True	True	True	
+Supp Table 3	mse_de	combo_seen0	5	CPA	0.449	0.006			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	5	CPA	70.4	1.0			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	5	CPA	0.374	0.003			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	5	CPA	0.407	0.013			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	5	CPA	60.8	1.9			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	5	CPA	0.47	0.028			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	5	CPA	0.389	0.047			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	5	CPA	53.9	6.5			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	5	CPA	0.507	0.047			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	5	GEARS	0.371	0.007			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen0	5	GEARS	58.2	1.1			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen0	5	GEARS	0.449	0.025			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen1	5	GEARS	0.321	0.011			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen1	5	GEARS	47.9	1.7			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen1	5	GEARS	0.53	0.042			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen2	5	GEARS	0.235	0.019			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	rel_mse_de	combo_seen2	5	GEARS	32.5	2.6			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	pearson_delta_all	combo_seen2	5	GEARS	0.581	0.05			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
+Supp Table 3	mse_de	combo_seen0	5	AttentionPert	0.338	0.01			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen0	5	AttentionPert	53.0	1.6			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen0	5	AttentionPert	0.484	0.01			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen1	5	AttentionPert	0.281	0.004			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen1	5	AttentionPert	41.8	0.5			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen1	5	AttentionPert	0.578	0.011			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen2	5	AttentionPert	0.205	0.009			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	rel_mse_de	combo_seen2	5	AttentionPert	28.4	1.2			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	pearson_delta_all	combo_seen2	5	AttentionPert	0.623	0.004			5	0	official (+ prediction-capture wrapper)							

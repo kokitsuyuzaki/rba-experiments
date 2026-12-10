@@ -1,0 +1,8 @@
+claim_id	subgroup	metric	additive_model	n_applicable	verdict	source
+C1	single	Pearson ΔTop20	both	0	判定不能（加法比較不能）	-
+C1	seen 0/2	Pearson ΔTop20	both	0	判定不能（加法比較不能）	-
+C1	seen 1/2	Pearson ΔTop20	both	0	判定不能（加法比較不能）	-
+C2	seen 0/2	Pearson ΔTop20	both	0	判定不能（加法比較不能）	-
+C3	seen 0/2 / seen 1/2	Pearson ΔTop20	both	0	判定不能（加法比較不能）	-
+C1 (Table 3 全体)	test all 116	4 metrics	both	14 (train) / 18 (train+val)	全体値では比較不能。適用可能条件で再集計した結果は上表（副次的）	-
+C4	all	Pearson ΔTop20 etc.	both	-	GEARS 等は再実行していないため、加法モデルとは報告値参照で並べるのみ（§6.4）	-

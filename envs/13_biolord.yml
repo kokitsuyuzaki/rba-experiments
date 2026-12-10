@@ -5,7 +5,10 @@
 # GEARS: git commit aa1e003 (2023-03-15; last GEARS master commit before 2023-03-27 that has PertData(gene_path=...) and
 #        model_initialize(go_path=...), the API used by the biolord preprocessing notebook). torch_geometric not pinned upstream -> 2.3.1.
 # Deviations: python 3.10 (not recorded upstream), CUDA 11.8 wheel (cu117 also possible; L40S sm_89 needs >=11.8),
-# scikit-learn 1.2.2 instead of 0.23.2 (no py3.10 wheel).
+# scikit-learn 1.2.2 instead of 0.23.2 (no py3.10 wheel); jax/jaxlib 0.4.11 from conda-forge (CPU) because jaxlib 0.4.11 was removed from PyPI.
+# First build (2026-12-10) got jax 0.4.30 via orbax-checkpoint and lacked pkg_resources; fixed in place with
+# pip (orbax-checkpoint==0.2.3, setuptools<70) + mamba --force-reinstall jax/jaxlib 0.4.11 (log: /data/rba/logs/conda/rba-biolord.fix.log),
+# then pip: ml-dtypes==0.2.0, scipy==1.10.1 (conda jax had pulled scipy 1.15), sentry-sdk<2, uninstall tensorstore.
 name: rba-biolord
 channels:
   - conda-forge
@@ -13,6 +16,8 @@ dependencies:
   - python=3.10
   - pip
   - git
+  - jax=0.4.11            # jaxlib 0.4.11 is no longer on PyPI -> conda-forge CPU build
+  - jaxlib=0.4.11=cpu_py310*
   - pip:
     - --extra-index-url https://download.pytorch.org/whl/cu118
     - torch==2.0.1+cu118
@@ -28,9 +33,12 @@ dependencies:
     - networkx==2.8.8
     - tqdm
     - dcor==0.6
-    - jax==0.4.11
-    - jaxlib==0.4.11
     - flax==0.6.10
+    - orbax-checkpoint==0.2.3   # unpinned orbax (flax dep) pulls jax 0.4.30; 0.2.3 keeps jax 0.4.11
+    - setuptools<70             # lightning_fabric 1.9 needs pkg_resources
+    - ml-dtypes==0.2.0          # jaxlib 0.4.11 needs float8_e4m3b11 (removed in ml-dtypes>=0.3)
+    - sentry-sdk<2              # wandb 0.15.3 import error with sentry-sdk 3
+    # tensorstore removed after install (needs ml-dtypes>=0.5; only used by flax/orbax checkpointing, not by biolord)
     - optax==0.1.5
     - chex==0.1.7
     - numpyro==0.12.1

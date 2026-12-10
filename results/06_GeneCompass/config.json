@@ -1,0 +1,26 @@
+{
+  "dataset": "GEARS Norman (Dataverse 6154020) restricted to GeneCompass token vocabulary = 3,040 genes (author config gene_list)",
+  "split": "geares (GEARS 0.0.3 based) simulation, train_gene_set_size 0.75, combo_seen2_train_frac 0.75",
+  "seeds": [
+    1
+  ],
+  "gears_comparator": {
+    "package": "cell-gears 0.0.3",
+    "hidden_size": 64,
+    "epochs": 10,
+    "batch_size": 16,
+    "test_batch_size": 64
+  },
+  "additive_mode": "set",
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5
+}

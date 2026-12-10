@@ -1,0 +1,31 @@
+{
+  "dataset": "Norman 2019, GEARS-processed (Dataverse datafile 6154020, perturb_processed.h5ad md5 0b7f5cd203a27ff6e54c242213885ccc)",
+  "split_main": "Scouter subgroup() split (scouter_misc code/Scouter/run_scouter_norman.py L47-80), split seed 1-5",
+  "split_comparators": "GEARS simulation split (cell-gears 0.1.2, GO-filtered), seed 1-5 (GEARS/biolord in Fig. 2e,f)",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "model_seed": 24,
+  "embedding_main": "scELMo Gene-GPT 3.5 (ensem_emb_gpt3.5all_new.pickle) - as in run_scouter_norman.py L92",
+  "embedding_sensitivity": "GenePT V1 GPT_3_5_gene_embeddings.pickle (paper text says GenePT)",
+  "metric": "NormMSE and 1-PCC(delta) on top-20 non-dropout DEGs (all data, perturbed genes removed); pooled median over 5 splits",
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "additive_mode": "set",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5,
+  "regression_cv_seed": 0,
+  "uncertainty": "per-split median difference, t-interval over splits (df = n_splits-1), 95%",
+  "figure_ci": "pooled median, 50% bootstrap CI (as Fig. 2e,f; 1000 resamples, seed 0)"
+}

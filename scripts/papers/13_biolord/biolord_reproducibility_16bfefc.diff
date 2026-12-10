@@ -1,0 +1,122 @@
+--- /data/rba/cache/13_biolord/src/biolord_reproducibility/scripts/biolord/norman/base_experiment_norman.py	2026-12-10 12:41:41.154176575 +0000
++++ base_experiment_norman.py	2026-12-10 13:31:26.885739908 +0000
+@@ -18,18 +18,21 @@
+ )
+ 
+ 
+-sys.path.append("../../../")
+-from paths import DATA_DIR
++# RBA fix (path only): DATA_DIR was a pathlib.Path concatenated with str; use explicit paths from env vars.
++RAW_DIR = os.environ.get("BIOLORD_RAW", "/data/rba/raw/biolord/")
++NOPERT_PKL = os.environ["BIOLORD_NOPERT_PKL"]  # repo file data/perturbations/norman/no_perturb_subgroup_analysis.pkl
++OUT_DIR = os.environ["BIOLORD_OUT"]
++os.makedirs(OUT_DIR, exist_ok=True)
+ 
+ adata = sc.read(
+-    DATA_DIR + "perturbations/norman/norman_biolord.h5ad",
++    RAW_DIR + "norman2019_biolord.h5ad",
+ )
+ 
+ adata_single = sc.read(
+-    DATA_DIR + "perturbations/norman/norman_single_biolord.h5ad",
++    RAW_DIR + "norman2019_single_biolord.h5ad",
+ )
+ 
+-with open(DATA_DIR + "perturbations/norman/no_perturb_subgroup_analysis.pkl", "rb") as f:
++with open(NOPERT_PKL, "rb") as f:
+     no_perturb_subgroup = pickle.load(f)
+ 
+ 
+@@ -45,17 +48,29 @@
+     parser.add_argument("--batch_size", type=int, default=32) 
+     parser.add_argument("--model_name", type=str, default="norman")
+     parser.add_argument("--optimal_params", default=False)
++    # RBA additions (do not change defaults of the original run unless given)
++    parser.add_argument("--latent_lr", type=float, default=None)
++    parser.add_argument("--model_seed", type=int, default=None)
++    parser.add_argument("--max_epochs", type=int, default=None)  # smoke tests only
+ 
+     args = parser.parse_args()
+     
+     np.random.seed(args.params_seed)
+     if args.optimal_params:
+         print("Using optimal params for train.")
+-        from norman_config_optimal import varying_arg
++        from norman_optimal_config import varying_arg  # RBA fix: module name typo (file is norman_optimal_config.py)
+     else:
+         print("Using random params for train.")
+         from norman_config import varying_arg
+     
++    # RBA: CLI overrides for the latent_lr discrepancy (SI Table 12 / parameters_norman.py: 0.1; norman_optimal_config.py: 0.01)
++    if args.latent_lr is not None:
++        varying_arg["latent_lr"] = args.latent_lr
++    if args.model_seed is not None:
++        varying_arg["seed"] = args.model_seed
++    if args.max_epochs is not None:
++        varying_arg["max_epochs"] = args.max_epochs
++    print("varying_arg", varying_arg)
+     wandb.init(project=args.project_name, entity="biolord", config = varying_arg)
+     wandb.log({'params_seed': args.params_seed})
+ 
+@@ -180,6 +195,17 @@
+         dataset_reference = model.get_dataset(adata_single)
+ 
+         n_obs = adata_control.shape[0]
++        # RBA addition: model-estimated expression for EVERY single label (decoder output from the control code),
++        # to compare biolord's model-estimated single effects with observed single means (experiment_plan v0.3 sec 5.5).
++        model_single = {}
++        for idx_ref_, cond_ in enumerate(adata_single.obs["condition"]):
++            dataset_pred_ = dataset_control.copy()
++            dataset_pred_[ordered_attributes_key] = repeat_n(dataset_reference[ordered_attributes_key][idx_ref_, :], n_obs)
++            preds_, _ = model.module.get_expression(dataset_pred_)
++            model_single[cond_] = preds_.detach().cpu().numpy().flatten()
++        with open(os.path.join(OUT_DIR, f"model_single_split{split_seed}.pkl"), "wb") as f_:
++            pickle.dump({"model_single": model_single, "train_perts": list(train_perts), "ctrl": ctrl,
++                         "train_condition_perts": list(train_condition_perts)}, f_)
+         for ood_set in ["combo_seen0", "combo_seen1", "combo_seen2", "unseen_single"]:
+             predictions_dict_delta = {}
+             predictions_dict_mean = {}
+@@ -233,6 +259,9 @@
+ 
+ 
+             test_metrics_biolord_delta[split_seed][ood_set], _ = compute_metrics_cpu(predictions_dict_delta, ctrl=ctrl)
++            # RBA addition: keep per-condition predictions for the audit (no effect on the metric)
++            with open(os.path.join(OUT_DIR, f"pred_split{split_seed}_{ood_set}.pkl"), "wb") as f_:
++                pickle.dump({k_: (np.asarray(v_[0]).flatten(), np.asarray(v_[1]).flatten(), np.asarray(v_[2])) for k_, v_ in predictions_dict_delta.items()}, f_)
+ 
+             test_metrics_biolord_delta_normalized[split_seed][ood_set] = {key_: val_ / no_perturb_subgroup[split_seed][ood_set][key_] for key_, val_ in test_metrics_biolord_delta[split_seed][ood_set].items()}
+             
+@@ -248,7 +277,9 @@
+         res_biolord_delta_normalized[f"mse_de_seed{key}"] = pd.DataFrame(test_metrics_biolord_delta_normalized[key]).T["mse_de"]
+ 
+     if args.optimal_params:
+-        pd.DataFrame(res_biolord_delta_normalized).to_csv(DATA_DIR + "perturbations/norman/biolord_normalized_mse_de_seeds.csv")
++        pd.DataFrame(res_biolord_delta_normalized).to_csv(os.path.join(OUT_DIR, "biolord_normalized_mse_de_seeds.csv"))
++    # RBA addition: unnormalised subgroup metrics too
++    pd.DataFrame({f"mse_de_seed{k}": pd.DataFrame(v).T["mse_de"] for k, v in test_metrics_biolord_delta.items()}).to_csv(os.path.join(OUT_DIR, "biolord_mse_de_seeds.csv"))
+             
+     for ood_set in ["combo_seen0", "combo_seen1", "combo_seen2", "unseen_single"]:
+         print(ood_set)
+--- /data/rba/cache/13_biolord/src/biolord_reproducibility/scripts/biolord/norman/norman_optimal_config.py	2026-12-10 12:41:41.154176575 +0000
++++ norman_optimal_config.py	2026-12-10 12:47:00.794494816 +0000
+@@ -29,5 +29,8 @@
+     "early_stopping_patience": 200,
+     "ordered_attributes_key": "perturbation_neighbors1",
+     "n_latent_attribute_categorical": 16,
++    # RBA fix: key missing in the published file (KeyError in base_experiment_norman.py L114);
++    # value taken from biolord_reproducibility/utils/parameters_norman.py ("unknown_attribute_penalty": 10000.0)
++    "unknown_attribute_penalty": 10000.0,
+ }
+ 
+--- /data/rba/cache/13_biolord/src/biolord_reproducibility/utils/utils_perturbations.py	2026-12-10 12:41:41.155137897 +0000
++++ utils_perturbations.py	2026-12-10 12:47:00.794595328 +0000
+@@ -145,3 +145,9 @@
+         metrics[m + "_de"] = np.mean(metrics[m + "_de"])
+     
+     return metrics, metrics_pert
++
++
++# RBA fix: base_experiment_norman.py imports `compute_metrics_cpu`, which is not defined in the published file.
++# The second (numpy) definition of compute_metrics above operates on numpy arrays (no .cpu()), which is what the
++# script passes, so we alias it.
++compute_metrics_cpu = compute_metrics

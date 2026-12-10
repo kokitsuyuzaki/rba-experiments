@@ -1,0 +1,93 @@
+{
+  "cell_gears_version": "0.0.2",
+  "gears_file": "/data/conda/envs/rba-scgenept/lib/python3.10/site-packages/gears/__init__.py",
+  "h5ad_md5": "0b7f5cd203a27ff6e54c242213885ccc",
+  "n_cells": 91205,
+  "n_genes": 5045,
+  "X_dtype": "float32",
+  "X_max": 8.904580116271973,
+  "n_conditions": 284,
+  "set_counts": {
+    "test": {
+      "n_conditions": 116,
+      "n_cells": 31898
+    },
+    "train": {
+      "n_conditions": 138,
+      "n_cells": 51283
+    },
+    "val": {
+      "n_conditions": 30,
+      "n_cells": 8024
+    }
+  },
+  "test_subgroup_counts": {
+    "combo_seen0": 9,
+    "combo_seen1": 52,
+    "combo_seen2": 18,
+    "unseen_single": 37
+  },
+  "val_subgroup_counts": {
+    "combo_seen0": 0,
+    "combo_seen1": 11,
+    "combo_seen2": 5,
+    "unseen_single": 14
+  },
+  "split_files_md5": {
+    "norman_simulation_1_0.75.pkl": "5827e2df2868e998da60567a51f932ee",
+    "norman_simulation_1_0.75_subgroup.pkl": "66b492317c3a05a89f4dc970c67920c3"
+  },
+  "shipped_pkl_md5": "66b492317c3a05a89f4dc970c67920c3",
+  "comparison_with_shipped": {
+    "test_subgroup/combo_seen0": {
+      "n_regen": 9,
+      "n_shipped": 9,
+      "same_set": true,
+      "same_order": true
+    },
+    "test_subgroup/combo_seen1": {
+      "n_regen": 52,
+      "n_shipped": 52,
+      "same_set": true,
+      "same_order": true
+    },
+    "test_subgroup/combo_seen2": {
+      "n_regen": 18,
+      "n_shipped": 18,
+      "same_set": true,
+      "same_order": true
+    },
+    "test_subgroup/unseen_single": {
+      "n_regen": 37,
+      "n_shipped": 37,
+      "same_set": true,
+      "same_order": true
+    },
+    "val_subgroup/combo_seen0": {
+      "n_regen": 0,
+      "n_shipped": 0,
+      "same_set": true,
+      "same_order": true
+    },
+    "val_subgroup/combo_seen1": {
+      "n_regen": 11,
+      "n_shipped": 11,
+      "same_set": true,
+      "same_order": true
+    },
+    "val_subgroup/combo_seen2": {
+      "n_regen": 5,
+      "n_shipped": 5,
+      "same_set": true,
+      "same_order": true
+    },
+    "val_subgroup/unseen_single": {
+      "n_regen": 14,
+      "n_shipped": 14,
+      "same_set": true,
+      "same_order": true
+    }
+  },
+  "split_call": "prepare_split(split='simulation', seed=1) defaults train_gene_set_size=0.75, combo_seen2_train_frac=0.75",
+  "rng_note": "set_seed(42) before load (as train.py --rnd-seed 42); cell_graphs.pkl control pairing drawn from global numpy RNG at cache creation"
+}

@@ -2,16 +2,38 @@
  "id": "06",
  "method": "GeneCompass",
  "cohort": "initial",
- "state": "文献確認中",
- "environment": "",
- "data": "",
- "split": "",
- "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
- "claim_audit": "",
- "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:42:04"
+ "state": "ユーザー判断待ち",
+ "environment": "rba-genecompass: py3.10.14, torch 2.3.1+cu118, PyG 2.5.3, scanpy 1.10.2, anndata 0.10.8, numpy 1.26.4, pandas 2.2.2, scipy 1.14.0, cell-gears 0.0.3（sklearn は pip 依存解決で 1.7.2 に更新＝逸脱）",
+ "data": "GEARS 版 Norman (md5 0b7f5cd2...) を GeneCompass token 語彙で 3,040 遺伝子に限定（作者 config の gene_list と完全一致）。細胞フィルタ・再正規化は未公開のため未適用（仮定）。GO フィルタ後 89,357 cells / 277 条件",
+ "split": "geares（GEARS 0.0.3 ベース）simulation seed 1: train 99 単独/39 組合せ, val 13/18, test 36/71（seen0 9, seen1 43, seen2 19, unseen_single 36）",
+ "reproduction": "GeneCompass arm: 実行不能（GEARS 用 embedding・生成手順・細胞選択が非公開。独自再実装は未実施）。GEARS comparator (cell-gears 0.0.3, 再構成 3040 遺伝子データ, hidden64/10ep) は GPU キュー待ち",
+ "additive_single": "train: E1 test 組合せ 15/71 適用（seen2 15/19, seen0/1 0）; mse_de 0.0428, deviation(median) 4.09, 誤方向 1, rho 0.956。train+val 19/71。E2 全128: 59/128",
+ "additive_regression": "train: 15/71（rank 69=69, lambda 0.1 CV）; mse_de 0.0466, deviation 4.66, 誤方向 2, rho 0.952。train+val 19/71 (lambda 0.01)",
+ "claim_audit": "暫定: C1–C4 × 両加法モデルとも 判定不能（再現不能）。報告値参照比較（図読み, 条件集合不一致）は副次",
+ "blocker": "GEARS 用 GeneCompass embedding（id_only_emb.pickle 等）・768→64 変換・id_only checkpoint・細胞選択 cell.pkl が非公開（repo@59e5e48, issue #21/#25 未回答, fork 23 件, ScienceDB SUZOdk1y/Z7juIn を確認）。独自再実装の可否はユーザー判断",
+ "running_jobs": [
+  {
+   "cmd": "EPOCHS=1 then EPOCHS=10: run_gears003_comparator.py (GEARS 0.0.3 comparator arm)",
+   "log": "/data/rba/logs/06_GeneCompass/gears003_smoke_ep1.log ; /data/rba/logs/06_GeneCompass/gears003_main_ep10.log",
+   "tmux": "06_gears003",
+   "pid": "",
+   "start": "2026-12-10T13:15:20",
+   "done_when": "/data/rba/runs/06_GeneCompass/gears003_seed1/run_info_ep10.json exists"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": null,
+  "ckpt_gb": null,
+  "total_gpu_hours": null,
+  "note": "1 epoch 実測は /data/rba/runs/06_GeneCompass/gears003_seed1/run_info_ep1.json（GPU キュー待ちで未取得）。GEARS 3040 遺伝子 10 epoch は 1–2 GPU 時間程度と見込む（未実測）"
+ },
+ "updated": "2026-12-10T13:20:12",
+ "ram_check": {
+  "free_g_total": 248,
+  "free_g_available": 240,
+  "checked": "2026-12-10",
+  "note": "embedding 再生成を行う場合の常駐見込み ~47 GB（fp32, 89,357x2048x64）。未実行"
+ }
 }

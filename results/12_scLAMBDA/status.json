@@ -2,16 +2,39 @@
  "id": "12",
  "method": "scLAMBDA",
  "cohort": "added",
- "state": "文献確認中",
- "environment": "",
- "data": "",
- "split": "",
- "reproduction": "",
+ "state": "原著再現実行中",
+ "environment": "rba-sclambda: python3.8, torch 1.13.1+cu117, pandas 1.1.5, scanpy 1.9.3, anndata 0.8.0 (+POT 0.9.3, dcor 0.6, gdown). code 1916031",
+ "data": "Drive h5ad (md5 e4a5a42e...) + GenePT pickle (md5 1377dfe7...) anonymous download OK; 111,122 cells x 5,044 genes, 235 conditions (104 single, 130 combo)",
+ "split": "sclambda.utils.data_split seeds 0-9 regenerated; seed 0 identical to author tutorial output",
+ "reproduction": "実行中: 公式実装(1916031, 無修正)で10 splits学習。評価は独自再実装(評価コード非公開)",
  "additive_single": "",
  "additive_regression": "",
  "claim_audit": "",
  "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:41:39"
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 12_scLAMBDA main_10splits -- scripts/papers/12_scLAMBDA/run_all.sh",
+   "log": "/data/rba/logs/12_scLAMBDA/main_10splits.log",
+   "tmux": "12_main",
+   "pid": "57263",
+   "start": "2026-12-10T12:50:26",
+   "done_when": "/data/rba/runs/12_scLAMBDA/main/seed9/meta.json exists (~14:20)"
+  },
+  {
+   "cmd": "scripts/papers/12_scLAMBDA/eval_all.sh 0..9 (CPU)",
+   "log": "/data/rba/logs/12_scLAMBDA/eval_all.log",
+   "tmux": "12_eval",
+   "pid": "",
+   "start": "2026-12-10T13:10",
+   "done_when": "ALL_EVAL_DONE in log"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": 0.034,
+  "peak_vram_gb": 4.1,
+  "peak_rss_gb": 17.0,
+  "ckpt_gb": 0.039,
+  "total_gpu_hours": 1.4
+ },
+ "updated": "2026-12-10T13:02:01"
 }

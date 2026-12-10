@@ -1,0 +1,13 @@
+scope	additive_model	method	mean	std	count
+train	Additive-Regression	Additive-Regression	0.059193558591152017	0.02321919996103084	5
+train	Additive-Regression	GEARS			0
+train	Additive-Regression	No-Perturb	1.050366884732767	0.2412045211411519	5
+train	Additive-Single	Additive-Single	0.07810409891928882	0.016834118940929947	5
+train	Additive-Single	GEARS			0
+train	Additive-Single	No-Perturb	1.050366884732767	0.2412045211411519	5
+trainval	Additive-Regression	Additive-Regression	0.0533249155826637	0.012786223868336256	5
+trainval	Additive-Regression	GEARS			0
+trainval	Additive-Regression	No-Perturb	1.0	0.1350620321236055	5
+trainval	Additive-Single	Additive-Single	0.07413057522008007	0.009116663654180807	5
+trainval	Additive-Single	GEARS			0
+trainval	Additive-Single	No-Perturb	1.0	0.1350620321236055	5

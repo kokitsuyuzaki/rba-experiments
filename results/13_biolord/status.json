@@ -2,9 +2,9 @@
  "id": "13",
  "method": "biolord",
  "cohort": "added",
- "state": "文献確認中",
- "environment": "",
- "data": "",
+ "state": "環境構築中",
+ "environment": "rba-biolord 作成中 (python3.10, torch 2.0.1+cu118, scvi-tools 0.20.0, biolord git 247f205, GEARS git aa1e003)",
+ "data": "figshare norman2019_biolord.h5ad (md5一致, 89,357x5,045) + Dataverse 6894431 取得済み。6154020版と X/obs/DE リスト同一",
  "split": "",
  "reproduction": "",
  "additive_single": "",
@@ -13,5 +13,5 @@
  "blocker": "",
  "running_jobs": [],
  "gpu_estimate": {},
- "updated": "2026-12-10T12:41:39"
+ "updated": "2026-12-10T12:48:28"
 }

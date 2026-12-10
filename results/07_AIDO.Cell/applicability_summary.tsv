@@ -1,0 +1,9 @@
+scope	subgroup	n_test	n_single_applicable	n_regression_estimable	rate_single	rate_regression
+train	combo_seen0	10	0	0	0.0	0.0
+train	combo_seen1	60	0	0	0.0	0.0
+train	combo_seen2	14	9	9	0.6428571428571429	0.6428571428571429
+train	unseen_single	25	0	0	0.0	0.0
+train+val	combo_seen0	10	0	0	0.0	0.0
+train+val	combo_seen1	60	0	0	0.0	0.0
+train+val	combo_seen2	14	14	14	1.0	1.0
+train+val	unseen_single	25	0	0	0.0	0.0

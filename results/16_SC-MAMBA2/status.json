@@ -2,16 +2,16 @@
  "id": "16",
  "method": "SC-MAMBA2",
  "cohort": "added",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
+ "state": "環境構築中",
+ "environment": "envs/16_SC-MAMBA2.yml 作成、conda 作成をキュー投入（tmux 16_condaenv）",
+ "data": "GEARS 版 Norman (md5 0b7f5cd2…, 91,205 cells × 5,045 genes) を /data/rba/processed/16_SC-MAMBA2/data/norman に symlink。Zenodo 重み md5 一致 (24 Mamba 層, 72.1M params fp32)",
+ "split": "cell-gears 0.0.2 simulation seed 1 再生成: train/val/test 138/30/116 条件; test Seen0/1/2/SingleUnseen = 9/52/18/37",
  "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
+ "additive_single": "Seen2 のみ適用 (train 14/18, train+val 18/18)。Seen2 pearson_delta 0.908 / de 0.967 (train)",
+ "additive_regression": "Seen2 のみ推定可能 (train 14/18, train+val 18/18)。Seen2 pearson_delta 0.901 / de 0.970 (train, λ=0.1)",
  "claim_audit": "",
  "blocker": "",
  "running_jobs": [],
  "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
+ "updated": "2026-12-10T13:06:34"
 }

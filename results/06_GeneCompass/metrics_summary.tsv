@@ -1,0 +1,85 @@
+eval_set	subset	method	scope	n_total	n	mse_de	mse	dev_median	dev_mean	wrong_dir_sum	spearman_pooled
+E1_test_all_combos	method_applicable	Additive-Single	train	71	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_all_combos	common_additive_applicable[train]	Additive-Single	train	71	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_all_combos	common_additive_applicable[train+val]	Additive-Single	train	71	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_all_combos	method_applicable	Additive-Regression	train	71	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
+E1_test_all_combos	common_additive_applicable[train]	Additive-Regression	train	71	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
+E1_test_all_combos	common_additive_applicable[train+val]	Additive-Regression	train	71	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
+E1_test_all_combos	method_applicable	Additive-Single	train+val	71	19	0.04578817812638742	0.0022603978798943704	4.042384452177717	3.392317568789763	1.0	0.9536763813424864
+E1_test_all_combos	common_additive_applicable[train]	Additive-Single	train+val	71	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_all_combos	common_additive_applicable[train+val]	Additive-Single	train+val	71	19	0.04578817812638742	0.0022603978798943704	4.042384452177717	3.392317568789763	1.0	0.9536763813424864
+E1_test_all_combos	method_applicable	Additive-Regression	train+val	71	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
+E1_test_all_combos	common_additive_applicable[train]	Additive-Regression	train+val	71	15	0.04256989079965422	0.002075914274581814	4.332568481372849	2.907580966397812	2.0	0.9553399482216468
+E1_test_all_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	71	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
+E1_test_combo_seen0	method_applicable	Additive-Single	train	9	0						
+E1_test_combo_seen0	common_additive_applicable[train]	Additive-Single	train	9	0						
+E1_test_combo_seen0	common_additive_applicable[train+val]	Additive-Single	train	9	0						
+E1_test_combo_seen0	method_applicable	Additive-Regression	train	9	0						
+E1_test_combo_seen0	common_additive_applicable[train]	Additive-Regression	train	9	0						
+E1_test_combo_seen0	common_additive_applicable[train+val]	Additive-Regression	train	9	0						
+E1_test_combo_seen0	method_applicable	Additive-Single	train+val	9	0						
+E1_test_combo_seen0	common_additive_applicable[train]	Additive-Single	train+val	9	0						
+E1_test_combo_seen0	common_additive_applicable[train+val]	Additive-Single	train+val	9	0						
+E1_test_combo_seen0	method_applicable	Additive-Regression	train+val	9	0						
+E1_test_combo_seen0	common_additive_applicable[train]	Additive-Regression	train+val	9	0						
+E1_test_combo_seen0	common_additive_applicable[train+val]	Additive-Regression	train+val	9	0						
+E1_test_combo_seen1	method_applicable	Additive-Single	train	43	0						
+E1_test_combo_seen1	common_additive_applicable[train]	Additive-Single	train	43	0						
+E1_test_combo_seen1	common_additive_applicable[train+val]	Additive-Single	train	43	0						
+E1_test_combo_seen1	method_applicable	Additive-Regression	train	43	0						
+E1_test_combo_seen1	common_additive_applicable[train]	Additive-Regression	train	43	0						
+E1_test_combo_seen1	common_additive_applicable[train+val]	Additive-Regression	train	43	0						
+E1_test_combo_seen1	method_applicable	Additive-Single	train+val	43	0						
+E1_test_combo_seen1	common_additive_applicable[train]	Additive-Single	train+val	43	0						
+E1_test_combo_seen1	common_additive_applicable[train+val]	Additive-Single	train+val	43	0						
+E1_test_combo_seen1	method_applicable	Additive-Regression	train+val	43	0						
+E1_test_combo_seen1	common_additive_applicable[train]	Additive-Regression	train+val	43	0						
+E1_test_combo_seen1	common_additive_applicable[train+val]	Additive-Regression	train+val	43	0						
+E1_test_combo_seen2	method_applicable	Additive-Single	train	19	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_combo_seen2	common_additive_applicable[train]	Additive-Single	train	19	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_combo_seen2	common_additive_applicable[train+val]	Additive-Single	train	19	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_combo_seen2	method_applicable	Additive-Regression	train	19	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
+E1_test_combo_seen2	common_additive_applicable[train]	Additive-Regression	train	19	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
+E1_test_combo_seen2	common_additive_applicable[train+val]	Additive-Regression	train	19	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
+E1_test_combo_seen2	method_applicable	Additive-Single	train+val	19	19	0.04578817812638742	0.0022603978798943704	4.042384452177717	3.392317568789763	1.0	0.9536763813424864
+E1_test_combo_seen2	common_additive_applicable[train]	Additive-Single	train+val	19	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E1_test_combo_seen2	common_additive_applicable[train+val]	Additive-Single	train+val	19	19	0.04578817812638742	0.0022603978798943704	4.042384452177717	3.392317568789763	1.0	0.9536763813424864
+E1_test_combo_seen2	method_applicable	Additive-Regression	train+val	19	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
+E1_test_combo_seen2	common_additive_applicable[train]	Additive-Regression	train+val	19	15	0.04256989079965422	0.002075914274581814	4.332568481372849	2.907580966397812	2.0	0.9553399482216468
+E1_test_combo_seen2	common_additive_applicable[train+val]	Additive-Regression	train+val	19	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
+E2_all_128_combos	method_applicable	Additive-Single	train	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
+E2_all_128_combos	common_additive_applicable[train]	Additive-Single	train	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Single	train	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
+E2_all_128_combos	method_applicable	Additive-Regression	train	128	59	0.01972275288115944	0.0009640400025940566	3.5198719668008027	1.9468996719980385	2.0	0.9753184057740317
+E2_all_128_combos	common_additive_applicable[train]	Additive-Regression	train	128	59	0.01972275288115944	0.0009640400025940566	3.5198719668008027	1.9468996719980385	2.0	0.9753184057740317
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Regression	train	128	59	0.01972275288115944	0.0009640400025940566	3.5198719668008027	1.9468996719980385	2.0	0.9753184057740317
+E2_all_128_combos	method_applicable	Additive-Single	train+val	128	76	0.05415115190045826	0.0022400197294845975	4.0430589933533865	3.279626022260281	11.0	0.9544160349063425
+E2_all_128_combos	common_additive_applicable[train]	Additive-Single	train+val	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Single	train+val	128	76	0.05415115190045826	0.0022400197294845975	4.0430589933533865	3.279626022260281	11.0	0.9544160349063425
+E2_all_128_combos	method_applicable	Additive-Regression	train+val	128	76	0.015846462040004842	0.000754098331062737	3.1107931352299625	1.6502282607007814	2.0	0.9832875893548667
+E2_all_128_combos	common_additive_applicable[train]	Additive-Regression	train+val	128	59	0.016444890336266307	0.0007972264505851218	3.2462444879049204	1.6673186620323064	2.0	0.9828951863483607
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	128	76	0.015846462040004842	0.000754098331062737	3.1107931352299625	1.6502282607007814	2.0	0.9832875893548667
+E2_train_combos	method_applicable	Additive-Single	train	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	common_additive_applicable[train]	Additive-Single	train	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	common_additive_applicable[train+val]	Additive-Single	train	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	method_applicable	Additive-Regression	train	39	39	0.007324439259784774	0.0003157821476291499	2.9470443546147833	1.2365966365109702	0.0	0.9916173179367235
+E2_train_combos	common_additive_applicable[train]	Additive-Regression	train	39	39	0.007324439259784774	0.0003157821476291499	2.9470443546147833	1.2365966365109702	0.0	0.9916173179367235
+E2_train_combos	common_additive_applicable[train+val]	Additive-Regression	train	39	39	0.007324439259784774	0.0003157821476291499	2.9470443546147833	1.2365966365109702	0.0	0.9916173179367235
+E2_train_combos	method_applicable	Additive-Single	train+val	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	common_additive_applicable[train]	Additive-Single	train+val	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	common_additive_applicable[train+val]	Additive-Single	train+val	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	method_applicable	Additive-Regression	train+val	39	39	0.00733402122855015	0.00034137872666680847	2.8573137389699035	1.187378163123684	0.0	0.9919979133127085
+E2_train_combos	common_additive_applicable[train]	Additive-Regression	train+val	39	39	0.00733402122855015	0.00034137872666680847	2.8573137389699035	1.187378163123684	0.0	0.9919979133127085
+E2_train_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	39	39	0.00733402122855015	0.00034137872666680847	2.8573137389699035	1.187378163123684	0.0	0.9919979133127085
+E2_val_combos	method_applicable	Additive-Single	train	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
+E2_val_combos	common_additive_applicable[train]	Additive-Single	train	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
+E2_val_combos	common_additive_applicable[train+val]	Additive-Single	train	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
+E2_val_combos	method_applicable	Additive-Regression	train	18	5	0.03593445166058136	0.002258309723477198	4.562535136327658	3.262227487817442	0.0	0.935265526552655
+E2_val_combos	common_additive_applicable[train]	Additive-Regression	train	18	5	0.03593445166058136	0.002258309723477198	4.562535136327658	3.262227487817442	0.0	0.935265526552655
+E2_val_combos	common_additive_applicable[train+val]	Additive-Regression	train	18	5	0.03593445166058136	0.002258309723477198	4.562535136327658	3.262227487817442	0.0	0.935265526552655
+E2_val_combos	method_applicable	Additive-Single	train+val	18	18	0.04198991316825293	0.0019015139351729114	3.546478391656716	2.913903884871795	1.0	0.9603376569263652
+E2_val_combos	common_additive_applicable[train]	Additive-Single	train+val	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
+E2_val_combos	common_additive_applicable[train+val]	Additive-Single	train+val	18	18	0.04198991316825293	0.0019015139351729114	3.546478391656716	2.913903884871795	1.0	0.9603376569263652
+E2_val_combos	method_applicable	Additive-Regression	train+val	18	18	0.00936347785023162	0.00043154212729387784	2.640412310276916	1.3977046543107798	0.0	0.9900595940812299
+E2_val_combos	common_additive_applicable[train]	Additive-Regression	train+val	18	5	0.00913466798628858	0.0005167752251578888	3.0209323491942617	1.6900676404230446	0.0	0.9855625562556255
+E2_val_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	18	18	0.00936347785023162	0.00043154212729387784	2.640412310276916	1.3977046543107798	0.0	0.9900595940812299

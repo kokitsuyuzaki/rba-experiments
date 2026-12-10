@@ -1,0 +1,58 @@
+diff -ru -x __pycache__ -x models.ckpt /data/rba/raw/pertadapt_repo/repo/scFoundation/PertAdapter/gears/gears_ddp.py scFoundation/PertAdapter/gears/gears_ddp.py
+--- /data/rba/raw/pertadapt_repo/repo/scFoundation/PertAdapter/gears/gears_ddp.py	2026-12-10 12:42:42.513563287 +0000
++++ scFoundation/PertAdapter/gears/gears_ddp.py	2026-12-10 12:48:37.495978443 +0000
+@@ -546,6 +546,14 @@
+                     test_res = evaluate(test_loader, self.model.module, self.config['uncertainty'], self.device)
+             test_metrics, test_pert_res = compute_metrics(test_res)    
+             print_sys(f"Best performing model: {test_metrics}")
++            # [RBA patch] save pseudobulk test predictions/truths and per-condition metrics (evaluation unchanged)
++            _pc = test_res['pert_cat']
++            _rba = {'test_metrics': test_metrics, 'test_pert_res': test_pert_res, 'subgroup': self.subgroup,
++                    'pred_mean': {p: test_res['pred'][_pc == p].mean(0) for p in np.unique(_pc)},
++                    'truth_mean': {p: test_res['truth'][_pc == p].mean(0) for p in np.unique(_pc)},
++                    'n_cells': {p: int((_pc == p).sum()) for p in np.unique(_pc)}}
++            with open(os.path.join(result_dir, 'rba_test_results.pkl'), 'wb') as _f:
++                pickle.dump(_rba, _f)
+             '''
+             log = "Best performing model: Test Top 20 DE MSE: {:.4f}"
+             print_sys(log.format(test_metrics['mse_de']))'''
+diff -ru -x __pycache__ -x models.ckpt /data/rba/raw/pertadapt_repo/repo/scFoundation/PertAdapter/gears/model_new.py scFoundation/PertAdapter/gears/model_new.py
+--- /data/rba/raw/pertadapt_repo/repo/scFoundation/PertAdapter/gears/model_new.py	2026-12-10 12:42:42.513563287 +0000
++++ scFoundation/PertAdapter/gears/model_new.py	2026-12-10 12:48:37.494182906 +0000
+@@ -38,7 +38,7 @@
+                  nhead, 
+                  device = 'cuda',
+                  gwmha_layer_num = 1,
+-                 graph_npz_file = '/root/autodl-tmp/data/go_mask_19264.npz'):
++                 graph_npz_file = os.environ.get('PERTADAPT_GO_MASK', '/root/autodl-tmp/data/go_mask_19264.npz')):
+         super(GraphWeightedMHA, self).__init__()
+         self.head_dim = d_model // nhead
+         assert (
+@@ -256,7 +256,7 @@
+         self.args = args
+ 
+         if args.get('record_pred', False):
+-            self.pred_dir = f"/root/autodl-tmp/results_record/preds/{self.args['exp_name']}"
++            self.pred_dir = os.path.join(os.environ.get('PERTADAPT_PRED_DIR', '/root/autodl-tmp/results_record/preds'), self.args['exp_name'])
+             if not os.path.exists(self.pred_dir):
+                 os.mkdir(self.pred_dir)
+             self.pred_batch_idx = 0
+@@ -464,7 +464,7 @@
+     # v3.3: input directly addition, only addition with the sum-pooled pert-encodings, and then weighted self-attn.
+     #########
+     def __init__(self, d_model, nhead, 
+-                 graph_npz_file = '/root/autodl-tmp/data/go_mask_19264.npz'):
++                 graph_npz_file = os.environ.get('PERTADAPT_GO_MASK', '/root/autodl-tmp/data/go_mask_19264.npz')):
+         super(PertAdapterNew, self).__init__()
+         self.mha = MultiheadAttention(d_model, nhead, batch_first=True)
+         self.norm0 = torch.nn.LayerNorm(d_model)
+@@ -502,7 +502,7 @@
+     # v3.3: input directly addition, only addition with the sum-pooled pert-encodings, and then weighted self-attn.
+     #########
+     def __init__(self, d_model, nhead, device = 'cuda', gwmha_layer_num =  1,
+-                 graph_npz_file = '/root/autodl-tmp/data/go_mask_19264.npz'):
++                 graph_npz_file = os.environ.get('PERTADAPT_GO_MASK', '/root/autodl-tmp/data/go_mask_19264.npz')):
+         super(PertAdapterGraphWeightedMHA, self).__init__()
+         self.head_dim = d_model // nhead
+         assert (
+Only in scFoundation: models

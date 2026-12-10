@@ -2,16 +2,25 @@
 # + requirements.txt (torch 2.1.2 [PyPI wheel = cu121], torch_geometric 2.5.3, torchtext 0.16.2) + README step 3
 # (`pip install scgpt "flash-attn<1.0.5"`; requirements_conda pins flash_attn==1.0.4, scgpt==0.2.1, cell-gears==0.0.2).
 # flash_attn 1.0.4 is sdist-only (CUDA build): installed AFTER env creation with
-#   pip install --no-build-isolation flash_attn==1.0.4   (needs nvcc -> cuda-toolkit 12.1.1 below; added for the build only).
+#   pip install --no-build-isolation flash_attn==1.0.4   (needs nvcc -> conda-forge CUDA 12.1 compiler/dev packages below; added for the build only).
 # Not in the official files: cuda-toolkit (build tool), ipykernel is already in the freeze.
 name: rba-scgenept
 channels:
-  - nvidia/label/cuda-12.1.1
   - conda-forge
 dependencies:
   - python=3.10
   - pip
-  - nvidia/label/cuda-12.1.1::cuda-toolkit
+  - cuda-version=12.1
+  - cuda-nvcc
+  - cuda-cudart-dev
+  - cuda-cccl
+  - libcublas-dev
+  - libcusparse-dev
+  - libcusolver-dev
+  - libcurand-dev
+  - cuda-nvtx-dev
+  - cuda-profiler-api
+  - gxx_linux-64=11
   - ninja
   - pip:
     - torch==2.1.2
@@ -199,3 +208,7 @@ dependencies:
     - xxhash==3.5.0
     - yarl==1.13.1
     - zipp==3.20.2
+# Post-creation steps actually executed (2026-12-10; recorded in envs/15_scGenePT.lock.yml):
+#   pip install setuptools==69.5.1 wheel      (setuptools 84 lacks pkg_resources needed by torch 2.1.2 cpp_extension)
+#   CUDA_HOME=$PREFIX CPATH=$PREFIX/targets/x86_64-linux/include CC/CXX=conda gcc/g++ 11 MAX_JOBS=6 \
+#     pip install --no-build-isolation --no-deps flash_attn-1.0.4.tar.gz   (sha256 958d3eba...; builds sm_75/sm_80/sm_90)

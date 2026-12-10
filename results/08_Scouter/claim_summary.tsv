@@ -1,0 +1,7 @@
+subgroup	additive_model	NormMSE	1-PCC	combined
+seen0	Additive-Regression	明確な差なし	明確な差なし	明確な差なし
+seen0	Additive-Single	判定不能（加法比較不能）	判定不能（加法比較不能）	判定不能（加法比較不能）
+seen1	Additive-Regression	明確な差なし	明確な差なし	明確な差なし
+seen1	Additive-Single	判定不能（加法比較不能）	判定不能（加法比較不能）	判定不能（加法比較不能）
+seen2	Additive-Regression	明確な差なし	明確な差なし	明確な差なし
+seen2	Additive-Single	明確な差なし	明確な差なし	明確な差なし

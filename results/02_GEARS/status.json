@@ -2,16 +2,40 @@
  "id": "02",
  "method": "GEARS",
  "cohort": "initial",
- "state": "環境構築中",
- "environment": "rba-gears 作成中 (cell-gears 0.1.1, torch 2.3.1+cu121, PyG 2.5.3)",
- "data": "",
- "split": "",
- "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
- "claim_audit": "",
- "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:42:54"
+ "state": "原著再現実行中",
+ "environment": "rba-gears: Python 3.10, cell-gears 0.1.1 (site-packages == GEARS git 5866c6b), torch 2.3.1+cu121, PyG 2.5.3, scanpy 1.10.4, numpy 1.26.4, sklearn 1.7.2",
+ "data": "GEARS Norman (Dataverse 6154020) md5 0b7f5cd2..., GOフィルタ後 89,357 cells x 5,045 genes, 277 conditions",
+ "split": "cell-gears 0.1.1 + default_pert_graph=False で seed1-5 再生成。Phase1 (0.1.2) と pkl バイト一致",
+ "reproduction": "公式実装(fig2_train.py, cell-gears 0.1.1)による再現: GEARS 5 seeds は GPU キュー待ち。No-Perturb (epochs=0) は CPU で評価済み: 全テスト mse_top20_de_non_dropout 0.563±0.060 (SI Table6 No Perturb 0.551±0.029), pearson_delta 0.003±0.005 (報告 0.004±0.006)",
+ "additive_single": "combo_seen2 適用 15/15/9/12/13 (train) / 全件 (train+val)。seen1/seen0 適用0。正規化MSE (Fig2f 定数, 適用集合) train 0.078±0.017, trainval 0.074±0.009",
+ "additive_regression": "適用集合は Single と同一。λ=0.1 (train CV; seed1 trainval 0.01)。正規化MSE train 0.059±0.023, trainval 0.053±0.013",
+ "claim_audit": "GEARS 本番待ち（未判定）",
+ "blocker": "GEARS 学習は GPU キュー待ち（2026-12-10T13:30 時点で 12_scLAMBDA main_10splits 実行中、他論文ジョブ多数待機）",
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 02_GEARS pilot_seed1_ep1 -- run_gears.py --seed 1 --epochs 1",
+   "log": "/data/rba/logs/02_GEARS/pilot_seed1_ep1.log",
+   "tmux": "02_pilot",
+   "pid": "57402",
+   "start": "2026-12-10T12:50:32 (queued)",
+   "done_when": "gpu_queue.tsv に pilot_seed1_ep1 END"
+  },
+  {
+   "cmd": "scripts/gpu_run.sh 02_GEARS main_5seeds -- scripts/papers/02_GEARS/run_all.sh",
+   "log": "/data/rba/logs/02_GEARS/main_5seeds.log",
+   "tmux": "02_main",
+   "pid": "64951",
+   "start": "2026-12-10T12:59:30 (queued)",
+   "done_when": "log に === ALL DONE、/data/rba/runs/02_GEARS/{gears,no_perturb}_seed{1..5}/run_info.json"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": 15.3,
+  "ckpt_gb": 0.01,
+  "total_gpu_hours": null,
+  "note": "GPU 未取得のため epoch 時間未実測（pilot_seed1_ep1 / main_5seeds の run_info.json で実測）。RAM は No-Perturb 評価時の実測 RSS"
+ },
+ "updated": "2026-12-10T13:29:09"
 }

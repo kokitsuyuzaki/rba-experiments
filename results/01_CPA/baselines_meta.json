@@ -1,0 +1,855 @@
+{
+ "split2_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011448198490944456,
+   "0.001": 0.0011442386837860763,
+   "0.01": 0.0011395242074513407,
+   "0.1": 0.001119017262647697,
+   "1.0": 0.0012467012601597258,
+   "10.0": 0.002732466030176159
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split2_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010746808025198784,
+   "0.001": 0.0010743120280661612,
+   "0.01": 0.0010714227737430762,
+   "0.1": 0.0010634959836249805,
+   "1.0": 0.0012146091842912745,
+   "10.0": 0.0026532536697840324
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split2_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split3_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011875288896066856,
+   "0.001": 0.0011870035773609243,
+   "0.01": 0.0011827897403092593,
+   "0.1": 0.0011657530785397963,
+   "1.0": 0.0012913870802637615,
+   "10.0": 0.002741553434747174
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split3_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011160092693025107,
+   "0.001": 0.001115069344519052,
+   "0.01": 0.0011074319620526794,
+   "0.1": 0.001072499283234875,
+   "1.0": 0.0011885273061626469,
+   "10.0": 0.002659343486086815
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split3_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split4_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011720908503088444,
+   "0.001": 0.0011712683439131799,
+   "0.01": 0.0011645116931643708,
+   "0.1": 0.0011313958802127058,
+   "1.0": 0.001252226551681925,
+   "10.0": 0.0027510530374191345
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split4_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.001106781981383502,
+   "0.001": 0.0011063208933610996,
+   "0.01": 0.0011026446059583576,
+   "0.1": 0.0010887135109380337,
+   "1.0": 0.0012222274371076784,
+   "10.0": 0.0026742034442481305
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split4_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split5_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010826506701854493,
+   "0.001": 0.0010818371225497926,
+   "0.01": 0.0010751118105028583,
+   "0.1": 0.0010393479595870738,
+   "1.0": 0.0011148904212263141,
+   "10.0": 0.002520848187162414
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split5_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010475146432345913,
+   "0.001": 0.0010471134210884886,
+   "0.01": 0.0010439295490716457,
+   "0.1": 0.0010322432038186104,
+   "1.0": 0.0011492886485360999,
+   "10.0": 0.002533959075997954
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split5_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split6_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010728595195692043,
+   "0.001": 0.001072137166816667,
+   "0.01": 0.0010662436791968916,
+   "0.1": 0.0010393069597908454,
+   "1.0": 0.0011720010065308613,
+   "10.0": 0.002669786531195978
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split6_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010512768978848729,
+   "0.001": 0.0010507518334307514,
+   "0.01": 0.0010465763837162602,
+   "0.1": 0.001031408603913851,
+   "1.0": 0.0011604651483342698,
+   "10.0": 0.002613954490597744
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split6_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split7_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011183775436561538,
+   "0.001": 0.0011177506181350078,
+   "0.01": 0.0011126473261531867,
+   "0.1": 0.0010886860023606466,
+   "1.0": 0.0011910602423733257,
+   "10.0": 0.002582975682277233
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split7_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.001069231207106306,
+   "0.001": 0.0010685112581938585,
+   "0.01": 0.0010625960287944493,
+   "0.1": 0.0010328611498289782,
+   "1.0": 0.001132802079298329,
+   "10.0": 0.0025592598355056954
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split7_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split8_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011893250249364789,
+   "0.001": 0.0011886875853195698,
+   "0.01": 0.0011835289104950837,
+   "0.1": 0.0011611209996011877,
+   "1.0": 0.0012931146510012505,
+   "10.0": 0.0027799829043748756
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split8_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.001089736155941796,
+   "0.001": 0.0010890274272899296,
+   "0.01": 0.0010832558533511716,
+   "0.1": 0.0010561084408691455,
+   "1.0": 0.001145754155172686,
+   "10.0": 0.0025740357486031774
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split8_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split9_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011573790535830246,
+   "0.001": 0.001156827402005993,
+   "0.01": 0.0011523189225285354,
+   "0.1": 0.0011305172842597756,
+   "1.0": 0.00122681163930806,
+   "10.0": 0.0026473351614558467
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split9_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010538322861364522,
+   "0.001": 0.0010531641703790066,
+   "0.01": 0.001047672988187373,
+   "0.1": 0.0010203842174619855,
+   "1.0": 0.0011244538101413937,
+   "10.0": 0.002561592624039036
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split9_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split10_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.001106864752902606,
+   "0.001": 0.0011061222151949282,
+   "0.01": 0.0011000008745902477,
+   "0.1": 0.0010683118646296539,
+   "1.0": 0.0011605027047253624,
+   "10.0": 0.002601218257221614
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split10_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010594550641541542,
+   "0.001": 0.0010588257637915803,
+   "0.01": 0.0010537133778519372,
+   "0.1": 0.001030782824984518,
+   "1.0": 0.001150411906087911,
+   "10.0": 0.002593472815918008
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split10_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+SNAI1",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split11_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011296864214951079,
+   "0.001": 0.0011290599036964798,
+   "0.01": 0.0011238949337580972,
+   "0.1": 0.00109708573990838,
+   "1.0": 0.0011763802925891156,
+   "10.0": 0.0025656820454776066
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split11_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.001023728810775317,
+   "0.001": 0.001023174141287511,
+   "0.01": 0.0010186767627100679,
+   "0.1": 0.000998610177925734,
+   "1.0": 0.0011082581346021731,
+   "10.0": 0.00254903819753221
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split11_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split12_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011963347975206134,
+   "0.001": 0.0011957812723485482,
+   "0.01": 0.0011912190007400166,
+   "0.1": 0.0011672639133526938,
+   "1.0": 0.0012411110005349632,
+   "10.0": 0.0026682129651936577
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split12_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010626662814337445,
+   "0.001": 0.0010619228348351043,
+   "0.01": 0.0010558393714069447,
+   "0.1": 0.0010272094195206696,
+   "1.0": 0.0011551335659713453,
+   "10.0": 0.002649506769355534
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split12_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split13_train": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011493055475043966,
+   "0.001": 0.0011487611564478589,
+   "0.01": 0.001144366970259053,
+   "0.1": 0.001126114233077016,
+   "1.0": 0.0012594754270101884,
+   "10.0": 0.002718184333667912
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split13_train_test": {
+  "n_train_conditions": 227,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0010453260546820309,
+   "0.001": 0.0010447670977125083,
+   "0.01": 0.001040243161435253,
+   "0.1": 0.0010209886779550107,
+   "1.0": 0.0011546222289048902,
+   "10.0": 0.0026347910650516056
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 10,
+  "regression_estimable": 10,
+  "n_ood": 10
+ },
+ "split13_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+DLX2",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ },
+ "split14_train": {
+  "n_train_conditions": 226,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.0011568903284427461,
+   "0.001": 0.001156279800861006,
+   "0.01": 0.0011513154517642367,
+   "0.1": 0.0011281264754902875,
+   "1.0": 0.001215025948638001,
+   "10.0": 0.00256098560364048
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 11,
+  "regression_estimable": 11,
+  "n_ood": 11
+ },
+ "split14_train_test": {
+  "n_train_conditions": 226,
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "cv_loss": {
+   "0.0": 0.001021290357071055,
+   "0.001": 0.0010208459875572537,
+   "0.01": 0.001017274459067204,
+   "0.1": 0.0010024991056925866,
+   "1.0": 0.0011244346832188284,
+   "10.0": 0.0025236734258916324
+  },
+  "rank": 106,
+  "n_params": 106,
+  "single_applicable": 11,
+  "regression_estimable": 11,
+  "n_ood": 11
+ },
+ "split14_linear_code_matched_conditions": {
+  "PTPN1": [
+   "CBL+PTPN12",
+   "CEBPB+PTPN12",
+   "CEBPE+PTPN12",
+   "FOSB+PTPN12",
+   "PTPN1+ctrl",
+   "PTPN12+OSR2",
+   "PTPN12+PTPN9",
+   "PTPN12+SNAI1",
+   "PTPN12+UBASH3A",
+   "PTPN12+ZBTB25",
+   "PTPN12+ctrl",
+   "PTPN13+ctrl",
+   "SAMD1+PTPN12",
+   "UBASH3B+PTPN12",
+   "ZBTB10+PTPN12",
+   "ctrl+PTPN12"
+  ],
+  "ZBTB1": [
+   "BPGM+ZBTB1",
+   "SAMD1+ZBTB1",
+   "ZBTB1+ctrl",
+   "ZBTB10+ELMSAN1",
+   "ZBTB10+PTPN12",
+   "ZBTB10+SNAI1",
+   "ZBTB10+ctrl",
+   "ctrl+ZBTB1"
+  ]
+ }
+}

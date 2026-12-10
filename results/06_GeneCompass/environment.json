@@ -1,0 +1,17 @@
+{
+  "python": "3.10.14",
+  "executable": "/data/conda/envs/rba-genecompass/bin/python",
+  "git": "a03e3f5",
+  "host": "ip-172-31-3-199",
+  "numpy": "1.26.4",
+  "pandas": "2.2.2",
+  "scipy": "1.14.0",
+  "scanpy": "1.10.2",
+  "anndata": "0.10.8",
+  "torch": "2.3.1+cu118",
+  "torch_geometric": "2.5.3",
+  "cuda_available": true,
+  "torch_cuda": "11.8",
+  "gpu": "NVIDIA L40S",
+  "nvidia_driver": "620.70.06"
+}

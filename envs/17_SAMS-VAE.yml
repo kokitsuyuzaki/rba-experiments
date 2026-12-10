@@ -1,3 +1,6 @@
+# NOTE (2026-12-10): this pin-based yml did not solve with mamba (nvidia channel cuda-11.7 sub-packages).
+# The environment is created from the official explicit lock instead: scripts/papers/17_SAMS-VAE/create_env.sh.
+# Kept as human-readable record of the key versions.
 # RBA 17 SAMS-VAE. Pins follow the official lock insitro/sams-vae@10d781c env/conda-linux-64.lock
 # (Python 3.9.16, PyTorch 2.0.1 + CUDA 11.7 / cuDNN 8.5, pytorch-lightning 2.0.2, pyro-ppl 1.8.4, ...).
 # Omitted from the official environment (not needed for train.py / eval.py): jupyter, leidenalg, redun (sweep launcher only).

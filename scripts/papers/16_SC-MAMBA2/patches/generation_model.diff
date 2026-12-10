@@ -1,0 +1,30 @@
+--- src/SC-MAMBA2/scmamba2/model/generation_model.py	2026-12-10 12:43:00.589893434 +0000
++++ work/SC-MAMBA2/scmamba2/model/generation_model.py	2026-12-10 13:37:54.531917863 +0000
+@@ -15,6 +15,7 @@
+     ExprDecoder,
+     ContinuousValueEncoder,
+     mambaformer,
++    ClsDecoder,
+ )
+ from ..utils import map_raw_id_to_vocab_id
+ from .. import logger
+@@ -97,7 +98,7 @@
+         total_embs = src + values + perts
+ 
+         # total_embs = self.bn(total_embs.permute(0, 2, 1)).permute(0, 2, 1)
+-        output = self.mamba_encoder(
++        output = self.transformer_encoder(
+             total_embs, src_key_padding_mask=src_key_padding_mask
+         )
+         return output  # (batch, seq_len, embsize)
+@@ -227,10 +228,6 @@
+                     input_values,
+                     input_pert_flags,
+                     src_key_padding_mask=src_key_padding_mask,
+-                    CLS=False,
+-                    CCE=False,
+-                    MVC=False,
+-                    ECS=False,
+                     do_sample=True,  # TODO: Check if this is correct? If not trained the zero probs in training, how come use that in evaluation?
+                 )
+             output_values = output_dict["mlm_output"].float()

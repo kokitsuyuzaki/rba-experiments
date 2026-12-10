@@ -1,0 +1,22 @@
+{
+  "dataset": "cpa_binaries.tar: datasets/Norman2019_prep_new.h5ad (2021-04-13)",
+  "split": "obs columns split2..split14 of the released h5ad (unseeded shuffle in Norman19.ipynb cell 49; not regenerable)",
+  "seeds": {
+    "cpa_model_seed": 0,
+    "np_random_seed": 420,
+    "cell_split_random_state": 42,
+    "random_baseline_subsample_random_state": 0
+  },
+  "info_scope_primary": "train (split=='train' cells)",
+  "info_scope_sensitivity": "train+test ('test' = in-distribution held-out cells used for CPA early stopping / LR schedule)",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5,
+  "additive_mode": "set"
+}

@@ -1,0 +1,219 @@
+condition	n_genes	n_genes_unseen_in_train	n_singles_missing_in_train	control_in_training_scope	additive_single_applicable	single_reason	additive_regression_estimable	condition_raw	subgroup	scope
+KLF1+MAP2K6	2	1	1	True	False	single_missing	False	KLF1+MAP2K6	combo_seen1	train
+CEBPE+RUNX1T1	2	1	1	True	False	single_missing	False	CEBPE+RUNX1T1	combo_seen1	train
+CBL+PTPN9	2	1	1	True	False	single_missing	False	CBL+PTPN9	combo_seen1	train
+ETS2+TGFBR2	2	1	1	True	False	single_missing	False	TGFBR2+ETS2	combo_seen1	train
+MAP2K6+SPI1	2	1	1	True	False	single_missing	False	MAP2K6+SPI1	combo_seen1	train
+PTPN12+UBASH3B	2	1	1	True	False	single_missing	False	UBASH3B+PTPN12	combo_seen1	train
+ETS2+IGDCC3	2	1	1	True	False	single_missing	False	ETS2+IGDCC3	combo_seen1	train
+BCORL1	1	1	1	True	False	single_missing	False	BCORL1+ctrl	unseen_single	train
+KLF1	1	1	1	True	False	single_missing	False	KLF1+ctrl	unseen_single	train
+FEV	1	1	1	True	False	single_missing	False	FEV+ctrl	unseen_single	train
+CBL	1	1	1	True	False	single_missing	False	CBL+ctrl	unseen_single	train
+ETS2	1	1	1	True	False	single_missing	False	ETS2+ctrl	unseen_single	train
+SET	1	1	1	True	False	single_missing	False	SET+ctrl	unseen_single	train
+FOXA1+KLF1	2	1	1	True	False	single_missing	False	KLF1+FOXA1	combo_seen1	train
+TBX2+TBX3	2	1	1	True	False	single_missing	False	TBX3+TBX2	combo_seen2	train
+RREB1	1	1	1	True	False	single_missing	False	RREB1+ctrl	unseen_single	train
+CEBPE+KLF1	2	1	1	True	False	single_missing	False	CEBPE+KLF1	combo_seen1	train
+DLX2	1	1	1	True	False	single_missing	False	DLX2+ctrl	unseen_single	train
+DUSP9+ETS2	2	1	1	True	False	single_missing	False	DUSP9+ETS2	combo_seen1	train
+CEBPE+SET	2	1	1	True	False	single_missing	False	SET+CEBPE	combo_seen1	train
+RUNX1T1	1	1	1	True	False	single_missing	False	RUNX1T1+ctrl	unseen_single	train
+CNN1	1	1	1	True	False	single_missing	False	CNN1+ctrl	unseen_single	train
+CELF2	1	1	1	True	False	single_missing	False	CELF2+ctrl	unseen_single	train
+CEBPA+JUN	2	1	1	True	False	single_missing	False	JUN+CEBPA	combo_seen1	train
+CEBPE+ZC3HAV1	2	0	0	True	True		True	ZC3HAV1+CEBPE	combo_seen2	train
+PTPN12	1	1	1	True	False	single_missing	False	PTPN12+ctrl	unseen_single	train
+COL2A1+KLF1	2	2	2	True	False	single_missing	False	KLF1+COL2A1	combo_seen1	train
+OSR2+PTPN12	2	1	1	True	False	single_missing	False	PTPN12+OSR2	combo_seen1	train
+BPGM+SAMD1	2	0	0	True	True		True	BPGM+SAMD1	combo_seen2	train
+CKS1B	1	1	1	True	False	single_missing	False	CKS1B+ctrl	unseen_single	train
+BCL2L11+TGFBR2	2	1	1	True	False	single_missing	False	BCL2L11+TGFBR2	combo_seen1	train
+AHR+KLF1	2	1	1	True	False	single_missing	False	AHR+KLF1	combo_seen1	train
+PTPN12+UBASH3A	2	1	1	True	False	single_missing	False	PTPN12+UBASH3A	combo_seen1	train
+FEV+MAP7D1	2	1	1	True	False	single_missing	False	FEV+MAP7D1	combo_seen1	train
+CNN1+ETS2	2	2	2	True	False	single_missing	False	ETS2+CNN1	combo_seen0	train
+CNN1+MAPK1	2	1	1	True	False	single_missing	False	CNN1+MAPK1	combo_seen1	train
+CEBPE+FOSB	2	1	1	True	False	single_missing	False	FOSB+CEBPE	combo_seen2	train
+PTPN12+PTPN9	2	1	1	True	False	single_missing	False	PTPN12+PTPN9	combo_seen1	train
+CEBPA	1	1	1	True	False	single_missing	False	CEBPA+ctrl	unseen_single	train
+CEBPB+FOSB	2	2	2	True	False	single_missing	False	FOSB+CEBPB	combo_seen1	train
+CEBPE+ETS2	2	1	1	True	False	single_missing	False	ETS2+CEBPE	combo_seen1	train
+KLF1+SET	2	2	2	True	False	single_missing	False	SET+KLF1	combo_seen0	train
+PTPN12+SNAI1	2	1	1	True	False	single_missing	False	PTPN12+SNAI1	combo_seen1	train
+BAK1+BCL2L11	2	1	1	True	False	single_missing	False	BCL2L11+BAK1	combo_seen1	train
+CNN1+UBASH3A	2	1	1	True	False	single_missing	False	CNN1+UBASH3A	combo_seen1	train
+FOXA3+HOXB9	2	0	0	True	True		True	FOXA3+HOXB9	combo_seen2	train
+IRF1+SET	2	1	1	True	False	single_missing	False	IRF1+SET	combo_seen1	train
+ARID1A	1	1	1	True	False	single_missing	False	ARID1A+ctrl	unseen_single	train
+CEBPA+CEBPE	2	1	1	True	False	single_missing	False	CEBPE+CEBPA	combo_seen1	train
+CEBPE+CNN1	2	1	1	True	False	single_missing	False	CEBPE+CNN1	combo_seen1	train
+CBL+CNN1	2	2	2	True	False	single_missing	False	CBL+CNN1	combo_seen0	train
+PTPN12+ZBTB10	2	2	2	True	False	single_missing	False	ZBTB10+PTPN12	combo_seen0	train
+CBL+UBASH3B	2	1	1	True	False	single_missing	False	CBL+UBASH3B	combo_seen1	train
+CNN1+UBASH3B	2	1	1	True	False	single_missing	False	UBASH3B+CNN1	combo_seen1	train
+CEBPB+PTPN12	2	2	2	True	False	single_missing	False	CEBPB+PTPN12	combo_seen0	train
+BCL2L11	1	1	1	True	False	single_missing	False	BCL2L11+ctrl	unseen_single	train
+SPI1	1	1	1	True	False	single_missing	False	SPI1+ctrl	unseen_single	train
+CEBPB+MAPK1	2	1	1	True	False	single_missing	False	CEBPB+MAPK1	combo_seen1	train
+FOSB+UBASH3B	2	1	1	True	False	single_missing	False	FOSB+UBASH3B	combo_seen2	train
+ETS2+MAPK1	2	1	1	True	False	single_missing	False	ETS2+MAPK1	combo_seen1	train
+CEBPB	1	1	1	True	False	single_missing	False	CEBPB+ctrl	unseen_single	train
+CBL+PTPN12	2	2	2	True	False	single_missing	False	CBL+PTPN12	combo_seen0	train
+CEBPB+OSR2	2	1	1	True	False	single_missing	False	CEBPB+OSR2	combo_seen1	train
+NIT1	1	1	1	True	False	single_missing	False	NIT1+ctrl	unseen_single	train
+DUSP9+KLF1	2	1	1	True	False	single_missing	False	DUSP9+KLF1	combo_seen1	train
+SAMD1+UBASH3B	2	0	0	True	True		True	SAMD1+UBASH3B	combo_seen2	train
+FEV+ISL2	2	1	1	True	False	single_missing	False	FEV+ISL2	combo_seen1	train
+CLDN6+KLF1	2	2	2	True	False	single_missing	False	KLF1+CLDN6	combo_seen1	train
+FOXA1+HOXB9	2	0	0	True	True		True	FOXA1+HOXB9	combo_seen2	train
+ZBTB10	1	1	1	True	False	single_missing	False	ZBTB10+ctrl	unseen_single	train
+CEBPE+SPI1	2	1	1	True	False	single_missing	False	CEBPE+SPI1	combo_seen1	train
+PTPN13	1	1	1	True	False	single_missing	False	PTPN13+ctrl	unseen_single	train
+CBL+TGFBR2	2	1	1	True	False	single_missing	False	CBL+TGFBR2	combo_seen1	train
+CEBPE+PTPN12	2	1	1	True	False	single_missing	False	CEBPE+PTPN12	combo_seen1	train
+FOXA1+FOXL2	2	0	0	True	True		True	FOXA1+FOXL2	combo_seen2	train
+ETS2+MAP7D1	2	1	1	True	False	single_missing	False	ETS2+MAP7D1	combo_seen1	train
+AHR+FEV	2	1	1	True	False	single_missing	False	AHR+FEV	combo_seen1	train
+KLF1+TGFBR2	2	1	1	True	False	single_missing	False	KLF1+TGFBR2	combo_seen1	train
+CBFA2T3+FEV	2	2	2	True	False	single_missing	False	FEV+CBFA2T3	combo_seen1	train
+ETS2+IKZF3	2	1	1	True	False	single_missing	False	ETS2+IKZF3	combo_seen1	train
+CEBPB+LYL1	2	2	2	True	False	single_missing	False	LYL1+CEBPB	combo_seen1	train
+PTPN12+ZBTB25	2	2	2	True	False	single_missing	False	PTPN12+ZBTB25	combo_seen1	train
+CEBPA+CEBPB	2	2	2	True	False	single_missing	False	CEBPB+CEBPA	combo_seen0	train
+ETS2+PRTG	2	1	1	True	False	single_missing	False	ETS2+PRTG	combo_seen1	train
+CEBPA+KLF1	2	2	2	True	False	single_missing	False	KLF1+CEBPA	combo_seen0	train
+FOSB+IKZF3	2	1	1	True	False	single_missing	False	FOSB+IKZF3	combo_seen2	train
+RHOXF2+SET	2	1	1	True	False	single_missing	False	RHOXF2+SET	combo_seen1	train
+CDKN1B	1	1	1	True	False	single_missing	False	CDKN1B+ctrl	unseen_single	train
+PRDM1	1	1	1	True	False	single_missing	False	PRDM1+ctrl	unseen_single	train
+FOSB+PTPN12	2	2	2	True	False	single_missing	False	FOSB+PTPN12	combo_seen1	train
+PTPN12+SAMD1	2	1	1	True	False	single_missing	False	SAMD1+PTPN12	combo_seen1	train
+FOSB+OSR2	2	1	1	True	False	single_missing	False	FOSB+OSR2	combo_seen2	train
+CEBPB+JUN	2	1	1	True	False	single_missing	False	JUN+CEBPB	combo_seen1	train
+BPGM+ZBTB1	2	0	0	True	True		True	BPGM+ZBTB1	combo_seen2	train
+SNAI1+ZBTB10	2	1	1	True	False	single_missing	False	ZBTB10+SNAI1	combo_seen1	train
+CEBPB+CEBPE	2	1	1	True	False	single_missing	False	CEBPE+CEBPB	combo_seen1	train
+CBFA2T3+PRDM1	2	2	2	True	False	single_missing	False	PRDM1+CBFA2T3	combo_seen1	train
+DUSP9+SNAI1	2	0	0	True	True		True	DUSP9+SNAI1	combo_seen2	train
+FOXA3+FOXL2	2	0	0	True	True		True	FOXA3+FOXL2	combo_seen2	train
+CDKN1B+CDKN1C	2	2	2	True	False	single_missing	False	CDKN1C+CDKN1B	combo_seen0	train
+CEBPA+ZC3HAV1	2	1	1	True	False	single_missing	False	ZC3HAV1+CEBPA	combo_seen1	train
+CDKN1A+CDKN1C	2	1	1	True	False	single_missing	False	CDKN1C+CDKN1A	combo_seen1	train
+BAK1+KLF1	2	1	1	True	False	single_missing	False	KLF1+BAK1	combo_seen1	train
+DLX2+ZBTB10	2	2	2	True	False	single_missing	False	ZBTB10+DLX2	combo_seen0	train
+CBL+UBASH3A	2	1	1	True	False	single_missing	False	CBL+UBASH3A	combo_seen1	train
+DLX2+SNAI1	2	1	1	True	False	single_missing	False	SNAI1+DLX2	combo_seen1	train
+CDKN1C	1	1	1	True	False	single_missing	False	CDKN1C+ctrl	unseen_single	train
+HES7	1	1	1	True	False	single_missing	False	HES7+ctrl	unseen_single	train
+CDKN1A+CDKN1B	2	1	1	True	False	single_missing	False	CDKN1B+CDKN1A	combo_seen1	train
+KLF1+MAP2K6	2	1	1	True	False	single_missing	False	KLF1+MAP2K6	combo_seen1	train+val
+CEBPE+RUNX1T1	2	1	1	True	False	single_missing	False	CEBPE+RUNX1T1	combo_seen1	train+val
+CBL+PTPN9	2	1	1	True	False	single_missing	False	CBL+PTPN9	combo_seen1	train+val
+ETS2+TGFBR2	2	1	1	True	False	single_missing	False	TGFBR2+ETS2	combo_seen1	train+val
+MAP2K6+SPI1	2	1	1	True	False	single_missing	False	MAP2K6+SPI1	combo_seen1	train+val
+PTPN12+UBASH3B	2	1	1	True	False	single_missing	False	UBASH3B+PTPN12	combo_seen1	train+val
+ETS2+IGDCC3	2	1	1	True	False	single_missing	False	ETS2+IGDCC3	combo_seen1	train+val
+BCORL1	1	1	1	True	False	single_missing	False	BCORL1+ctrl	unseen_single	train+val
+KLF1	1	1	1	True	False	single_missing	False	KLF1+ctrl	unseen_single	train+val
+FEV	1	1	1	True	False	single_missing	False	FEV+ctrl	unseen_single	train+val
+CBL	1	1	1	True	False	single_missing	False	CBL+ctrl	unseen_single	train+val
+ETS2	1	1	1	True	False	single_missing	False	ETS2+ctrl	unseen_single	train+val
+SET	1	1	1	True	False	single_missing	False	SET+ctrl	unseen_single	train+val
+FOXA1+KLF1	2	1	1	True	False	single_missing	False	KLF1+FOXA1	combo_seen1	train+val
+TBX2+TBX3	2	0	0	True	True		True	TBX3+TBX2	combo_seen2	train+val
+RREB1	1	1	1	True	False	single_missing	False	RREB1+ctrl	unseen_single	train+val
+CEBPE+KLF1	2	1	1	True	False	single_missing	False	CEBPE+KLF1	combo_seen1	train+val
+DLX2	1	1	1	True	False	single_missing	False	DLX2+ctrl	unseen_single	train+val
+DUSP9+ETS2	2	1	1	True	False	single_missing	False	DUSP9+ETS2	combo_seen1	train+val
+CEBPE+SET	2	1	1	True	False	single_missing	False	SET+CEBPE	combo_seen1	train+val
+RUNX1T1	1	1	1	True	False	single_missing	False	RUNX1T1+ctrl	unseen_single	train+val
+CNN1	1	1	1	True	False	single_missing	False	CNN1+ctrl	unseen_single	train+val
+CELF2	1	1	1	True	False	single_missing	False	CELF2+ctrl	unseen_single	train+val
+CEBPA+JUN	2	1	1	True	False	single_missing	False	JUN+CEBPA	combo_seen1	train+val
+CEBPE+ZC3HAV1	2	0	0	True	True		True	ZC3HAV1+CEBPE	combo_seen2	train+val
+PTPN12	1	1	1	True	False	single_missing	False	PTPN12+ctrl	unseen_single	train+val
+COL2A1+KLF1	2	1	1	True	False	single_missing	False	KLF1+COL2A1	combo_seen1	train+val
+OSR2+PTPN12	2	1	1	True	False	single_missing	False	PTPN12+OSR2	combo_seen1	train+val
+BPGM+SAMD1	2	0	0	True	True		True	BPGM+SAMD1	combo_seen2	train+val
+CKS1B	1	1	1	True	False	single_missing	False	CKS1B+ctrl	unseen_single	train+val
+BCL2L11+TGFBR2	2	1	1	True	False	single_missing	False	BCL2L11+TGFBR2	combo_seen1	train+val
+AHR+KLF1	2	1	1	True	False	single_missing	False	AHR+KLF1	combo_seen1	train+val
+PTPN12+UBASH3A	2	1	1	True	False	single_missing	False	PTPN12+UBASH3A	combo_seen1	train+val
+FEV+MAP7D1	2	1	1	True	False	single_missing	False	FEV+MAP7D1	combo_seen1	train+val
+CNN1+ETS2	2	2	2	True	False	single_missing	False	ETS2+CNN1	combo_seen0	train+val
+CNN1+MAPK1	2	1	1	True	False	single_missing	False	CNN1+MAPK1	combo_seen1	train+val
+CEBPE+FOSB	2	0	0	True	True		True	FOSB+CEBPE	combo_seen2	train+val
+PTPN12+PTPN9	2	1	1	True	False	single_missing	False	PTPN12+PTPN9	combo_seen1	train+val
+CEBPA	1	1	1	True	False	single_missing	False	CEBPA+ctrl	unseen_single	train+val
+CEBPB+FOSB	2	1	1	True	False	single_missing	False	FOSB+CEBPB	combo_seen1	train+val
+CEBPE+ETS2	2	1	1	True	False	single_missing	False	ETS2+CEBPE	combo_seen1	train+val
+KLF1+SET	2	2	2	True	False	single_missing	False	SET+KLF1	combo_seen0	train+val
+PTPN12+SNAI1	2	1	1	True	False	single_missing	False	PTPN12+SNAI1	combo_seen1	train+val
+BAK1+BCL2L11	2	1	1	True	False	single_missing	False	BCL2L11+BAK1	combo_seen1	train+val
+CNN1+UBASH3A	2	1	1	True	False	single_missing	False	CNN1+UBASH3A	combo_seen1	train+val
+FOXA3+HOXB9	2	0	0	True	True		True	FOXA3+HOXB9	combo_seen2	train+val
+IRF1+SET	2	1	1	True	False	single_missing	False	IRF1+SET	combo_seen1	train+val
+ARID1A	1	1	1	True	False	single_missing	False	ARID1A+ctrl	unseen_single	train+val
+CEBPA+CEBPE	2	1	1	True	False	single_missing	False	CEBPE+CEBPA	combo_seen1	train+val
+CEBPE+CNN1	2	1	1	True	False	single_missing	False	CEBPE+CNN1	combo_seen1	train+val
+CBL+CNN1	2	2	2	True	False	single_missing	False	CBL+CNN1	combo_seen0	train+val
+PTPN12+ZBTB10	2	2	2	True	False	single_missing	False	ZBTB10+PTPN12	combo_seen0	train+val
+CBL+UBASH3B	2	1	1	True	False	single_missing	False	CBL+UBASH3B	combo_seen1	train+val
+CNN1+UBASH3B	2	1	1	True	False	single_missing	False	UBASH3B+CNN1	combo_seen1	train+val
+CEBPB+PTPN12	2	2	2	True	False	single_missing	False	CEBPB+PTPN12	combo_seen0	train+val
+BCL2L11	1	1	1	True	False	single_missing	False	BCL2L11+ctrl	unseen_single	train+val
+SPI1	1	1	1	True	False	single_missing	False	SPI1+ctrl	unseen_single	train+val
+CEBPB+MAPK1	2	1	1	True	False	single_missing	False	CEBPB+MAPK1	combo_seen1	train+val
+FOSB+UBASH3B	2	0	0	True	True		True	FOSB+UBASH3B	combo_seen2	train+val
+ETS2+MAPK1	2	1	1	True	False	single_missing	False	ETS2+MAPK1	combo_seen1	train+val
+CEBPB	1	1	1	True	False	single_missing	False	CEBPB+ctrl	unseen_single	train+val
+CBL+PTPN12	2	2	2	True	False	single_missing	False	CBL+PTPN12	combo_seen0	train+val
+CEBPB+OSR2	2	1	1	True	False	single_missing	False	CEBPB+OSR2	combo_seen1	train+val
+NIT1	1	1	1	True	False	single_missing	False	NIT1+ctrl	unseen_single	train+val
+DUSP9+KLF1	2	1	1	True	False	single_missing	False	DUSP9+KLF1	combo_seen1	train+val
+SAMD1+UBASH3B	2	0	0	True	True		True	SAMD1+UBASH3B	combo_seen2	train+val
+FEV+ISL2	2	1	1	True	False	single_missing	False	FEV+ISL2	combo_seen1	train+val
+CLDN6+KLF1	2	1	1	True	False	single_missing	False	KLF1+CLDN6	combo_seen1	train+val
+FOXA1+HOXB9	2	0	0	True	True		True	FOXA1+HOXB9	combo_seen2	train+val
+ZBTB10	1	1	1	True	False	single_missing	False	ZBTB10+ctrl	unseen_single	train+val
+CEBPE+SPI1	2	1	1	True	False	single_missing	False	CEBPE+SPI1	combo_seen1	train+val
+PTPN13	1	1	1	True	False	single_missing	False	PTPN13+ctrl	unseen_single	train+val
+CBL+TGFBR2	2	1	1	True	False	single_missing	False	CBL+TGFBR2	combo_seen1	train+val
+CEBPE+PTPN12	2	1	1	True	False	single_missing	False	CEBPE+PTPN12	combo_seen1	train+val
+FOXA1+FOXL2	2	0	0	True	True		True	FOXA1+FOXL2	combo_seen2	train+val
+ETS2+MAP7D1	2	1	1	True	False	single_missing	False	ETS2+MAP7D1	combo_seen1	train+val
+AHR+FEV	2	1	1	True	False	single_missing	False	AHR+FEV	combo_seen1	train+val
+KLF1+TGFBR2	2	1	1	True	False	single_missing	False	KLF1+TGFBR2	combo_seen1	train+val
+CBFA2T3+FEV	2	1	1	True	False	single_missing	False	FEV+CBFA2T3	combo_seen1	train+val
+ETS2+IKZF3	2	1	1	True	False	single_missing	False	ETS2+IKZF3	combo_seen1	train+val
+CEBPB+LYL1	2	1	1	True	False	single_missing	False	LYL1+CEBPB	combo_seen1	train+val
+PTPN12+ZBTB25	2	1	1	True	False	single_missing	False	PTPN12+ZBTB25	combo_seen1	train+val
+CEBPA+CEBPB	2	2	2	True	False	single_missing	False	CEBPB+CEBPA	combo_seen0	train+val
+ETS2+PRTG	2	1	1	True	False	single_missing	False	ETS2+PRTG	combo_seen1	train+val
+CEBPA+KLF1	2	2	2	True	False	single_missing	False	KLF1+CEBPA	combo_seen0	train+val
+FOSB+IKZF3	2	0	0	True	True		True	FOSB+IKZF3	combo_seen2	train+val
+RHOXF2+SET	2	1	1	True	False	single_missing	False	RHOXF2+SET	combo_seen1	train+val
+CDKN1B	1	1	1	True	False	single_missing	False	CDKN1B+ctrl	unseen_single	train+val
+PRDM1	1	1	1	True	False	single_missing	False	PRDM1+ctrl	unseen_single	train+val
+FOSB+PTPN12	2	1	1	True	False	single_missing	False	FOSB+PTPN12	combo_seen1	train+val
+PTPN12+SAMD1	2	1	1	True	False	single_missing	False	SAMD1+PTPN12	combo_seen1	train+val
+FOSB+OSR2	2	0	0	True	True		True	FOSB+OSR2	combo_seen2	train+val
+CEBPB+JUN	2	1	1	True	False	single_missing	False	JUN+CEBPB	combo_seen1	train+val
+BPGM+ZBTB1	2	0	0	True	True		True	BPGM+ZBTB1	combo_seen2	train+val
+SNAI1+ZBTB10	2	1	1	True	False	single_missing	False	ZBTB10+SNAI1	combo_seen1	train+val
+CEBPB+CEBPE	2	1	1	True	False	single_missing	False	CEBPE+CEBPB	combo_seen1	train+val
+CBFA2T3+PRDM1	2	1	1	True	False	single_missing	False	PRDM1+CBFA2T3	combo_seen1	train+val
+DUSP9+SNAI1	2	0	0	True	True		True	DUSP9+SNAI1	combo_seen2	train+val
+FOXA3+FOXL2	2	0	0	True	True		True	FOXA3+FOXL2	combo_seen2	train+val
+CDKN1B+CDKN1C	2	2	2	True	False	single_missing	False	CDKN1C+CDKN1B	combo_seen0	train+val
+CEBPA+ZC3HAV1	2	1	1	True	False	single_missing	False	ZC3HAV1+CEBPA	combo_seen1	train+val
+CDKN1A+CDKN1C	2	1	1	True	False	single_missing	False	CDKN1C+CDKN1A	combo_seen1	train+val
+BAK1+KLF1	2	1	1	True	False	single_missing	False	KLF1+BAK1	combo_seen1	train+val
+DLX2+ZBTB10	2	2	2	True	False	single_missing	False	ZBTB10+DLX2	combo_seen0	train+val
+CBL+UBASH3A	2	1	1	True	False	single_missing	False	CBL+UBASH3A	combo_seen1	train+val
+DLX2+SNAI1	2	1	1	True	False	single_missing	False	SNAI1+DLX2	combo_seen1	train+val
+CDKN1C	1	1	1	True	False	single_missing	False	CDKN1C+ctrl	unseen_single	train+val
+HES7	1	1	1	True	False	single_missing	False	HES7+ctrl	unseen_single	train+val
+CDKN1A+CDKN1B	2	1	1	True	False	single_missing	False	CDKN1B+CDKN1A	combo_seen1	train+val

@@ -1,0 +1,36 @@
+# PertAdapt (BaiDing1234/PertAdapt @ 63882d6, 2026-10-01), scFoundation backbone.
+# Pins follow the repo's environment.yml (Python 3.12.12, torch 2.9.1+cu130, PyG 2.7.0, scanpy 1.12, numpy 2.4.2,
+# pandas 3.0.1, anndata 0.12.6, dcor 0.7, local-attention 1.11.2, omegaconf 2.3.0, einops 0.8.2).
+# Differences: only conda-forge (the repo lists tuna mirrors of defaults); GUI/qt/build-string pins dropped; torch from the
+# official PyTorch cu130 wheel index (driver 620.70 supports CUDA 13.x; L40S sm_89 supported by cu130 wheels).
+name: rba-pertadapt
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12.12
+  - numpy=2.4.2
+  - scipy=1.17.1
+  - pandas=2.3  # repo pins 3.0.1 but conda-forge anndata 0.12.6 requires pandas<3 (unsolvable); deviation recorded
+  - anndata=0.12.6
+  - scanpy=1.12
+  - scikit-learn=1.8.0
+  - h5py=3.15.1
+  - matplotlib-base=3.10.8
+  - seaborn-base=0.13.2
+  - networkx=3.6.1
+  - numba=0.64.0
+  - statsmodels=0.14.6
+  - einops=0.8.2
+  - tqdm=4.67.3
+  - pyyaml=6.0.3
+  - pip=26.0.1
+  - ipykernel
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu130
+      - torch==2.9.1+cu130
+      - torch-geometric==2.7.0
+      - dcor==0.7
+      - local-attention==1.11.2
+      - hyper-connections==0.4.9
+      - omegaconf==2.3.0
+      - psutil==7.2.2

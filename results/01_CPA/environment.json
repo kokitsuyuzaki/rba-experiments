@@ -1,0 +1,13 @@
+{
+  "python": "3.7.12",
+  "executable": "/data/conda/envs/rba-cpa/bin/python",
+  "numpy": "1.21.5",
+  "pandas": "1.3.5",
+  "scipy": "1.7.3",
+  "scanpy": "1.8.2",
+  "anndata": "0.7.8",
+  "sklearn": "1.0.2",
+  "torch": "1.10.1+cu113",
+  "torch_cuda": "11.3",
+  "cpa_code": "facebookresearch/CPA@50e283a (/data/rba/raw/cpa/code/fbCPA)"
+}

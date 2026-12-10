@@ -1,0 +1,51 @@
+{
+ "cell_gears_version": "0.0.2",
+ "gears_file": "/data/rba/cache/16_SC-MAMBA2/cellgears002/gears/__init__.py",
+ "h5ad_md5": "0b7f5cd203a27ff6e54c242213885ccc",
+ "n_cells": 91205,
+ "n_genes": 5045,
+ "n_conditions": 284,
+ "split": "simulation",
+ "seed": 1,
+ "train_gene_set_size": 0.75,
+ "combo_seen2_train_frac": 0.75,
+ "split_file": "/data/rba/processed/16_SC-MAMBA2/data/norman/splits/norman_simulation_1_0.75.pkl",
+ "split_file_md5": "5827e2df2868e998da60567a51f932ee",
+ "subgroup_counts": {
+  "combo_seen0": 9,
+  "combo_seen1": 52,
+  "combo_seen2": 18,
+  "unseen_single": 37
+ },
+ "val_subgroup_counts": {
+  "combo_seen0": 0,
+  "combo_seen1": 11,
+  "combo_seen2": 5,
+  "unseen_single": 14
+ },
+ "sets": {
+  "train": {
+   "n_conditions": 138,
+   "n_ctrl": 1,
+   "n_single_labels": 101,
+   "n_combo": 36,
+   "n_cells": 51283
+  },
+  "val": {
+   "n_conditions": 30,
+   "n_ctrl": 0,
+   "n_single_labels": 14,
+   "n_combo": 16,
+   "n_cells": 8024
+  },
+  "test": {
+   "n_conditions": 116,
+   "n_ctrl": 0,
+   "n_single_labels": 37,
+   "n_combo": 79,
+   "n_cells": 31898
+  }
+ },
+ "X_max": 8.904580116271973,
+ "X_dtype": "float32"
+}

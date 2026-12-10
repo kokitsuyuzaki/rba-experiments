@@ -1,0 +1,6 @@
+item	original	rba	impact
+torch install	conda pytorch 2.3.1 + pytorch-cuda 11.8	pip torch==2.3.1+cu118	同一版・同一 CUDA。想定影響なし
+unused packages	sclong.yml の全パッケージ（jax, scvi-tools 等）	摂動タスクで import するもののみ	なし（摂動コードが import しない）
+GPU / DDP	4 GPU DDP, batch 16/GPU, accumulation 8 (実効 512)	1 GPU (torchrun nproc=1), batch 16, accumulation 32, loss×0.25 (RBA_LOSS_SCALE)	実効 batch・勾配スケールは一致。BN は GPU ごと batch 16 で同じ。データ順序・乱数は異なる
+cell_graphs.pkl ctrl pairing	非固定 np.random（再現不能）	np.random.seed(0) で固定して生成	入力 ctrl 細胞の組合せが原著と異なる（原著も run 間で固定とは限らない）
+scfm_gene2vec_file	README で未指定（既定値は著者環境パス）	SharePoint の selected_gene2vec_27k.npy	パス変更のみ

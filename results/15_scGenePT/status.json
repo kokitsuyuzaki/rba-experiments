@@ -2,16 +2,33 @@
  "id": "15",
  "method": "scGenePT",
  "cohort": "added",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
+ "state": "小規模テスト中",
+ "environment": "rba-scgenept: Python 3.10.22, torch 2.1.2+cu121, torch_geometric 2.5.3, torchtext 0.16.2, cell-gears 0.0.2, scgpt 0.2.1, flash-attn 1.0.4（ソースビルド成功; conda-forge CUDA 12.1 nvcc + gcc 11 + setuptools 69.5.1 をビルド用に追加）。requirements_conda.txt のピンどおり",
+ "data": "S3 czi-scgenept-public 匿名取得（provenance.tsv）。Norman = Dataverse 6154020（md5 0b7f5cd2…, 91,205×5,045）。S3 ミラー h5ad と X/obs/var 完全一致",
+ "split": "cell-gears 0.0.2 seed 1 を /data/rba/processed/15_scGenePT で再生成。subgroup pkl は同梱 pickle とバイト一致（md5 66b49231…）。test 9/52/18/37（116 条件, 31,898 細胞）、train 138 条件（ctrl 含む）、val 30。04 scGPT precheck・09・16 の seed1 pkl と同一ハッシュ",
  "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
+ "additive_single": "seen 2/2 のみ適用: train 14/18, train+val 18/18（他サブグループ 0）。計算済み（notebook §9–11）",
+ "additive_regression": "seen 2/2 のみ: train 14/18（λ=0.1 train-CV, rank 71/71）, train+val 18/18（λ=0.1, rank 79/79）",
  "claim_audit": "",
  "blocker": "",
- "running_jobs": [],
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 15_scGenePT published_eval -- scripts/papers/15_scGenePT/eval_published.sh",
+   "log": "/data/rba/logs/15_scGenePT/published_eval.log",
+   "tmux": "15_pubeval",
+   "pid": "102038",
+   "start": "2026-12-10T13:27 (QUEUED)",
+   "done_when": "log に '# end:' と /data/rba/runs/15_scGenePT/published_seed42/*/rba_run_info.json 6 個"
+  },
+  {
+   "cmd": "scripts/gpu_run.sh 15_scGenePT timing_ep1 -- scripts/papers/15_scGenePT/timing.sh",
+   "log": "/data/rba/logs/15_scGenePT/timing_ep1.log",
+   "tmux": "15_timing",
+   "pid": "110940",
+   "start": "2026-12-10T13:33 (QUEUED)",
+   "done_when": "/data/rba/runs/15_scGenePT/timing/norman/*/seed_42/rba_run_info.json 2 個"
+  }
+ ],
  "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
+ "updated": "2026-12-10T13:38:01"
 }

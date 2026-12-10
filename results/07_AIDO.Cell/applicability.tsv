@@ -1,0 +1,9 @@
+scope	subgroup	n_test	n_single_applicable	n_regression_estimable	rate_single	rate_regression	figure_table	split_or_seed
+train	combo_seen0	10	0	0	0.0	0.0	Table 4	seed1
+train	combo_seen1	60	0	0	0.0	0.0	Table 4	seed1
+train	combo_seen2	14	9	9	0.6428571428571429	0.6428571428571429	Table 4	seed1
+train	unseen_single	25	0	0	0.0	0.0	Table 4	seed1
+train+val	combo_seen0	10	0	0	0.0	0.0	Table 4	seed1
+train+val	combo_seen1	60	0	0	0.0	0.0	Table 4	seed1
+train+val	combo_seen2	14	14	14	1.0	1.0	Table 4	seed1
+train+val	unseen_single	25	0	0	0.0	0.0	Table 4	seed1

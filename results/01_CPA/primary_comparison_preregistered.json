@@ -1,0 +1,11 @@
+{
+ "written": "2026-12-10, before any CPA model was trained or evaluated in RBA (baseline/additive debug run on the same data had already been executed; see note)",
+ "primary_figure": "Fig. 5D (Norman 2019, splits split2-split14, 131 OOD double perturbations, ~10 per split)",
+ "metrics": ["R2_mean (all 5,000 HVG, log-normalised expression, sklearn r2_score of per-gene means)", "R2_mean_DE (DEG list uns['rank_genes_groups_cov'][A549_<cond>_1+1], 20 genes in the released h5ad)"],
+ "methods_original": ["CPA (seml/norman_splits.py hparams)", "linear (Fig4d.ipynb cell 3 code: (mean_A+mean_B)/2, str.contains over train cells)", "baseline/random (1,000 random train cells)"],
+ "methods_rba": ["Additive-Single (scope train = split=='train' cells; sensitivity train+test)", "Additive-Regression (same scopes; lambda by train-internal 5-fold CV)"],
+ "original_claim_tested": "C1: 'The baseline approach achieved accurate predictions on par with both CPA and linear models' (no superiority claim for CPA on Norman). C2 (implicit, Fig 5D): CPA predicts unseen combinations accurately (high R2).",
+ "aggregation": "Per split s: median over that split's OOD conditions of per-condition R2 (Fig. 5D shows box plots = medians/IQR). Delta_s = median_s(CPA) - median_s(D). 95% t-interval over the 13 splits (each OOD condition appears in exactly one split). Secondary: per-split mean (sensitive to extreme negative DEG R2), and condition-level paired Wilcoxon signed-rank (descriptive).",
+ "B_star": "best of the original comparators (linear, random) by the same aggregate on reproduced values",
+ "note": "The median aggregate was chosen because the original figure reports box plots; a debug run of the non-CPA baselines (incl. additive models) had already shown heavy negative outliers in DEG R2 before this file was written. This is recorded as a potential bias."
+}

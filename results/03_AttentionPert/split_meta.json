@@ -1,0 +1,17 @@
+{
+ "h5ad_md5": "0b7f5cd203a27ff6e54c242213885ccc",
+ "code": "attnpert PertData.prepare_split / DataSplitter @ 8746d1a",
+ "settings": "attnpert DataSplitter simulation, train_gene_set_size=0.75, combo_seen2_train_frac=0.75, val=0.9/0.9 re-split",
+ "files": {
+  "split_prelim/norman_simulation_1_0.75.pkl": "5827e2df2868e998da60567a51f932ee",
+  "split_prelim/norman_simulation_1_0.75_subgroup.pkl": "66b492317c3a05a89f4dc970c67920c3",
+  "split_prelim/norman_simulation_2_0.75.pkl": "5a2c27f50bddfdf936095b18d28df220",
+  "split_prelim/norman_simulation_2_0.75_subgroup.pkl": "2c3d987407f74ca0f7b14561f35de6e0",
+  "split_prelim/norman_simulation_3_0.75.pkl": "66bc17828dc52b0d5a2d232f29ca5e1b",
+  "split_prelim/norman_simulation_3_0.75_subgroup.pkl": "53dea04a88b9295951010ba681fe7439",
+  "split_prelim/norman_simulation_4_0.75.pkl": "9490487df5cd0404b5e2fbe78d4d31fa",
+  "split_prelim/norman_simulation_4_0.75_subgroup.pkl": "6d547fd9875be85440fcc0b8e8f9533d",
+  "split_prelim/norman_simulation_5_0.75.pkl": "23916ad3dfb48ac9a07046e761a10d35",
+  "split_prelim/norman_simulation_5_0.75_subgroup.pkl": "a05f0db85ec9e7c02bcc572e856c687b"
+ }
+}

@@ -1,0 +1,23 @@
+figure	metric	subgroup	method	reported	source_type	read_method	text_value	note
+Fig5b	top20_DE_MSE	all(1+2 gene)	GEARS	0.201	figure_read	bar top pixel vs y-axis ticks 0.10/0.25 on Fig5_HTML.png (1708px display); +-0.002	-	text: -15.4% for GeneCompass
+Fig5b	top20_DE_MSE	all(1+2 gene)	GeneCompass	0.171	figure_read	same	-	0.201*(1-0.154)=0.170
+Fig5c	spearman_change	all(102 one + 128 two)	GEARS	0.798	text_in_figure	legend label	0.798	-
+Fig5c	spearman_change	all(102 one + 128 two)	GeneCompass	0.820	text_in_figure	legend label	0.820	-
+Fig5d	wrong_direction_count	all	GEARS	336	text	Results text (Cell Res)	336	figure read ~330
+Fig5d	wrong_direction_count	all	GeneCompass	290	text	Results text (Cell Res)	290	figure read ~284
+Fig5e	deviation_top20	one-gene	GEARS	6.02	figure_read	bar end pixel vs x ticks 5.5/7.5; +-0.02	-	aggregation over perturbations unstated
+Fig5e	deviation_top20	one-gene	GeneCompass	5.95	figure_read	same	-	-
+Fig5e	deviation_top20	two-gene	GEARS	7.24	figure_read	same	-	-
+Fig5e	deviation_top20	two-gene	GeneCompass	6.96	figure_read	same	-	-
+Fig5f	frac_better	one-gene	GEARS_better/GeneCompass_better/Equal	0.413/0.471/0.119	figure_read	bar ends vs x ticks 0/0.6; +-0.005	diff 0.059	-
+Fig5f	frac_better	two-gene	GEARS_better/GeneCompass_better/Equal	0.376/0.501/0.126	figure_read	same	diff 0.125	-
+S9a	spearman_change	one-gene	GEARS	0.668	text_in_figure	legend label	0.668	-
+S9a	spearman_change	one-gene	GeneCompass	0.717	text_in_figure	legend label	0.717	-
+S9b	spearman_change	two-gene	GEARS	0.854	text_in_figure	legend label	0.854	-
+S9b	spearman_change	two-gene	GeneCompass	0.865	text_in_figure	legend label	0.865	-
+S9e	spearman_logFC	two-gene	GEARS	0.832	text_in_figure	legend label	0.832	-
+S9e	spearman_logFC	two-gene	GeneCompass	0.841	text_in_figure	legend label	0.841	-
+S9f	wrong_direction_count	one-gene	GEARS	164	figure_read	bar top pixel vs y ticks 0/200 on 440dpi render; +-1	-	one+two=337 vs text 336
+S9f	wrong_direction_count	one-gene	GeneCompass	131	figure_read	same	-	-
+S9f	wrong_direction_count	two-gene	GEARS	173	figure_read	same	-	-
+S9f	wrong_direction_count	two-gene	GeneCompass	159	figure_read	same	-	one+two=290 vs text 290

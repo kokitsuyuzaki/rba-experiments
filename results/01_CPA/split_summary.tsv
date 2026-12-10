@@ -1,0 +1,14 @@
+split	n_ood_conditions	matches_notebook_print	n_cells_train	n_cells_test	n_cells_ood	n_train_conditions
+split2	10	True	84430	21108	2959	274
+split3	10	True	84705	21177	2615	274
+split4	10	True	83358	20840	4299	274
+split5	10	True	83988	20998	3511	274
+split6	10	True	84492	21123	2882	274
+split7	10	True	83801	20951	3745	274
+split8	10	True	84001	21001	3495	274
+split9	10	True	84578	21145	2774	274
+split10	10	True	84799	21200	2498	274
+split11	10	True	84412	21104	2981	274
+split12	10	True	84131	21033	3333	274
+split13	10	True	83772	20943	3782	274
+split14	11	True	84489	21123	2885	273

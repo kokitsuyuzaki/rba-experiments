@@ -1,0 +1,40 @@
+{
+ "raw_h5ad": "/data/rba/raw/gears/norman/perturb_processed.h5ad",
+ "raw_md5": "0b7f5cd203a27ff6e54c242213885ccc",
+ "date": "2026-12-10T12:56:07",
+ "gene_list_equals_author_config": true,
+ "n_obs_input": 91205,
+ "n_vars_input": 3040,
+ "x_max": 8.904580116271973,
+ "gene2go_md5": "77c9af0c61c30ea4d7a85680f4d122dc",
+ "processed_h5ad_md5": "7bdc3b5bfde9ce38d9790eca717bb1d3",
+ "n_obs_after_go_filter": 89357,
+ "n_vars": 3040,
+ "n_conditions": 277,
+ "num_perts_go_graph": 9853,
+ "split": {
+  "test": {
+   "n_single_labels": 36,
+   "n_combos": 71,
+   "n_cells": 28754
+  },
+  "train": {
+   "n_single_labels": 99,
+   "n_combos": 39,
+   "n_cells": 49849
+  },
+  "val": {
+   "n_single_labels": 13,
+   "n_combos": 18,
+   "n_cells": 10754
+  }
+ },
+ "test_subgroup": {
+  "combo_seen0": 9,
+  "combo_seen1": 43,
+  "combo_seen2": 19,
+  "unseen_single": 36
+ },
+ "split_file": "/data/rba/processed/06_GeneCompass/data/norman_by_new_propress/splits/norman_by_new_propress_simulation_1_0.75.pkl",
+ "split_md5": "6770e798e9dead21b10dbbb96d197706"
+}

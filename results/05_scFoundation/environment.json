@@ -1,7 +1,7 @@
 {
   "python": "3.10.22",
   "executable": "/data/conda/envs/rba-scfoundation/bin/python",
-  "git": "63b7e82",
+  "git": "b481e5c",
   "host": "ip-172-31-3-199",
   "numpy": "1.23.5",
   "pandas": "1.5.3",

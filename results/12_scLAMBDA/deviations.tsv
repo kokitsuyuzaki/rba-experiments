@@ -1,0 +1,6 @@
+item	original	rba	impact
+environment	environment.yml: python>=3.7, pytorch<=1.13.1, pandas=1.1.5, scikit-learn>=1.3.0, scipy>=1.10.1	python 3.8, torch 1.13.1+cu117, pandas 1.1.5, scanpy 1.9.3, anndata 0.8.0, sklearn 1.3.2, scipy 1.10.1	none expected (within pins); GPU L40S
+evaluation code	not public	独自再実装 from Methods L400-409, L428-439 (evaluate.py)	metric details unconfirmed (see UNCONFIRMED)
+comparison methods GEARS / scGPT	run by authors (settings not reported)	not run; reported values (figure readings) only	B* uses reproduced GenePert(reimpl); see §14
+GenePert	run by authors (settings not reported)	独自再実装 following official GenePert code (Ridge+intercept, alpha in {0.1,1,10}, selected by val PCC)	values differ from figure (see §8)
+split seeds	'ten random dataset splits' (seed values not reported)	seeds 0-9 (tutorial uses 0)	test sets may differ from paper's

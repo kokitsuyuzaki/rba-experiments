@@ -2,16 +2,43 @@
  "id": "01",
  "method": "CPA",
  "cohort": "initial",
- "state": "小規模テスト中",
+ "state": "原著再現実行中",
  "environment": "rba-cpa: python 3.7, torch 1.10.1+cu113（原著 1.10.0+cu102 から最小更新、sm_89 対応のため）, scanpy 1.8.2, anndata 0.7.8, numpy 1.21.5, sklearn 1.0.2。torch の libtorch_cpu.so の execstack フラグを除去（ホスト glibc が拒否するため）。CPA = facebookresearch/CPA@50e283a を PYTHONPATH で使用",
  "data": "cpa_binaries.tar の Norman2019_prep_new.h5ad（108,497×5,000, log1p normalize_total, split1–25, DEG 20/条件）を Range 取得。split2–14 の OOD 組合せは Norman19.ipynb cell 50 の印字と 13/13 完全一致。sha256 は provenance.tsv",
  "split": "split2–14（h5ad の obs 列そのまま）。OOD 131 組合せ（各 split 10、split14 のみ 11）、全組合せの構成遺伝子は単独条件あり（105 遺伝子、47 遺伝子は両向き）",
- "reproduction": "",
- "additive_single": "baseline 評価済（適用率 131/131）。CPA 再現待ち",
- "additive_regression": "baseline 評価済（推定可能 131/131, rank 106/106, λ=0.1 全 split）。CPA 再現待ち",
- "claim_audit": "",
+ "reproduction": "CPA: timing (split2, 21 epoch) 成功、本番未投入。linear/random: 公式処理で再実行し図の読み取り値と一致（DEG median linear 0.938 vs 0.938, random 0.782 vs 0.782）",
+ "additive_single": "実行済（Fig5D 131/131 適用, train のみ・train+test）。DEG R² median 0.974 / 全遺伝子 0.9940",
+ "additive_regression": "実行済（131/131 推定可能, rank 106/106, λ=0.1 全 split）。DEG R² median 0.983 / 全遺伝子 0.9958",
+ "claim_audit": "判定不能（CPA 未実行）。参考: 加法 2 種は原著 linear を DEG R² で上回る（split 単位 CI >0）",
  "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:59:19"
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 01_CPA evalsmoke_split2_21ep -- eval_cpa.py (timing model, split2)",
+   "log": "/data/rba/logs/01_CPA/evalsmoke_split2_21ep.log",
+   "tmux": "01_evalsmoke",
+   "pid": "",
+   "start": "2026-12-10T14:45:46 (queued)",
+   "done_when": "/data/rba/runs/01_CPA/timing/cpa_eval_smoke.tsv exists (~5 min after START)"
+  },
+  {
+   "cmd": "scripts/gpu_run.sh 01_CPA main -- scripts/papers/01_CPA/run_all.sh 2",
+   "log": "/data/rba/logs/01_CPA/main.log (+ /data/rba/logs/01_CPA/main/train_split{n}.log)",
+   "tmux": "01_main",
+   "pid": "",
+   "start": "2026-12-10T14:50:09 (queued)",
+   "done_when": "ALL_DONE in main.log and /data/rba/runs/01_CPA/eval/cpa_eval.tsv exists (~7 rounds x ~4 h after START)"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": 0.0425,
+  "eval_checkpoint_minutes": 1.35,
+  "est_minutes_per_split_2000ep": 220,
+  "peak_vram_gb": 2.7,
+  "peak_ram_gb": 15.0,
+  "ckpt_gb": 0.93,
+  "total_gpu_hours": 48,
+  "note": "timing split2 21 epochs on L40S: 2.55 s/epoch train + ~80 s per 20-epoch eval checkpoint (run_eval=True as original) -> ~220 min/split (original max_minutes=240 may truncate if slower). GPU util ~26% (CPU-bound per-item DataLoader). 13 splits sequential ~48 h; 3 concurrent processes in one gpu_run job ~5 rounds x ~4 h = ~20 h wall (45 GB RAM). CPU-only: 2 epochs took >10 min -> infeasible."
+ },
+ "updated": "2026-12-10T14:50:09",
+ "approval": "CPA 本番学習: 統括エージェント了承（2026-12-10）。P=2 同時実行、max_minutes=240 維持、split ごとの到達 epoch を記録"
 }

@@ -6,19 +6,19 @@
  "environment": "rba-scfoundation: py3.10, torch 2.1.2+cu121, PyG 2.3.1, scanpy 1.9.1, numpy 1.23.5, matplotlib 3.6.3（原著の torch/PyG 版は未記載）",
  "data": "Norman(scFoundation版, figshare 44477939, md5一致)・重み(公式SharePoint匿名, sha256=HFミラーと一致)・go.csv(Dropbox) 取得済み",
  "split": "GEARS simulation seed1 (fork DataSplitter, GO-filtered 225 conds): test seen0 10 / seen1 60 / seen2 14 / unseen_single 25 = Plot.ipynb と完全一致。初回実行パス(GO filter なし)では 10/55/15/26 で不一致→不使用",
- "reproduction": "未実行（GPU 計測待ち）。報告値: Plot.ipynb 印字値 + 保存PNG読み取り（Fig5b combo_seen2 scFoundation 0.113 / GEARS 0.160）",
+ "reproduction": "未実行。GPU 計測ジョブ(05_scFoundation/profile)がキュー待ち。本学習スクリプト準備済み(train_gears_baseline.sh / train_scfoundation.sh)。報告値: Plot.ipynb 印字値+保存PNG読み取り",
  "additive_single": "combo_seen2 のみ適用可（train 9/14、train+val 14/14）。MSE top20DE: 0.0321(train)/0.0303(train+val)。他サブグループ 0 件",
  "additive_regression": "combo_seen2 のみ推定可（train 9/14, λ=0.1 train-CV）。MSE top20DE: 0.0184(train)/0.0172(train+val)",
  "claim_audit": "判定保留（原著手法の学習完了待ち）。combo_seen1/0・unseen_single は判定不能（加法比較不能）、C3/C4 の Single は判定不能（尺度定義不能）",
- "blocker": "",
+ "blocker": "GPU キュー待ち（計測ジョブ未開始）。計測後に本学習を投入する必要あり（scFoundation は推定 100–150 GPU 時間、要実測）",
  "running_jobs": [
   {
-   "cmd": "profile_both.sh (20 train+20 eval steps; scFoundation & GEARS baseline)",
+   "cmd": "scripts/papers/05_scFoundation/profile_both.sh (20 train+20 eval steps; scFoundation & GEARS baseline)",
    "log": "/data/rba/logs/05_scFoundation/profile.log",
    "tmux": "05_profile",
-   "pid": "",
-   "start": "2026-12-10T13:34",
-   "done_when": "log に # end"
+   "pid": "112211 (gpu_run.sh, QUEUED)",
+   "start": "2026-12-10T13:34 queued",
+   "done_when": "log 末尾に # end; 結果 /data/rba/runs/05_scFoundation/profile_*/profile.json"
   }
  ],
  "gpu_estimate": {
@@ -29,5 +29,5 @@
   "total_gpu_hours": null,
   "note": "計測ジョブ queued。文献上の第三者報告: L40S で約 8 h/epoch（issue #47）→ 15 epoch で 120 h 以上の見込み（未実測）"
  },
- "updated": "2026-12-10T14:01:36"
+ "updated": "2026-12-10T14:44:17"
 }

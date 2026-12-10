@@ -1,0 +1,18 @@
+{
+  "python": "3.8.20",
+  "executable": "/data/conda/envs/rba-sclambda/bin/python",
+  "git": "b481e5c",
+  "host": "ip-172-31-3-199",
+  "numpy": "1.23.5",
+  "pandas": "1.1.5",
+  "scipy": "1.10.1",
+  "scanpy": "1.9.3",
+  "anndata": "0.8.0",
+  "torch": "1.13.1+cu117",
+  "sklearn": "1.3.2",
+  "ot": "0.9.3",
+  "dcor": "0.6",
+  "torch_cuda": "11.7",
+  "nvidia_driver": "NVIDIA L40S, 620.70.06",
+  "sclambda_commit": "191603150555a7a8228482f4b6842dae996263d3"
+}

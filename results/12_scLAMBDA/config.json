@@ -1,0 +1,34 @@
+{
+  "dataset": "scLAMBDA Norman h5ad (Google Drive, md5 e4a5a42e443f0f3c61d78a16e17d18bb), 111,122 cells x 5,044 genes",
+  "split": "sclambda.utils.data_split(adata, seed=s) @1916031 (GEARS-style simulation; 0.75/0.75, val 0.9/0.9)",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "model": "scLAMBDA @1916031 defaults (200 epochs, batch 500, lr 5e-4, d=30, lambda_MI=200, eps=0.001, model seed 1234)",
+  "prediction_primary": "generate(return_type='cells', n_cells=1000) (tutorial cell 13)",
+  "prediction_sensitivity": "predict() on control cells",
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5,
+  "regression_cv_seed": 0,
+  "W2": "sqrt(ot.emd2) squared-Euclidean cost, 100 true vs 100 predicted cells; mean-only methods: 100 control cells + predicted shift",
+  "DEG": "first 20 of adata.uns['rank_genes_groups_cov'][cov_cond]",
+  "GI": "Theil-Sen (no intercept) on HVG with var.ncounts>=100 & ncells>=3; magnitude sqrt(ca^2+cb^2); dcor"
+}

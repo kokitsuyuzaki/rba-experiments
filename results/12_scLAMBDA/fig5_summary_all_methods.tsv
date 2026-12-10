@@ -1,0 +1,18 @@
+		pcc_hvg	pcc_hvg	pcc_hvg	w2_hvg	w2_hvg	w2_hvg	pcc_deg	pcc_deg	pcc_deg	w2_deg	w2_deg	w2_deg
+		mean	std	median	mean	std	median	mean	std	median	mean	std	median
+subgroup	method												
+all	GenePert(reimpl)	0.632	0.039	0.639	16.822	0.205	16.812	0.712	0.055	0.719	3.226	0.159	3.21
+all	scLAMBDA	0.666	0.04	0.659	13.182	0.19	13.149	0.723	0.059	0.726	2.958	0.118	2.922
+all	scLAMBDA_predict	0.667	0.039	0.663	13.201	0.169	13.165	0.725	0.059	0.728	2.943	0.125	2.911
+combo_seen0	GenePert(reimpl)	0.584	0.134	0.653	17.56	0.798	17.342	0.664	0.179	0.728	3.851	0.396	3.77
+combo_seen0	scLAMBDA	0.595	0.152	0.649	14.091	0.764	13.921	0.672	0.198	0.742	3.618	0.415	3.652
+combo_seen0	scLAMBDA_predict	0.595	0.151	0.652	14.101	0.732	13.926	0.674	0.196	0.741	3.586	0.401	3.622
+combo_seen1	GenePert(reimpl)	0.688	0.049	0.697	17.025	0.318	17.024	0.775	0.064	0.794	3.366	0.198	3.367
+combo_seen1	scLAMBDA	0.719	0.044	0.706	13.427	0.33	13.355	0.775	0.062	0.767	3.066	0.155	3.051
+combo_seen1	scLAMBDA_predict	0.72	0.044	0.707	13.442	0.307	13.356	0.776	0.062	0.771	3.052	0.16	3.029
+combo_seen2	GenePert(reimpl)	0.829	0.047	0.825	16.889	0.231	16.804	0.918	0.029	0.913	3.017	0.139	2.997
+combo_seen2	scLAMBDA	0.85	0.037	0.85	13.211	0.278	13.107	0.916	0.032	0.925	2.677	0.083	2.658
+combo_seen2	scLAMBDA_predict	0.85	0.038	0.85	13.234	0.291	13.111	0.916	0.032	0.925	2.665	0.078	2.641
+unseen_single	GenePert(reimpl)	0.396	0.067	0.393	16.222	0.187	16.234	0.459	0.084	0.427	2.964	0.144	2.953
+unseen_single	scLAMBDA	0.45	0.063	0.451	12.49	0.21	12.436	0.5	0.098	0.497	2.804	0.15	2.809
+unseen_single	scLAMBDA_predict	0.455	0.061	0.455	12.511	0.203	12.505	0.506	0.097	0.502	2.79	0.16	2.796

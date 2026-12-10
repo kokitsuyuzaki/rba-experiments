@@ -1,0 +1,84 @@
+figure	metric	subgroup	method	reported	stat	source_type	note	reproduced	reproduced_sd	n_rep_reproduced	implementation	abs_diff	rel_diff	within_5pct	within_10pct	within_20pct
+Fig5b	pcc_hvg	all	scLAMBDA	0.664	mean	text L233		0.6656700526524345	0.040126165936103575	10	official model + reimplemented evaluation	0.0016700526524344728	0.002515139536798905	True	True	True
+Fig5b	w2_hvg	all	scLAMBDA	13.228	mean	text L233		13.182478314524833	0.19038889008184443	10	official model + reimplemented evaluation	-0.04552168547516722	-0.0034413127816122786	True	True	True
+Fig5b	pcc_hvg	all	GenePert	0.635	mean	text L234		0.6315878902364905	0.03916998604983233	10	reimplementation (model and evaluation)	-0.0034121097635094744	-0.005373401202377125	True	True	True
+Fig5b	w2_hvg	all	scGPT	13.912	mean	text L235				0	not_run			False	False	False
+Fig5d	pcc_hvg	combo_seen0	scLAMBDA	0.593	mean	text L239		0.594789340433495	0.15248339658304655	10	official model + reimplemented evaluation	0.0017893404334949903	0.0030174374932461895	True	True	True
+Fig5e	pcc_hvg	combo_seen1	scLAMBDA	0.718	mean	text L239		0.7191756642298937	0.0443611509992942	10	official model + reimplemented evaluation	0.0011756642298936804	0.0016374153619689142	True	True	True
+Fig5f	pcc_hvg	combo_seen2	scLAMBDA	0.85	mean	text L239		0.8495644255718389	0.03657447700132595	10	official model + reimplemented evaluation	-0.0004355744281611118	-0.0005124405037189551	True	True	True
+Fig5b	pcc_hvg	all	GEARS	0.46	median	figure reading	PDF p12 220dpi visual, approx +-0.02			0	not_run			False	False	False
+Fig5b	pcc_hvg	all	scGPT	0.52	median	figure reading				0	not_run			False	False	False
+Fig5b	w2_hvg	all	GEARS	17.2	median	figure reading	approx +-0.2			0	not_run			False	False	False
+Fig5b	w2_hvg	all	GenePert	16.8	median	figure reading		16.81216964471076	0.20541242527713066	10	reimplementation (model and evaluation)	0.012169644710759542	0.0007243836137356869	True	True	True
+Fig5c	pcc_hvg	unseen_single	scLAMBDA	0.44	median	figure reading		0.4507083665025537	0.0631151687817791	10	official model + reimplemented evaluation	0.01070836650255369	0.02433719659671293	True	True	True
+Fig5c	pcc_hvg	unseen_single	GEARS	0.29	median	figure reading				0	not_run			False	False	False
+Fig5c	pcc_hvg	unseen_single	scGPT	0.33	median	figure reading				0	not_run			False	False	False
+Fig5c	pcc_hvg	unseen_single	GenePert	0.39	median	figure reading		0.39280206487318214	0.06651525313814918	10	reimplementation (model and evaluation)	0.0028020648731821307	0.007184781726108027	True	True	True
+Fig5c	w2_hvg	unseen_single	scLAMBDA	12.5	median	figure reading		12.435632783714794	0.20951576638692107	10	official model + reimplemented evaluation	-0.06436721628520559	-0.0051493773028164465	True	True	True
+Fig5c	w2_hvg	unseen_single	GEARS	16.3	median	figure reading				0	not_run			False	False	False
+Fig5c	w2_hvg	unseen_single	scGPT	13.1	median	figure reading				0	not_run			False	False	False
+Fig5c	w2_hvg	unseen_single	GenePert	16.2	median	figure reading		16.234236886992406	0.18672294016279195	10	reimplementation (model and evaluation)	0.03423688699240657	0.0021133880859510227	True	True	True
+Fig5d	pcc_hvg	combo_seen0	scLAMBDA	0.67	median	figure reading	wide box 0.43-0.72	0.6487685621578283	0.15248339658304655	10	official model + reimplemented evaluation	-0.02123143784217174	-0.031688713197271255	True	True	True
+Fig5d	pcc_hvg	combo_seen0	GEARS	0.42	median	figure reading				0	not_run			False	False	False
+Fig5d	pcc_hvg	combo_seen0	scGPT	0.42	median	figure reading				0	not_run			False	False	False
+Fig5d	pcc_hvg	combo_seen0	GenePert	0.63	median	figure reading		0.6531154716074807	0.13448174704065236	10	reimplementation (model and evaluation)	0.02311547160748073	0.03669122477377894	True	True	True
+Fig5d	w2_hvg	combo_seen0	scLAMBDA	14.0	median	figure reading		13.920603678875832	0.7636914031330074	10	official model + reimplemented evaluation	-0.07939632112416817	-0.00567116579458344	True	True	True
+Fig5d	w2_hvg	combo_seen0	GEARS	17.8	median	figure reading				0	not_run			False	False	False
+Fig5d	w2_hvg	combo_seen0	scGPT	14.7	median	figure reading				0	not_run			False	False	False
+Fig5d	w2_hvg	combo_seen0	GenePert	17.4	median	figure reading		17.341567492203104	0.7978922194512171	10	reimplementation (model and evaluation)	-0.05843250779689413	-0.0033581901032697778	True	True	True
+Fig5e	pcc_hvg	combo_seen1	GEARS	0.49	median	figure reading				0	not_run			False	False	False
+Fig5e	pcc_hvg	combo_seen1	scGPT	0.56	median	figure reading				0	not_run			False	False	False
+Fig5e	pcc_hvg	combo_seen1	GenePert	0.7	median	figure reading		0.6968236122976201	0.04933210940471765	10	reimplementation (model and evaluation)	-0.0031763877023798237	-0.004537696717685463	True	True	True
+Fig5e	w2_hvg	combo_seen1	scLAMBDA	13.5	median	figure reading		13.3551586214968	0.33002075012130394	10	official model + reimplemented evaluation	-0.1448413785031999	-0.01072899100023703	True	True	True
+Fig5e	w2_hvg	combo_seen1	GEARS	17.5	median	figure reading				0	not_run			False	False	False
+Fig5e	w2_hvg	combo_seen1	scGPT	14.2	median	figure reading				0	not_run			False	False	False
+Fig5e	w2_hvg	combo_seen1	GenePert	17.0	median	figure reading		17.02428101389362	0.31789991681895724	10	reimplementation (model and evaluation)	0.024281013893620695	0.0014282949349188644	True	True	True
+Fig5f	pcc_hvg	combo_seen2	GEARS	0.57	median	figure reading				0	not_run			False	False	False
+Fig5f	pcc_hvg	combo_seen2	scGPT	0.71	median	figure reading				0	not_run			False	False	False
+Fig5f	pcc_hvg	combo_seen2	GenePert	0.82	median	figure reading		0.8254521291683965	0.047124608801943385	10	reimplementation (model and evaluation)	0.005452129168396547	0.006648938010239691	True	True	True
+Fig5f	w2_hvg	combo_seen2	scLAMBDA	13.2	median	figure reading		13.10703902422112	0.2782610102248683	10	official model + reimplemented evaluation	-0.09296097577887963	-0.007042498165066639	True	True	True
+Fig5f	w2_hvg	combo_seen2	GEARS	17.3	median	figure reading				0	not_run			False	False	False
+Fig5f	w2_hvg	combo_seen2	scGPT	13.9	median	figure reading				0	not_run			False	False	False
+Fig5f	w2_hvg	combo_seen2	GenePert	16.8	median	figure reading		16.803518314308473	0.23114817226394144	10	reimplementation (model and evaluation)	0.00351831430847227	0.00020942347074239703	True	True	True
+SFig5a	pcc_deg	all	scLAMBDA	0.72	median	figure reading	SI p3 200dpi	0.7257953682257601	0.05948594008132142	10	official model + reimplemented evaluation	0.0057953682257601	0.008049122535777917	True	True	True
+SFig5a	pcc_deg	all	GEARS	0.56	median	figure reading				0	not_run			False	False	False
+SFig5a	pcc_deg	all	scGPT	0.66	median	figure reading				0	not_run			False	False	False
+SFig5a	pcc_deg	all	GenePert	0.72	median	figure reading		0.719343692777668	0.05474323141659279	10	reimplementation (model and evaluation)	-0.0006563072223320088	-0.0009115378087944567	True	True	True
+SFig5a	w2_deg	all	scLAMBDA	2.97	median	figure reading		2.9216742594282743	0.11812869466319889	10	official model + reimplemented evaluation	-0.048325740571725895	-0.01627129312179323	True	True	True
+SFig5a	w2_deg	all	GEARS	3.33	median	figure reading				0	not_run			False	False	False
+SFig5a	w2_deg	all	scGPT	3.55	median	figure reading				0	not_run			False	False	False
+SFig5a	w2_deg	all	GenePert	3.23	median	figure reading		3.2096154186738093	0.15886579032059778	10	reimplementation (model and evaluation)	-0.0203845813261907	-0.006311015890461517	True	True	True
+SFig5b	pcc_deg	unseen_single	scLAMBDA	0.49	median	figure reading		0.497431081113761	0.09783624124933366	10	official model + reimplemented evaluation	0.007431081113761007	0.015165471660736748	True	True	True
+SFig5b	pcc_deg	unseen_single	GenePert	0.49	median	figure reading		0.42737145780493846	0.08374391239258806	10	reimplementation (model and evaluation)	-0.06262854219506153	-0.12781335141849293	False	False	True
+SFig5b	w2_deg	unseen_single	scLAMBDA	2.8	median	figure reading		2.809465077518996	0.15039754426636892	10	official model + reimplemented evaluation	0.009465077518996168	0.0033803848282129173	True	True	True
+SFig5b	w2_deg	unseen_single	GenePert	2.94	median	figure reading		2.952976456162744	0.14356735347783703	10	reimplementation (model and evaluation)	0.012976456162744121	0.004413760599572831	True	True	True
+SFig5c	pcc_deg	combo_seen0	scLAMBDA	0.76	median	figure reading		0.7419090082200913	0.19802976249018242	10	official model + reimplemented evaluation	-0.018090991779908694	-0.02380393655251144	True	True	True
+SFig5c	pcc_deg	combo_seen0	GEARS	0.55	median	figure reading				0	not_run			False	False	False
+SFig5c	pcc_deg	combo_seen0	scGPT	0.59	median	figure reading				0	not_run			False	False	False
+SFig5c	pcc_deg	combo_seen0	GenePert	0.75	median	figure reading		0.7276917091125276	0.179062967387457	10	reimplementation (model and evaluation)	-0.022308290887472437	-0.02974438784996325	True	True	True
+SFig5c	w2_deg	combo_seen0	scLAMBDA	3.7	median	figure reading		3.65160857487273	0.4148733733502468	10	official model + reimplemented evaluation	-0.04839142512727035	-0.013078763547910904	True	True	True
+SFig5c	w2_deg	combo_seen0	GEARS	4.05	median	figure reading				0	not_run			False	False	False
+SFig5c	w2_deg	combo_seen0	scGPT	4.25	median	figure reading				0	not_run			False	False	False
+SFig5c	w2_deg	combo_seen0	GenePert	3.77	median	figure reading		3.770317683826608	0.3959849339463896	10	reimplementation (model and evaluation)	0.00031768382660812833	8.426626700480857e-05	True	True	True
+SFig5d	pcc_deg	combo_seen1	scLAMBDA	0.76	median	figure reading		0.7672032295918256	0.06228957341750411	10	official model + reimplemented evaluation	0.007203229591825622	0.009477933673454765	True	True	True
+SFig5d	pcc_deg	combo_seen1	GEARS	0.64	median	figure reading				0	not_run			False	False	False
+SFig5d	pcc_deg	combo_seen1	scGPT	0.69	median	figure reading				0	not_run			False	False	False
+SFig5d	pcc_deg	combo_seen1	GenePert	0.79	median	figure reading	GenePert median >= scLAMBDA (visual)	0.7937458664098266	0.0639656736115457	10	reimplementation (model and evaluation)	0.003745866409826548	0.004741603050413352	True	True	True
+SFig5d	w2_deg	combo_seen1	scLAMBDA	3.1	median	figure reading		3.05117126343321	0.15453375420266616	10	official model + reimplemented evaluation	-0.0488287365667901	-0.015751205344125836	True	True	True
+SFig5d	w2_deg	combo_seen1	GEARS	3.4	median	figure reading				0	not_run			False	False	False
+SFig5d	w2_deg	combo_seen1	scGPT	3.73	median	figure reading				0	not_run			False	False	False
+SFig5d	w2_deg	combo_seen1	GenePert	3.4	median	figure reading		3.366880621151452	0.19786066741941435	10	reimplementation (model and evaluation)	-0.033119378848547765	-0.009740993778984637	True	True	True
+SFig5e	pcc_deg	combo_seen2	scLAMBDA	0.91	median	figure reading		0.9245197990744358	0.032141165392712945	10	official model + reimplemented evaluation	0.01451979907443579	0.01595582315872065	True	True	True
+SFig5e	pcc_deg	combo_seen2	GEARS	0.72	median	figure reading				0	not_run			False	False	False
+SFig5e	pcc_deg	combo_seen2	scGPT	0.84	median	figure reading				0	not_run			False	False	False
+SFig5e	pcc_deg	combo_seen2	GenePert	0.91	median	figure reading		0.9133941083478248	0.029391481926017524	10	reimplementation (model and evaluation)	0.0033941083478247203	0.003729789393213978	True	True	True
+SFig5e	w2_deg	combo_seen2	scLAMBDA	2.75	median	figure reading		2.6577105832060557	0.08347519107592871	10	official model + reimplemented evaluation	-0.09228941679394431	-0.03355978792507066	True	True	True
+SFig5e	w2_deg	combo_seen2	GEARS	3.18	median	figure reading				0	not_run			False	False	False
+SFig5e	w2_deg	combo_seen2	scGPT	3.3	median	figure reading				0	not_run			False	False	False
+SFig5e	w2_deg	combo_seen2	GenePert	3.01	median	figure reading		2.9971047489663576	0.13926498079038432	10	reimplementation (model and evaluation)	-0.012895251033642197	-0.004284136556027308	True	True	True
+Fig6a	rmse_magnitude	combo_seen2	GEARS	1.4	median	figure reading				0	not_run			False	False	False
+Fig6a	rmse_magnitude	combo_seen2	scGPT	0.47	median	figure reading				0	not_run			False	False	False
+Fig6a	rmse_model_fit	combo_seen2	GEARS	0.29	median	figure reading				0	not_run			False	False	False
+Fig6a	rmse_model_fit	combo_seen2	scGPT	0.16	median	figure reading				0	not_run			False	False	False
+Fig6a	rmse_similarity	combo_seen2	GEARS	0.245	median	figure reading				0	not_run			False	False	False
+Fig6a	rmse_similarity	combo_seen2	scGPT	0.15	median	figure reading				0	not_run			False	False	False

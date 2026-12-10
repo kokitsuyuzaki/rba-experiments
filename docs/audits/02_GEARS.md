@@ -10,7 +10,7 @@
 | 環境 `rba-gears` | 実行済み（cell-gears 0.1.1） |
 | データ・分割（seed 1–5） | 実行済み。Phase 1 の分割とバイト一致 |
 | No-Perturb（原著比較手法, epochs=0） | 実行済み（CPU 評価。学習パラメータなし） |
-| GEARS 本学習（15 epochs × 5 seeds） | **実行中（GPU キュー待ち）**: tmux `02_pilot`（1 epoch 計測）, `02_main`（本番） |
+| GEARS 本学習（15 epochs × 5 seeds） | **実行中（GPU キュー待ち）**: tmux `02_main`。pilot（1 epoch）完了: 137 s/epoch, VRAM 0.91 GB, RSS 18.3 GB, ckpt 8.5 MB → 本番見積り約 3.3 GPU 時間 |
 | GRN / CPA（原著比較手法） | **未実行**（§5.3。報告値のみ参照） |
 | Additive-Single / Additive-Regression | 実行済み（train / train+val） |
 | 原著尺度での GEARS vs 加法モデル比較・暫定 Claim Audit | **GEARS 本番完了待ち**（未判定） |

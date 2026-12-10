@@ -2,39 +2,22 @@
  "id": "12",
  "method": "scLAMBDA",
  "cohort": "added",
- "state": "原著再現実行中",
+ "state": "Baseline Audit完了",
  "environment": "rba-sclambda: python3.8, torch 1.13.1+cu117, pandas 1.1.5, scanpy 1.9.3, anndata 0.8.0 (+POT 0.9.3, dcor 0.6, gdown). code 1916031",
  "data": "Drive h5ad (md5 e4a5a42e...) + GenePT pickle (md5 1377dfe7...) anonymous download OK; 111,122 cells x 5,044 genes, 235 conditions (104 single, 130 combo)",
  "split": "sclambda.utils.data_split seeds 0-9 regenerated; seed 0 identical to author tutorial output",
- "reproduction": "実行中: 公式実装(1916031, 無修正)で10 splits学習。評価は独自再実装(評価コード非公開)",
- "additive_single": "",
- "additive_regression": "",
- "claim_audit": "",
+ "reproduction": "公式実装による再現(モデル1916031無修正)+評価は独自再実装。10 splits(seed0-9)。報告値と一致: PCC_HVG 全体0.666(報告0.664), W2_HVG 13.18(13.228), 0/2,1/2,2/2 seen PCC 0.595/0.719/0.850(0.593/0.718/0.850)。順位(vs GenePert再実装; GEARS/scGPTは報告値)再現。GI RMSEは報告より8-28%大。GEARS/scGPT未実行",
+ "additive_single": "2/2 seenのみ適用 157/193(train), 193/193(train+val); 他サブグループ0件。部分集合で PCC_HVG 0.897 vs scLAMBDA 0.867; W2_HVG 16.89 vs 13.26",
+ "additive_regression": "適用集合はSingleと同一(フルランク71/79)。PCC_HVG 0.907, W2_HVG 16.84",
+ "claim_audit": "暫定: C1/C2(2/2 seen)両加法モデルとも 評価尺度によって異なる(PCC逆転, W2優位性縮小[B*=GenePert再実装; 報告scGPTをB*なら維持]); C3 DEG: PCC逆転/W2 縮小(Single)・明確な差なし(Reg); C4 GI: 評価尺度によって異なる; 0/1,0/2,1/2 seen 判定不能(加法比較不能)",
  "blocker": "",
- "running_jobs": [
-  {
-   "cmd": "scripts/gpu_run.sh 12_scLAMBDA main_10splits -- scripts/papers/12_scLAMBDA/run_all.sh",
-   "log": "/data/rba/logs/12_scLAMBDA/main_10splits.log",
-   "tmux": "12_main",
-   "pid": "57263",
-   "start": "2026-12-10T12:50:26",
-   "done_when": "/data/rba/runs/12_scLAMBDA/main/seed9/meta.json exists (~14:20)"
-  },
-  {
-   "cmd": "scripts/papers/12_scLAMBDA/eval_all.sh 0..9 (CPU)",
-   "log": "/data/rba/logs/12_scLAMBDA/eval_all.log",
-   "tmux": "12_eval",
-   "pid": "",
-   "start": "2026-12-10T13:10",
-   "done_when": "ALL_EVAL_DONE in log"
-  }
- ],
+ "running_jobs": [],
  "gpu_estimate": {
   "epoch_minutes": 0.034,
   "peak_vram_gb": 4.1,
   "peak_rss_gb": 17.0,
   "ckpt_gb": 0.039,
-  "total_gpu_hours": 1.4
+  "total_gpu_hours": 1.8
  },
- "updated": "2026-12-10T13:02:01"
+ "updated": "2026-12-10T14:53:36"
 }

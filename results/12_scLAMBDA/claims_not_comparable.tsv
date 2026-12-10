@@ -1,0 +1,4 @@
+claim_id	subgroup	verdict	reason
+C2	unseen_single (Fig5c)	判定不能（加法比較不能）	Additive-Single / Regression applicable 0 conditions in all 10 splits (train and train+val)
+C2	combo_seen0 (Fig5d)	判定不能（加法比較不能）	Additive-Single / Regression applicable 0 conditions in all 10 splits (train and train+val)
+C2	combo_seen1 (Fig5e)	判定不能（加法比較不能）	Additive-Single / Regression applicable 0 conditions in all 10 splits (train and train+val)

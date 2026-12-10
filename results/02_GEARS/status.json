@@ -10,16 +10,8 @@
  "additive_single": "combo_seen2 適用 15/15/9/12/13 (train) / 全件 (train+val)。seen1/seen0 適用0。正規化MSE (Fig2f 定数, 適用集合) train 0.078±0.017, trainval 0.074±0.009",
  "additive_regression": "適用集合は Single と同一。λ=0.1 (train CV; seed1 trainval 0.01)。正規化MSE train 0.059±0.023, trainval 0.053±0.013",
  "claim_audit": "GEARS 本番待ち（未判定）",
- "blocker": "GEARS 学習は GPU キュー待ち（2026-12-10T13:30 時点で 12_scLAMBDA main_10splits 実行中、他論文ジョブ多数待機）",
+ "blocker": "GEARS 本番 (main_5seeds) は GPU キュー待ち。pilot は 2026-12-10T14:40 完了",
  "running_jobs": [
-  {
-   "cmd": "scripts/gpu_run.sh 02_GEARS pilot_seed1_ep1 -- run_gears.py --seed 1 --epochs 1",
-   "log": "/data/rba/logs/02_GEARS/pilot_seed1_ep1.log",
-   "tmux": "02_pilot",
-   "pid": "57402",
-   "start": "2026-12-10T12:50:32 (queued)",
-   "done_when": "gpu_queue.tsv に pilot_seed1_ep1 END"
-  },
   {
    "cmd": "scripts/gpu_run.sh 02_GEARS main_5seeds -- scripts/papers/02_GEARS/run_all.sh",
    "log": "/data/rba/logs/02_GEARS/main_5seeds.log",
@@ -30,12 +22,12 @@
   }
  ],
  "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": null,
-  "peak_ram_gb": 15.3,
-  "ckpt_gb": 0.01,
-  "total_gpu_hours": null,
-  "note": "GPU 未取得のため epoch 時間未実測（pilot_seed1_ep1 / main_5seeds の run_info.json で実測）。RAM は No-Perturb 評価時の実測 RSS"
+  "epoch_minutes": 2.3,
+  "peak_vram_gb": 0.91,
+  "peak_ram_gb": 18.3,
+  "ckpt_gb": 0.0085,
+  "total_gpu_hours": 3.3,
+  "note": "pilot_seed1_ep1 実測 (1 epoch 137 s, train/val 評価込み)。15 epochs x 5 seeds + 読込/テスト評価 ≈ 3.3 h"
  },
- "updated": "2026-12-10T13:29:09"
+ "updated": "2026-12-10T14:40:59"
 }

@@ -13,14 +13,20 @@
  "blocker": "",
  "running_jobs": [
   {
-   "cmd": "scripts/papers/16_SC-MAMBA2/run_fig4.sh /data/rba/runs/16_SC-MAMBA2/smoke 50",
-   "log": "/data/rba/logs/16_SC-MAMBA2/smoke.log",
-   "tmux": "16_smoke",
-   "pid": "",
-   "start": "2026-12-10T13:43:46",
-   "done_when": "log に '# end:' 行"
+   "cmd": "scripts/gpu_run.sh 16_SC-MAMBA2 smoke_then_full -- scripts/papers/16_SC-MAMBA2/smoke_then_full.sh",
+   "log": "/data/rba/logs/16_SC-MAMBA2/smoke_then_full.log (inner: smoke_inner.log, full_inner.log)",
+   "tmux": "16_smokefull",
+   "pid": "535609",
+   "start": "2026-12-10T14:42:58",
+   "done_when": "smoke_then_full.log に '# end:' 行; 結果 /data/rba/runs/16_SC-MAMBA2/full_ps_seed0/deeper_res.pkl"
   }
  ],
- "gpu_estimate": {},
- "updated": "2026-12-10T13:43:46"
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": null,
+  "ckpt_gb": 0.29,
+  "total_gpu_hours": "机上見積もり ~1-2 h (epochs=1); smoke で実測し 6 h 超なら自動停止"
+ },
+ "updated": "2026-12-10T14:42:58"
 }

@@ -1,0 +1,7 @@
+claim_id	additive_model	verdict
+C1/C2	Additive-Regression [train]	評価尺度によって異なる (pcc_hvg:逆転, w2_hvg:優位性縮小)
+C1/C2	Additive-Single [train]	評価尺度によって異なる (pcc_hvg:逆転, w2_hvg:優位性縮小)
+C3	Additive-Regression [train]	評価尺度によって異なる (pcc_deg:逆転, w2_deg:明確な差なし)
+C3	Additive-Single [train]	評価尺度によって異なる (pcc_deg:逆転, w2_deg:優位性縮小)
+C4	Additive-Regression [train]	評価尺度によって異なる (rmse_magnitude:優位性維持, rmse_model_fit:明確な差なし, rmse_similarity:明確な差なし)
+C4	Additive-Single [train]	評価尺度によって異なる (rmse_magnitude:優位性維持, rmse_model_fit:優位性維持, rmse_similarity:優位性縮小)

@@ -13,9 +13,9 @@
 | データ・重み取得 | **完了**（Norman scFoundation 版 figshare md5 一致。重みは公式 SharePoint から匿名取得、sha256 は HF ミラーと一致） |
 | 前処理（fork の `new_data_process`、DE 再計算、cell graph 作成） | **完了** |
 | 分割 | **完了**。Plot.ipynb のサブグループ件数（seen0 10 / seen1 60 / seen2 14 / unseen_single 25）と**完全一致** |
-| GPU 計測（1 step の時間・VRAM） | __PROFILE_STATE__ |
-| GEARS baseline 本学習 | __BASELINE_STATE__ |
-| scFoundation 本学習 | __SCF_STATE__ |
+| GPU 計測（1 step の時間・VRAM） | **キュー待ち**（tmux `05_profile`、ジョブ `05_scFoundation/profile`、2026-12-10 13:34 投入。本報告時点で未開始） |
+| GEARS baseline 本学習 | **未投入**（計測後に投入。スクリプト `scripts/papers/05_scFoundation/train_gears_baseline.sh` 準備済み） |
+| scFoundation 本学習 | **未投入**（計測・所要時間見積もり後に投入。`train_scfoundation.sh` 準備済み） |
 | Additive-Single / Additive-Regression | **実行済み**（train 主解析、train+val 副解析） |
 | 原著評価関数での加法モデル評価 | **実行済み** |
 | 原著手法との同一条件比較・Claim 判定 | **未実行**（原著手法の学習完了待ち。判定は「判定保留」） |
@@ -89,10 +89,10 @@ DE 遺伝子（評価対象 top-20）は fork の `get_DE_genes` が test を含
 （全行: `results/05_scFoundation/reported_values.tsv`）
 
 ### 5.2 再現値
-__REPRO_SECTION__
+**未実行**。GPU 計測ジョブが共有キューで待機中のため、本学習は未投入（brief §2-7: 計測前の長時間ジョブ投入はしない）。再現区分（§6.2）は現時点で付けない。
 
 ### 5.3 計算量（実測）
-__GPU_SECTION__
+未計測（計測ジョブ queued）。文献上の参考値（未実測）: 第三者報告で L40S 約 8 h/epoch（issue #47）、A100-80GB で 15 epoch 約 55 h（issue #68）。fork の `train()` は毎 epoch に train 全体と val を再評価する（forward のみ）ので、1 epoch ≈ 学習 step + 約 1.2 倍の評価 forward。15 epoch で **概算 100–150 GPU 時間（4–6 日）** を想定（要実測）。GEARS baseline は数時間規模と見込む（要実測）。計測スクリプト: `scripts/papers/05_scFoundation/profile_both.sh`（20 train step + 20 eval step、ピーク VRAM/RSS を `profile.json` に出力）。
 
 ### 5.4 逸脱（`results/05_scFoundation/deviations.tsv`）
 1. torch/PyG/CUDA 版（原著未記載）。2. cell-gears PyPI 未インストール。3. `np.random.seed(0)`（原著は seed なしなので、対照細胞の割り当ては原著と同一にはならない）。4. 分割は GO フィルタ後パスで作成（§4）。
@@ -112,10 +112,10 @@ __GPU_SECTION__
 ### 6.2 結果（原著尺度、combo_seen2 の適用可能条件）
 | 情報範囲 | 尺度 | n | Additive-Single | Additive-Regression | scFoundation（同一部分集合） | GEARS（同一部分集合） |
 |---|---|---|---|---|---|---|
-| train（主） | MSE top-20 DE ↓ | 9/14 | 0.0321 | 0.0184 | __SUB_SCF_MSE_TR__ | __SUB_GEARS_MSE_TR__ |
-| train（主） | frac_in_range_45_55 ↑ | 9/14 | 0.375 | 0.410 | __SUB_SCF_FR_TR__ | __SUB_GEARS_FR_TR__ |
-| train+val（副） | MSE top-20 DE ↓ | 14/14 | 0.0303 | 0.0172 | __SUB_SCF_MSE_TV__ | __SUB_GEARS_MSE_TV__ |
-| train+val（副） | frac_in_range_45_55 ↑ | 14/14 | 0.379 | 0.337 | __SUB_SCF_FR_TV__ | __SUB_GEARS_FR_TV__ |
+| train（主） | MSE top-20 DE ↓ | 9/14 | 0.0321 | 0.0184 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
+| train（主） | frac_in_range_45_55 ↑ | 9/14 | 0.375 | 0.410 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
+| train+val（副） | MSE top-20 DE ↓ | 14/14 | 0.0303 | 0.0172 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
+| train+val（副） | frac_in_range_45_55 ↑ | 14/14 | 0.379 | 0.337 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
 
 （frac_in_range_45_55 は top-20 DE がすべて 0 の条件（FOXA3+FOXL2）で原著コードが値を返さないため NaN を除いた平均。）
 
@@ -133,17 +133,17 @@ __GPU_SECTION__
 （`results/05_scFoundation/gi_magnitude.tsv`）
 
 ### 6.4 不確かさ
-split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き bootstrap（10,000 回）を主、遺伝子クラスター bootstrap を感度解析とする（事前指定、Notebook §11.1）。学習乱数の変動は推定できない。n=9（train）と小さいため CI は広くなると予想される。__CI_SECTION__
+split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き bootstrap（10,000 回）を主、遺伝子クラスター bootstrap を感度解析とする（事前指定、Notebook §11.1）。学習乱数の変動は推定できない。n=9（train）と小さいため CI は広くなると予想される。 原著手法の出力がないため未計算。
 
 ## 7. 暫定 Claim Audit
 
 | Claim | 尺度 | サブグループ | Additive-Single | Additive-Regression |
 |---|---|---|---|---|
-| C1（MSE、Fig. 5b） | MSE top-20 DE | combo_seen2 | __C1S__ | __C1R__ |
+| C1（MSE、Fig. 5b） | MSE top-20 DE | combo_seen2 | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） |
 | C1 | 同 | combo_seen1 / combo_seen0 / unseen_single | 判定不能（加法比較不能） | 判定不能（加法比較不能） |
-| C2（Fig. 5c） | frac_in_range_45_55 | combo_seen2 | __C2S__ | __C2R__ |
+| C2（Fig. 5c） | frac_in_range_45_55 | combo_seen2 | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） |
 | C2 | 同 | その他 | 判定不能（加法比較不能） | 判定不能（加法比較不能） |
-| C3（Fig. 5e） | mag PCC | test combos | 判定不能（評価尺度が加法モデルに定義不能） | __C3R__ |
+| C3（Fig. 5e） | mag PCC | test combos | 判定不能（評価尺度が加法モデルに定義不能） | 判定保留（原著手法の再現未実行）。部分集合 PCC は副解析表のみ |
 | C4（Fig. 5f） | top-20 重なり | test combos | 判定不能（評価尺度が加法モデルに定義不能） | 判定不能（加法比較不能: 適用 <20 組） |
 | C5（Supp. Fig. 6c, CPA） | MSE | — | 未実行 | 未実行 |
 
@@ -152,11 +152,11 @@ split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き b
 ## 8. 問題と対応・未確認事項・ユーザー判断事項
 - **分割パスの不一致**（§4）: 原著 train.py 初回実行で作られる分割は図の件数と一致しない。図に一致する GO フィルタ後の分割を採用（逸脱ではなく、原著の数値を生んだ分割の特定。Notebook §3 に記録）。
 - **評価遺伝子に test 情報を使用**（原著の DE 計算）: 原著どおり全手法共通に適用。
-- **計算量**: __COST_NOTE__
+- **計算量**: scFoundation 本学習は数日規模（見積もり要実測）。GPU 1 枚を長時間占有するため、投入順序は統括エージェントの判断が必要。
 - **RAM**: fork は 13 GB の `cell_graphs.pkl` を読み込み（prep 時 RSS 33 GB）、学習中は各 epoch に train/val 全細胞の予測（19,264 遺伝子）を CPU に保持する。40 GB を超える見込み（§5.3 参照）。
 - CPA（Supp. Fig. 6c）は未実行（GEARS_misc CPA_reproduce を要する。必要なら別途指示を）。
 - 未確認: 原著の torch/PyG/CUDA 版、対照細胞割り当て（seed なし）、出版版 Methods（購読制）、Fig. 5b/5c の正確な数値（図読み取りのみ）、摂動数 236 vs 227 の理由。
-- **ユーザー判断事項**: __USER_DECISION__
+- **ユーザー判断事項**: (1) scFoundation 本学習（推定 4–6 日の GPU 占有）の投入時期・優先度（統括エージェント/ユーザー）。(2) 学習中の RAM が 40 GB を超える見込み（実測後に status.json へ記録して実行予定、上限 100 GB 以内の見込み）。(3) CPA（Supp. Fig. 6c）の再現を行うか。
 
 ## 9. 次の作業
 1. GPU ジョブ完了後、本 Notebook を上から再実行（`build_notebook.py` → nbconvert）し、§5.2・§6.2 の同一部分集合比較、§6.4 の CI、§7 の判定を埋める。

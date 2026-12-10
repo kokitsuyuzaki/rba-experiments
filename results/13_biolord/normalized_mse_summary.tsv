@@ -4,38 +4,70 @@ Additive-Regression applicable [train+val]	combo_seen2	Additive-Regression[train
 Additive-Regression applicable [train+val]	combo_seen2	Additive-Single[train+val]	0.08992191783314903	0.0118810668487925	5	90
 Additive-Regression applicable [train+val]	combo_seen2	Additive-Single[train]			0	90
 Additive-Regression applicable [train+val]	combo_seen2	biolord	0.15852910284102806	0.04447711677752142	5	90
+Additive-Regression applicable [train+val]	combo_seen2	biolord[lr0.01]	0.15852910284102806	0.04447711677752142	5	90
+Additive-Regression applicable [train+val]	combo_seen2	biolord[seed0]	0.18005910285607912	0.05942511026538887	5	90
+Additive-Regression applicable [train+val]	combo_seen2	biolord[seed1]	0.1584368289553147	0.03506572479996554	5	90
+Additive-Regression applicable [train+val]	combo_seen2	biolord[seed2]	0.18745293980304428	0.04580232055495561	5	90
 Additive-Regression applicable [train]	combo_seen2	Additive-Regression[train+val]	0.06606042772052648	0.018120778473880994	5	64
 Additive-Regression applicable [train]	combo_seen2	Additive-Regression[train]	0.06741035230794605	0.020734831213258954	5	64
 Additive-Regression applicable [train]	combo_seen2	Additive-Single[train+val]	0.0905717444074881	0.014879142462110749	5	64
 Additive-Regression applicable [train]	combo_seen2	Additive-Single[train]	0.0905717444074881	0.014879142462110749	5	64
 Additive-Regression applicable [train]	combo_seen2	biolord	0.09644178389515637	0.020875187509103745	5	64
+Additive-Regression applicable [train]	combo_seen2	biolord[lr0.01]	0.09644178389515637	0.020875187509103745	5	64
+Additive-Regression applicable [train]	combo_seen2	biolord[seed0]	0.09644178389515637	0.020875187509103745	5	64
+Additive-Regression applicable [train]	combo_seen2	biolord[seed1]	0.09644178389515637	0.020875187509103745	5	64
+Additive-Regression applicable [train]	combo_seen2	biolord[seed2]	0.09644178389515637	0.020875187509103745	5	64
 Additive-Single applicable [train+val]	combo_seen2	Additive-Regression[train+val]	0.06409720194899449	0.012798088267319072	5	90
 Additive-Single applicable [train+val]	combo_seen2	Additive-Regression[train]			0	90
 Additive-Single applicable [train+val]	combo_seen2	Additive-Single[train+val]	0.08992191783314903	0.0118810668487925	5	90
 Additive-Single applicable [train+val]	combo_seen2	Additive-Single[train]			0	90
 Additive-Single applicable [train+val]	combo_seen2	biolord	0.15852910284102806	0.04447711677752142	5	90
+Additive-Single applicable [train+val]	combo_seen2	biolord[lr0.01]	0.15852910284102806	0.04447711677752142	5	90
+Additive-Single applicable [train+val]	combo_seen2	biolord[seed0]	0.18005910285607912	0.05942511026538887	5	90
+Additive-Single applicable [train+val]	combo_seen2	biolord[seed1]	0.1584368289553147	0.03506572479996554	5	90
+Additive-Single applicable [train+val]	combo_seen2	biolord[seed2]	0.18745293980304428	0.04580232055495561	5	90
 Additive-Single applicable [train]	combo_seen2	Additive-Regression[train+val]	0.06606042772052648	0.018120778473880994	5	64
 Additive-Single applicable [train]	combo_seen2	Additive-Regression[train]	0.06741035230794605	0.020734831213258954	5	64
 Additive-Single applicable [train]	combo_seen2	Additive-Single[train+val]	0.0905717444074881	0.014879142462110749	5	64
 Additive-Single applicable [train]	combo_seen2	Additive-Single[train]	0.0905717444074881	0.014879142462110749	5	64
 Additive-Single applicable [train]	combo_seen2	biolord	0.09644178389515637	0.020875187509103745	5	64
+Additive-Single applicable [train]	combo_seen2	biolord[lr0.01]	0.09644178389515637	0.020875187509103745	5	64
+Additive-Single applicable [train]	combo_seen2	biolord[seed0]	0.09644178389515637	0.020875187509103745	5	64
+Additive-Single applicable [train]	combo_seen2	biolord[seed1]	0.09644178389515637	0.020875187509103745	5	64
+Additive-Single applicable [train]	combo_seen2	biolord[seed2]	0.09644178389515637	0.020875187509103745	5	64
 all	combo_seen0	Additive-Regression[train+val]			0	32
 all	combo_seen0	Additive-Regression[train]			0	32
 all	combo_seen0	Additive-Single[train+val]			0	32
 all	combo_seen0	Additive-Single[train]			0	32
 all	combo_seen0	biolord	0.5491259549558738	0.16544779239488192	5	32
+all	combo_seen0	biolord[lr0.01]	0.5491259549558738	0.16544779239488192	5	32
+all	combo_seen0	biolord[seed0]	0.561251711915226	0.12721386332410584	5	32
+all	combo_seen0	biolord[seed1]	0.6170453907256154	0.25611252031058285	5	32
+all	combo_seen0	biolord[seed2]	0.49372810053489113	0.14445298800703987	5	32
 all	combo_seen1	Additive-Regression[train+val]			0	254
 all	combo_seen1	Additive-Regression[train]			0	254
 all	combo_seen1	Additive-Single[train+val]			0	254
 all	combo_seen1	Additive-Single[train]			0	254
 all	combo_seen1	biolord	0.3850594916076121	0.08732841827765253	5	254
+all	combo_seen1	biolord[lr0.01]	0.3850594916076121	0.08732841827765253	5	254
+all	combo_seen1	biolord[seed0]	0.3584511166788356	0.05168588102206345	5	254
+all	combo_seen1	biolord[seed1]	0.3771099402615328	0.09885015801492578	5	254
+all	combo_seen1	biolord[seed2]	0.3971573201435234	0.07743897113425365	5	254
 all	combo_seen2	Additive-Regression[train+val]	0.06385014473864126	0.013302890115792394	5	90
 all	combo_seen2	Additive-Regression[train]			0	90
 all	combo_seen2	Additive-Single[train+val]	0.08936057866017048	0.01132638527563635	5	90
 all	combo_seen2	Additive-Single[train]			0	90
 all	combo_seen2	biolord	0.15784687588976737	0.0451228763314424	5	90
+all	combo_seen2	biolord[lr0.01]	0.15784687588976737	0.0451228763314424	5	90
+all	combo_seen2	biolord[seed0]	0.1794134747202128	0.06010519153841925	5	90
+all	combo_seen2	biolord[seed1]	0.15782866146629498	0.03613926453334659	5	90
+all	combo_seen2	biolord[seed2]	0.18687758624356882	0.04715926423870356	5	90
 all	unseen_single	Additive-Regression[train+val]			0	185
 all	unseen_single	Additive-Regression[train]			0	185
 all	unseen_single	Additive-Single[train+val]			0	185
 all	unseen_single	Additive-Single[train]			0	185
 all	unseen_single	biolord	0.7244651870610724	0.059863224235799525	5	185
+all	unseen_single	biolord[lr0.01]	0.7244651870610724	0.059863224235799525	5	185
+all	unseen_single	biolord[seed0]	0.717705092481936	0.0668724443287138	5	185
+all	unseen_single	biolord[seed1]	0.7263701485942613	0.10200872942699812	5	185
+all	unseen_single	biolord[seed2]	0.7240327028930815	0.06406113602380722	5	185

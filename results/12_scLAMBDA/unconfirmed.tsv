@@ -1,0 +1,10 @@
+item	detail
+HVG count	paper says 5,000 HVG; distributed h5ad has 5,044 genes. Creation script not public.
+normalisation target sum	per-cell factor * ncounts ~ 11-12k, not constant; exact procedure unknown
+split seeds used in paper	'ten random splits'; seeds 0-9 assumed (tutorial uses 0)
+generate vs predict for paper figures	tutorial evaluates with generate(); primary = generate, sensitivity = predict
+top-20 DEG definition	assumed first 20 of uns['rank_genes_groups_cov'] (scanpy, computed on all data incl. test)
+W2 definition details	sqrt of emd2 with squared Euclidean cost assumed (scale matches paper: ~13 HVG, ~3 DEG)
+GI regression	Theil-Sen (GEARS-style) assumed; OLS as sensitivity. Singles used for a method's scores = the method's own predictions (consistent with paper's GenePert derivation L270-283)
+aggregation 'all'	mean over all test perturbations per split assumed for Fig. 5b
+GEARS/scGPT/GenePert settings	not reported; GEARS/scGPT not run

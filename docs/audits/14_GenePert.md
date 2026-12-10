@@ -178,3 +178,7 @@ C1/C2: 「GenePert は 2 重摂動で最良の RMSE と correlation を示す」
 - コード: `scripts/papers/14_GenePert/{run_genepert.py, run_additive.py, analyze.py, prep_wessels.py}`（原著コードへのパッチは無い）
 - 結果: `results/14_GenePert/{status.json, provenance.tsv, repro.tsv, claims.tsv, deviations.tsv, unconfirmed.tsv, environment.json}`、`results/14_GenePert/{norman,wessels}/*.tsv`、`results/14_GenePert/figures/`
 - 大容量・中間: `/data/rba/runs/14_GenePert/{norman,wessels}/`（予測行列, `published.pkl`, ログ）、`/data/rba/processed/14_GenePert/`
+
+## ユーザー判断（2026-12-10、統括エージェント記録）
+- 条件名ずれ不具合: **原著コード準拠（ずれあり）の値を再現の主結果とし、名前を修正した値を併記する**。
+- Wessels: **著者への問い合わせは行わない**。Wessels は「実行したが再現できなかった」（加工済みデータ非公開、scPerturb 由来 THP-1 で代替）として確定し、Claim Audit は判定不能（再現不能）のまま進める。

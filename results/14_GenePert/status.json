@@ -19,5 +19,9 @@
   "ckpt_gb": 0,
   "total_gpu_hours": 0
  },
- "updated": "2026-12-10T13:00:09"
+ "updated": "2026-12-10T13:06:50",
+ "user_decisions": [
+  "2026-12-10: name-shift bug -> original-code values primary, corrected values reported alongside",
+  "2026-12-10: no inquiry to authors for Wessels data; Wessels stays 実行したが再現できなかった"
+ ]
 }

@@ -1,7 +1,7 @@
 item	detail	class
 AIDO.Cell+GEARS implementation	integration code not public -> independent re-implementation: frozen GB.Cell-100M last hidden state (19,264x640) replaces scFoundation MAEAutobinencoder in the scFoundation GEARS fork; GEARS hidden_size=640 (= AIDO hidden, mirrors fork's hidden==FM dim constraint); mode v1	非公開部分の独自再実装
 AIDO.Cell input	official GB.Cell preprocessing applied to expm1(log1p-normalised X) (raw counts not in h5ad); depth tokens from total_count (=5 for all cells, as with official clamp)	assumption
-HP sweep	paper: batch {30,60} x lr {1e-2,1e-3}, best val DE score; RBA first runs batch 30 (6x5 accumulation, as scFoundation) lr 1e-2; remaining 3 configs pending GPU budget	未実行部分
+HP sweep	paper: batch {30,60} x lr {1e-2,1e-3}, best val DE score; RBA runs ONE setting only (batch 30 = 6x5, lr 1e-2, scFoundation starting point; orchestrator approval 2026-12-10). Partial-sweep deviation	部分スイープ（逸脱）
 epochs	not stated for AIDO.Cell; 15 (scFoundation+GEARS script) assumed	assumption
 train-set evaluation each epoch	skipped for AIDO runs (log-only, RNG consumption preserved)	compute
 control pairing	original np.random.randint unseeded; RBA np.random.seed(0) in prep_data.py; shared by all RBA 07 runs	randomness

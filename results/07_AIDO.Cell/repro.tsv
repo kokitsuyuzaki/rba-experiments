@@ -1,1 +1,5 @@
-
+figure_table	metric	column	subgroup	split_or_seed	method	reported	reproduced	n_conditions	abs_diff	rel_diff	within_5pct	within_10pct	within_20pct
+Table 4	MSE top20 DE	2/2 Unseen	combo_seen0	simulation seed1	GEARS	0.24	0.33195091466768645	10	0.09195091466768646	0.38312881111536023	False	False	False
+Table 4	MSE top20 DE	1/2 Unseen	combo_seen1	simulation seed1	GEARS	0.245	0.31706930937652944	60	0.07206930937652944	0.29416044643481404	False	False	False
+Table 4	MSE top20 DE	0/2 Unseen	combo_seen2	simulation seed1	GEARS	0.158	0.27643905244933975	14	0.11843905244933975	0.7496142560084794	False	False	False
+Table 4	MSE top20 DE	1 Unseen	unseen_single	simulation seed1	GEARS	0.222	0.2260615190444514	25	0.0040615190444514004	0.018295130830862164	True	True	True

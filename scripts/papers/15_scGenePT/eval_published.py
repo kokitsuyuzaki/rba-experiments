@@ -5,7 +5,7 @@ as the official script does] -> compute_test_metrics), plus saves per-condition 
 Usage (cwd=/data/rba/processed/15_scGenePT):
   python eval_published.py <model_type> <ckpt_path> <models_dir/> <out_dir>
 """
-import json, sys, time
+import json, os, sys, time
 REPO = "/data/rba/raw/scgenept_repo/repo"
 sys.path.insert(0, REPO)
 sys.path.insert(0, "/home/ubuntu/rba-experiments/scripts/papers/15_scGenePT")
@@ -22,7 +22,8 @@ if __name__ == "__main__":
     device = "cuda:0"
     save_dir = Path(out_dir); T.make_output_dirs(save_dir)
     t0 = time.time()
-    pert_data = T.load_dataloader("norman", 64, 64, split="simulation")
+    EVAL_BS = int(os.environ.get("RBA_EVAL_BS", "64"))  # official default 64; OOM on 48GB w/o flash-attn -> RBA uses 16
+    pert_data = T.load_dataloader("norman", 64, EVAL_BS, split="simulation")
     model, gene_ids = load_trained_scgenept_model(pert_data.adata, model_type, models_dir, ckpt, device, verbose=False)
     model.to(device)
     m = E.compute_test_metrics(pert_data, model, "test", save_dir, device, INCLUDE_ZERO_GENE, gene_ids)

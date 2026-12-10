@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Evaluate the 6 published Norman seed-42 checkpoints (S3) with the official evaluate-perturbation.py path.
 set -uo pipefail
-export CUDA_HOME=/data/conda/envs/rba-scgenept
+export CUDA_HOME=/data/conda/envs/rba-scgenept RBA_EVAL_BS=16
 M=/data/rba/models/15_scGenePT/s3/models/; F=$M/finetuned; O=/data/rba/runs/15_scGenePT/published_seed42
 cd /data/rba/processed/15_scGenePT
 P=/data/conda/envs/rba-scgenept/bin/python; S=/home/ubuntu/rba-experiments/scripts/papers/15_scGenePT/eval_published.py

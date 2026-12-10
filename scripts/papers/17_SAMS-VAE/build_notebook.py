@@ -126,6 +126,7 @@ DEVIATIONS += [
     {"item": "training orchestration", "original": "wandb sweep + redun (launch_sweep.py)", "rba": "同じ hyperparameter の単独 config を train.py(train()) で逐次実行（use_wandb=False, CSVLogger）", "impact": "学習・評価コードは同一。wandb ロガーの有無のみ"},
     {"item": "evaluation", "original": "evaluate_wandb_experiment (perturbseq, ATE 2500 particles, batch 128)", "rba": "evaluate_local_experiment（同一設定）。align_adatas を素通しのラッパーで包み、ATE 行列を保存", "impact": "指標の計算は同一"},
     {"item": "grid", "original": "n_layers {1,2,4} × encode_unique × mean_field の全 grid を学習し、図は n_layers=1 を使用", "rba": "図に使われた n_layers=1, mean_field_encoder=False, encode_unique=False（SVAE+ のみ True）の 100 run のみ学習", "impact": "図の値には影響しない（n_layers の選択は著者が f=1.0 の val IWELBO を見て行った選択をそのまま採用）"},
+    {"item": "parallel execution (plan C, approved 2026-12-10)", "original": "1 run / agent (wandb sweep)", "rba": "100 run を 2 プロセス並列で 1 GPU ジョブ内に実行（順序 SAMS-VAE→CPA-VAE→CVAE→SVAE+）", "impact": "壁時計時間のみ。学習手順は同一（GPU 共有による非決定性は記録）"},
     {"item": "GPU nondeterminism", "original": "seed 0, 1 run/設定", "rba": "seed 0, 1 run/設定", "impact": "GPU 演算の非決定性により数値は完全一致しない"},
 ]
 """)

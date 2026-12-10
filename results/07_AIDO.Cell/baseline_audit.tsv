@@ -1,0 +1,21 @@
+scope	additive_model	subgroup	column	n_total	n_applicable	method	value_applicable	value_all_conditions	rank_original_only	rank_with_additive
+train	Additive-Single	combo_seen2	0/2 Unseen	14	9	GEARS	0.21237770236459458	0.27643905244933975	1.0	2.0
+train	Additive-Single	combo_seen2	0/2 Unseen	14	9	Additive-Single	0.03214926735693845			1.0
+train	Additive-Single	combo_seen1	1/2 Unseen	60	0	-				
+train	Additive-Single	combo_seen0	2/2 Unseen	10	0	-				
+train	Additive-Single	unseen_single	1 Unseen	25	0	-				
+train	Additive-Regression	combo_seen2	0/2 Unseen	14	9	GEARS	0.21237770236459458	0.27643905244933975	1.0	2.0
+train	Additive-Regression	combo_seen2	0/2 Unseen	14	9	Additive-Regression	0.018405630418598898			1.0
+train	Additive-Regression	combo_seen1	1/2 Unseen	60	0	-				
+train	Additive-Regression	combo_seen0	2/2 Unseen	10	0	-				
+train	Additive-Regression	unseen_single	1 Unseen	25	0	-				
+train+val	Additive-Single	combo_seen2	0/2 Unseen	14	14	GEARS	0.27643905244933975	0.27643905244933975	1.0	2.0
+train+val	Additive-Single	combo_seen2	0/2 Unseen	14	14	Additive-Single	0.03028627248205869			1.0
+train+val	Additive-Single	combo_seen1	1/2 Unseen	60	0	-				
+train+val	Additive-Single	combo_seen0	2/2 Unseen	10	0	-				
+train+val	Additive-Single	unseen_single	1 Unseen	25	0	-				
+train+val	Additive-Regression	combo_seen2	0/2 Unseen	14	14	GEARS	0.27643905244933975	0.27643905244933975	1.0	2.0
+train+val	Additive-Regression	combo_seen2	0/2 Unseen	14	14	Additive-Regression	0.017186057340355453			1.0
+train+val	Additive-Regression	combo_seen1	1/2 Unseen	60	0	-				
+train+val	Additive-Regression	combo_seen0	2/2 Unseen	10	0	-				
+train+val	Additive-Regression	unseen_single	1 Unseen	25	0	-				

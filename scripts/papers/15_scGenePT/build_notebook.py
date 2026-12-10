@@ -66,7 +66,7 @@ code(env_src.replace('for m in ["numpy", "pandas", "scipy", "scanpy", "anndata",
 code("""DEVIATIONS += [
  {"item": "flash-attn 1.0.4 build", "original": "flash_attn==1.0.4 (H100, CUDA 未記載)", "rba": "ソースビルド（conda-forge CUDA 12.1 nvcc, gcc 11, setuptools 69.5.1 をビルド用に追加）。sm_80 コードを L40S (sm_89) で実行", "impact": "数値演算の差は小さいと想定（未検証）"},
  {"item": "GPU", "original": "H100", "rba": "L40S 48GB", "impact": "batch size 等は原著どおり"},
- {"item": "published checkpoint evaluation", "original": "evaluate-perturbation.py (flash-attn 無効)", "rba": "同じ（load_trained_scgenept_model は use_fast_transformer=False）", "impact": "なし"},
+ {"item": "published checkpoint evaluation", "original": "evaluate-perturbation.py (flash-attn 無効)", "rba": "同じ経路（use_fast_transformer=False）。ただし eval batch 64 は L40S 48GB で OOM（標準 attention, 系列長 5,045）のため eval batch を 16 に変更", "impact": "推論のみ・eval モードで各細胞は独立のため予測値は不変と想定（数値丸め差のみ。未検証）"},
  {"item": "control pairing cache", "original": "不明（cell_graphs.pkl 作成時の numpy RNG 状態）", "rba": "set_seed(42) 直後の load で作成（seed 42 の初回 train.py 実行と同じ状態）", "impact": "test 入力 control 細胞の対応付けが原著と異なりうる"},
 ]
 pd.DataFrame(DEVIATIONS)""")

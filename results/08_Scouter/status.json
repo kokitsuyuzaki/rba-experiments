@@ -2,32 +2,23 @@
  "id": "08",
  "method": "Scouter",
  "cohort": "initial",
- "state": "原著再現実行中",
+ "state": "Baseline Audit完了",
  "environment": "rba-scouter: Python 3.11, torch 2.4.1+cu121, scanpy 1.10.4, anndata 0.10.9, scouter-learn 0.1.10 (git fe2a73b, --no-deps)",
  "data": "GEARS Norman (shared raw, md5 0b7f5cd2...) + scELMo Gene-GPT3.5 (Google Drive, anon) + GenePT V1 (Zenodo 10030426) + Zenodo 17239635 deposit Norman members (range-extracted)",
  "split": "Scouter subgroup() split seed1-5 再生成し原著 test 集合と全20単位一致; GEARS simulation split (cell-gears 0.1.2, GO filter) seed1-5 再生成し GEARS/biolord の test 集合と全20単位一致",
- "reproduction": "Scouter: 公式実装による再現 = GPU キュー待ち（未完了）。GEARS/biolord: 原著の公開済み予測値による再評価（norman.csv と ≤4e-16 で一致）。deposit の Scouter_norman_5.pkl は norman.csv と不一致（split1-4 は一致）",
- "additive_single": "Scouter split 適用 seen2 71/71, seen1 0/48, seen0 0/6; GEARS split seen2 64/90。seen2 NormMSE 0.089(Sc split)/0.068(G split) vs Scouter 0.054, biolord 0.082(同一64件)",
- "additive_regression": "Scouter split 推定可能 seen2 71/71, seen1 44/48, seen0 4/6。NormMSE seen2 0.066, seen1 0.046 (Scouter 0.065 同一44件), seen0 0.071 (Scouter 0.083)",
- "claim_audit": "暫定（A=公開値）: Single seen2 明確な差なし×2尺度, seen1/seen0 判定不能（加法比較不能）; Regression 全6単位 明確な差なし（seen1 両尺度・seen0 NormMSE で点推定の順位逆転）。seen2 で加法モデルが biolord(B*) を同一集合で上回る",
- "blocker": "GPU キュー待ち（Scouter 再学習）",
- "running_jobs": [
-  {
-   "cmd": "scripts/gpu_run.sh 08_Scouter all_runs -- scripts/papers/08_Scouter/run_all.sh (Scouter scELMo split1-5 -> GenePT V1 split1-5 -> scELMo on GEARS split 1-5)",
-   "log": "/data/rba/logs/08_Scouter/all_runs.log",
-   "tmux": "08_all",
-   "pid": "",
-   "start": "2026-12-10T13:27:33 (queued)",
-   "done_when": "log contains ALL_DONE and \"# end: ... rc=0\"; outputs in /data/rba/runs/08_Scouter/scouter_*"
-  }
- ],
+ "reproduction": "Scouter: 公式実装による再現（scELMo, 5 split）。順位・結論は再現（全6単位 Scouter<biolord<GEARS）、数値は報告値より NormMSE seen2/1/0 +20.6/+13.0/+3.0%, 1-PCC +14.4/+13.0/-1.3%。GEARS/biolord: 原著の公開済み予測値による再評価（norman.csv と ≤4e-16 一致）。deposit の Scouter_norman_5.pkl は norman.csv と不一致",
+ "additive_single": "Scouter split 適用 seen2 71/71, seen1 0/48, seen0 0/6。seen2 NormMSE 0.089 vs Scouter再現 0.065（同一71件）; GEARS split 64/90 で 0.068 < biolord 0.082",
+ "additive_regression": "Scouter split 推定可能 seen2 71/71, seen1 44/48, seen0 4/6。NormMSE seen2 0.066 (Scouter 0.065), seen1 0.046 (Scouter 0.078), seen0 0.071 (0.086)",
+ "claim_audit": "暫定確定（A=再現値）: Single seen2 明確な差なし×2尺度, seen1/seen0 判定不能（加法比較不能）; Regression 全6単位 明確な差なし（点推定の順位逆転4単位）。追加解析: GEARS split で再学習した Scouter は seen1/seen0 で biolord に優位なし",
+ "blocker": "",
+ "running_jobs": [],
  "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": null,
+  "epoch_minutes": 0.5,
+  "peak_vram_gb": 0.54,
   "peak_ram_gb": null,
   "ckpt_gb": 0.1,
-  "total_gpu_hours": 1.5,
-  "note": "CPU smoke (4 threads) 2.75 min/epoch incl. val; authors: 7 min/split on A40, 0.91 GB. 15 runs x <=40 epochs"
+  "total_gpu_hours": 1.85,
+  "note": "all_runs 15 runs 20:02-21:53 UTC, 5-10 min/run"
  },
- "updated": "2026-12-10T13:34:19"
+ "updated": "2026-12-10T21:58:19"
 }

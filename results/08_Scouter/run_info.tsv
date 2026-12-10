@@ -1,1 +1,16 @@
-
+run	split	device	torch	n_epochs_run	seconds_train	seconds_total	peak_vram_gb	n_train_cells	n_val_cells	n_test_cells	unmatched_genes
+main_scelmo	1	cuda:0	2.4.1+cu121	16	463.1	492.4	0.543	67097	12781	26033	0
+main_scelmo	2	cuda:0	2.4.1+cu121	13	380.4	409.6	0.543	67802	12429	25680	0
+main_scelmo	3	cuda:0	2.4.1+cu121	13	384.0	412.8	0.543	68872	12574	24465	0
+main_scelmo	4	cuda:0	2.4.1+cu121	19	583.8	613.0	0.543	71985	12070	21856	0
+main_scelmo	5	cuda:0	2.4.1+cu121	15	450.9	479.9	0.543	70750	12598	22563	0
+sens_genept_v1	1	cuda:0	2.4.1+cu121	16	456.2	485.3	0.543	67097	12781	26033	0
+sens_genept_v1	2	cuda:0	2.4.1+cu121	17	496.4	525.2	0.543	67802	12429	25680	0
+sens_genept_v1	3	cuda:0	2.4.1+cu121	18	536.2	564.6	0.543	68872	12574	24465	0
+sens_genept_v1	4	cuda:0	2.4.1+cu121	19	586.3	615.1	0.543	71985	12070	21856	0
+sens_genept_v1	5	cuda:0	2.4.1+cu121	15	451.0	479.9	0.543	70750	12598	22563	0
+add_gears_split	1	cuda:0	2.4.1+cu121	16	266.2	312.7	0.543	49849	18107	36107	0
+add_gears_split	2	cuda:0	2.4.1+cu121	17	280.0	329.3	0.543	51035	11403	41625	0
+add_gears_split	3	cuda:0	2.4.1+cu121	17	266.9	314.1	0.543	48115	18325	37623	0
+add_gears_split	4	cuda:0	2.4.1+cu121	14	246.0	293.0	0.543	52192	15058	36813	0
+add_gears_split	5	cuda:0	2.4.1+cu121	17	262.3	310.3	0.543	48194	15421	40448	0

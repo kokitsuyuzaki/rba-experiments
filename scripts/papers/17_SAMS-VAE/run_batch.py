@@ -67,7 +67,7 @@ def run_one(name):
 
 
 if __name__ == "__main__":
-    torch.set_num_threads(8)
+    torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "4")))
     names = names_from_args(sys.argv[1:])
     print(f"{len(names)} runs", flush=True)
     for n in names:

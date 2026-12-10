@@ -11,12 +11,12 @@
 | 対象 | Table 4（Norman、MSE on DEGs、列 1 Unseen / 0/2 / 1/2 / 2/2 Unseen、GEARS・scFoundation(100M)+GEARS・AIDO.Cell(100M)+GEARS） |
 | 環境・データ・分割 | **実行済み**（分割は scFoundation の公表構成と一致） |
 | Additive-Single / Additive-Regression | **実行済み**（CPU。原著評価関数に差し込み済み） |
-| GEARS baseline（Table 4 の Baseline 行） | **GPU キュー待ち**（`07_gears_base`） |
-| AIDO.Cell(100M)+GEARS（独自再実装） | **未投入**。先に投入した本番 1 設定 `07_aido_bs30_lr1e-2` は、計測前の重いジョブだったため統括エージェントが取り消した（13:31、brief §9）。計測後に 1 設定だけを了承を得て投入する（4 設定スイープは行わない、統括決定） |
+| GEARS baseline（Table 4 の Baseline 行） | **実行済み**（2026-12-10 17:51–20:02 UTC、rc=0）。1 Unseen は報告値と一致したが、組合せ 3 列は報告値より 29–75% 大きい（§5.2） |
+| AIDO.Cell(100M)+GEARS（独自再実装） | **heavy gate で待機中**（了承済み 1 設定、`gpu_run_heavy.sh`、17:21 から HEAVY_WAIT）。見積もり 33.2 GPU 時間（smoke 実測）。4 設定スイープは行わない（統括決定） |
 | scFoundation(100M)+GEARS | **報告値のみ**（統括決定: 05 の実行結果は環境と対照細胞割り当てが異なり条件が同一でないため再利用しない。07 での実行は GPU 混雑の解消後に判断） |
 | 暫定 Claim Audit | **未実行**（AIDO.Cell+GEARS の再現値がまだない）。加法モデル側の数値は出ている |
 
-状態: `原著再現実行中`（GPU キュー待ち。小規模テスト `bench_aido`・`smoke_aido`・`smoke_gears` も同じキューに入っており、まだ実行されていない）。
+状態: `原著再現実行中`（GEARS baseline 完了、AIDO.Cell+GEARS は heavy gate で待機中。小規模テスト `bench_aido`・`smoke_aido`・`smoke_gears` はすべて rc=0 で完了）。
 
 ## 2. 環境
 
@@ -80,14 +80,27 @@ AIDO.Cell+GEARS の再実装（`/data/rba/cache/07_AIDO.Cell/work/GEARS/modules/
 | AIDO.Cell(100M)+GEARS 報告値 | 0.187 | 0.118 | 0.201 | 0.232 | Table 4 |
 | scFoundation(100M)+GEARS 報告値 | 0.189 | 0.129 | 0.192 | 0.216 | Table 4 |
 | GEARS 報告値 | 0.222 | 0.158 | 0.245 | 0.24 | Table 4 |
-| 再現値（3 行とも） | 未着 | 未着 | 未着 | 未着 | GPU キュー待ち |
+| **GEARS 再現値**（RBA、seed 1、1 実行） | **0.226** | **0.276** | **0.317** | **0.332** | `results/07_AIDO.Cell/repro.tsv` |
+| GEARS 相対差（再現 − 報告）/報告 | +1.8% | +75.0% | +29.4% | +38.3% | 5/10/20% の閾値: 1 Unseen のみ 5% 以内、他はいずれも 20% 超 |
+| scFoundation+GEARS 再現値 | – | – | – | – | 実行しない（当面は報告値のみ） |
+| AIDO.Cell+GEARS 再現値 | 未着 | 未着 | 未着 | 未着 | heavy gate で待機中 |
 
-原著に反復・SD の報告はない（単一値）。再現も 1 split × 1 実行となる予定。
+原著に反復・SD の報告はない（単一値）。再現も 1 split × 1 実行。
+
+GEARS baseline の実行内容（`/data/rba/logs/07_AIDO.Cell/gears_baseline_seed1.log`、出力 `/data/rba/runs/07_AIDO.Cell/gears_baseline_seed1/`）:
+- 設定は fork の `run_singlecell_norman.sh` と同じ（epochs 20, batch 10, test batch 32, hidden 128, lr 1e-3（`train.py` の既定値）, seed 1, simulation split）。所要時間は 2.2 GPU 時間。
+- val top-20 DE MSE は epoch 4 で最小（0.2235）となり、そのモデルを best とした。以降は StepLR（γ=0.5/epoch）で学習率がほぼ 0 になり、0.2240 で横ばいだった。
+- test 全体の top-20 DE MSE は 0.2923。
+- **所見**: 単独摂動の unseen（1 Unseen）は報告値とほぼ一致した（0.226 vs 0.222）。一方、組合せの 3 列はいずれも報告値より大きかった。報告値は 0/2 < 1/2 ≈ 2/2 という差のある並びだが、再現値では差が小さくなった（0.276 / 0.317 / 0.332）。
+- 原因は未確認。候補は次のとおり。(a) 対照細胞の割り当て乱数（原著は seed なし）。(b) 学習乱数。単一実行なので、学習乱数による変動の大きさは分からない。(c) AIDO.Cell 著者が実行した GEARS の設定・版の違い。"used the same hyperparameters referenced in the paper" とだけあり、詳細は未確認。(d) 列とサブグループの対応の誤り（§4）。ただし、ほかの対応づけでも組合せ 3 列の値の大小関係は報告値と合わない。
+- 05 scFoundation の文献監査によれば、scFoundation `Plot.ipynb` の保存出力では GEARS baseline の test 全体の mse_de が 0.2335 である。RBA は 0.2923 で、これより大きい（参考比較。scFoundation 論文はサブグループ別の数値を保存出力に残していない）。
+- 判定: GEARS 行は「実行したが数値は再現できなかった（組合せ 3 列）」。1 Unseen は 5% 以内で再現した。
 
 ### 5.3 GPU 所要時間の見積もり（未実測。FLOP からの概算）
 **実測（bench_aido, 2026-12-10 16:50）**: 前処理は公式 `preprocess_counts` と完全一致（最大差 0.0）。深度トークンは全細胞で 5。forward は決定的。
 AIDO.Cell forward は 0.136 秒/細胞（micro-batch 6、VRAM 11.5 GB）、0.142 秒/細胞（micro-batch 12、22.8 GB）。
 → 1 epoch の AIDO forward だけで約 115 分。本番 1 設定は 15 epoch で約 28.7 時間、test で約 1.3 時間、**合計 30 GPU 時間以上**（GEARS 部分の時間は smoke_aido で測る）。以下の FLOP 概算はこの実測で置き換えられる。
+**実測（smoke, 17:15–17:20）**: AIDO.Cell+GEARS は 1 step（6 細胞、GEARS 部分を含む）0.918 秒、評価 1 batch 0.811 秒、VRAM 13.8 GB、RSS 32 GB、チェックポイント約 0.74 GB。1 epoch（train 評価を省略）127.6 分、test 75.4 分で、**本番 1 設定は 33.2 GPU 時間**（了承条件の 45 時間以下 → `submit_after_smoke.sh` が 17:21 に heavy で投入）。GEARS baseline は 1 epoch 4.7 分、VRAM 2.5 GB（実績 2.2 時間）。
 - AIDO.Cell-100M の forward は 1 細胞あたり 19,266 トークン × 18 層で、およそ 20 TFLOP と見積もった（dense attention が支配的）。L40S の bf16 では 0.1–0.2 秒/細胞と見込む。
 - 1 epoch（train 45,359 細胞 + val 5,301 細胞、train 評価は省略）で 1.4–2.8 時間、15 epoch と test（33,483 細胞）で **1 設定あたり約 22–44 GPU 時間、4 設定のスイープで約 90–180 GPU 時間**。
 - 埋め込みのキャッシュも検討したが採用しなかった。対照細胞 7,275 個 × 19,264 × 640 × bf16 で約 179 GB になり、RAM の上限を超える。ディスク（実測 125–150 MB/s）から毎 epoch 約 1.2 TB を読むのも非現実的である。
@@ -119,12 +132,24 @@ Additive-Regression のフィット: train 99 条件、rank 68 = パラメータ
 | Additive-Single | train+val（感度） | 0.0303 | 14 |
 | Additive-Regression | train+val（感度） | 0.0172 | 14 |
 
-参考として原著の**報告値**（全 14 条件、別の条件集合）は AIDO.Cell+GEARS 0.118、scFoundation+GEARS 0.129、GEARS 0.158。
-**plan §8.3 に従い、部分集合上の加法モデルの値と全条件の報告値を直接比べて順位逆転を主張しない。** 同じ 9 条件（train）/ 14 条件（train+val）で原著手法を再集計した比較は、GPU 実行の完了後に `final_audit.py` で行う。図 `results/07_AIDO.Cell/figures/table4_additive.{png,svg}` も同時に作る。
+参考として原著の**報告値**（全 14 条件、別の条件集合）は AIDO.Cell+GEARS 0.118、scFoundation+GEARS 0.129、GEARS 0.158。部分集合上の加法モデルの値と、全条件の報告値を直接比べることはしない（plan §8.3）。
+
+### 6.3 GEARS baseline（再現値）との同一部分集合比較（参考。主張の判定ではない）
+GEARS は原著提案手法ではなく比較手法なので、Claim Audit の判定は付けない。同じ条件集合で再集計した順位の参考として示す（`results/07_AIDO.Cell/baseline_audit.tsv`、`gears_vs_additive_reference.tsv`）。
+
+| 情報範囲 | 加法モデル | n | GEARS MSE（同一集合） | 加法 MSE | Δ = MSE(D) − MSE(GEARS) | 95% CI（条件 bootstrap） | 95% CI（遺伝子クラスター） | 加法が良い条件数 |
+|---|---|---|---|---|---|---|---|---|
+| train | Additive-Single | 9 | 0.212 | 0.032 | −0.180 | [−0.259, −0.103] | [−0.326, −0.040] | 9/9 |
+| train | Additive-Regression | 9 | 0.212 | 0.018 | −0.194 | [−0.279, −0.112] | [−0.358, −0.049] | 9/9 |
+| train+val | Additive-Single | 14 | 0.276 | 0.030 | −0.246 | [−0.350, −0.148] | [−0.437, −0.088] | 14/14 |
+| train+val | Additive-Regression | 14 | 0.276 | 0.017 | −0.259 | [−0.366, −0.158] | [−0.456, −0.098] | 14/14 |
+
+適用可能な部分集合では、2 つの加法モデルはどちらも点推定で GEARS（再現値）を上回った（順位: 加法 1 位、GEARS 2 位）。CI は 0 を含まない。CI は学習乱数の変動を含まない（1 実行のため）。
+図: `results/07_AIDO.Cell/figures/table4_additive.{png,svg}`（左: Table 4 の再現値と報告値、右: 0/2 Unseen の適用可能部分集合）。AIDO.Cell+GEARS の結果が出た後に同じ部分集合へ追加する。
 
 ## 7. 暫定 Claim Audit
 
-未実行（AIDO.Cell+GEARS の再現値が未着のため）。主要比較は Notebook §2 に事前に指定済み: C1 × MSE(top20 DE) × 0/2 Unseen × {Additive-Single, Additive-Regression}（別々に判定。A = AIDO.Cell+GEARS の再実装、B* = 再現した GEARS / scFoundation+GEARS のうち良い方）。
+未実行（AIDO.Cell+GEARS の再現値が未着のため。本番は heavy gate で待機中）。主要比較は Notebook §2 に事前に指定済み: C1 × MSE(top20 DE) × 0/2 Unseen × {Additive-Single, Additive-Regression}（別々に判定。A = AIDO.Cell+GEARS の再実装、B* = 再現した GEARS / scFoundation+GEARS のうち良い方）。
 - 1/2 Unseen、2/2 Unseen、1 Unseen は加法モデルの適用可能条件が 0 件なので、判定は「**判定不能（加法比較不能）**」となる（この判定は GPU 結果に依存しない）。1 Unseen は単独摂動であり、多重摂動の主張の対象外でもある。
 - 不確かさ: 1 split × 1 実行なので、test 条件単位の対応付き bootstrap（10,000 回）を主とし、遺伝子クラスター bootstrap を感度解析とする。学習乱数による変動は推定できない。
 
@@ -143,7 +168,7 @@ Additive-Regression のフィット: train 99 条件、rank 68 = パラメータ
 統括エージェント / ユーザーの判断が必要な事項:
 1. （統括決定 2026-12-10）HP スイープ 4 設定は実行しない。計測後に 1 設定の本番投入を提案し、了承後に投入する。論文が最終的に選んだ HP は記載がない（未確認）ため、scFoundation と同じ起点設定（batch 30 = 6×5, lr 1e-2）を提案する予定。「論文のモデル選択手順の一部のみ実行」という逸脱として記録する。
 2. （統括決定）scFoundation(100M)+GEARS 行は 05 の結果を再利用しない（環境 torch 2.1.2 / scanpy 1.9.1 と対照細胞割り当ての乱数が異なり、条件が同一でない）。当面は報告値を併記する。07 で実行するか（環境に `local_attention` の追加が必要）は GPU 混雑の解消後に判断する。
-3. **了承済み（統括 2026-12-10）**: AIDO.Cell 本番 1 設定（batch 30 = 6×5, lr 1e-2, 15 epoch）。条件は smoke_aido が rc=0 で終わった後に `scripts/gpu_run_heavy.sh` で投入すること。GEARS 部分を含めた合計が約 45 GPU 時間を超える見込みなら投入せず報告する。部分スイープの逸脱として記録する。
+3. **了承済み（統括 2026-12-10）**: AIDO.Cell 本番 1 設定（batch 30 = 6×5, lr 1e-2, 15 epoch）。条件は smoke_aido が rc=0 で終わった後に `scripts/gpu_run_heavy.sh` で投入すること。GEARS 部分を含めた合計が約 45 GPU 時間を超える見込みなら投入せず報告する。部分スイープの逸脱として記録する。この条件は `scripts/papers/07_AIDO.Cell/submit_after_smoke.sh`（tmux `07_aido_submit`、判定ログ `/data/rba/logs/07_AIDO.Cell/submit_decision.log`）で機械的に判定して投入する。
 
 ## 9. 次の作業
 0. 投入規則（brief §9）: 6 GPU 時間を超えるジョブは、計測後に見積もりを記録し、統括エージェントの了承を得てから投入する。

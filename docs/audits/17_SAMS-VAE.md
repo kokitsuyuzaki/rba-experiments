@@ -13,7 +13,7 @@
 | 分割 | **実行済み**。公式分割関数で 5 split × 5 f を再生成（CPU） |
 | 報告値 | **取得済み**。著者の per-run 指標 CSV に `figures.ipynb` と同じ集計を適用し、Notebook 保存出力と一致 |
 | 加法モデル 2 種（Baseline Audit） | **実行済み**（CPU、公式評価関数で評価） |
-| 原著モデルの再学習（100 run） | **未投入**（config・スクリプト準備済み。smoke の時間実測後に投入）。§5.3 |
+| 原著モデルの再学習（100 run） | **実行中（投入済み・heavy 待機）**。案 C を統括エージェントが承認（2026-12-10）: 全 100 run、1 ジョブ内 2 プロセス並列（§5.3） |
 | 著者公開 checkpoint（f=0.75, 25 個）の再評価 | **実行中（GPU キュー待ち）**。§5.2 |
 | 暫定 Claim Audit | 現時点では **報告値参照比較（§6.4）のみ**。再学習完了後に主解析（再現値）で確定する |
 
@@ -21,12 +21,12 @@ GPU 使用ジョブ（すべて `scripts/gpu_run.sh` 経由、全体キューで
 
 | tmux | ラベル / ログ | 内容 | 完了条件 |
 |---|---|---|---|
-| `17_smoke` | `smoke` / `/data/rba/logs/17_SAMS-VAE/smoke.log` | 著者 checkpoint 1 個の公式評価 + 1,000 step 学習と評価（時間・VRAM 実測） | ログ末尾 `# end: ... rc=0`、`/data/rba/runs/17_SAMS-VAE/smoke_timing.json` |
-| `17_authors_eval` | `authors_eval` | 著者 checkpoint 25 個の公式評価 | 25 個の `*_test_metrics.csv` |
-| （未投入）`17_train_<model>`（4 本） | `train_sams_vae_correlated` / `train_cpa_vae` / `train_conditional_vae` / `train_svaeplus` | 各 25 run（5 f × 5 split）の学習 30,000 step + 公式評価 | 各 run の `results/<name>/test_metrics.csv`（`run_log.jsonl` に時間・VRAM） |
+| `17_smoke` | `smoke`（**完了** 17:07–17:11, rc=0） | 著者 checkpoint 1 個の公式評価 + 1,000 step 学習と評価（時間・VRAM 実測） | `/data/rba/runs/17_SAMS-VAE/smoke_timing.json` |
+| `17_authors_eval` | `authors_eval`（17:20 開始、実行中） | 著者 checkpoint 25 個の公式評価 | 25 個の `*_test_metrics.csv` |
+| `17_train_planC` | `train_planC` / `/data/rba/logs/17_SAMS-VAE/train_planC.log`（worker ログ `train_worker0.log`, `train_worker1.log`）、`scripts/gpu_run_heavy.sh` 経由 | 100 run（SAMS-VAE 25 → CPA-VAE → CVAE → SVAE+ の順、2 プロセスに交互に配分）の学習 30,000 step + 公式評価 | `train_planC.log` 末尾 `rc=0`、100 個の `results/<name>/test_metrics.csv`、`run_log.jsonl` 100 行 |
 
-学習 4 ジョブは一度キューに入れたが、時間実測（smoke）の前だったため取り消した（`gpu_queue.tsv` に `CANCELLED_BY_17`）。smoke 完了後、実測時間を status.json に書いてから `scripts/papers/17_SAMS-VAE/queue_training.sh` で投入する（完了済み run は自動でスキップ）。
-CPU での動作確認（各モデル 130 step、ATE 50 粒子、`/data/rba/logs/17_SAMS-VAE/cpu_smoke.log`）で、Conditional VAE の学習 → best checkpoint → 公式評価が最後まで通ることを確認した（CPU は 2.5 s/step で遅いため、他 3 モデルは実行中）。**小規模テストの成功は再現成功ではない。**
+学習 4 ジョブは一度キューに入れたが、時間実測（smoke）の前だったため取り消した（`gpu_queue.tsv` に `CANCELLED_BY_17`）。smoke 実測後に縮小案を提示し、**統括エージェントが案 C を承認（2026-12-10）**したため、`scripts/papers/17_SAMS-VAE/run_parallel.sh` を `scripts/gpu_run_heavy.sh` で投入した（完了済み run は自動でスキップ）。
+CPU での動作確認（各モデル 130 step、ATE 50 粒子、`/data/rba/logs/17_SAMS-VAE/cpu_smoke.log`）で、4 モデル（SAMS-VAE, CPA-VAE, CVAE, SVAE+）すべてで学習 → best checkpoint → 公式評価が最後まで通ることを確認した。**小規模テストの成功は再現成功ではない。**
 
 完了後の再開手順: `collect_runs.py /data/rba/runs/17_SAMS-VAE results/17_SAMS-VAE/reproduced_per_split.tsv` → `build_notebook.py` → Notebook を `rba-sams-vae` kernel で再実行（§8.3・§14 が再現値で自動的に埋まる）→ 本報告の §5・§7 を更新。
 
@@ -35,7 +35,7 @@ CPU での動作確認（各モデル 130 step、ATE 50 粒子、`/data/rba/logs
 - RBA: **同じ explicit lock** から作成（`scripts/papers/17_SAMS-VAE/create_env.sh`、全体 conda ロック下）。追加は ipykernel のみ。`envs/17_SAMS-VAE.lock.yml` に export。
   - バージョンをピン留めした yml（`envs/17_SAMS-VAE.yml`）は、現在の nvidia チャネルの cuda 11.7 サブパッケージとの依存で mamba が解けなかったため使わなかった（記録として残置）。
   - lock 内の numba 0.53.1 は numpy 1.24.3 と非互換で、scanpy が import できない。`sams_vae` / `train.py` / `eval.py` は scanpy を使わない（`grep` で確認）ので影響はない。原著環境でも同じ状態だったと考えられる（未確認）。
-- GPU: NVIDIA L40S（cc 8.9）。原著 GPU は未記載。sm_86 バイナリでの動作は smoke ジョブで確認予定。
+- GPU: NVIDIA L40S（cc 8.9）。原著 GPU は未記載。PyTorch 2.0.1+cu117 で学習・評価が動作することを smoke ジョブで確認した。
 - 実行方法の差: 原著は wandb sweep + redun。RBA は同じハイパーパラメータの単独 config（`make_configs.py` が公式 sweep yaml から生成）を `train.train()` → `eval.evaluate_local_experiment()` で逐次実行（`run_batch.py`）。学習・評価のコードは無修正。評価設定は著者の sweep 評価と同じ（perturbseq、ATE 2,500 粒子、batch 128、IWELBO 100 粒子）。ATE 行列の保存のため `eval.align_adatas` を素通しのラッパーで包んだ（値は変えない）。
 
 ## 3. データ
@@ -79,7 +79,13 @@ CPU での動作確認（各モデル 130 step、ATE 50 粒子、`/data/rba/logs
 f = 0.75 の 25 checkpoint（5 モデル × 5 split）を公式評価コードで再評価するジョブを投入済み（**未実行、GPU キュー待ち**）。split の同一性（公式分割関数の再生成結果が著者の split と同じか）と評価パイプラインの確認を兼ねる。結果は Notebook §8.2 に自動で入る。
 
 ### 5.3 再学習（区分: 公式実装による再現、予定）
-Fig. 4 左に必要な 100 run（4 モデル × 5 f × 5 split、各 30,000 step）の config と実行スクリプトは準備済み（**未投入**。smoke の時間実測後に投入）。設定は公式 sweep yaml から生成（`make_configs.py`）。run あたりの時間は smoke ジョブで実測予定（status.json の `gpu_estimate` は未記入）。
+Fig. 4 左に必要な 100 run（4 モデル × 5 f × 5 split、各 30,000 step）の config と実行スクリプトは準備済み（**未投入**）。設定は公式 sweep yaml から生成（`make_configs.py`）。run あたりの時間は smoke ジョブ（2026-12-10 17:07–17:11, rc=0）で実測した: SAMS-VAE correlated f=0.75 s0 の 1,000 step 学習 97 s（データ読込・最終 val IWELBO 込み）、約 40 it/s、148 step/epoch、epoch ≈ 4.3 s（validation 込み）、peak VRAM 6.5 GB、peak RSS 19.8 GB、公式評価 78 s、著者 checkpoint 1 個の評価 85 s。
+→ 30,000 step ≈ 14.5 分 + 読込・保存 ≈ 1 分 + 評価 ≈ 1.3 分 ≈ **17 分/run**、**100 run ≈ 25–28 GPU h**。統括エージェントの規則（>20 GPU h は投入しない）により**未投入**とし、縮小案を提示した:
+  - 案 A（推奨）: SAMS-VAE correlated の 25 run（5 f × 5 split）のみ ≈ 7 GPU h。主判定の A（原著手法）を再現値にする。B*（CPA-VAE / CVAE / SVAE+）は報告値と、f=0.75 の著者 checkpoint 再評価で補う。
+  - 案 B: 案 A + CPA-VAE の 25 run ≈ 14 GPU h（C2 の合成機構モデル同士の比較も再現値で確認）。
+  - **案 C（承認・採用, 2026-12-10, 2 プロセス並列）**: 100 run を 1 ジョブ内で 2–3 プロセス並列に実行（GPU 使用率は低く VRAM 6.5 GB/プロセス）。壁時計 ≈ 10–14 h。RAM は 1 プロセス 20 GB のため 2 並列で 40 GB（上限内）、3 並列は 60 GB（status.json に記録の上で 100 GB 上限内）。計算内容は同一だが、GPU 共有による非決定性の増加は記録する。
+
+**採用した実行方法（案 C）**: 100 run を SAMS-VAE（25）→ CPA-VAE → CVAE → SVAE+ の順に並べ、2 つの worker プロセスに交互に配分して 1 つの GPU ジョブ内で並列実行する（`run_parallel.sh`、各プロセス 4 CPU スレッド、2 本目は読込のピークをずらすため 90 s 遅らせて開始）。**並列化は壁時計時間だけを変え、学習手順（config・seed・step 数・評価設定・コード）は逐次実行と同一**である。GPU を 2 プロセスで共有するため、GPU 演算の非決定性による数値の揺らぎは逐次実行と同程度に生じうる（逸脱ではないが記録する）。壁時計見積もり ≈ 13–15 h。SAMS-VAE が先に終わるため、途中で失敗しても SAMS-VAE の再現値は先に使える。
 
 **現時点の再現区分: 未完了（実行中）。** 再現値・順位・結論の再現可否は未確定。
 
@@ -136,12 +142,12 @@ Fig. 4 左に必要な 100 run（4 モデル × 5 f × 5 split、各 30,000 step
 ## 8. 問題と対応、未確認事項、ユーザー判断事項
 - 問題と対応:
   - ピン留め yml が解けない → 公式 explicit lock で作成（逸脱ではなく、より原著に忠実）。
-  - 指示では S3 はログインが必要とされていたが、実際は匿名 HTTPS で取得できた（認証情報は使っていない）。主入力は指示どおり figshare 版とし、S3 版との同一性確認に使った。著者の per-run 指標 CSV と checkpoint も同様に匿名で取得した。**この取得方法が許容範囲かの確認をお願いしたい**（不可であれば S3 由来物を削除し、報告値は `figures.ipynb` の保存出力のみに戻す。その場合 split ごとの報告値は使えない）。
-  - GPU キューが混雑しており、smoke・再評価・再学習はすべて待機中。
-- 未確認事項: run あたりの学習時間・VRAM（smoke 待ち）/ 公式分割の再生成が著者の split と同一か（§5.2 待ち）/ Fig. 9 の naive linear model の定義（コードに無い）/ 原著 GPU 種別。
-- ユーザー判断が必要な事項: (1) 上記 S3 匿名取得物の利用可否。(2) IWELBO を補う確率的加法モデルの追加解析は事前登録外のため実施していない（必要なら承認が必要。文献監査 §17.3）。
+  - 指示では S3 はログインが必要とされていたが、実際は匿名 HTTPS で取得できた（認証情報は使っていない）。主入力は指示どおり figshare 版とし、S3 版は同一性確認に使った。著者の per-run 指標 CSV と checkpoint も同様に匿名で取得した。**統括エージェントの確認（2026-12-10）: 認証情報なしの匿名 HTTPS 取得はユーザー方針（禁止されているのはログイン）に合致する。** よってこれらを報告値・再評価に使う。
+  - GPU キューが混雑していた。smoke は完了、著者 checkpoint 再評価は実行中、再学習は案 C の承認後に heavy ジョブとして投入済み。
+- 未確認事項: 公式分割の再生成が著者の split と同一か（§5.2 待ち）/ Fig. 9 の naive linear model の定義（コードに無い）/ 原著 GPU 種別。
+- ユーザー判断が必要な事項: (1) 100 run 学習の実行方法は案 C で承認済み（解決）。(2) IWELBO を補う確率的加法モデルの追加解析は事前登録外のため実施していない（必要なら承認が必要。文献監査 §17.3）。
 
 ## 9. 次の作業
 1. GPU ジョブ完了後: `collect_runs.py` → `build_notebook.py` → Notebook 再実行 → 本報告 §5・§7 の更新（再現区分の確定、再現値ベースの Claim Audit、図の再現値版）。
 2. 著者 checkpoint 再評価で split 同一性を確認し、§7 の報告値参照比較の前提を確定する。
-3. status.json の `gpu_estimate` を smoke の実測値で更新する。
+3. 学習ジョブ（`17_train_planC`）の完了を待つ。

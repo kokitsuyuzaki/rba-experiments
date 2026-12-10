@@ -2,32 +2,23 @@
  "id": "02",
  "method": "GEARS",
  "cohort": "initial",
- "state": "原著再現実行中",
+ "state": "Baseline Audit完了",
  "environment": "rba-gears: Python 3.10, cell-gears 0.1.1 (site-packages == GEARS git 5866c6b), torch 2.3.1+cu121, PyG 2.5.3, scanpy 1.10.4, numpy 1.26.4, sklearn 1.7.2",
  "data": "GEARS Norman (Dataverse 6154020) md5 0b7f5cd2..., GOフィルタ後 89,357 cells x 5,045 genes, 277 conditions",
  "split": "cell-gears 0.1.1 + default_pert_graph=False で seed1-5 再生成。Phase1 (0.1.2) と pkl バイト一致",
- "reproduction": "公式実装(fig2_train.py, cell-gears 0.1.1)による再現: GEARS 5 seeds は GPU キュー待ち。No-Perturb (epochs=0) は CPU で評価済み: 全テスト mse_top20_de_non_dropout 0.563±0.060 (SI Table6 No Perturb 0.551±0.029), pearson_delta 0.003±0.005 (報告 0.004±0.006)",
- "additive_single": "combo_seen2 適用 15/15/9/12/13 (train) / 全件 (train+val)。seen1/seen0 適用0。正規化MSE (Fig2f 定数, 適用集合) train 0.078±0.017, trainval 0.074±0.009",
- "additive_regression": "適用集合は Single と同一。λ=0.1 (train CV; seed1 trainval 0.01)。正規化MSE train 0.059±0.023, trainval 0.053±0.013",
- "claim_audit": "GEARS 本番待ち（未判定）",
- "blocker": "GEARS 本番 (main_5seeds) は GPU キュー待ち。pilot は 2026-12-10T14:40 完了",
- "running_jobs": [
-  {
-   "cmd": "scripts/gpu_run.sh 02_GEARS main_5seeds -- scripts/papers/02_GEARS/run_all.sh",
-   "log": "/data/rba/logs/02_GEARS/main_5seeds.log",
-   "tmux": "02_main",
-   "pid": "64951",
-   "start": "2026-12-10T12:59:30 (queued)",
-   "done_when": "log に === ALL DONE、/data/rba/runs/02_GEARS/{gears,no_perturb}_seed{1..5}/run_info.json"
-  }
- ],
+ "reproduction": "公式実装による再現 (fig2_train.py + cell-gears 0.1.1; Fig.2f を生成したコード版[非公開wandb]は未確認)。Fig2f 正規化MSE GEARS 0.248/0.386/0.522 (0/1/2 unseen) vs 報告(図読取) 0.23/0.33/0.41 (+8/+17/+27%, いずれも95%CI内)。SI Table6 GEARS 0.244±0.062 vs 0.216±0.053, pearson_delta 0.539 vs 0.556; No-Perturb 0.563 vs 0.551。順位 GEARS<CPA<GRN(報告値)維持。GRN/CPA は統括決定により未実行(報告値のみ)",
+ "additive_single": "combo_seen2 適用 15/15/9/12/13 (train)・全件 (train+val)、seen1/seen0 0件。適用集合で正規化MSE 0.078 vs GEARS 0.220 (train)",
+ "additive_regression": "適用集合は Single と同一、λ=0.1 (train CV)。正規化MSE 0.059 vs GEARS 0.220 (train)",
+ "claim_audit": "暫定: C1 (Fig2f, 0/2 unseen, 適用集合, train) Single Δ=-0.092 [-0.124,-0.060] 逆転 / Regression Δ=-0.104 [-0.130,-0.078] 逆転; train+val・副次尺度も全て逆転; 1/2・2/2 unseen は判定不能(加法比較不能)",
+ "blocker": "",
+ "running_jobs": [],
  "gpu_estimate": {
-  "epoch_minutes": 2.3,
+  "epoch_minutes": 1.6,
   "peak_vram_gb": 0.91,
-  "peak_ram_gb": 18.3,
+  "peak_ram_gb": 18.9,
   "ckpt_gb": 0.0085,
-  "total_gpu_hours": 3.3,
-  "note": "pilot_seed1_ep1 実測 (1 epoch 137 s, train/val 評価込み)。15 epochs x 5 seeds + 読込/テスト評価 ≈ 3.3 h"
+  "total_gpu_hours": 2.0,
+  "note": "本番実測: 1 seed 学習 1360-1481 s (15 epochs, train/val 評価込み)、pilot 1 epoch 137 s"
  },
- "updated": "2026-12-10T14:40:59"
+ "updated": "2026-12-10T16:53:50"
 }

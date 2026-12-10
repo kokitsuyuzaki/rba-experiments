@@ -85,6 +85,9 @@ AIDO.Cell+GEARS の再実装（`/data/rba/cache/07_AIDO.Cell/work/GEARS/modules/
 原著に反復・SD の報告はない（単一値）。再現も 1 split × 1 実行となる予定。
 
 ### 5.3 GPU 所要時間の見積もり（未実測。FLOP からの概算）
+**実測（bench_aido, 2026-12-10 16:50）**: 前処理は公式 `preprocess_counts` と完全一致（最大差 0.0）。深度トークンは全細胞で 5。forward は決定的。
+AIDO.Cell forward は 0.136 秒/細胞（micro-batch 6、VRAM 11.5 GB）、0.142 秒/細胞（micro-batch 12、22.8 GB）。
+→ 1 epoch の AIDO forward だけで約 115 分。本番 1 設定は 15 epoch で約 28.7 時間、test で約 1.3 時間、**合計 30 GPU 時間以上**（GEARS 部分の時間は smoke_aido で測る）。以下の FLOP 概算はこの実測で置き換えられる。
 - AIDO.Cell-100M の forward は 1 細胞あたり 19,266 トークン × 18 層で、およそ 20 TFLOP と見積もった（dense attention が支配的）。L40S の bf16 では 0.1–0.2 秒/細胞と見込む。
 - 1 epoch（train 45,359 細胞 + val 5,301 細胞、train 評価は省略）で 1.4–2.8 時間、15 epoch と test（33,483 細胞）で **1 設定あたり約 22–44 GPU 時間、4 設定のスイープで約 90–180 GPU 時間**。
 - 埋め込みのキャッシュも検討したが採用しなかった。対照細胞 7,275 個 × 19,264 × 640 × bf16 で約 179 GB になり、RAM の上限を超える。ディスク（実測 125–150 MB/s）から毎 epoch 約 1.2 TB を読むのも非現実的である。
@@ -140,7 +143,7 @@ Additive-Regression のフィット: train 99 条件、rank 68 = パラメータ
 統括エージェント / ユーザーの判断が必要な事項:
 1. （統括決定 2026-12-10）HP スイープ 4 設定は実行しない。計測後に 1 設定の本番投入を提案し、了承後に投入する。論文が最終的に選んだ HP は記載がない（未確認）ため、scFoundation と同じ起点設定（batch 30 = 6×5, lr 1e-2）を提案する予定。「論文のモデル選択手順の一部のみ実行」という逸脱として記録する。
 2. （統括決定）scFoundation(100M)+GEARS 行は 05 の結果を再利用しない（環境 torch 2.1.2 / scanpy 1.9.1 と対照細胞割り当ての乱数が異なり、条件が同一でない）。当面は報告値を併記する。07 で実行するか（環境に `local_attention` の追加が必要）は GPU 混雑の解消後に判断する。
-3. AIDO.Cell 本番 1 設定の投入の了承（計測値は status.json `gpu_estimate` と最終返信に記載）。
+3. **了承済み（統括 2026-12-10）**: AIDO.Cell 本番 1 設定（batch 30 = 6×5, lr 1e-2, 15 epoch）。条件は smoke_aido が rc=0 で終わった後に `scripts/gpu_run_heavy.sh` で投入すること。GEARS 部分を含めた合計が約 45 GPU 時間を超える見込みなら投入せず報告する。部分スイープの逸脱として記録する。
 
 ## 9. 次の作業
 0. 投入規則（brief §9）: 6 GPU 時間を超えるジョブは、計測後に見積もりを記録し、統括エージェントの了承を得てから投入する。

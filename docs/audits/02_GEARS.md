@@ -10,11 +10,16 @@
 | 環境 `rba-gears` | 実行済み（cell-gears 0.1.1） |
 | データ・分割（seed 1–5） | 実行済み。Phase 1 の分割とバイト一致 |
 | No-Perturb（原著比較手法, epochs=0） | 実行済み（CPU 評価。学習パラメータなし） |
-| GEARS 本学習（15 epochs × 5 seeds） | **実行中（GPU キュー待ち）**: tmux `02_main`。pilot（1 epoch）完了: 137 s/epoch, VRAM 0.91 GB, RSS 18.3 GB, ckpt 8.5 MB → 本番見積り約 3.3 GPU 時間 |
-| GRN / CPA（原著比較手法） | **未実行**（§5.3。報告値のみ参照） |
+| GEARS 本学習（15 epochs × 5 seeds） | **実行済み**（2026-12-10 16:49 完了、rc=0）。1 seed あたり学習 1,360–1,481 s（約 95 s/epoch、train/val 評価込み）、VRAM 0.91 GB、RSS 18.9 GB、ckpt 8.5 MB。pilot（1 epoch, 137 s）も実行済み |
+| GRN / CPA（原著比較手法） | **未実行（統括エージェント決定）**。報告値のみ参照（§5.1） |
 | Additive-Single / Additive-Regression | 実行済み（train / train+val） |
-| 原著尺度での GEARS vs 加法モデル比較・暫定 Claim Audit | **GEARS 本番完了待ち**（未判定） |
+| 原著尺度での GEARS vs 加法モデル比較・暫定 Claim Audit | **実行済み**（§6–7） |
 
+**要約**:
+- Fig. 2f の再現（GEARS の正規化 MSE, 0/1/2 unseen of 2）は 0.248 / 0.386 / 0.522。図からの読み取り値 0.23 / 0.33 / 0.41 に対し +8% / +17% / +27%。順位（GEARS < CPA < GRN、CPA・GRN は報告値）は点推定で維持。
+- 0/2 unseen（combo_seen2）の加法モデル適用可能集合で、Additive-Single と Additive-Regression はいずれも原著尺度（top-20 DE MSE）で GEARS より有意に良い（5 split の t 区間が 0 を含まない）。train 範囲での正規化 MSE は GEARS 0.220、Additive-Single 0.078、Additive-Regression 0.059。暫定判定は両加法モデルとも **逆転**。副次尺度（pearson_delta、逆方向率、mse_de）でも同方向。
+- 1/2・2/2 unseen of 2 は加法モデル適用 0 件のため **判定不能（加法比較不能）**。
+- GEARS 値は「`fig2_train.py` + cell-gears 0.1.1」による再現値である。Fig. 2f を生成したコード版（非公開 wandb run）は **未確認**。
 
 ## 2. 環境
 
@@ -52,22 +57,41 @@
 ## 5. 原著再現
 
 ### 5.1 実装区分（§6.2）
-- GEARS: 公式実装による再現（fig2_train.py + cell-gears 0.1.1、設定・パスのみ変更）。**本番実行中**。
-- No-Perturb: 公式実装による再現（同スクリプトの `--model no_perturb`）。
-- GRN, CPA: **未実行**（原著の報告値を参照した比較のみ）。理由: GRN は `paper/GRN/run_GRN_baseline.py` が公開されていない内部モジュール（`data.PertDataloader`, `inference_new`, `utils.parse_any_pert`）と `/dfs/project/perturb-gnn/graphs/...` の SCENIC/GRNBoost グラフ・学習済み重みに依存し、グラフ生成もノートブック（SCENIC_norman.ipynb → graph_filtering.ipynb → learn_weights.py）経由で、再実行には非公開部分の独自再実装が必要。CPA は 2021 年版 CPA の別環境（`paper/CPA_reproduce/`）が必要で、本タスクの範囲では未着手（01_CPA 監査とは条件が異なるため流用しない）。
+- GEARS: **公式実装による再現**（`GEARS_misc/paper/fig2_train.py` + cell-gears 0.1.1。変更は設定・パスと §2 の逸脱のみ）。ただし Fig. 2f の数値を生成したコード版は未確認（§2）なので、ここでの値は「fig2_train.py + cell-gears 0.1.1 の再現値」として扱う（統括エージェント決定, 2026-12-10）。
+- No-Perturb: 公式実装による再現（同スクリプトの `--model no_perturb`, epochs=0）。
+- GRN, CPA: **原著の報告値を参照した比較のみ**。統括エージェントの決定（2026-12-10）により再実行しない。理由は次のとおり。
+  - GRN: `paper/GRN/run_GRN_baseline.py` が、公開されていない内部モジュール（`data.PertDataloader`, `inference_new`, `utils.parse_any_pert`）と `/dfs/project/perturb-gnn/graphs/...` の SCENIC/GRNBoost グラフ・学習済み重みに依存する。再実行には非公開部分の独自再実装が必要になる。
+  - CPA: 2021 年版 CPA の別環境（`paper/CPA_reproduce/`）が必要。GPU 時間に余裕があれば後日再検討する。01_CPA 監査の結果は条件が異なるため流用しない。
 
 ### 5.2 報告値と再現値
 
-**SI Table 6（Norman, 5 splits, 全テスト条件）** — 表の "MSE" / "Pearson DE" がどのコード指標かは論文に定義がない（未確認）。No-Perturb の再現値は `mse_top20_de_non_dropout`（全テスト条件平均）と `pearson_delta`（全遺伝子）に最もよく一致した。
+**Fig. 2f（`mse_top20_de_non_dropout` を No-Perturb で正規化、全テスト 2 遺伝子条件）**
+- 報告値は図の目視読み取り（誤差 ±0.01 程度）。原著のエラーバーは seaborn の 95% CI（5 runs）で、数値は非公開。
+- 再現値は 5 splits の平均 ± SD と、95% t 区間。正規化は GEARS_misc の Fig2f.ipynb と同一で、各 run のサブグループ平均を No-Perturb 5 runs のサブグループ平均で割る。
 
-| 手法 | 報告 MSE | 再現 mse_top20_de_non_dropout（平均±SD, 5 runs） | 報告 Pearson DE | 再現 pearson_delta | 参考: mse_de / pearson_delta_de |
-|---|---|---|---|---|---|
-| No Perturb | 0.551 ± 0.029 | 0.563 ± 0.060（相対差 +2.2%） | 0.004 ± 0.006 | 0.003 ± 0.005 | 0.468 / 0.020 |
-| GEARS | 0.216 ± 0.053 | 実行中 | 0.556 ± 0.030 | 実行中 | |
-| CPA | 0.354 ± 0.049 | 未実行 | 0.440 ± 0.036 | 未実行 | |
+| サブグループ（論文表記） | 報告 GEARS | 再現 GEARS | 95% CI | 相対差 | 5/10/20% 以内 | 報告 CPA | 報告 GRN |
+|---|---|---|---|---|---|---|---|
+| combo_seen2（0 unseen of 2） | 0.23 | 0.248 ± 0.054 | [0.181, 0.315] | +7.9% | ×/○/○ | 0.34 | 0.79 |
+| combo_seen1（1 unseen of 2） | 0.33 | 0.386 ± 0.102 | [0.260, 0.512] | +16.9% | ×/×/○ | 0.63 | 0.85 |
+| combo_seen0（2 unseen of 2） | 0.41 | 0.522 ± 0.288 | [0.163, 0.880] | +27.2% | ×/×/× | 0.89 | 0.93 |
 
-**Fig. 2f（正規化 MSE, 原著値は図からの目視読み取り, ±0.01 程度）**: GEARS 0.23 / 0.33 / 0.41、CPA 0.34 / 0.63 / 0.89、GRN 0.79 / 0.85 / 0.93（0/1/2 unseen of 2）。読み取り値から計算した GEARS の CPA 比改善 33% / 48% / 54% は図中の 32.4 / 47.2 / 53.8% と整合。GEARS 再現値は実行中。
-No-Perturb の正規化定数（再現, 5 runs 平均の生 MSE）: combo_seen2 0.648, combo_seen1 0.672, combo_seen0 0.755。
+- いずれも再現値の 95% CI は報告値を含む。combo_seen0 は条件数が 3–12 件/split と少なく、split 間のばらつきが大きい（split ごとの値: 0.26 / 0.63 / 0.53 / 0.25 / 0.94）。
+- No-Perturb の正規化定数（生 MSE, 5 runs 平均）: seen2 0.648、seen1 0.672、seen0 0.755。
+- 原著結論の維持（原著手法群のみ、点推定）: 再現 GEARS は報告 CPA・報告 GRN を全サブグループで下回る（順位 GEARS < CPA < GRN は維持）。
+- 報告 CPA に対する改善率は 27% / 39% / 41% で、図中の 32.4 / 47.2 / 53.8% より小さい。0/2 unseen では「30% 超」を下回る。CPA は報告値であり条件・乱数が同一ではないため、参考値。
+
+**SI Table 6（Norman, 全テスト条件, 5 runs 平均 ± SD）**
+- 表の "MSE" と "Pearson DE" がどのコード指標かは論文に定義がない（未確認）。
+- No-Perturb の一致から、"MSE" は `mse_top20_de_non_dropout`（全テスト条件平均）、"Pearson DE" は `pearson_delta`（全遺伝子）と推定した。
+
+| 手法 | 報告 MSE | 再現 MSE | 相対差 | 報告 Pearson DE | 再現 pearson_delta | 相対差 | 参考: mse_de / pearson_delta_de |
+|---|---|---|---|---|---|---|---|
+| No Perturb | 0.551 ± 0.029 | 0.563 ± 0.060 | +2.2% | 0.004 ± 0.006 | 0.003 ± 0.005 | — | 0.468 / 0.020 |
+| GEARS | 0.216 ± 0.053 | 0.244 ± 0.062 | +12.8% | 0.556 ± 0.030 | 0.539 ± 0.012 | −3.0% | 0.211 / 0.669 |
+| CPA | 0.354 ± 0.049 | 未実行 | | 0.440 ± 0.036 | 未実行 | | |
+
+- 再現値はすべて「報告平均 ± 2SD」の範囲に入る。
+- 本 Notebook の評価関数 `gears_eval.py` は、GEARS 0.1.1 の出力（GEARS 5 runs + No-Perturb 5 runs）と全尺度で最大絶対差 < 3e-7 で一致した。
 
 ## 6. Baseline Audit
 
@@ -86,22 +110,63 @@ No-Perturb の正規化定数（再現, 5 runs 平均の生 MSE）: combo_seen2 
 | 4 | 18 | 12 (67%) | 18 | 0 / 0 |
 | 5 | 18 | 13 (72%) | 18 | 0 / 0 |
 
-### 6.3 原著尺度での比較
-GEARS 本番完了待ち。現時点で得られている値（参考）:
-- 適用可能集合上の正規化 MSE（Fig. 2f の正規化定数 = 全 combo_seen2 の No-Perturb 平均で除算、5 splits 平均±SD）: Additive-Single 0.078 ± 0.017（train）/ 0.074 ± 0.009（train+val）、Additive-Regression 0.059 ± 0.023 / 0.053 ± 0.013、同じ集合上の No-Perturb 1.05 ± 0.24 / 1.00 ± 0.14。
-- 報告値参照比較（§6.4, 主判定ではない。条件集合が異なる）: 論文 Fig. 2f の GEARS（0/2 unseen, 全条件）≈ 0.23、CPA ≈ 0.34。
+### 6.3 原著尺度での比較（0/2 unseen = combo_seen2、加法モデル適用可能集合）
+- GEARS と No-Perturb も、加法モデルと同じ条件集合で再集計した。適用集合は Single と Regression で同一。
+- 値は 5 splits の「split 内平均」の平均 ± SD。正規化 MSE は Fig. 2f の定数（全 combo_seen2 の No-Perturb 平均 0.648）で割った値。
+- 全テスト条件での GEARS 値（§5.2: 0.248）とは区別する。
+
+| 情報範囲 | 条件数/split | 尺度 | GEARS | Additive-Single | Additive-Regression | No-Perturb |
+|---|---|---|---|---|---|---|
+| train（主） | 15,15,9,12,13 | 正規化 MSE top-20 DE | 0.220 ± 0.041 | 0.078 ± 0.017 | 0.059 ± 0.023 | 1.050 ± 0.241 |
+| train | 同上 | mse_top20_de_non_dropout（生） | 0.143 | 0.051 | 0.038 | 0.680 |
+| train | 同上 | pearson_delta（全遺伝子, Fig. 2c 尺度） | 0.687 | 0.917 | 0.914 | −0.012 |
+| train | 同上 | 逆方向率 top-20（Fig. 2d 尺度） | 0.059 | 0.002 | 0.001 | 0.495 |
+| train | 同上 | mse_de | 0.120 | 0.043 | 0.029 | 0.564 |
+| train+val（感度） | 19,16,19,18,18 | 正規化 MSE top-20 DE | 0.248 ± 0.054 | 0.074 ± 0.009 | 0.053 ± 0.013 | 1.000 ± 0.135 |
+| train+val | 同上 | pearson_delta | 0.662 | 0.911 | 0.912 | −0.006 |
+
+- 図: `results/02_GEARS/figures/fig2f_reproduction_with_additive.{png,svg}`
+  - 左: Fig. 2f の再現と報告値。
+  - 右: 適用可能集合で、同じ集合の No-Perturb で正規化した値。
+- 順位の変化（点推定）: 原著手法群のみでは GEARS が 1 位（No-Perturb 比）。いずれかの加法モデルを加えると加法モデルが 1 位、GEARS が 2 位になる。これは全尺度・両範囲で同じ。
+- 報告値参照比較（§6.4、主判定ではなく条件集合も異なる）: 論文 Fig. 2f の 0/2 unseen の値は GEARS ≈ 0.23、CPA ≈ 0.34、GRN ≈ 0.79。加法モデル（適用集合）は 0.06–0.08。
+- 不確かさ: 単位は split（seed 1–5。各 split で学習も別）。per-split 平均差の 95% t 区間（df = 4）を用いた。split 間で test 条件が重複し、同じ遺伝子を含む組合せ間にも依存があるため、区間は楽観的になりうる。
 
 ## 7. 暫定 Claim Audit
-GEARS 本番完了後に実施（主要比較は結果を見る前に `results/02_GEARS/primary_comparisons.json` に記入済み: C1 × `mse_top20_de_non_dropout` × combo_seen2 × 適用可能集合 × train 範囲、5 split の per-split 差の t 区間）。
-combo_seen1 / combo_seen0（論文 "1/2 unseen of 2"）は加法モデル適用 0 件 → **判定不能（加法比較不能）**。
+- 主要比較は結果を見る前に `results/02_GEARS/primary_comparisons.json` に記入した（2026-12-10T13:02Z）。
+- Δ = M(GEARS) − M(加法)。M は「大きいほど良い」向きにそろえた値（MSE は符号を反転）。
+- B* は再現値のある原著比較手法 = No-Perturb（CPA・GRN は報告値のみ）。
+- 全行は `results/02_GEARS/claim_audit_provisional.tsv`。
 
-## 8. 問題と対応・未確認事項・ユーザー判断事項
-- Fig. 2f を生成したコード版は未確認（§2）。本監査の GEARS 値は「fig2_train.py + 0.1.1」の値として報告する。
-- SI Table 6 の指標定義は未確認（No-Perturb の一致から `mse_top20_de_non_dropout` 全条件平均・`pearson_delta` と推定）。
-- 原著は torch 乱数・対照細胞の対応付け（`cell_graphs.pkl` 作成時の `np.random.randint`）を固定しないため、完全な数値一致は期待できない。
-- GRN・CPA の再実行は未実施。必要ならユーザー判断（GRN は非公開部分の独自再実装になる）。
-- 不確かさ: 5 split（各 split で学習も別）を単位とする t 区間。split 間で test 条件が重複する（GEARS 分割の性質）ため区間は楽観的になりうる。
+| 主張 | 尺度 | サブグループ | 範囲 | 加法モデル | Δ 平均 [95% CI] | 有意差の方向 | 順位逆転（点推定） | 判定 |
+|---|---|---|---|---|---|---|---|---|
+| C1（主要） | mse_top20_de_non_dropout | 0/2 unseen | train | Additive-Single | −0.092 [−0.124, −0.060] | 加法が有意に良い | あり | **逆転** |
+| C1（主要） | mse_top20_de_non_dropout | 0/2 unseen | train | Additive-Regression | −0.104 [−0.130, −0.078] | 加法が有意に良い | あり | **逆転** |
+| C1（感度） | 同上 | 0/2 unseen | train+val | Additive-Single | −0.113 [−0.152, −0.073] | 加法が有意に良い | あり | 逆転 |
+| C1（感度） | 同上 | 0/2 unseen | train+val | Additive-Regression | −0.126 [−0.161, −0.092] | 加法が有意に良い | あり | 逆転 |
+| C3（副次） | pearson_delta | 0/2 unseen | train | Single / Regression | −0.230 [−0.288, −0.173] / −0.227 [−0.290, −0.163] | 加法が有意に良い | あり | 逆転 / 逆転 |
+| C3（副次） | frac_opposite_direction_top20 | 0/2 unseen | train | Single / Regression | −0.057 [−0.104, −0.009] / −0.057 [−0.106, −0.009] | 加法が有意に良い | あり | 逆転 / 逆転 |
+| 副次 | mse_de / pearson_delta_top20_de_non_dropout | 0/2 unseen | train | Single / Regression | すべて CI < 0 | 加法が有意に良い | あり | 逆転 |
+| C1 | 全尺度 | 1/2 unseen, 2/2 unseen | — | 両方 | — | — | — | **判定不能（加法比較不能, 適用 0 件）** |
+| C2（SI Table 6） | MSE / Pearson DE | 全テスト（単独含む） | — | 両方 | — | — | — | 判定不能（加法比較不能）。全テスト条件の大半は unseen 遺伝子を含み、適用は combo_seen2 の一部のみ。部分集合の結果は上の C1 行で扱った |
+
+注記:
+- 判定は experiment_plan v0.3 §8.3 を機械的に適用した暫定判定で、Phase 4 のレビュー後に確定する。
+- 副次比較は多重性を調整していない。
+- 「逆転」は原著の主張の範囲のうち **0/2 unseen の適用可能部分集合（47–94%、train 範囲）** に限られる。GEARS の主張の中心である unseen 遺伝子を含むサブグループ（1/2・2/2 unseen）では、加法モデルを定義できないため比較していない。
+- 加法モデルは test の発現値を学習に使っていない（`ra.assert_disjoint` で確認）。評価遺伝子（top-20 DE）は著者が全データで計算したもので、全手法に同一に適用した。
+- 同等性は主張しない。
+
+## 8. 問題と対応・未確認事項・決定事項
+- **決定事項（統括エージェント, 2026-12-10）**:
+  - GRN・CPA は再実行しない。報告値のみ参照する（CPA は GPU 時間に余裕があれば後日再検討）。
+  - GEARS 値は「fig2_train.py + cell-gears 0.1.1」による再現値として扱う。Fig. 2f を生成したコード版（非公開 wandb run）は未確認であることを明記する。
+- 未確認: SI Table 6 の指標定義（No-Perturb・GEARS の一致から推定）、Fig. 2f の正確な数値（図の目視読み取り）。
+- 原著は torch 乱数と対照細胞の対応付け（`cell_graphs.pkl` 作成時の `np.random.randint`）を固定しない。そのため完全な数値一致は期待できない。本監査は `torch.manual_seed(seed)` を加え、`cell_graphs.pkl` は 1 回作成して 5 split で共有した。
+- 再現値は報告値より一貫して大きい（+8〜27%）。原因（コード版の違い、乱数、環境）は切り分けていない。
+- B* が No-Perturb であるため、判定「逆転」は CPA の再現値がなくても変わらない（加法モデルが GEARS より有意に良いため）。
+- 不確かさの区間は split 間の条件重複と遺伝子共有のため楽観的になりうる。遺伝子クラスター bootstrap は未実施（Phase 4 候補）。
 
 ## 9. 次の作業
-1. GPU キューで GEARS 5 seeds（`02_main`）完了後、`analyze.py` → `build_notebook.py` → Notebook 実行、本報告 §5–7 を更新。
-2. 必要に応じ GRN / CPA ベースラインの再実行可否をユーザーと協議。
+1. 統括エージェントによる品質確認・commit。
+2. Phase 4 候補: 遺伝子クラスター bootstrap による感度解析、ED Fig. 6a（LOO 非加法遺伝子 MSE）・Fig. 3c（GI precision@10）の扱いの検討、CPA 再実行の可否（GPU 時間次第）。

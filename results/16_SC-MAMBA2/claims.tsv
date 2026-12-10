@@ -1,1 +1,25 @@
-
+claim_id	metric	subgroup	additive_model	n_applicable	delta	ci_low	ci_high	ci_method	sig_direction	rank_reversal_point_estimate	equivalence_margin	tost_result	verdict	note
+C1	pearson_delta	Average	Additive-Single	—				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	Average は Single Unseen を含む 4 サブグループの等重み平均。Seen2 以外が 0 件のため加法モデルで計算不能
+C1	pearson_delta	Average	Additive-Regression	—				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	Average は Single Unseen を含む 4 サブグループの等重み平均。Seen2 以外が 0 件のため加法モデルで計算不能
+C1	pearson_delta_de	Average	Additive-Single	—				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	Average は Single Unseen を含む 4 サブグループの等重み平均。Seen2 以外が 0 件のため加法モデルで計算不能
+C1	pearson_delta_de	Average	Additive-Regression	—				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	Average は Single Unseen を含む 4 サブグループの等重み平均。Seen2 以外が 0 件のため加法モデルで計算不能
+C1	pearson_delta	Seen0	Additive-Single	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta	Seen0	Additive-Regression	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta_de	Seen0	Additive-Single	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta_de	Seen0	Additive-Regression	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta	Seen1	Additive-Single	0/52				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta	Seen1	Additive-Regression	0/52				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta_de	Seen1	Additive-Single	0/52				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta_de	Seen1	Additive-Regression	0/52				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta	Seen2	Additive-Single	14/18 (train), 18/18 (train+val)				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定保留（原著再現が GPU キュー待ちで未実行）	報告値参照比較（副次, §6.4）は docs/audits/16_SC-MAMBA2.md §6.3
+C1	pearson_delta	Seen2	Additive-Regression	14/18 (train), 18/18 (train+val)				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定保留（原著再現が GPU キュー待ちで未実行）	報告値参照比較（副次, §6.4）は docs/audits/16_SC-MAMBA2.md §6.3
+C1	pearson_delta_de	Seen2	Additive-Single	14/18 (train), 18/18 (train+val)				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定保留（原著再現が GPU キュー待ちで未実行）	報告値参照比較（副次, §6.4）は docs/audits/16_SC-MAMBA2.md §6.3
+C1	pearson_delta_de	Seen2	Additive-Regression	14/18 (train), 18/18 (train+val)				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定保留（原著再現が GPU キュー待ちで未実行）	報告値参照比較（副次, §6.4）は docs/audits/16_SC-MAMBA2.md §6.3
+C1	pearson_delta	Single Unseen	Additive-Single	0/37				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta	Single Unseen	Additive-Regression	0/37				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta_de	Single Unseen	Additive-Single	0/37				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C1	pearson_delta_de	Single Unseen	Additive-Regression	0/37				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C2	pearson_delta	Seen0	Additive-Single	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C2	pearson_delta	Seen0	Additive-Regression	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C2	pearson_delta_de	Seen0	Additive-Single	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い
+C2	pearson_delta_de	Seen0	Additive-Regression	0/9				condition paired bootstrap 10,000 (+ gene-cluster bootstrap)			設定しない (v0.3)		判定不能（加法比較不能）	構成遺伝子が学習情報範囲に無い

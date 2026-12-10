@@ -2,15 +2,15 @@
  "id": "16",
  "method": "SC-MAMBA2",
  "cohort": "added",
- "state": "小規模テスト中",
+ "state": "原著再現実行中",
  "environment": "rba-sc-mamba2: Python 3.10, torch 2.1.2+cu121, mamba-ssm 2.2.2 / causal-conv1d 1.4.0 (公式 prebuilt wheel cu122/torch2.1), cell-gears 0.0.2, scgpt 0.2.1, numpy 1.23.2。transformers 4.44.2 (原著 4.45.0.dev0), flash_attn/faiss 省略, jax 系は resolver 任せ (requirements.txt が numpy と chex で矛盾)",
  "data": "GEARS 版 Norman (md5 0b7f5cd2…, 91,205 cells × 5,045 genes) を /data/rba/processed/16_SC-MAMBA2/data/norman に symlink。Zenodo 重み md5 一致 (24 Mamba 層, 72.1M params fp32)",
  "split": "cell-gears 0.0.2 simulation seed 1 再生成: train/val/test 138/30/116 条件; test Seen0/1/2/SingleUnseen = 9/52/18/37",
- "reproduction": "公式コードは無修正では import 時に失敗 (No module named 'scmamba')。最小限の修正 9 件 (diff: scripts/papers/16_SC-MAMBA2/patches/) を適用し GPU smoke test を投入",
+ "reproduction": "無修正: 実行不能 (import 時 ModuleNotFoundError 'scmamba')。公式実装の最小限の修正 (fix 7 件 + path 4 + rba 2, patches/*.diff) で CPU 上はモデル構築・24 層重みの strict 読み込みまで通過。GPU smoke→本番 ([PS], epochs=1) はキュー待ちで未実行。報告値は Fig.4a ベクター図形から読み取り (SC-MAMBA2 Seen2 0.800/0.906)",
  "additive_single": "Seen2 のみ適用 (train 14/18, train+val 18/18)。Seen2 pearson_delta 0.908 / de 0.967 (train)",
  "additive_regression": "Seen2 のみ推定可能 (train 14/18, train+val 18/18)。Seen2 pearson_delta 0.901 / de 0.970 (train, λ=0.1)",
- "claim_audit": "",
- "blocker": "",
+ "claim_audit": "暫定: Average/Seen0/Seen1/Single Unseen = 判定不能（加法比較不能）（両加法モデル）。Seen2 = 判定保留（再現待ち）。報告値参照比較では Seen2 全18条件 (train+val) の加法モデル 0.91/0.97 > 報告 SC-MAMBA2 0.80/0.91（判定には使わない）",
+ "blocker": "GPU キュー待ち (先行 02_GEARS main_5seeds ~3.3h ほか多数)",
  "running_jobs": [
   {
    "cmd": "scripts/gpu_run.sh 16_SC-MAMBA2 smoke_then_full -- scripts/papers/16_SC-MAMBA2/smoke_then_full.sh",
@@ -28,5 +28,5 @@
   "ckpt_gb": 0.29,
   "total_gpu_hours": "机上見積もり ~1-2 h (epochs=1); smoke で実測し 6 h 超なら自動停止"
  },
- "updated": "2026-12-10T14:42:58"
+ "updated": "2026-12-10T15:02:38"
 }

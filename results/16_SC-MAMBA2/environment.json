@@ -1,7 +1,7 @@
 {
   "python": "3.10.22",
   "executable": "/data/conda/envs/rba-sc-mamba2/bin/python",
-  "git": "63b7e82",
+  "git": "f7bc932",
   "host": "ip-172-31-3-199",
   "numpy": "1.23.2",
   "pandas": "2.2.2",

@@ -1,301 +1,301 @@
 scope	additive_model	seed	subgroup	metric	method	n_conditions	value
 train	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	Additive-Single	15	0.04644286168953666
-train	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	GEARS	15	
+train	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	GEARS	15	0.15160948211948075
 train	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	No-Perturb	15	0.6663944880167644
 train	Additive-Single	1	combo_seen2	pearson_delta	Additive-Single	15	0.9210535676193206
-train	Additive-Single	1	combo_seen2	pearson_delta	GEARS	15	
+train	Additive-Single	1	combo_seen2	pearson_delta	GEARS	15	0.6888170212438119
 train	Additive-Single	1	combo_seen2	pearson_delta	No-Perturb	15	-0.029880299497112982
 train	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	15	0.0033333333333333335
-train	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	
+train	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	0.03666666666666667
 train	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	15	0.5166666666666667
 train	Additive-Single	1	combo_seen2	mse_de	Additive-Single	15	0.04238149783178483
-train	Additive-Single	1	combo_seen2	mse_de	GEARS	15	
+train	Additive-Single	1	combo_seen2	mse_de	GEARS	15	0.13483858530720072
 train	Additive-Single	1	combo_seen2	mse_de	No-Perturb	15	0.6258317112922669
 train	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	15	0.9772266871721711
-train	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	
+train	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	0.8950413389364258
 train	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	15	-0.06217950862386109
 train	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	Additive-Single	15	0.04762880585457243
-train	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	GEARS	15	
+train	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	GEARS	15	0.0983154352754354
 train	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	No-Perturb	15	0.5792787979046504
 train	Additive-Single	2	combo_seen2	pearson_delta	Additive-Single	15	0.928445650851492
-train	Additive-Single	2	combo_seen2	pearson_delta	GEARS	15	
+train	Additive-Single	2	combo_seen2	pearson_delta	GEARS	15	0.7108501128273711
 train	Additive-Single	2	combo_seen2	pearson_delta	No-Perturb	15	0.007669682148481343
 train	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	15	0.0
-train	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	
+train	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	0.04666666666666667
 train	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	15	0.47666666666666674
 train	Additive-Single	2	combo_seen2	mse_de	Additive-Single	15	0.04064121847556935
-train	Additive-Single	2	combo_seen2	mse_de	GEARS	15	
+train	Additive-Single	2	combo_seen2	mse_de	GEARS	15	0.08967797240863239
 train	Additive-Single	2	combo_seen2	mse_de	No-Perturb	15	0.5241601184010506
 train	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	15	0.9823228805892038
-train	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	
+train	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	0.9150258331075747
 train	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	15	0.05458239144803274
 train	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	Additive-Single	9	0.06989205728811329
-train	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	GEARS	9	
+train	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	GEARS	9	0.15892104928692177
 train	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	No-Perturb	9	0.9496262901359134
 train	Additive-Single	3	combo_seen2	pearson_delta	Additive-Single	9	0.9319346066947636
-train	Additive-Single	3	combo_seen2	pearson_delta	GEARS	9	
+train	Additive-Single	3	combo_seen2	pearson_delta	GEARS	9	0.7627541366777391
 train	Additive-Single	3	combo_seen2	pearson_delta	No-Perturb	9	-0.03536992296622261
 train	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	9	0.0
-train	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	9	
+train	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	9	0.011111111111111112
 train	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	9	0.5277777777777778
 train	Additive-Single	3	combo_seen2	mse_de	Additive-Single	9	0.062397143670226446
-train	Additive-Single	3	combo_seen2	mse_de	GEARS	9	
+train	Additive-Single	3	combo_seen2	mse_de	GEARS	9	0.1081560970180564
 train	Additive-Single	3	combo_seen2	mse_de	No-Perturb	9	0.6214671784287525
 train	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	9	0.9853451530381478
-train	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	9	
+train	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	9	0.945066231387601
 train	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	9	-0.1258380174969918
 train	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	Additive-Single	12	0.043251983033028914
-train	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	GEARS	12	
+train	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	GEARS	12	0.14022907894104716
 train	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	No-Perturb	12	0.6414967601497968
 train	Additive-Single	4	combo_seen2	pearson_delta	Additive-Single	12	0.9042277736161802
-train	Additive-Single	4	combo_seen2	pearson_delta	GEARS	12	
+train	Additive-Single	4	combo_seen2	pearson_delta	GEARS	12	0.6706218780824873
 train	Additive-Single	4	combo_seen2	pearson_delta	No-Perturb	12	-0.022415088265109618
 train	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	12	0.004166666666666667
-train	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	12	
+train	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	12	0.09583333333333334
 train	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	12	0.5000000000000001
 train	Additive-Single	4	combo_seen2	mse_de	Additive-Single	12	0.032938335706457
-train	Additive-Single	4	combo_seen2	mse_de	GEARS	12	
+train	Additive-Single	4	combo_seen2	mse_de	GEARS	12	0.1153543702481935
 train	Additive-Single	4	combo_seen2	mse_de	No-Perturb	12	0.5320199231306711
 train	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	12	0.9713561664918547
-train	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	12	
+train	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	12	0.8027631772580625
 train	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	12	-0.019907698889255712
 train	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	Additive-Single	13	0.04576272827478673
-train	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	GEARS	13	
+train	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	GEARS	13	0.16387456197005051
 train	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	No-Perturb	13	0.5653320482143989
 train	Additive-Single	5	combo_seen2	pearson_delta	Additive-Single	13	0.9018298559823043
-train	Additive-Single	5	combo_seen2	pearson_delta	GEARS	13	
+train	Additive-Single	5	combo_seen2	pearson_delta	GEARS	13	0.6034345342013349
 train	Additive-Single	5	combo_seen2	pearson_delta	No-Perturb	13	0.020386455987675654
 train	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	13	0.0038461538461538464
-train	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	13	
+train	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	13	0.10384615384615385
 train	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	13	0.4538461538461539
 train	Additive-Single	5	combo_seen2	mse_de	Additive-Single	13	0.03769031620165276
-train	Additive-Single	5	combo_seen2	mse_de	GEARS	13	
+train	Additive-Single	5	combo_seen2	mse_de	GEARS	13	0.15291602078538674
 train	Additive-Single	5	combo_seen2	mse_de	No-Perturb	13	0.5145612817544204
 train	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	13	0.9701927325490428
-train	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	13	
+train	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	13	0.828295243165205
 train	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	13	0.026544484928028682
 train	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	15	0.049724073706527365
-train	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	GEARS	15	
+train	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	GEARS	15	0.15160948211948075
 train	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	No-Perturb	15	0.6663944880167644
 train	Additive-Regression	1	combo_seen2	pearson_delta	Additive-Regression	15	0.9048098149098571
-train	Additive-Regression	1	combo_seen2	pearson_delta	GEARS	15	
+train	Additive-Regression	1	combo_seen2	pearson_delta	GEARS	15	0.6888170212438119
 train	Additive-Regression	1	combo_seen2	pearson_delta	No-Perturb	15	-0.029880299497112982
 train	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	15	0.0033333333333333335
-train	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	
+train	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	0.03666666666666667
 train	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	15	0.5166666666666667
 train	Additive-Regression	1	combo_seen2	mse_de	Additive-Regression	15	0.046108521065500965
-train	Additive-Regression	1	combo_seen2	mse_de	GEARS	15	
+train	Additive-Regression	1	combo_seen2	mse_de	GEARS	15	0.13483858530720072
 train	Additive-Regression	1	combo_seen2	mse_de	No-Perturb	15	0.6258317112922669
 train	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	15	0.9728419768097255
-train	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	
+train	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	0.8950413389364258
 train	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	15	-0.06217950862386109
 train	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	15	0.021602363576207255
-train	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	GEARS	15	
+train	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	GEARS	15	0.0983154352754354
 train	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	No-Perturb	15	0.5792787979046504
 train	Additive-Regression	2	combo_seen2	pearson_delta	Additive-Regression	15	0.9266582098525384
-train	Additive-Regression	2	combo_seen2	pearson_delta	GEARS	15	
+train	Additive-Regression	2	combo_seen2	pearson_delta	GEARS	15	0.7108501128273711
 train	Additive-Regression	2	combo_seen2	pearson_delta	No-Perturb	15	0.007669682148481343
 train	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	15	0.0
-train	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	
+train	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	15	0.04666666666666667
 train	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	15	0.47666666666666674
 train	Additive-Regression	2	combo_seen2	mse_de	Additive-Regression	15	0.019236328395717643
-train	Additive-Regression	2	combo_seen2	mse_de	GEARS	15	
+train	Additive-Regression	2	combo_seen2	mse_de	GEARS	15	0.08967797240863239
 train	Additive-Regression	2	combo_seen2	mse_de	No-Perturb	15	0.5241601184010506
 train	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	15	0.9848931939911724
-train	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	
+train	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	15	0.9150258331075747
 train	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	15	0.05458239144803274
 train	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	9	0.05790092253132722
-train	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	GEARS	9	
+train	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	GEARS	9	0.15892104928692177
 train	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	No-Perturb	9	0.9496262901359134
 train	Additive-Regression	3	combo_seen2	pearson_delta	Additive-Regression	9	0.9259437223550919
-train	Additive-Regression	3	combo_seen2	pearson_delta	GEARS	9	
+train	Additive-Regression	3	combo_seen2	pearson_delta	GEARS	9	0.7627541366777391
 train	Additive-Regression	3	combo_seen2	pearson_delta	No-Perturb	9	-0.03536992296622261
 train	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	9	0.0
-train	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	9	
+train	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	9	0.011111111111111112
 train	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	9	0.5277777777777778
 train	Additive-Regression	3	combo_seen2	mse_de	Additive-Regression	9	0.0296647918203822
-train	Additive-Regression	3	combo_seen2	mse_de	GEARS	9	
+train	Additive-Regression	3	combo_seen2	mse_de	GEARS	9	0.1081560970180564
 train	Additive-Regression	3	combo_seen2	mse_de	No-Perturb	9	0.6214671784287525
 train	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	9	0.9824376374132989
-train	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	9	
+train	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	9	0.945066231387601
 train	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	9	-0.1258380174969918
 train	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	12	0.03370542604298779
-train	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	GEARS	12	
+train	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	GEARS	12	0.14022907894104716
 train	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	No-Perturb	12	0.6414967601497968
 train	Additive-Regression	4	combo_seen2	pearson_delta	Additive-Regression	12	0.9032265956882033
-train	Additive-Regression	4	combo_seen2	pearson_delta	GEARS	12	
+train	Additive-Regression	4	combo_seen2	pearson_delta	GEARS	12	0.6706218780824873
 train	Additive-Regression	4	combo_seen2	pearson_delta	No-Perturb	12	-0.022415088265109618
 train	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	12	0.004166666666666667
-train	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	12	
+train	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	12	0.09583333333333334
 train	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	12	0.5000000000000001
 train	Additive-Regression	4	combo_seen2	mse_de	Additive-Regression	12	0.025723057348590466
-train	Additive-Regression	4	combo_seen2	mse_de	GEARS	12	
+train	Additive-Regression	4	combo_seen2	mse_de	GEARS	12	0.1153543702481935
 train	Additive-Regression	4	combo_seen2	mse_de	No-Perturb	12	0.5320199231306711
 train	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	12	0.9766046018161852
-train	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	12	
+train	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	12	0.8027631772580625
 train	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	12	-0.019907698889255712
 train	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	13	0.028794589391564304
-train	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	GEARS	13	
+train	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	GEARS	13	0.16387456197005051
 train	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	No-Perturb	13	0.5653320482143989
 train	Additive-Regression	5	combo_seen2	pearson_delta	Additive-Regression	13	0.9087541761240637
-train	Additive-Regression	5	combo_seen2	pearson_delta	GEARS	13	
+train	Additive-Regression	5	combo_seen2	pearson_delta	GEARS	13	0.6034345342013349
 train	Additive-Regression	5	combo_seen2	pearson_delta	No-Perturb	13	0.020386455987675654
 train	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	13	0.0
-train	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	13	
+train	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	13	0.10384615384615385
 train	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	13	0.4538461538461539
 train	Additive-Regression	5	combo_seen2	mse_de	Additive-Regression	13	0.02653350315876918
-train	Additive-Regression	5	combo_seen2	mse_de	GEARS	13	
+train	Additive-Regression	5	combo_seen2	mse_de	GEARS	13	0.15291602078538674
 train	Additive-Regression	5	combo_seen2	mse_de	No-Perturb	13	0.5145612817544204
 train	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	13	0.9770253551394864
-train	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	13	
+train	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	13	0.828295243165205
 train	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	13	0.026544484928028682
 trainval	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	Additive-Single	19	0.04871919706955533
-trainval	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	GEARS	19	0.18333117095263377
 trainval	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	No-Perturb	19	0.6525291753442664
 trainval	Additive-Single	1	combo_seen2	pearson_delta	Additive-Single	19	0.9106948581055804
-trainval	Additive-Single	1	combo_seen2	pearson_delta	GEARS	19	
+trainval	Additive-Single	1	combo_seen2	pearson_delta	GEARS	19	0.6419900682347336
 trainval	Additive-Single	1	combo_seen2	pearson_delta	No-Perturb	19	-0.012373958180624393
 trainval	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	19	0.002631578947368421
-trainval	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	
+trainval	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	0.06578947368421054
 trainval	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	19	0.5
 trainval	Additive-Single	1	combo_seen2	mse_de	Additive-Single	19	0.04550774973416555
-trainval	Additive-Single	1	combo_seen2	mse_de	GEARS	19	
+trainval	Additive-Single	1	combo_seen2	mse_de	GEARS	19	0.16978063728464274
 trainval	Additive-Single	1	combo_seen2	mse_de	No-Perturb	19	0.6201001452772241
 trainval	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	19	0.9700989570544362
-trainval	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	0.8325445868862229
 trainval	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	19	-0.05400068540276201
 trainval	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	Additive-Single	16	0.04707129886742735
-trainval	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	GEARS	16	
+trainval	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	GEARS	16	0.11128627660218622
 trainval	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	No-Perturb	16	0.5768884373828769
 trainval	Additive-Single	2	combo_seen2	pearson_delta	Additive-Single	16	0.9254687043496468
-trainval	Additive-Single	2	combo_seen2	pearson_delta	GEARS	16	
+trainval	Additive-Single	2	combo_seen2	pearson_delta	GEARS	16	0.705552264635848
 trainval	Additive-Single	2	combo_seen2	pearson_delta	No-Perturb	16	0.003201515921709374
 trainval	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	16	0.0
-trainval	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	16	
+trainval	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	16	0.059375
 trainval	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	16	0.465625
 trainval	Additive-Single	2	combo_seen2	mse_de	Additive-Single	16	0.03932618897482654
-trainval	Additive-Single	2	combo_seen2	mse_de	GEARS	16	
+trainval	Additive-Single	2	combo_seen2	mse_de	GEARS	16	0.0920843806234188
 trainval	Additive-Single	2	combo_seen2	mse_de	No-Perturb	16	0.5030666808597744
 trainval	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	16	0.981437194973046
-trainval	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	16	
+trainval	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	16	0.9042229744174506
 trainval	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	16	0.06382221684782505
 trainval	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	Additive-Single	19	0.05513125305990695
-trainval	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	GEARS	19	0.17691704866133234
 trainval	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	No-Perturb	19	0.7966246848043642
 trainval	Additive-Single	3	combo_seen2	pearson_delta	Additive-Single	19	0.9060595044822662
-trainval	Additive-Single	3	combo_seen2	pearson_delta	GEARS	19	
+trainval	Additive-Single	3	combo_seen2	pearson_delta	GEARS	19	0.697077630122912
 trainval	Additive-Single	3	combo_seen2	pearson_delta	No-Perturb	19	-0.0034664013432819606
 trainval	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	19	0.013157894736842105
-trainval	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	
+trainval	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	0.06052631578947369
 trainval	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	19	0.4894736842105263
 trainval	Additive-Single	3	combo_seen2	mse_de	Additive-Single	19	0.045401375439540405
-trainval	Additive-Single	3	combo_seen2	mse_de	GEARS	19	
+trainval	Additive-Single	3	combo_seen2	mse_de	GEARS	19	0.10537748815687858
 trainval	Additive-Single	3	combo_seen2	mse_de	No-Perturb	19	0.5286801629944852
 trainval	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	19	0.9785061274858776
-trainval	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	0.8819420540995021
 trainval	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	19	-0.024308876109372296
 trainval	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	Additive-Single	18	0.03893339497228569
-trainval	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	GEARS	18	0.13778006844222543
 trainval	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	No-Perturb	18	0.6049264553520415
 trainval	Additive-Single	4	combo_seen2	pearson_delta	Additive-Single	18	0.9081526143950285
-trainval	Additive-Single	4	combo_seen2	pearson_delta	GEARS	18	
+trainval	Additive-Single	4	combo_seen2	pearson_delta	GEARS	18	0.6510114716189367
 trainval	Additive-Single	4	combo_seen2	pearson_delta	No-Perturb	18	-0.016876809230803248
 trainval	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	18	0.002777777777777778
-trainval	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	
+trainval	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	0.10555555555555556
 trainval	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	18	0.5166666666666667
 trainval	Additive-Single	4	combo_seen2	mse_de	Additive-Single	18	0.029069882379614973
-trainval	Additive-Single	4	combo_seen2	mse_de	GEARS	18	
+trainval	Additive-Single	4	combo_seen2	mse_de	GEARS	18	0.11820509926312495
 trainval	Additive-Single	4	combo_seen2	mse_de	No-Perturb	18	0.5081940624448988
 trainval	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	18	0.9734879446261238
-trainval	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	0.8256976217011748
 trainval	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	18	-0.07801414019175151
 trainval	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	Additive-Single	18	0.05025308656961788
-trainval	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	GEARS	18	0.19417223292920321
 trainval	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	No-Perturb	18	0.6080217692587111
 trainval	Additive-Single	5	combo_seen2	pearson_delta	Additive-Single	18	0.9025272270981843
-trainval	Additive-Single	5	combo_seen2	pearson_delta	GEARS	18	
+trainval	Additive-Single	5	combo_seen2	pearson_delta	GEARS	18	0.6162950120607498
 trainval	Additive-Single	5	combo_seen2	pearson_delta	No-Perturb	18	0.0009863206906723697
 trainval	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Single	18	0.002777777777777778
-trainval	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	
+trainval	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	0.10000000000000002
 trainval	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	18	0.4388888888888889
 trainval	Additive-Single	5	combo_seen2	mse_de	Additive-Single	18	0.04133690698954389
-trainval	Additive-Single	5	combo_seen2	mse_de	GEARS	18	
+trainval	Additive-Single	5	combo_seen2	mse_de	GEARS	18	0.18044116865429613
 trainval	Additive-Single	5	combo_seen2	mse_de	No-Perturb	18	0.538915673063861
 trainval	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Single	18	0.9694484787722306
-trainval	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	0.8402341781917736
 trainval	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	18	0.0577700655018513
 trainval	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	19	0.04186014894187956
-trainval	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	GEARS	19	0.18333117095263377
 trainval	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	No-Perturb	19	0.6525291753442664
 trainval	Additive-Regression	1	combo_seen2	pearson_delta	Additive-Regression	19	0.9106704439377097
-trainval	Additive-Regression	1	combo_seen2	pearson_delta	GEARS	19	
+trainval	Additive-Regression	1	combo_seen2	pearson_delta	GEARS	19	0.6419900682347336
 trainval	Additive-Regression	1	combo_seen2	pearson_delta	No-Perturb	19	-0.012373958180624393
 trainval	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	19	0.002631578947368421
-trainval	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	
+trainval	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	0.06578947368421054
 trainval	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	19	0.5
 trainval	Additive-Regression	1	combo_seen2	mse_de	Additive-Regression	19	0.039308786228367226
-trainval	Additive-Regression	1	combo_seen2	mse_de	GEARS	19	
+trainval	Additive-Regression	1	combo_seen2	mse_de	GEARS	19	0.16978063728464274
 trainval	Additive-Regression	1	combo_seen2	mse_de	No-Perturb	19	0.6201001452772241
 trainval	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	19	0.9718028192777567
-trainval	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	0.8325445868862229
 trainval	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	19	-0.05400068540276201
 trainval	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	16	0.023608455168958938
-trainval	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	GEARS	16	
+trainval	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	GEARS	16	0.11128627660218622
 trainval	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	No-Perturb	16	0.5768884373828769
 trainval	Additive-Regression	2	combo_seen2	pearson_delta	Additive-Regression	16	0.9288375497611135
-trainval	Additive-Regression	2	combo_seen2	pearson_delta	GEARS	16	
+trainval	Additive-Regression	2	combo_seen2	pearson_delta	GEARS	16	0.705552264635848
 trainval	Additive-Regression	2	combo_seen2	pearson_delta	No-Perturb	16	0.003201515921709374
 trainval	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	16	0.0
-trainval	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	16	
+trainval	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	16	0.059375
 trainval	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	16	0.465625
 trainval	Additive-Regression	2	combo_seen2	mse_de	Additive-Regression	16	0.020400700203438413
-trainval	Additive-Regression	2	combo_seen2	mse_de	GEARS	16	
+trainval	Additive-Regression	2	combo_seen2	mse_de	GEARS	16	0.0920843806234188
 trainval	Additive-Regression	2	combo_seen2	mse_de	No-Perturb	16	0.5030666808597744
 trainval	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	16	0.9842579080651588
-trainval	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	16	
+trainval	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	16	0.9042229744174506
 trainval	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	16	0.06382221684782505
 trainval	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	19	0.04234543356390472
-trainval	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	GEARS	19	0.17691704866133234
 trainval	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	No-Perturb	19	0.7966246848043642
 trainval	Additive-Regression	3	combo_seen2	pearson_delta	Additive-Regression	19	0.9092684612147293
-trainval	Additive-Regression	3	combo_seen2	pearson_delta	GEARS	19	
+trainval	Additive-Regression	3	combo_seen2	pearson_delta	GEARS	19	0.697077630122912
 trainval	Additive-Regression	3	combo_seen2	pearson_delta	No-Perturb	19	-0.0034664013432819606
 trainval	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	19	0.010526315789473684
-trainval	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	
+trainval	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	19	0.06052631578947369
 trainval	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	19	0.4894736842105263
 trainval	Additive-Regression	3	combo_seen2	mse_de	Additive-Regression	19	0.022787571243942605
-trainval	Additive-Regression	3	combo_seen2	mse_de	GEARS	19	
+trainval	Additive-Regression	3	combo_seen2	mse_de	GEARS	19	0.10537748815687858
 trainval	Additive-Regression	3	combo_seen2	mse_de	No-Perturb	19	0.5286801629944852
 trainval	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	19	0.9807585894926165
-trainval	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	
+trainval	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	19	0.8819420540995021
 trainval	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	19	-0.024308876109372296
 trainval	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	18	0.028471142137542878
-trainval	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	GEARS	18	0.13778006844222543
 trainval	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	No-Perturb	18	0.6049264553520415
 trainval	Additive-Regression	4	combo_seen2	pearson_delta	Additive-Regression	18	0.9044592255803932
-trainval	Additive-Regression	4	combo_seen2	pearson_delta	GEARS	18	
+trainval	Additive-Regression	4	combo_seen2	pearson_delta	GEARS	18	0.6510114716189367
 trainval	Additive-Regression	4	combo_seen2	pearson_delta	No-Perturb	18	-0.016876809230803248
 trainval	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	18	0.0
-trainval	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	
+trainval	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	0.10555555555555556
 trainval	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	18	0.5166666666666667
 trainval	Additive-Regression	4	combo_seen2	mse_de	Additive-Regression	18	0.022357657747328764
-trainval	Additive-Regression	4	combo_seen2	mse_de	GEARS	18	
+trainval	Additive-Regression	4	combo_seen2	mse_de	GEARS	18	0.11820509926312495
 trainval	Additive-Regression	4	combo_seen2	mse_de	No-Perturb	18	0.5081940624448988
 trainval	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	18	0.9781421664628274
-trainval	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	0.8256976217011748
 trainval	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	18	-0.07801414019175151
 trainval	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	Additive-Regression	18	0.036433716353997746
-trainval	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	GEARS	18	0.19417223292920321
 trainval	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	No-Perturb	18	0.6080217692587111
 trainval	Additive-Regression	5	combo_seen2	pearson_delta	Additive-Regression	18	0.905427791262876
-trainval	Additive-Regression	5	combo_seen2	pearson_delta	GEARS	18	
+trainval	Additive-Regression	5	combo_seen2	pearson_delta	GEARS	18	0.6162950120607498
 trainval	Additive-Regression	5	combo_seen2	pearson_delta	No-Perturb	18	0.0009863206906723697
 trainval	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	Additive-Regression	18	0.0
-trainval	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	
+trainval	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	GEARS	18	0.10000000000000002
 trainval	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	No-Perturb	18	0.4388888888888889
 trainval	Additive-Regression	5	combo_seen2	mse_de	Additive-Regression	18	0.031991094248433154
-trainval	Additive-Regression	5	combo_seen2	mse_de	GEARS	18	
+trainval	Additive-Regression	5	combo_seen2	mse_de	GEARS	18	0.18044116865429613
 trainval	Additive-Regression	5	combo_seen2	mse_de	No-Perturb	18	0.538915673063861
 trainval	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	Additive-Regression	18	0.9761525467086387
-trainval	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	
+trainval	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	GEARS	18	0.8402341781917736
 trainval	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	No-Perturb	18	0.0577700655018513

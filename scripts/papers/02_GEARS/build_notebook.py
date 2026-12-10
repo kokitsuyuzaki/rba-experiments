@@ -84,7 +84,7 @@ C.append(md("## 14. Claim Audit（暫定）"))
 C.append(code("""f = RES / "claim_audit_provisional.tsv"
 pd.read_csv(f, sep="\\t").round(4) if f.exists() and "claims" in r else "GEARS 本番未完了: 暫定 Claim Audit 未実施"
 """))
-C.append(md("""判定の B* は再現値のある原著比較手法 = No-Perturb（CPA, GRN は未再実行。報告値のみ）。同等性は主張しない（v0.3）。"""))
+C.append(md("""判定の B* は再現値のある原著比較手法 = No-Perturb。CPA・GRN は統括エージェント決定（2026-12-10）により再実行せず報告値のみ（GRN は非公開部分の再実装が必要、CPA は GPU 時間に余裕があれば後日再検討）。同等性は主張しない（v0.3）。Fig. 2f を生成したコード版（非公開 wandb run）は未確認で、本 Notebook の GEARS 値は「fig2_train.py + cell-gears 0.1.1」による再現値。"""))
 C.append(md("## 15. Limitations\n`docs/audits/02_GEARS.md` §8 を参照（コード版の不確定性、CPA/GRN 未再実行、5 split の t 区間は split 間でテスト条件を共有）。"))
 nb = nbf.v4.new_notebook(cells=C, metadata={"kernelspec": {"display_name": "rba-gears", "language": "python", "name": "rba-gears"}})
 nbf.write(nb, f"{REPO}/notebooks/02_GEARS.ipynb")

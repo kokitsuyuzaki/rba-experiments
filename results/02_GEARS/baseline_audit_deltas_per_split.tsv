@@ -1,101 +1,101 @@
 scope	additive_model	seed	subgroup	metric	n_conditions	delta_MA_minus_MD
-train	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	15	
-train	Additive-Single	1	combo_seen2	pearson_delta	15	
-train	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	15	
-train	Additive-Single	1	combo_seen2	mse_de	15	
-train	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	15	
-train	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	15	
-train	Additive-Single	2	combo_seen2	pearson_delta	15	
-train	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	15	
-train	Additive-Single	2	combo_seen2	mse_de	15	
-train	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	15	
-train	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	9	
-train	Additive-Single	3	combo_seen2	pearson_delta	9	
-train	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	9	
-train	Additive-Single	3	combo_seen2	mse_de	9	
-train	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	9	
-train	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	12	
-train	Additive-Single	4	combo_seen2	pearson_delta	12	
-train	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	12	
-train	Additive-Single	4	combo_seen2	mse_de	12	
-train	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	12	
-train	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	13	
-train	Additive-Single	5	combo_seen2	pearson_delta	13	
-train	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	13	
-train	Additive-Single	5	combo_seen2	mse_de	13	
-train	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	13	
-train	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	15	
-train	Additive-Regression	1	combo_seen2	pearson_delta	15	
-train	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	15	
-train	Additive-Regression	1	combo_seen2	mse_de	15	
-train	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	15	
-train	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	15	
-train	Additive-Regression	2	combo_seen2	pearson_delta	15	
-train	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	15	
-train	Additive-Regression	2	combo_seen2	mse_de	15	
-train	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	15	
-train	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	9	
-train	Additive-Regression	3	combo_seen2	pearson_delta	9	
-train	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	9	
-train	Additive-Regression	3	combo_seen2	mse_de	9	
-train	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	9	
-train	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	12	
-train	Additive-Regression	4	combo_seen2	pearson_delta	12	
-train	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	12	
-train	Additive-Regression	4	combo_seen2	mse_de	12	
-train	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	12	
-train	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	13	
-train	Additive-Regression	5	combo_seen2	pearson_delta	13	
-train	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	13	
-train	Additive-Regression	5	combo_seen2	mse_de	13	
-train	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	13	
-trainval	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	19	
-trainval	Additive-Single	1	combo_seen2	pearson_delta	19	
-trainval	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	19	
-trainval	Additive-Single	1	combo_seen2	mse_de	19	
-trainval	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	19	
-trainval	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	16	
-trainval	Additive-Single	2	combo_seen2	pearson_delta	16	
-trainval	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	16	
-trainval	Additive-Single	2	combo_seen2	mse_de	16	
-trainval	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	16	
-trainval	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	19	
-trainval	Additive-Single	3	combo_seen2	pearson_delta	19	
-trainval	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	19	
-trainval	Additive-Single	3	combo_seen2	mse_de	19	
-trainval	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	19	
-trainval	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	18	
-trainval	Additive-Single	4	combo_seen2	pearson_delta	18	
-trainval	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	18	
-trainval	Additive-Single	4	combo_seen2	mse_de	18	
-trainval	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	18	
-trainval	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	18	
-trainval	Additive-Single	5	combo_seen2	pearson_delta	18	
-trainval	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	18	
-trainval	Additive-Single	5	combo_seen2	mse_de	18	
-trainval	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	18	
-trainval	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	19	
-trainval	Additive-Regression	1	combo_seen2	pearson_delta	19	
-trainval	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	19	
-trainval	Additive-Regression	1	combo_seen2	mse_de	19	
-trainval	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	19	
-trainval	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	16	
-trainval	Additive-Regression	2	combo_seen2	pearson_delta	16	
-trainval	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	16	
-trainval	Additive-Regression	2	combo_seen2	mse_de	16	
-trainval	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	16	
-trainval	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	19	
-trainval	Additive-Regression	3	combo_seen2	pearson_delta	19	
-trainval	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	19	
-trainval	Additive-Regression	3	combo_seen2	mse_de	19	
-trainval	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	19	
-trainval	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	18	
-trainval	Additive-Regression	4	combo_seen2	pearson_delta	18	
-trainval	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	18	
-trainval	Additive-Regression	4	combo_seen2	mse_de	18	
-trainval	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	18	
-trainval	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	18	
-trainval	Additive-Regression	5	combo_seen2	pearson_delta	18	
-trainval	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	18	
-trainval	Additive-Regression	5	combo_seen2	mse_de	18	
-trainval	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	18	
+train	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	15	-0.1051666204299441
+train	Additive-Single	1	combo_seen2	pearson_delta	15	-0.2322365463755086
+train	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	15	-0.03333333333333333
+train	Additive-Single	1	combo_seen2	mse_de	15	-0.0924570874754159
+train	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	15	-0.0821853482357453
+train	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	15	-0.05068662942086297
+train	Additive-Single	2	combo_seen2	pearson_delta	15	-0.2175955380241209
+train	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	15	-0.04666666666666667
+train	Additive-Single	2	combo_seen2	mse_de	15	-0.04903675393306304
+train	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	15	-0.06729704748162912
+train	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	9	-0.08902899199880848
+train	Additive-Single	3	combo_seen2	pearson_delta	9	-0.16918047001702452
+train	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	9	-0.011111111111111112
+train	Additive-Single	3	combo_seen2	mse_de	9	-0.04575895334782995
+train	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	9	-0.040278921650546806
+train	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	12	-0.09697709590801826
+train	Additive-Single	4	combo_seen2	pearson_delta	12	-0.23360589553369293
+train	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	12	-0.09166666666666667
+train	Additive-Single	4	combo_seen2	mse_de	12	-0.0824160345417365
+train	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	12	-0.1685929892337923
+train	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	13	-0.11811183369526379
+train	Additive-Single	5	combo_seen2	pearson_delta	13	-0.2983953217809694
+train	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	13	-0.1
+train	Additive-Single	5	combo_seen2	mse_de	13	-0.11522570458373399
+train	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	13	-0.14189748938383784
+train	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	15	-0.10188540841295338
+train	Additive-Regression	1	combo_seen2	pearson_delta	15	-0.21599279366604518
+train	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	15	-0.03333333333333333
+train	Additive-Regression	1	combo_seen2	mse_de	15	-0.08873006424169975
+train	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	15	-0.07780063787329972
+train	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	15	-0.07671307169922814
+train	Additive-Regression	2	combo_seen2	pearson_delta	15	-0.21580809702516734
+train	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	15	-0.04666666666666667
+train	Additive-Regression	2	combo_seen2	mse_de	15	-0.07044164401291475
+train	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	15	-0.06986736088359768
+train	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	9	-0.10102012675559455
+train	Additive-Regression	3	combo_seen2	pearson_delta	9	-0.16318958567735287
+train	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	9	-0.011111111111111112
+train	Additive-Regression	3	combo_seen2	mse_de	9	-0.0784913051976742
+train	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	9	-0.037371406025697884
+train	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	12	-0.10652365289805937
+train	Additive-Regression	4	combo_seen2	pearson_delta	12	-0.232604717605716
+train	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	12	-0.09166666666666667
+train	Additive-Regression	4	combo_seen2	mse_de	12	-0.08963131289960304
+train	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	12	-0.1738414245581228
+train	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	13	-0.1350799725784862
+train	Additive-Regression	5	combo_seen2	pearson_delta	13	-0.30531964192272887
+train	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	13	-0.10384615384615385
+train	Additive-Regression	5	combo_seen2	mse_de	13	-0.12638251762661756
+train	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	13	-0.14873011197428143
+trainval	Additive-Single	1	combo_seen2	mse_top20_de_non_dropout	19	-0.13461197388307844
+trainval	Additive-Single	1	combo_seen2	pearson_delta	19	-0.2687047898708468
+trainval	Additive-Single	1	combo_seen2	frac_opposite_direction_top20_non_dropout	19	-0.06315789473684212
+trainval	Additive-Single	1	combo_seen2	mse_de	19	-0.12427288755047719
+trainval	Additive-Single	1	combo_seen2	pearson_delta_top20_de_non_dropout	19	-0.13755437016821326
+trainval	Additive-Single	2	combo_seen2	mse_top20_de_non_dropout	16	-0.06421497773475887
+trainval	Additive-Single	2	combo_seen2	pearson_delta	16	-0.21991643971379882
+trainval	Additive-Single	2	combo_seen2	frac_opposite_direction_top20_non_dropout	16	-0.059375
+trainval	Additive-Single	2	combo_seen2	mse_de	16	-0.05275819164859226
+trainval	Additive-Single	2	combo_seen2	pearson_delta_top20_de_non_dropout	16	-0.07721422055559546
+trainval	Additive-Single	3	combo_seen2	mse_top20_de_non_dropout	19	-0.12178579560142538
+trainval	Additive-Single	3	combo_seen2	pearson_delta	19	-0.20898187435935422
+trainval	Additive-Single	3	combo_seen2	frac_opposite_direction_top20_non_dropout	19	-0.04736842105263159
+trainval	Additive-Single	3	combo_seen2	mse_de	19	-0.05997611271733818
+trainval	Additive-Single	3	combo_seen2	pearson_delta_top20_de_non_dropout	19	-0.09656407338637552
+trainval	Additive-Single	4	combo_seen2	mse_top20_de_non_dropout	18	-0.09884667346993974
+trainval	Additive-Single	4	combo_seen2	pearson_delta	18	-0.2571411427760918
+trainval	Additive-Single	4	combo_seen2	frac_opposite_direction_top20_non_dropout	18	-0.10277777777777777
+trainval	Additive-Single	4	combo_seen2	mse_de	18	-0.08913521688350998
+trainval	Additive-Single	4	combo_seen2	pearson_delta_top20_de_non_dropout	18	-0.14779032292494898
+trainval	Additive-Single	5	combo_seen2	mse_top20_de_non_dropout	18	-0.14391914635958533
+trainval	Additive-Single	5	combo_seen2	pearson_delta	18	-0.28623221503743457
+trainval	Additive-Single	5	combo_seen2	frac_opposite_direction_top20_non_dropout	18	-0.09722222222222224
+trainval	Additive-Single	5	combo_seen2	mse_de	18	-0.13910426166475223
+trainval	Additive-Single	5	combo_seen2	pearson_delta_top20_de_non_dropout	18	-0.12921430058045702
+trainval	Additive-Regression	1	combo_seen2	mse_top20_de_non_dropout	19	-0.1414710220107542
+trainval	Additive-Regression	1	combo_seen2	pearson_delta	19	-0.2686803757029761
+trainval	Additive-Regression	1	combo_seen2	frac_opposite_direction_top20_non_dropout	19	-0.06315789473684212
+trainval	Additive-Regression	1	combo_seen2	mse_de	19	-0.1304718510562755
+trainval	Additive-Regression	1	combo_seen2	pearson_delta_top20_de_non_dropout	19	-0.1392582323915338
+trainval	Additive-Regression	2	combo_seen2	mse_top20_de_non_dropout	16	-0.08767782143322728
+trainval	Additive-Regression	2	combo_seen2	pearson_delta	16	-0.22328528512526558
+trainval	Additive-Regression	2	combo_seen2	frac_opposite_direction_top20_non_dropout	16	-0.059375
+trainval	Additive-Regression	2	combo_seen2	mse_de	16	-0.07168368041998038
+trainval	Additive-Regression	2	combo_seen2	pearson_delta_top20_de_non_dropout	16	-0.0800349336477082
+trainval	Additive-Regression	3	combo_seen2	mse_top20_de_non_dropout	19	-0.13457161509742763
+trainval	Additive-Regression	3	combo_seen2	pearson_delta	19	-0.21219083109181724
+trainval	Additive-Regression	3	combo_seen2	frac_opposite_direction_top20_non_dropout	19	-0.05000000000000001
+trainval	Additive-Regression	3	combo_seen2	mse_de	19	-0.08258991691293598
+trainval	Additive-Regression	3	combo_seen2	pearson_delta_top20_de_non_dropout	19	-0.09881653539311441
+trainval	Additive-Regression	4	combo_seen2	mse_top20_de_non_dropout	18	-0.10930892630468256
+trainval	Additive-Regression	4	combo_seen2	pearson_delta	18	-0.25344775396145647
+trainval	Additive-Regression	4	combo_seen2	frac_opposite_direction_top20_non_dropout	18	-0.10555555555555556
+trainval	Additive-Regression	4	combo_seen2	mse_de	18	-0.09584744151579619
+trainval	Additive-Regression	4	combo_seen2	pearson_delta_top20_de_non_dropout	18	-0.1524445447616526
+trainval	Additive-Regression	5	combo_seen2	mse_top20_de_non_dropout	18	-0.15773851657520546
+trainval	Additive-Regression	5	combo_seen2	pearson_delta	18	-0.2891327792021262
+trainval	Additive-Regression	5	combo_seen2	frac_opposite_direction_top20_non_dropout	18	-0.10000000000000002
+trainval	Additive-Regression	5	combo_seen2	mse_de	18	-0.14845007440586297
+trainval	Additive-Regression	5	combo_seen2	pearson_delta_top20_de_non_dropout	18	-0.13591836851686512

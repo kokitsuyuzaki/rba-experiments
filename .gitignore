@@ -28,3 +28,4 @@ __pycache__/
 *.swp
 # Claude local settings
 .claude/settings.local.json
+.pytest_cache/

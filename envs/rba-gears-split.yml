@@ -1,0 +1,20 @@
+# Phase 1 only: run the ORIGINAL GEARS split code (cell-gears 0.1.2, PertData.prepare_split) on CPU
+# to inspect the Norman simulation split. No training. The full GEARS environment is built in Phase 2.
+name: rba-gears-split
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.26
+  - pandas=2.2
+  - scanpy=1.10
+  - anndata
+  - networkx
+  - tqdm
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cpu
+    - torch==2.3.1+cpu
+    - torch_geometric==2.5.3
+    - cell-gears==0.1.2

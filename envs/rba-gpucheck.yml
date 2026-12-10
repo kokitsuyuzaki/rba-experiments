@@ -1,0 +1,8 @@
+# Minimal environment to verify driver -> CUDA runtime -> PyTorch on the L40S. Not used for any method.
+name: rba-gpucheck
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - cuda-version=12.8
+  - pytorch=*=cuda*

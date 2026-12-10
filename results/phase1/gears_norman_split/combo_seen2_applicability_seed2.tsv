@@ -1,0 +1,17 @@
+condition	n_genes	n_genes_unseen_in_train	n_singles_missing_in_train	additive_single_applicable	additive_regression_estimable	seed
+CDKN1A+CDKN1B	2	0	0	True	True	2
+CDKN1A+CDKN1C	2	0	0	True	True	2
+CEBPB+PTPN12	2	0	0	True	True	2
+CEBPE+RUNX1T1	2	0	0	True	True	2
+DUSP9+KLF1	2	0	0	True	True	2
+FEV+MAP7D1	2	0	0	True	True	2
+FOXA3+FOXF1	2	0	0	True	True	2
+KLF1+TGFBR2	2	0	0	True	True	2
+ELMSAN1+MAP2K6	2	0	0	True	True	2
+PTPN12+PTPN9	2	0	0	True	True	2
+PTPN12+SAMD1	2	0	0	True	True	2
+SAMD1+UBASH3B	2	0	0	True	True	2
+CEBPE+SET	2	0	0	True	True	2
+DLX2+SNAI1	2	1	1	False	False	2
+PTPN9+UBASH3B	2	0	0	True	True	2
+HOXC13+ZC3HAV1	2	0	0	True	True	2

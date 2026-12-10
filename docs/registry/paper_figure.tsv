@@ -1,0 +1,14 @@
+paper_id	method	figure_table	metric_and_subgroups	comparison	primary_claim	reported_value_form	repro_status	baseline_audit_status	claim_verdict
+01	CPA	Fig 5D	R2 mean expression (all HVG, DEG) per held-out combo; 13 splits	CPA vs Linear(average of singles), Random	yes	figure only	not_started	not_started	NA
+02	GEARS	Fig 2f	normalized MSE top20 DE non-dropout; 0/1/2 unseen of 2	GEARS vs No-perturb, GRN, CPA	yes	figure + Supp Table 6	not_started	not_started	NA
+02	GEARS	Fig 3c / ExtData Fig 6a	GI precision@10; MSE on additive-deviating genes (LOO)	GEARS vs Additive, CPA, Random	secondary	figure	not_started	not_started	NA
+03	AttentionPert	Table 1 (+Supp Table 3)	MSE top20 DE non-dropout, Pearson delta; seen0/1/2 of 2	Ours vs Ctrl, CPA, GEARS	yes	numbers	not_started	not_started	NA
+03	AttentionPert	Tables 3-5	NAG MSE; ablation (NA-bias removed)	variants	ablation	numbers	not_started	not_started	NA
+04	scGPT	Supp Table 6 / Fig 3	Pearson delta (all, top20 DE); Norman pooled singles+combos	scGPT vs GEARS, LR	yes	numbers (pooled)	not_started	not_started	NA
+05	scFoundation	Fig 5b	MSE top20 DE by subgroup	scFoundation-GEARS vs GEARS	yes	figure only	not_started	not_started	NA
+06	GeneCompass	Fig 5e/f, Supp Fig S9	top20 DE MSE, Spearman, wrong-direction (two-gene)	GeneCompass-GEARS vs GEARS	yes	figure only	not_started	not_started	NA
+07	AIDO.Cell	Table 4	MSE on DEGs; 1 Unseen, 0/2, 1/2, 2/2	AIDO.Cell+GEARS vs GEARS, scFoundation+GEARS	yes	numbers	not_started	not_started	NA
+08	Scouter	Fig 2e-h	normalized MSE, 1-Pearson delta; top20 DEG; seen0/1/2	Scouter vs GEARS, biolord, scGPT, scELMo, scFoundation	yes	figure; SI	not_started	not_started	NA
+09	scLong	Fig 2b / Supp Table 1	MSE, Pearson top20 DE; Seen 0/2,1/2,2/2,0/1	scLong vs GEARS, Geneformer, scGPT, scFoundation, UCE, ALM, No-Change	yes	numbers	not_started	not_started	NA
+10	PertAdapt	Table 1	MSE, Pearson (raw) top20 DE; Overall, seen 0/2,1/2,2/2	PertAdapt vs No-Change, Linear, GEARS, FMs	yes	numbers	not_started	not_started	NA
+11	TxPert	Fig 3B / Fig 11	Pearson delta (batch-matched ctrl, HVGs); both/one/none singles seen	TxPert vs GEARS, scLAMBDA, General(=additive), Batch only, experimental reproducibility	yes	figure only	not_started	not_started	NA

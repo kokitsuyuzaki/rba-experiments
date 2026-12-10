@@ -1,9 +1,31 @@
-# Resource Plan (Phase 0)
+# Resource Plan
 
-Date: 2026-12-10 / 確認方法: `lscpu`, `free -h`, `lspci`, `lsblk`, `df -hT`, `blkid`, `/etc/fstab`, EC2 instance metadata (IMDSv2)
-本書はシステム状態の**確認のみ**に基づく。フォーマット・マウント・ドライバ導入等の変更は一切行っていない。
+最終更新: 2026-12-10（Phase 1: 環境構築を反映）。Phase 0 時点の確認結果は §1、Phase 1 で実施した構築は §0。
 
----
+## 0. Phase 1 で構築した環境（ユーザー承認済み・実施済み）
+
+| 項目 | 状態 | 詳細 |
+|---|---|---|
+| 研究用 EBS | **/data にマウント済み** | vol-0d7e441eb9675f00d（`/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_vol0d7e441eb9675f00d`、現在 nvme1n1）、ext4、LABEL=rba-data、UUID=a7b3e4f4-42be-484d-aa6a-2c25db7cec5f、2.9T（空き 2.8T） |
+| fstab | 登録済み | `UUID=a7b3e4f4-... /data ext4 defaults,nofail,x-systemd.device-timeout=10s 0 2`。元の fstab は `/etc/fstab.bak.20261210`。`findmnt --verify` でエラーなし |
+| 未マウント時の保護 | 実施済み | マウント前に `/data` に `chattr +i`（未マウント時は root volume 上の `/data` に書き込めない） |
+| ディレクトリ | 作成済み | `/data/{conda, rba/{raw,processed,models,runs,cache}, tmp}`（所有者 ubuntu） |
+| instance store | 未使用 | nvme2n1 / nvme3n1 には触れていない（指示どおり） |
+| NVIDIA ドライバ | **導入済み** | Ubuntu 公式 620-server open kernel module 620.70.06（`nvidia-headless-no-dkms-620-server-open`, `nvidia-utils-620-server`, `linux-modules-nvidia-620-server-open-aws`、ビルド済みモジュール・DKMS なし）。nouveau は GPU にバインドされていなかったため `modprobe nvidia` で**再起動なしに**有効化。次回起動時は nouveau がブラックリストされる（`/lib/modprobe.d/nvidia-graphics-drivers.conf`） |
+| GPU 確認 | 済み | `nvidia-smi`: NVIDIA L40S, 46,068 MiB, driver 620.70.06, CUDA UMD 13.5, compute capability 8.9。PyTorch 2.7.1（CUDA runtime 12.6）から認識、4096² 行列積の誤差 4.4e-4（fp32 vs CPU fp64）。記録: `results/env_checks/gpu_check_20261210.txt` |
+| CUDA Toolkit（システム） | 導入しない | 各 Conda 環境の CUDA runtime を使う |
+| Miniforge | 導入済み | 26.9.4-2（sha256 検証済み）、`/data/conda/miniforge3`。envs_dirs=`/data/conda/envs`、pkgs_dirs=`/data/conda/pkgs`、channel conda-forge, strict priority、base 自動有効化なし。`~/.bashrc` に conda init |
+| 共通環境 | 作成済み | `rba-jupyter`（JupyterLab 4.6.7, py3.12）、`rba-additive`（py3.11, numpy 1.26.4, scipy 1.17.1, pandas 2.2.3, sklearn 1.9.1, anndata 0.12.19, scanpy 1.11.5）、`rba-gears-split`（py3.10, cell-gears 0.1.2, torch 2.3.1+cpu, PyG 2.5.3; 分割確認専用）、`rba-gpucheck`（py3.12, torch 2.7.1 CUDA）。定義 `envs/*.yml`、固定版 `envs/*.lock.yml` |
+| Notebook kernel | 登録済み | `rba-additive`（`~/.local/share/jupyter/kernels/rba-additive`）。手法別環境は Phase 2 で同様に登録 |
+| Jupyter の公開 | しない | 起動は `/data/conda/envs/rba-jupyter/bin/jupyter lab --no-browser --ip=127.0.0.1 --port=8888`、手元から `ssh -L 8888:127.0.0.1:8888 ubuntu@<host>`。token 認証は既定で有効のまま |
+| 使用容量（Phase 1 終了時） | 約 22 GB | `/data/conda` 19 GB（本体・4 環境・pkgs キャッシュ）、`/data/rba` 2.5 GB（GEARS Norman）。root 使用 3.6 GB |
+
+### 手法別 Conda 環境の管理方法（Phase 2 以降）
+1. `envs/<Method>.yml` に原著のピン留め（Python, PyTorch, CUDA runtime, PyG, 主要ライブラリ）を書く。原著に無い項目は推定せず「未指定」とコメントし、選んだ版と理由を Notebook §4 に記録。
+2. `mamba env create -f envs/<Method>.yml`（`CONDA_PKGS_DIRS=/data/conda/pkgs TMPDIR=/data/tmp`）。
+3. `conda env export -n <env> --no-builds > envs/<Method>.lock.yml` を commit。
+4. `python -m ipykernel install --user --name <env>` で kernel 登録。
+5. **注意**: L40S は compute capability 8.9（Ada）。CUDA 10.x / 11.0 系の PyTorch（例: 01 CPA の torch 1.10+cu102）は sm_89 用カーネルを含まず GPU 上で動かない可能性が高い。その場合は「原著環境の再現不能（ハードウェア制約）」として、CUDA 11.8 系への最小限の更新か CPU 実行かを逸脱として記録し、ユーザーに相談する。
 
 ## 1. 確認された計算環境
 
@@ -14,11 +36,11 @@ Date: 2026-12-10 / 確認方法: `lscpu`, `free -h`, `lspci`, `lsblk`, `df -hT`,
 | CPU | AMD EPYC 7R13、**16 物理コア / 32 論理コア**（1 socket, 2 threads/core） |
 | RAM | **248 GiB**（使用可能 ~244 GiB）、swap なし |
 | GPU | **NVIDIA L40S ×1（48 GB VRAM）** を PCIe 上で検出（`lspci`: AD102GL [L40S]） |
-| NVIDIA ドライバ | **未導入**（`nvidia-smi` なし、nvidia カーネルモジュール未ロード、`/usr/local/cuda` なし） |
+| NVIDIA ドライバ | Phase 0 時点では未導入 → Phase 1 で導入（§0） |
 | CUDA | 未導入（システム）。Conda 環境ごとに CUDA runtime を入れる方針なら、必要なのはドライバのみ |
 | Python | システム Python 3.14.4。pip なし |
-| Conda | **未導入** |
-| Jupyter | **未導入** |
+| Conda | Phase 0 時点では未導入 → Phase 1 で Miniforge 導入（§0） |
+| Jupyter | Phase 0 時点では未導入 → Phase 1 で導入（§0） |
 | Docker | 未導入 |
 | GitHub | `gh` 認証済み（kokitsuyuzaki）、origin = github.com/kokitsuyuzaki/rba-experiments |
 
@@ -61,7 +83,7 @@ Date: 2026-12-10 / 確認方法: `lscpu`, `free -h`, `lspci`, `lsblk`, `df -hT`,
 - 共有: GEARS 版 Norman（02/03/08/09/11 で共用）、scFoundation 版 Norman（05/07, 10 の一部）は 1 つだけ保持する。
 - root（94 GB 空き）では**不足**する。2.9 TB EBS の利用が事実上必須。
 
-## 3. ストレージ構成案（**ユーザー承認待ち。未実施**）
+## 3. ストレージ構成（Phase 1 で `/data` 部分を実施。instance store は未使用）
 
 | 用途 | 置き場所（案） |
 |---|---|
@@ -111,11 +133,11 @@ Date: 2026-12-10 / 確認方法: `lscpu`, `free -h`, `lspci`, `lsblk`, `df -hT`,
 - 概算 GPU 時間（原著の seed/split 数を維持した場合、未確認値を含む粗い見積もり）: 軽量群 ~100 h、中量群 ~100–200 h、
   05 scFoundation 単独で 5 run なら ~5–15 日。全体で **単一 GPU 上で数週間規模**。
 
-## 5. 承認が必要なシステム変更（未実施）
-
-1. **NVIDIA ドライバの導入**（`ubuntu-drivers` 等、sudo・再起動の可能性あり）。GPU 利用の前提。
-2. **nvme1n1（2.9 TB EBS）のフォーマットとマウント**（`/data`）。中身は `file -s` で "data"（ファイルシステムなし）を確認済みだが、
-   既存データの有無はユーザーに確認すること。
-3. **instance store（nvme2n1/nvme3n1）のフォーマットとマウント**（`/scratch`）。
-4. **Miniforge（conda/mamba）の導入**と、Jupyter 用の軽量 base 環境。
-5. 将来、09/10 が単一 L40S で原著条件を満たせない場合の **GPU 追加**（AWS リソース追加）の是非。
+## 5. システム変更の状況
+| 変更 | 状態 |
+|---|---|
+| NVIDIA ドライバ導入 | 承認・実施済み（2026-12-10） |
+| 研究用 EBS のフォーマット・/data マウント | 承認・実施済み（2026-12-10） |
+| instance store の利用 | 不要（指示により見送り） |
+| Miniforge・Jupyter | 実施済み |
+| GPU 追加（09 scLong / 10 PertAdapt が単一 L40S で原著条件を満たせない場合） | 未判断（Phase 2 の VRAM 実測後に相談） |

@@ -28,12 +28,12 @@ The goal is not to show that additive models always win; methods that beat addit
 | 10 | PertAdapt | `notebooks/PertAdapt.ipynb` | [docs/literature/10_PertAdapt.md](docs/literature/10_PertAdapt.md) |
 | 11 | TxPert | `notebooks/TxPert.ipynb` | [docs/literature/11_TxPert.md](docs/literature/11_TxPert.md) |
 
-Notebooks are created from Phase 1 onward.
+Per-paper notebooks are created from Phase 2 onward (template: `templates/RBA.ipynb`; validation: `notebooks/00_additive_validation.ipynb`).
 
 ## Status
 
-Current phase: **Phase 0 (research plan & literature audit) — completed; awaiting user review.**
-See [docs/progress.md](docs/progress.md) and [docs/phase0_report.md](docs/phase0_report.md).
+Current phase: **Phase 1 (plan v0.2, candidate screening, environment, template, additive-model validation, GEARS split check) — completed; awaiting user review.**
+See [docs/progress.md](docs/progress.md) and [docs/phase1_report.md](docs/phase1_report.md).
 
 ## Key documents
 

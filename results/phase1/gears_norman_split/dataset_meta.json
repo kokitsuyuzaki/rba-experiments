@@ -1,0 +1,22 @@
+{
+  "source_url": "https://dataverse.harvard.edu/api/access/datafile/6154020",
+  "h5ad_md5": "0b7f5cd203a27ff6e54c242213885ccc",
+  "n_cells_raw": 91205,
+  "n_genes": 5045,
+  "n_cells_after_go_filter": 89357,
+  "conditions_removed_by_go_filter": [
+    "IER5L+ctrl",
+    "KIAA1804+ctrl",
+    "LYL1+IER5L",
+    "RHOXF2BB+SET",
+    "RHOXF2BB+ZBTB25",
+    "RHOXF2BB+ctrl",
+    "ctrl+IER5L"
+  ],
+  "n_conditions_after_filter": 277,
+  "n_single": 148,
+  "n_combo2": 128,
+  "n_ctrl_cells": 7353,
+  "X_max": 8.904580116271973,
+  "X_is_integer": false
+}

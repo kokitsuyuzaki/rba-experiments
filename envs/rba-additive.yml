@@ -1,0 +1,17 @@
+# Common environment for additive baselines, synthetic-data validation, split inspection and evaluation helpers.
+# Expression scales / preprocessing are NOT changed here: they follow each original paper.
+name: rba-additive
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - scipy
+  - pandas=2.2
+  - scikit-learn
+  - anndata
+  - scanpy
+  - h5py
+  - matplotlib
+  - pytest
+  - ipykernel

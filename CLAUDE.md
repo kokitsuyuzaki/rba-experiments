@@ -39,7 +39,9 @@
 - 原著と異なる前処理・分割が必要な比較は「追加解析」として主解析と分ける。
 - 原著の評価尺度による結果が主解析。追加の評価尺度は副解析として明確に区別する。
 - 細胞の split-half 再現性を独立した生物学的レプリケート間の再現性と混同しない。
-- 判定基準は `docs/experiment_plan.md` に事前登録したものを用いる。結果を見た後に基準を変更する場合は、
+- Additive-Single と Additive-Regression は独立した比較手法として個別に報告する。test 上で良い方を選ばない。
+- 「統計的に明確な差がない」ことを「同等」と書かない。同等性は事前設定したマージンによる TOST がある場合のみ。
+- 判定基準は `docs/experiment_plan.md`（現行 v0.2）に事前登録したものを用いる。結果を見た後に基準を変更する場合は、
   変更前後と理由を記録し、ユーザーの承認を得る。
 
 ## 3. 実装方針
@@ -53,6 +55,16 @@
 
 ## 4. 計算資源・データの扱い
 - 計算資源の割り当ては `docs/resource_plan.md` に従う。GPU は 1 枚のみ（L40S 48GB）であり、GPU ジョブは統括エージェントが順番を管理する。
+- **大容量データはすべて `/data`（研究用 EBS 2.9TB, ext4, fstab 登録済み）に置く。** root（96GB）に置かない。
+  `/data` がマウントされていない場合（`findmnt /data` で確認）は作業を止める。マウントポイントは `chattr +i` 済みで、未マウント時は書き込めない。
+  - 生データ（共有）: `/data/rba/raw/<source>/` / 論文別前処理: `/data/rba/processed/<NN_Method>/`
+  - 重み: `/data/rba/models/` / 学習・予測: `/data/rba/runs/<NN_Method>/` / キャッシュ: `/data/rba/cache/` / 一時: `/data/tmp/`
+- Conda: Miniforge `/data/conda/miniforge3`、環境 `/data/conda/envs`、パッケージキャッシュ `/data/conda/pkgs`。
+  環境は `envs/<name>.yml` から `mamba env create -f` で作り、`conda env export --no-builds > envs/<name>.lock.yml` を保存する。
+  Notebook kernel は `<env>/bin/python -m ipykernel install --user --name <env>` で登録し、JupyterLab は `rba-jupyter` 環境から起動する。
+  Jupyter は外部公開しない（`--ip=127.0.0.1`、利用は SSH ポートフォワード経由）。
+- 共通環境: `rba-jupyter`（JupyterLab）、`rba-additive`（加法モデル・検証）、`rba-gears-split`（GEARS 分割の確認専用, CPU）、`rba-gpucheck`（GPU 動作確認専用）。
+- 加法モデルの共通関数は `scripts/rba_additive.py`、検証は `tests/test_additive.py`（`python -m pytest -q tests/`）。
 - ダウンロード前に必要容量を見積もり、`docs/resource_plan.md` に記録する。
 - 同一データセットは共有ディレクトリに 1 つだけ置き、論文ごとの前処理済みデータは別ディレクトリに分ける。
 - ユーザーの明示的な承認なしに、ディスクのフォーマット・パーティション変更・データ削除・AWSリソース追加作成・
@@ -84,6 +96,9 @@
 8. ChatGPT が次の作業指示プロンプトを生成する。
 
 Claude Code は指示された作業範囲を完了したら commit・push して停止する。次のフェーズへ独断で進まない。
+
+### 5.3.1 言語
+- ユーザーとのチャットでのやり取りは日本語で行う。`docs/` の報告書も日本語（技術用語・コードは英語可）。
 
 ### 5.4 コンソールへの出力
 作業完了時のコンソール出力は原則として次のみ:

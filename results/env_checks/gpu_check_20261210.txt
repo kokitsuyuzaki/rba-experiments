@@ -1,0 +1,5 @@
+python 3.12.16 torch 2.7.1 cuda runtime 12.6 cudnn 91002
+cuda available True device_count 1
+device NVIDIA L40S VRAM_GiB 44.44 cc 8.9
+matmul 4096^2 fp32 max_abs_err_vs_cpu_fp64 0.00044366646444871094 time_s 0.0728
+620.70.06

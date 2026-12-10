@@ -1,0 +1,13 @@
+paper_id	method	dataset	source	n_cells	n_genes	n_single	n_combo	expression_scale	local_status	local_path_or_note
+01	CPA	Norman2019 (CPA version)	facebookresearch cpa_binaries.tar (16.3GB; Norman version unconfirmed); GSE133344	108,497	5,000 HVG	105 genes	131	raw counts/log-normalized (R2 on log-normalized)	not_downloaded	
+02	GEARS	Norman2019 (GEARS version)	Dataverse file 6154020 (norman.zip 169MB)	91,205 (89,357 after GO filter)	5,045	105 genes (152 labels incl. A+ctrl/ctrl+A)	131 (128 after GO filter)	log-normalized (max 8.90; method unconfirmed)	downloaded (Phase 1, md5 0b7f5cd2...)	/data/rba/raw/gears/norman
+02	GEARS	Replogle2020 2-gene	see 02_GEARS.md						not_downloaded	secondary multi-gene dataset
+03	AttentionPert	Norman2019 (GEARS version)	Dataverse (GEARS)	91,205	5,045	105	131	as GEARS	shared with 02 (split differs, see gears_split_check §5)	
+04	scGPT	Norman2019 (GEARS version via cell-gears<0.0.3)	GEARS Dataverse / scGPT figshare 2.06GB	unconfirmed	~5,000	105	131	as GEARS	not_downloaded	cell-gears 0.0.2 data loader may differ
+05	scFoundation	Norman2019 (scFoundation version)	figshare 24049200 (614MB)	84,986	19,264	105 (paper) / 'pert227' file	131 (paper)	unconfirmed	not_downloaded	
+06	GeneCompass	Norman2019 (GeneCompass reprocessed)	not public	unconfirmed	3,040 (code)	102 evaluated	128 evaluated	unconfirmed	not_available	
+07	AIDO.Cell	Norman2019 (likely scFoundation version, unconfirmed)	unconfirmed	unconfirmed	unconfirmed	unconfirmed	unconfirmed	unconfirmed	not_downloaded	
+08	Scouter	Norman2019 (GEARS version)	GEARS Dataverse	91,205	~5,000	105	131	as GEARS	shared with 02	own split
+09	scLong	Norman2019 (GEARS version)	GEARS + gears_data (SharePoint)	91,205	5,045	105	131	as GEARS	not_downloaded	
+10	PertAdapt	Norman2019 (PertAdapt version)	OneDrive	84,986	unconfirmed	101	125	unconfirmed	not_downloaded	
+11	TxPert	Norman2019 (GEARS-derived)	not released (GEARS setup)	unconfirmed	HVGs	94	110	unconfirmed	not_downloaded	

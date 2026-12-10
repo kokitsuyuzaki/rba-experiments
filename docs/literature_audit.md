@@ -111,6 +111,13 @@ GEARS simulation split では seen0/seen1 の組合せ・未見単独摂動の�
   RBA の Claim Audit はその部分について「判定不能（加法適用不能）」を正しく記録する必要がある（experiment_plan §7.2）。
 - 適用可能な seen2 サブグループは split あたりの test 組合せ数が少ない（例: 05 で 14、03 の seen0/2 は 2–10）。不確かさの評価が重要。
 
+**Phase 1 実測（`docs/gears_split_check.md`）**: cell-gears 0.1.2 + GEARS 版 Norman で seed 1–5 の分割を公式コードで再生成した。
+combo_seen2 は 16–19 条件/seed。そのうち train のみの情報で Additive-Single/Regression を適用できるのは 9–15 条件（47–94%）で、
+残りは構成遺伝子が第 2 段階の分割で validation に移り、**train には全く現れない**（GEARS 定義の「seen2」と実際の学習データの観測状況が一致しない）。
+train+val では 100%。combo_seen0/1・unseen_single は全 seed で 0%。
+また 03 AttentionPert の Supp Table 2（Split 1: 9/52/18）と cell-gears 0.1.2 seed 1（9/43/19）が一致せず、
+**同じ「GEARS simulation split」でも版・データ・GO フィルタで test 集合が変わる**ことを確認した。分割は論文ごとに原著環境で再生成する。
+
 ## 5. 再現性の見込み
 
 | 見込み | 論文 | 主な障害 |
@@ -136,15 +143,11 @@ GEARS simulation split では seen0/seen1 の組合せ・未見単独摂動の�
 5. **ライセンス**: 11 TxPert（Recursion 非商用 EULA）、05 scFoundation 重み（非商用、中国法準拠）、03/06/09/10 は LICENSE ファイルなし。
 6. **ホスティングの不安定性**: SharePoint/OneDrive 経由（03, 09, 10, 05）、Google Drive（04）。
 
-## 7. 追加監査候補（記録のみ。コホート追加はユーザー判断）
+## 7. 追加監査候補（Phase 1 で調査済み）
 
-| 候補 | 理由 | 出典 |
-|---|---|---|
-| scLAMBDA (bioRxiv 10.1101/2024.12.04.626878) | 多重摂動予測手法。TxPert Fig. 11 で TxPert を上回る条件あり | 08, 11 §19 |
-| biolord (Piran et al.) | Norman 組合せを予測（組合せは単独効果の和）。Scouter の比較手法 | 08 §19 |
-| GenePert (bioRxiv 10.1101/2024.10.27.620513) | GenePT 埋め込み+線形回帰 | 08 §19 |
-| Foundation Models Improve Perturbation Response Prediction (GenBio, bioRxiv 10.64898/2026.02.18.706454) | ただし Norman 単独のみ使用と記載 → 多重摂動対象外の可能性 | 07 §19 |
-| SC-MAMBA2 (bioRxiv 10.1101/2024.09.30.615775) | 摂動ベンチの有無未確認 | 09 §19 |
+Phase 1 で 4 つの採用基準により調査した。結果と採否案は `docs/candidate_screening.md`、個別監査は `docs/literature/candidates/`。
+採用推奨: scLAMBDA, biolord（特殊例）, GenePert, scGenePT, SAMS-VAE。保留: SC-MAMBA2。情報不足: scELMo, GeneMamba。除外: GenBio FM 論文, GPerturb。
+**コホートはユーザー承認まで 11 論文のまま。**
 
 関連する批判的ベンチマーク研究（監査対象ではなく文脈資料）: Ahlmann-Eltze et al. 2025; Csendes et al. 2025 BMC Genomics;
 PertEval-scFM; Systema (Nat Biotechnol 2025); "Deep learning perturbation models can outperform baselines on calibrated metrics"

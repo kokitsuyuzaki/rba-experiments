@@ -1,0 +1,11 @@
+# JupyterLab server environment (lightweight). Kernels of method-specific envs are registered into it.
+name: rba-jupyter
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - jupyterlab=4
+  - nbconvert
+  - nbformat
+  - papermill
+  - ipykernel

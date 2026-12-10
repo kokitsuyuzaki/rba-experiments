@@ -1,0 +1,21 @@
+seed	set	n_cells	n_ctrl_condition	n_single	n_combo2	val_singles_needed_by_test_combo_seen2	train_design_rank	train_design_params
+1	train	49849.0	1.0	99	39.0			
+1	val	10754.0	0.0	13	18.0			
+1	test	28754.0	0.0	36	71.0			
+1	note			8		2.0	69.0	69.0
+2	train	51035.0	1.0	102	37.0			
+2	val	4050.0	0.0	9	11.0			
+2	test	34272.0	0.0	37	80.0			
+2	note			8		1.0	69.0	69.0
+3	train	48115.0	1.0	100	32.0			
+3	val	10972.0	0.0	13	22.0			
+3	test	30270.0	0.0	35	74.0			
+3	note			8		7.0	69.0	69.0
+4	train	52192.0	1.0	99	40.0			
+4	val	7705.0	0.0	12	14.0			
+4	test	29460.0	0.0	37	74.0			
+4	note			8		4.0	69.0	69.0
+5	train	48194.0	1.0	98	32.0			
+5	val	8068.0	0.0	10	19.0			
+5	test	33095.0	0.0	40	77.0			
+5	note			8		4.0	69.0	69.0

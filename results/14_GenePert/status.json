@@ -2,16 +2,22 @@
  "id": "14",
  "method": "GenePert",
  "cohort": "added",
- "state": "未着手",
- "environment": "",
- "data": "",
- "split": "",
- "reproduction": "",
- "additive_single": "",
- "additive_regression": "",
- "claim_audit": "",
+ "state": "Baseline Audit完了",
+ "environment": "rba-genepert (py3.11, sklearn 1.5.2, scanpy 1.10.4, numpy 1.26.4, torch 2.4.1 cpu)。原著に requirements なし。CPU のみ",
+ "data": "Norman: GEARS norman.zip 版（共有 raw）。GenePT 埋め込み Zenodo 10833191（md5 一致）。Wessels: 著者データ非公開 → scPerturb WesselsSatija2023（THP-1）から独自再構成（同一性未確認）",
+ "split": "KFold(5, shuffle, random_state=2024) on obs['condition'].unique()（原著コード）。validation なし。ctrl は両データとも fold 0 の test。Norman 2 重 131（fold 23/28/34/23/23）",
+ "reproduction": "Norman: 非公開部分（ドライバ）の独自再実装＋公式関数無修正。Table 3 GPT-4 RMSE 3.51/r 0.853（報告 3.50/0.85）、GPT-3.5 4.16/0.806（4.22/0.80）、Train mean 6.16/0.532（6.16/0.53）→ 数値・順位一致（ただし原著の条件名ずれバグを含む集計）。ESM2/Geneformer/scGPT 行は埋め込み非公開で実行不能。Wessels: 実行したが再現できなかった（RMSE 5.44 vs 3.53、corr 0.80 vs 0.78）",
+ "additive_single": "Norman: 適用 91/131（fold0 の 23 件は ctrl が test のため no_control_in_training）。RMSE 4.16 / r 0.886（同集合 GenePert 3.73/0.871）",
+ "additive_regression": "Norman: 推定可能 129/131、λ=0.1（train 内 CV）。RMSE 3.46 / r 0.904（同集合 GenePert 3.77/0.876）",
+ "claim_audit": "暫定: Norman Single=評価尺度によって異なる（RMSE 優位性縮小 / r 明確な差なし・点推定逆転）、Regression=逆転（RMSE・r とも有意、遺伝子クラスター bootstrap では非有意）。Wessels=判定不能（再現不能）",
  "blocker": "",
  "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:40:49"
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": 0,
+  "peak_ram_gb": 4.8,
+  "ckpt_gb": 0,
+  "total_gpu_hours": 0
+ },
+ "updated": "2026-12-10T13:00:09"
 }

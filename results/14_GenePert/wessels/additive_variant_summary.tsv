@@ -1,0 +1,5 @@
+variant	method	n	rmse_x100	corr
+main_original_dict	Additive-Regression	157	5.397572900978818	0.8105142120083961
+main_original_dict	Additive-Single	71	9.480954131295487	0.6622316995849356
+sens_pooled_cells	Additive-Regression	157	5.397572897360611	0.8105142120930584
+sens_pooled_cells	Additive-Single	71	9.480954279749174	0.662231721260245

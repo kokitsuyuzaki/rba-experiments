@@ -1,0 +1,16 @@
+dataset	subset	n	method	n_with_value	rmse_x100	corr	rank_rmse_x100_with_additive	rank_rmse_x100_original_only	rank_corr_with_additive	rank_corr_original_only
+Norman	all_doubles	131	GenePert (GPT-4)	131	3.8254019814717553	0.8723496942153866	1.0	1.0	1.0	1.0
+Norman	all_doubles	131	GenePert (GPT-3.5)	131	4.456944243414479	0.8411493984590579	2.0	2.0	2.0	2.0
+Norman	all_doubles	131	Train mean	131	6.810507441351882	0.5569192430691117	3.0	3.0	3.0	3.0
+Norman	all_doubles	131	Additive-Single	91	4.164644339210257	0.8861834333156728				
+Norman	all_doubles	131	Additive-Regression	129	3.4586245543864225	0.9035052931929751				
+Norman	single_applicable	91	GenePert (GPT-4)	91	3.729634840117647	0.8710062054036837	2.0	1.0	3.0	1.0
+Norman	single_applicable	91	GenePert (GPT-3.5)	91	4.311927539090054	0.8391099418301312	4.0	2.0	4.0	2.0
+Norman	single_applicable	91	Train mean	91	6.613699614919801	0.5506391362269888	5.0	3.0	5.0	3.0
+Norman	single_applicable	91	Additive-Single	91	4.164644339210257	0.8861834333156731	3.0		2.0	
+Norman	single_applicable	91	Additive-Regression	91	3.504569550785367	0.8934952340441427	1.0		1.0	
+Norman	regression_estimable	129	GenePert (GPT-4)	129	3.7683036999462094	0.876041798685988	2.0	1.0	2.0	1.0
+Norman	regression_estimable	129	GenePert (GPT-3.5)	129	4.406734306140741	0.8443396878365769	3.0	2.0	3.0	2.0
+Norman	regression_estimable	129	Train mean	129	6.789015206082379	0.5573727964339841	4.0	3.0	4.0	3.0
+Norman	regression_estimable	129	Additive-Single	91	4.164644339210257	0.8861834333156731				
+Norman	regression_estimable	129	Additive-Regression	129	3.4586245543864225	0.9035052931929751	1.0		1.0	

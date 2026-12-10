@@ -1,0 +1,11 @@
+embedding	fold	n_test_keys	n_skipped_test	n_skipped_train	skipped_test	ctrl_in_test	n_train_keys
+GPT-4	0	38	1	0	ctrl	True	149
+GPT-4	1	38	0	1		False	149
+GPT-4	2	37	0	1		False	150
+GPT-4	3	37	0	1		False	150
+GPT-4	4	37	0	1		False	150
+GPT-3.5	0	38	1	0	ctrl	True	149
+GPT-3.5	1	38	0	1		False	149
+GPT-3.5	2	37	0	1		False	150
+GPT-3.5	3	37	0	1		False	150
+GPT-3.5	4	37	0	1		False	150

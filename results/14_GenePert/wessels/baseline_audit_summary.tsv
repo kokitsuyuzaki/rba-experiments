@@ -1,0 +1,16 @@
+dataset	subset	n	method	n_with_value	rmse_x100	corr	rank_rmse_x100_with_additive	rank_rmse_x100_original_only	rank_corr_with_additive	rank_corr_original_only
+Wessels	all_doubles	158	GenePert (GPT-4)	158	5.38276792027685	0.8102406207369527	1.0	1.0	1.0	1.0
+Wessels	all_doubles	158	GenePert (GPT-3.5)	158	5.439226026308011	0.8079863669898517	2.0	2.0	2.0	2.0
+Wessels	all_doubles	158	Train mean	158	7.481035462851761	0.6587607219769505	3.0	3.0	3.0	3.0
+Wessels	all_doubles	158	Additive-Single	71	9.480954131295485	0.6622316995849354				
+Wessels	all_doubles	158	Additive-Regression	157	5.397572900978818	0.8105142120083962				
+Wessels	single_applicable	71	GenePert (GPT-4)	71	5.393867365110348	0.8154726519711191	1.0	1.0	1.0	1.0
+Wessels	single_applicable	71	GenePert (GPT-3.5)	71	5.4802998659217845	0.8126571930706942	3.0	2.0	3.0	2.0
+Wessels	single_applicable	71	Train mean	71	7.564483572479699	0.6651599510082143	4.0	3.0	4.0	3.0
+Wessels	single_applicable	71	Additive-Single	71	9.480954131295485	0.6622316995849354	5.0		5.0	
+Wessels	single_applicable	71	Additive-Regression	71	5.423473786250884	0.814619155607602	2.0		2.0	
+Wessels	regression_estimable	157	GenePert (GPT-4)	157	5.3838390116179715	0.8109608375574314	1.0	1.0	1.0	1.0
+Wessels	regression_estimable	157	GenePert (GPT-3.5)	157	5.438637979953426	0.8087603142537798	3.0	2.0	3.0	2.0
+Wessels	regression_estimable	157	Train mean	157	7.486780305766751	0.6596016024599421	4.0	3.0	4.0	3.0
+Wessels	regression_estimable	157	Additive-Single	71	9.480954131295485	0.6622316995849354				
+Wessels	regression_estimable	157	Additive-Regression	157	5.397572900978818	0.8105142120083962	2.0		2.0	

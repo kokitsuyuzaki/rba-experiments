@@ -1,0 +1,10 @@
+{
+ "data": "/data/rba/processed/14_GenePert/wessels_genepert.h5ad",
+ "md5": "13df17223375f126c6444f90dc0007d6",
+ "n_conditions": 187,
+ "k": 5,
+ "kfold_random_state": 2024,
+ "np_random_seed_for_random_vectors": 2024,
+ "repo_commit": "31c0034211010696ba76dc62cb875af51bfe6f4a",
+ "condition_order": "adata.obs[condition].unique()"
+}

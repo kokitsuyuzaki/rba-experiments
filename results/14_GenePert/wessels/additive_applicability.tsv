@@ -1,0 +1,317 @@
+condition	n_genes	n_genes_unseen_in_train	n_singles_missing_in_train	control_in_training_scope	additive_single_applicable	single_reason	additive_regression_estimable	fold	variant
+EP300+GSE1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+KDM1A+SMARCD1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+SMARCD1+SSRP1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+FLI1+SSRP1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+SSRP1+VPRBP	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+HDAC3+KDM1A	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+GSE1+VPRBP	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+GFI1+SMARCD1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+KDM1A+MED24	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+DOT1L+VPRBP	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+FLI1+IKZF1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+KDM1A+VPRBP	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+MED14+MED19	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+MED13L+MED14	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+SUPT16H+SUPT6H	2	0	1	False	False	no_control_in_training	True	0	main_original_dict
+EP300+GFI1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+DOT1L+HDAC3	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+HDAC3+RCOR1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+GSE1+IKZF1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+MED24+VPRBP	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+DOT1L+GSE1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+MED16+MED19	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+HDAC3+MYB	2	0	1	False	False	no_control_in_training	True	0	main_original_dict
+EP300+SMARCD1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+SUPT5H+SUPT6H	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+MED24+RCOR1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+IKZF1+MYB	2	0	1	False	False	no_control_in_training	True	0	main_original_dict
+MED14+MED24	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+SSRP1+SUPT16H	2	0	1	False	False	no_control_in_training	True	0	main_original_dict
+HDAC3+IKZF1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+GFI1+KDM1A	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+SMARCD1+VPRBP	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+KDM1A+RCOR1	2	0	0	False	False	no_control_in_training	True	0	main_original_dict
+INTS1+RING1	2	0	1	True	False	single_missing	True	1	main_original_dict
+MED24+SSRP1	2	0	1	True	False	single_missing	True	1	main_original_dict
+IKZF1+INTS1	2	0	1	True	False	single_missing	True	1	main_original_dict
+FLI1+INTS1	2	0	0	True	True		True	1	main_original_dict
+EP300+GATA2	2	0	1	True	False	single_missing	True	1	main_original_dict
+GATA2+VPRBP	2	0	1	True	False	single_missing	True	1	main_original_dict
+HDAC3+INTS1	2	0	0	True	True		True	1	main_original_dict
+DOT1L+EP300	2	0	0	True	True		True	1	main_original_dict
+INTS1+SMARCD1	2	0	0	True	True		True	1	main_original_dict
+GSE1+RING1	2	0	2	True	False	single_missing	True	1	main_original_dict
+RCOR1+SMARCD1	2	0	0	True	True		True	1	main_original_dict
+GFI1+HDAC3	2	0	0	True	True		True	1	main_original_dict
+INTS1+KDM1A	2	0	0	True	True		True	1	main_original_dict
+RING1+VPRBP	2	0	1	True	False	single_missing	True	1	main_original_dict
+DOT1L+SMARCD1	2	0	0	True	True		True	1	main_original_dict
+FLI1+MED24	2	0	0	True	True		True	1	main_original_dict
+MED16+MED22	2	0	0	True	True		True	1	main_original_dict
+GFI1+IKZF1	2	0	1	True	False	single_missing	True	1	main_original_dict
+DOT1L+SSRP1	2	0	1	True	False	single_missing	True	1	main_original_dict
+EP300+VPRBP	2	0	0	True	True		True	1	main_original_dict
+RING1+SMARCD1	2	0	1	True	False	single_missing	True	1	main_original_dict
+MED13L+MED19	2	0	0	True	True		True	1	main_original_dict
+GATA2+SSRP1	2	0	2	True	False	single_missing	True	1	main_original_dict
+MED19+MED24	2	0	0	True	True		True	1	main_original_dict
+GFI1+RCOR1	2	0	0	True	True		True	1	main_original_dict
+FLI1+VPRBP	2	0	0	True	True		True	1	main_original_dict
+MED14+MED22	2	0	0	True	True		True	1	main_original_dict
+RCOR1+SSRP1	2	0	1	True	False	single_missing	True	1	main_original_dict
+MYB+RCOR1	2	0	0	True	True		True	1	main_original_dict
+GFI1+MYB	2	0	0	True	True		True	1	main_original_dict
+MYB+RING1	2	0	1	True	False	single_missing	True	1	main_original_dict
+SUPT16H+SUPT5H	2	0	0	True	True		True	2	main_original_dict
+DOT1L+INTS1	2	0	2	True	False	single_missing	True	2	main_original_dict
+DOT1L+GFI1	2	0	1	True	False	single_missing	True	2	main_original_dict
+GATA2+GFI1	2	0	0	True	True		True	2	main_original_dict
+GSE1+INTS1	2	0	1	True	False	single_missing	True	2	main_original_dict
+FLI1+GFI1	2	0	0	True	True		True	2	main_original_dict
+RCOR1+RING1	2	0	0	True	True		True	2	main_original_dict
+MED22+MED24	2	0	1	True	False	single_missing	True	2	main_original_dict
+FLI1+SMARCD1	2	0	0	True	True		True	2	main_original_dict
+GATA2+RING1	2	0	0	True	True		True	2	main_original_dict
+HDAC3+MED24	2	0	2	True	False	single_missing	True	2	main_original_dict
+IKZF1+VPRBP	2	0	1	True	False	single_missing	True	2	main_original_dict
+GATA2+GSE1	2	0	0	True	True		True	2	main_original_dict
+GATA2+HDAC3	2	0	1	True	False	single_missing	True	2	main_original_dict
+DOT1L+GATA2	2	0	1	True	False	single_missing	True	2	main_original_dict
+EP300+KDM1A	2	0	0	True	True		True	2	main_original_dict
+EP300+INTS1	2	0	1	True	False	single_missing	True	2	main_original_dict
+FLI1+GATA2	2	0	0	True	True		True	2	main_original_dict
+DOT1L+RING1	2	0	1	True	False	single_missing	True	2	main_original_dict
+GFI1+VPRBP	2	0	1	True	False	single_missing	True	2	main_original_dict
+RCOR1+VPRBP	2	0	1	True	False	single_missing	True	2	main_original_dict
+EP300+MED24	2	0	1	True	False	single_missing	True	2	main_original_dict
+IKZF1+MED24	2	0	1	True	False	single_missing	True	2	main_original_dict
+SSRP1+SUPT5H	2	0	0	True	True		True	2	main_original_dict
+GSE1+SMARCD1	2	0	0	True	True		True	2	main_original_dict
+MYB+SSRP1	2	0	0	True	True		True	2	main_original_dict
+MED13L+MED16	2	0	1	True	False	single_missing	True	2	main_original_dict
+GATA2+MYB	2	0	0	True	True		True	2	main_original_dict
+EP300+HDAC3	2	0	1	True	False	single_missing	True	2	main_original_dict
+GSE1+SSRP1	2	0	0	True	True		True	2	main_original_dict
+IKZF1+SMARCD1	2	0	1	True	False	single_missing	True	3	main_original_dict
+GSE1+RCOR1	2	0	1	True	False	single_missing	True	3	main_original_dict
+INTS1+RCOR1	2	0	1	True	False	single_missing	True	3	main_original_dict
+GATA2+SMARCD1	2	0	1	True	False	single_missing	True	3	main_original_dict
+FLI1+GSE1	2	0	1	True	False	single_missing	True	3	main_original_dict
+INTS1+VPRBP	2	0	0	True	True		True	3	main_original_dict
+DOT1L+RCOR1	2	0	1	True	False	single_missing	True	3	main_original_dict
+MED16+MED24	2	0	0	True	True		True	3	main_original_dict
+EP300+SSRP1	2	0	1	True	False	single_missing	True	3	main_original_dict
+FLI1+KDM1A	2	0	2	True	False	single_missing	True	3	main_original_dict
+KDM1A+RING1	2	0	1	True	False	single_missing	True	3	main_original_dict
+GFI1+RING1	2	0	1	True	False	single_missing	True	3	main_original_dict
+EP300+FLI1	2	0	2	True	False	single_missing	True	3	main_original_dict
+GATA2+KDM1A	2	0	1	True	False	single_missing	True	3	main_original_dict
+DOT1L+FLI1	2	0	1	True	False	single_missing	True	3	main_original_dict
+GFI1+INTS1	2	0	1	True	False	single_missing	True	3	main_original_dict
+EP300+RCOR1	2	0	2	True	False	single_missing	True	3	main_original_dict
+IKZF1+RING1	2	0	0	True	True		True	3	main_original_dict
+FLI1+HDAC3	2	0	1	True	False	single_missing	True	3	main_original_dict
+DOT1L+MYB	2	0	0	True	True		True	3	main_original_dict
+GFI1+MED24	2	0	1	True	False	single_missing	True	3	main_original_dict
+SSRP1+SUPT6H	2	0	0	True	True		True	3	main_original_dict
+GFI1+GSE1	2	0	1	True	False	single_missing	True	3	main_original_dict
+FLI1+MYB	2	0	1	True	False	single_missing	True	3	main_original_dict
+EP300+IKZF1	2	0	1	True	False	single_missing	True	3	main_original_dict
+HDAC3+RING1	2	0	0	True	True		True	3	main_original_dict
+MED24+MYB	2	0	0	True	True		True	3	main_original_dict
+KDM1A+SSRP1	2	0	1	True	False	single_missing	True	3	main_original_dict
+GSE1+MYB	2	0	0	True	True		True	3	main_original_dict
+MYB+VPRBP	2	0	0	True	True		True	3	main_original_dict
+HDAC3+SSRP1	2	0	0	True	True		True	3	main_original_dict
+GATA2+INTS1	2	0	0	True	True		True	4	main_original_dict
+HDAC3+SMARCD1	2	0	0	True	True		True	4	main_original_dict
+INTS1+MED24	2	0	0	True	True		True	4	main_original_dict
+MED24+SMARCD1	2	0	0	True	True		True	4	main_original_dict
+GATA2+IKZF1	2	0	0	True	True		True	4	main_original_dict
+MED13L+MED22	2	0	1	True	False	single_missing	True	4	main_original_dict
+MED24+RING1	2	0	0	True	True		True	4	main_original_dict
+EP300+RING1	2	0	0	True	True		True	4	main_original_dict
+MED19+MED22	2	0	1	True	False	single_missing	True	4	main_original_dict
+INTS1+SSRP1	2	0	0	True	True		True	4	main_original_dict
+DOT1L+MED24	2	0	0	True	True		True	4	main_original_dict
+GFI1+SSRP1	2	0	0	True	True		True	4	main_original_dict
+MED13L+MED24	2	0	1	True	False	single_missing	True	4	main_original_dict
+GATA2+RCOR1	2	0	0	True	True		True	4	main_original_dict
+DOT1L+KDM1A	2	0	0	True	True		True	4	main_original_dict
+EP300+MYB	2	0	0	True	True		True	4	main_original_dict
+DOT1L+IKZF1	2	0	0	True	True		True	4	main_original_dict
+GSE1+HDAC3	2	0	0	True	True		True	4	main_original_dict
+GSE1+KDM1A	2	0	0	True	True		True	4	main_original_dict
+FLI1+RING1	2	0	0	True	True		True	4	main_original_dict
+INTS1+MYB	2	0	0	True	True		True	4	main_original_dict
+GSE1+MED24	2	0	0	True	True		True	4	main_original_dict
+RING1+SSRP1	2	0	0	True	True		True	4	main_original_dict
+MYB+SMARCD1	2	0	0	True	True		True	4	main_original_dict
+IKZF1+KDM1A	2	0	0	True	True		True	4	main_original_dict
+GATA2+MED24	2	0	0	True	True		True	4	main_original_dict
+FLI1+RCOR1	2	0	0	True	True		True	4	main_original_dict
+HDAC3+VPRBP	2	0	0	True	True		True	4	main_original_dict
+IKZF1+SSRP1	2	0	0	True	True		True	4	main_original_dict
+MED14+MED16	2	0	0	True	True		True	4	main_original_dict
+IKZF1+RCOR1	2	0	0	True	True		True	4	main_original_dict
+SMARCA5+SMARCD1	2	1	1	True	False	single_missing	False	4	main_original_dict
+KDM1A+MYB	2	0	0	True	True		True	4	main_original_dict
+EP300+GSE1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+KDM1A+SMARCD1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+SMARCD1+SSRP1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+FLI1+SSRP1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+SSRP1+VPRBP	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+HDAC3+KDM1A	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+GSE1+VPRBP	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+GFI1+SMARCD1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+KDM1A+MED24	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+DOT1L+VPRBP	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+FLI1+IKZF1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+KDM1A+VPRBP	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+MED14+MED19	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+MED13L+MED14	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+SUPT16H+SUPT6H	2	0	1	False	False	no_control_in_training	True	0	sens_pooled_cells
+EP300+GFI1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+DOT1L+HDAC3	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+HDAC3+RCOR1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+GSE1+IKZF1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+MED24+VPRBP	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+DOT1L+GSE1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+MED16+MED19	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+HDAC3+MYB	2	0	1	False	False	no_control_in_training	True	0	sens_pooled_cells
+EP300+SMARCD1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+SUPT5H+SUPT6H	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+MED24+RCOR1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+IKZF1+MYB	2	0	1	False	False	no_control_in_training	True	0	sens_pooled_cells
+MED14+MED24	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+SSRP1+SUPT16H	2	0	1	False	False	no_control_in_training	True	0	sens_pooled_cells
+HDAC3+IKZF1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+GFI1+KDM1A	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+SMARCD1+VPRBP	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+KDM1A+RCOR1	2	0	0	False	False	no_control_in_training	True	0	sens_pooled_cells
+INTS1+RING1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+MED24+SSRP1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+IKZF1+INTS1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+FLI1+INTS1	2	0	0	True	True		True	1	sens_pooled_cells
+EP300+GATA2	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+GATA2+VPRBP	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+HDAC3+INTS1	2	0	0	True	True		True	1	sens_pooled_cells
+DOT1L+EP300	2	0	0	True	True		True	1	sens_pooled_cells
+INTS1+SMARCD1	2	0	0	True	True		True	1	sens_pooled_cells
+GSE1+RING1	2	0	2	True	False	single_missing	True	1	sens_pooled_cells
+RCOR1+SMARCD1	2	0	0	True	True		True	1	sens_pooled_cells
+GFI1+HDAC3	2	0	0	True	True		True	1	sens_pooled_cells
+INTS1+KDM1A	2	0	0	True	True		True	1	sens_pooled_cells
+RING1+VPRBP	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+DOT1L+SMARCD1	2	0	0	True	True		True	1	sens_pooled_cells
+FLI1+MED24	2	0	0	True	True		True	1	sens_pooled_cells
+MED16+MED22	2	0	0	True	True		True	1	sens_pooled_cells
+GFI1+IKZF1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+DOT1L+SSRP1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+EP300+VPRBP	2	0	0	True	True		True	1	sens_pooled_cells
+RING1+SMARCD1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+MED13L+MED19	2	0	0	True	True		True	1	sens_pooled_cells
+GATA2+SSRP1	2	0	2	True	False	single_missing	True	1	sens_pooled_cells
+MED19+MED24	2	0	0	True	True		True	1	sens_pooled_cells
+GFI1+RCOR1	2	0	0	True	True		True	1	sens_pooled_cells
+FLI1+VPRBP	2	0	0	True	True		True	1	sens_pooled_cells
+MED14+MED22	2	0	0	True	True		True	1	sens_pooled_cells
+RCOR1+SSRP1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+MYB+RCOR1	2	0	0	True	True		True	1	sens_pooled_cells
+GFI1+MYB	2	0	0	True	True		True	1	sens_pooled_cells
+MYB+RING1	2	0	1	True	False	single_missing	True	1	sens_pooled_cells
+SUPT16H+SUPT5H	2	0	0	True	True		True	2	sens_pooled_cells
+DOT1L+INTS1	2	0	2	True	False	single_missing	True	2	sens_pooled_cells
+DOT1L+GFI1	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+GATA2+GFI1	2	0	0	True	True		True	2	sens_pooled_cells
+GSE1+INTS1	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+FLI1+GFI1	2	0	0	True	True		True	2	sens_pooled_cells
+RCOR1+RING1	2	0	0	True	True		True	2	sens_pooled_cells
+MED22+MED24	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+FLI1+SMARCD1	2	0	0	True	True		True	2	sens_pooled_cells
+GATA2+RING1	2	0	0	True	True		True	2	sens_pooled_cells
+HDAC3+MED24	2	0	2	True	False	single_missing	True	2	sens_pooled_cells
+IKZF1+VPRBP	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+GATA2+GSE1	2	0	0	True	True		True	2	sens_pooled_cells
+GATA2+HDAC3	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+DOT1L+GATA2	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+EP300+KDM1A	2	0	0	True	True		True	2	sens_pooled_cells
+EP300+INTS1	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+FLI1+GATA2	2	0	0	True	True		True	2	sens_pooled_cells
+DOT1L+RING1	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+GFI1+VPRBP	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+RCOR1+VPRBP	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+EP300+MED24	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+IKZF1+MED24	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+SSRP1+SUPT5H	2	0	0	True	True		True	2	sens_pooled_cells
+GSE1+SMARCD1	2	0	0	True	True		True	2	sens_pooled_cells
+MYB+SSRP1	2	0	0	True	True		True	2	sens_pooled_cells
+MED13L+MED16	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+GATA2+MYB	2	0	0	True	True		True	2	sens_pooled_cells
+EP300+HDAC3	2	0	1	True	False	single_missing	True	2	sens_pooled_cells
+GSE1+SSRP1	2	0	0	True	True		True	2	sens_pooled_cells
+IKZF1+SMARCD1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+GSE1+RCOR1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+INTS1+RCOR1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+GATA2+SMARCD1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+FLI1+GSE1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+INTS1+VPRBP	2	0	0	True	True		True	3	sens_pooled_cells
+DOT1L+RCOR1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+MED16+MED24	2	0	0	True	True		True	3	sens_pooled_cells
+EP300+SSRP1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+FLI1+KDM1A	2	0	2	True	False	single_missing	True	3	sens_pooled_cells
+KDM1A+RING1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+GFI1+RING1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+EP300+FLI1	2	0	2	True	False	single_missing	True	3	sens_pooled_cells
+GATA2+KDM1A	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+DOT1L+FLI1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+GFI1+INTS1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+EP300+RCOR1	2	0	2	True	False	single_missing	True	3	sens_pooled_cells
+IKZF1+RING1	2	0	0	True	True		True	3	sens_pooled_cells
+FLI1+HDAC3	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+DOT1L+MYB	2	0	0	True	True		True	3	sens_pooled_cells
+GFI1+MED24	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+SSRP1+SUPT6H	2	0	0	True	True		True	3	sens_pooled_cells
+GFI1+GSE1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+FLI1+MYB	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+EP300+IKZF1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+HDAC3+RING1	2	0	0	True	True		True	3	sens_pooled_cells
+MED24+MYB	2	0	0	True	True		True	3	sens_pooled_cells
+KDM1A+SSRP1	2	0	1	True	False	single_missing	True	3	sens_pooled_cells
+GSE1+MYB	2	0	0	True	True		True	3	sens_pooled_cells
+MYB+VPRBP	2	0	0	True	True		True	3	sens_pooled_cells
+HDAC3+SSRP1	2	0	0	True	True		True	3	sens_pooled_cells
+GATA2+INTS1	2	0	0	True	True		True	4	sens_pooled_cells
+HDAC3+SMARCD1	2	0	0	True	True		True	4	sens_pooled_cells
+INTS1+MED24	2	0	0	True	True		True	4	sens_pooled_cells
+MED24+SMARCD1	2	0	0	True	True		True	4	sens_pooled_cells
+GATA2+IKZF1	2	0	0	True	True		True	4	sens_pooled_cells
+MED13L+MED22	2	0	1	True	False	single_missing	True	4	sens_pooled_cells
+MED24+RING1	2	0	0	True	True		True	4	sens_pooled_cells
+EP300+RING1	2	0	0	True	True		True	4	sens_pooled_cells
+MED19+MED22	2	0	1	True	False	single_missing	True	4	sens_pooled_cells
+INTS1+SSRP1	2	0	0	True	True		True	4	sens_pooled_cells
+DOT1L+MED24	2	0	0	True	True		True	4	sens_pooled_cells
+GFI1+SSRP1	2	0	0	True	True		True	4	sens_pooled_cells
+MED13L+MED24	2	0	1	True	False	single_missing	True	4	sens_pooled_cells
+GATA2+RCOR1	2	0	0	True	True		True	4	sens_pooled_cells
+DOT1L+KDM1A	2	0	0	True	True		True	4	sens_pooled_cells
+EP300+MYB	2	0	0	True	True		True	4	sens_pooled_cells
+DOT1L+IKZF1	2	0	0	True	True		True	4	sens_pooled_cells
+GSE1+HDAC3	2	0	0	True	True		True	4	sens_pooled_cells
+GSE1+KDM1A	2	0	0	True	True		True	4	sens_pooled_cells
+FLI1+RING1	2	0	0	True	True		True	4	sens_pooled_cells
+INTS1+MYB	2	0	0	True	True		True	4	sens_pooled_cells
+GSE1+MED24	2	0	0	True	True		True	4	sens_pooled_cells
+RING1+SSRP1	2	0	0	True	True		True	4	sens_pooled_cells
+MYB+SMARCD1	2	0	0	True	True		True	4	sens_pooled_cells
+IKZF1+KDM1A	2	0	0	True	True		True	4	sens_pooled_cells
+GATA2+MED24	2	0	0	True	True		True	4	sens_pooled_cells
+FLI1+RCOR1	2	0	0	True	True		True	4	sens_pooled_cells
+HDAC3+VPRBP	2	0	0	True	True		True	4	sens_pooled_cells
+IKZF1+SSRP1	2	0	0	True	True		True	4	sens_pooled_cells
+MED14+MED16	2	0	0	True	True		True	4	sens_pooled_cells
+IKZF1+RCOR1	2	0	0	True	True		True	4	sens_pooled_cells
+SMARCA5+SMARCD1	2	1	1	True	False	single_missing	False	4	sens_pooled_cells
+KDM1A+MYB	2	0	0	True	True		True	4	sens_pooled_cells

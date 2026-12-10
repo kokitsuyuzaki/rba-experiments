@@ -1,0 +1,5 @@
+item	detail
+Norman data version	norman.zip (6154020) を使用。norman2019_gears.zip の可能性は未確認（再現値が報告値と 2% 以内で一致したことは同一版を支持するが証明ではない）
+Wessels data identity	scPerturb WesselsSatija2023（THP-1）。原著は HEK293/Wessels 2020 と記載。前処理・条件順序も未確認
+label shift in published Table 3	再現値が名前ずれ込みの集計で報告値と一致するため、原著 Table 3 もずれを含むと推定（著者のスクリプトで未確認）
+λ grid edge	選択 λ=0.1 は候補の最小値。より小さい λ での性能は未評価（原著の設定に従った）

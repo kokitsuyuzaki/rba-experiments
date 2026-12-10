@@ -1,0 +1,11 @@
+embedding	fold	n_test_keys	n_skipped_test	n_skipped_train	skipped_test	ctrl_in_test	n_train_keys
+GPT-4	0	56	1	3	ctrl	True	199
+GPT-4	1	56	0	4		False	199
+GPT-4	2	57	0	4		False	194
+GPT-4	3	55	1	3	RHOXF2BB+ZBTB25	False	198
+GPT-4	4	54	2	2	RHOXF2BB;RHOXF2BB+SET	False	199
+GPT-3.5	0	56	1	4	ctrl	True	199
+GPT-3.5	1	56	0	5		False	199
+GPT-3.5	2	57	0	5		False	194
+GPT-3.5	3	55	1	4	RHOXF2BB+ZBTB25	False	198
+GPT-3.5	4	54	3	2	RHOXF2BB;KIAA1804;RHOXF2BB+SET	False	199

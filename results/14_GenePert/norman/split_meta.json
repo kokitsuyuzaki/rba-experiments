@@ -1,0 +1,10 @@
+{
+ "data": "/data/rba/raw/gears/norman/perturb_processed.h5ad",
+ "md5": "0b7f5cd203a27ff6e54c242213885ccc",
+ "n_conditions": 284,
+ "k": 5,
+ "kfold_random_state": 2024,
+ "np_random_seed_for_random_vectors": 2024,
+ "repo_commit": "31c0034211010696ba76dc62cb875af51bfe6f4a",
+ "condition_order": "adata.obs[condition].unique()"
+}

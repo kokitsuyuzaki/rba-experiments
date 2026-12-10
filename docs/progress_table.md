@@ -2,26 +2,27 @@
 
 | Method | Cohort | State | Environment | Data | Split | Reproduction | Additive-Single | Additive-Regression | Claim Audit | Blocker | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 01 CPA | initial | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 02 GEARS | initial | 環境構築中 | rba-gears 作成中 (cell-gears 0.1.1, torch 2.3.1+cu121, PyG 2.5.3) |  |  |  |  |  |  |  | 2026-12-10T12:42:54 |
-| 03 AttentionPert | initial | 環境構築中 |  |  |  |  |  |  |  |  | 2026-12-10T13:00:00 |
+| 01 CPA | initial | 小規模テスト中 | rba-cpa: python 3.7, torch 1.10.1+cu113（原著 1.10.0+cu102 から最小更新、sm_89 対応のため）, scanpy 1.8.2, anndata 0.7.8, numpy 1.21.5, sklearn 1.0.2。torch の libtorch_cpu.so の execstack フラグを除去（ホスト glibc が拒否するため）。CPA = facebookresearch/CPA@50e283a を PYTHONPATH で使用 | cpa_binaries.tar の Norman2019_prep_new.h5ad（108,497×5,000, log1p normalize_total, split1–25, DEG 20/条件）を Range 取得。split2–14 の OOD 組合せは Norman19.ipynb cell 50 の印字と 13/13 完全一致。sha256 は provenance.tsv | split2–14（h5ad の obs 列そのまま）。OOD 131 組合せ（各 split 10、split14 のみ 11）、全組合せの構成遺伝子は単独条件あり（105 遺伝子、47 遺伝子は両向き） |  | baseline 評価済（適用率 131/131）。CPA 再現待ち | baseline 評価済（推定可能 131/131, rank 106/106, λ=0.1 全 split）。CPA 再現待ち |  |  | 2026-12-10T12:59:19 |
+| 02 GEARS | initial | 原著再現実行中 | rba-gears: Python 3.10, cell-gears 0.1.1 (site-packages == GEARS git 5866c6b), torch 2.3.1+cu121, PyG 2.5.3, scanpy 1.10.4, numpy 1.26.4, sklearn 1.7.2 | GEARS Norman (Dataverse 6154020) md5 0b7f5cd2..., GOフィルタ後 89,357 cells x 5,045 genes, 277 conditions | cell-gears 0.1.1 + default_pert_graph=False で seed1-5 再生成。Phase1 (0.1.2) と pkl バイト一致 |  | train scope: combo_seen2 適用 15/15/9/12/13 (seed1-5); trainval: 全件 | 適用集合は Single と同一 (rank フルランク 69/77); λ=0.1 (train CV) |  |  | 2026-12-10T12:59:35 |
+| 03 AttentionPert | initial | 環境構築中 |  | GEARS版Norman (md5一致) をprocessed/03にsymlink。gene2go(GEARS Dataverse 6153417), Gene2Vec(GitHub) 取得。SharePoint未取得(ログイン要求)→公式コードで再生成予定 | 公式attnpert DataSplitterでSplit1-5生成、Supp Table 2 と全split一致(9/52/18, 7/52/18, 2/39/23, 6/44/21, 10/58/16; train-val遺伝子78)。CPUで予備生成、公式実行時に再確認予定 | Ctrl: 公式評価関数でTable1/Supp Table3の全Ctrl値(MSE(DE),ρΔ)が3桁一致（予備確認） |  |  |  |  | 2026-12-10T13:10:00 |
 | 04 scGPT | initial | 環境構築中 |  |  |  |  |  |  |  |  | 2026-12-10T12:43:45 |
-| 05 scFoundation | initial | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 06 GeneCompass | initial | 文献確認中 |  |  |  |  |  |  |  |  | 2026-12-10T12:42:04 |
-| 07 AIDO.Cell | initial | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 08 Scouter | initial | 文献確認中 |  |  |  |  |  |  |  |  | 2026-12-10T12:41:28 |
-| 09 scLong | initial | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 10 PertAdapt | initial | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 11 TxPert | initial | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 12 scLAMBDA | added | 文献確認中 |  |  |  |  |  |  |  |  | 2026-12-10T12:41:39 |
-| 13 biolord | added | 文献確認中 |  |  |  |  |  |  |  |  | 2026-12-10T12:41:39 |
-| 14 GenePert | added | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 15 scGenePT | added | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 16 SC-MAMBA2 | added | 未着手 |  |  |  |  |  |  |  |  | 2026-12-10T12:40:49 |
-| 17 SAMS-VAE | added | 環境構築中 |  |  |  |  |  |  |  |  | 2026-12-10T12:42:15 |
+| 05 scFoundation | initial | 環境構築中 |  | Norman(scFoundation版, figshare 44477939, md5一致)・重み(公式SharePoint匿名, sha256=HFミラーと一致)・go.csv(Dropbox) 取得済み |  |  |  |  |  |  | 2026-12-10T12:47:55 |
+| 06 GeneCompass | initial | 環境構築中 | rba-genecompass 作成中（gears.yml 準拠: py3.10.14, torch 2.3.1+cu118, PyG 2.5.3, scanpy 1.10.2） |  |  |  |  |  |  | GEARS 用 GeneCompass 事前計算 embedding（id_only_emb.pickle 等）・生成スクリプト・再前処理 Norman は 2026-12-10 時点でも非公開（repo/issue #21,#25/fork 23 件/ScienceDB 2 データセットを確認） | 2026-12-10T12:47:53 |
+| 07 AIDO.Cell | initial | 環境構築中 | rba-aido-cell (envs/07_AIDO.Cell.yml) 作成中 | scFoundation 版 Norman (figshare 24049200, md5 f9c76065... 一致) 展開済み; go.csv (Dropbox) 取得済み; GB.Cell-100M 取得済み | scFoundation fork の load() 経路 (GO filter) で seed1 test = seen0 10 / seen1 60 / seen2 14 / unseen_single 25（scFoundation Plot.ipynb と一致、CPU 確認） |  |  |  |  |  | 2026-12-10T12:47:40 |
+| 08 Scouter | initial | 環境構築中 |  | GEARS Norman (shared raw, md5 0b7f5cd2...) + scELMo Gene-GPT3.5 (Google Drive, anon) + GenePT V1 (Zenodo 10030426) + Zenodo 17239635 deposit Norman members (range-extracted) | Scouter subgroup() split seed1-5 再生成し原著 test 集合と全20単位一致; GEARS simulation split (cell-gears 0.1.2, GO filter) seed1-5 再生成し GEARS/biolord の test 集合と全20単位一致 |  |  |  |  | conda 環境作成の全体ロック待ち（rba-scouter） | 2026-12-10T12:57:59 |
+| 09 scLong | initial | 環境構築中 | envs/09_scLong.yml 作成中（conda ロック待ち） | SharePoint 匿名ゲストリンクで取得済み（ckpt 12.1GB, hyperparam pkl, gene list/gene2vec, gears_data/norman go.csv, results pkl, Source Data）。Norman は共有 raw を symlink |  |  |  |  |  |  | 2026-12-10T12:48:02+00:00 |
+| 10 PertAdapt | initial | 環境構築中 | rba-pertadapt 作成中（python 3.12.12, torch 2.9.1+cu130, PyG 2.7.0; 原著 environment.yml 準拠） | 著者 OneDrive 匿名共有から取得済み（Norman h5ad, go.csv, go_mask_19264.npz, models.ckpt 等。md5 は provenance.tsv） |  |  |  |  |  |  | 2026-12-10T12:55:00 |
+| 11 TxPert | initial | 環境構築中 | rba-txpert (python 3.12, torch 2.6.0+cu124, pyg 2.6.1, lightning 2.5.1) 作成待ち（conda ロック待ち） | GEARS 版 Norman (md5 0b7f5cd2...) から TxPert 形式キャッシュを作成予定 | GEARS simulation split (cell-gears 0.1.2, seed 1-5) 再生成済み。Phase 1 と md5 一致 | TxPert 本体: 実行不能（Norman 用 config/ckpt/学習ループ非公開、最良モデルは非公開 KG 依存） |  |  |  |  | 2026-12-10T13:00:00 |
+| 12 scLAMBDA | added | 小規模テスト中 | rba-sclambda: python3.8, torch 1.13.1+cu117, pandas 1.1.5, scanpy 1.9.3, anndata 0.8.0 (+POT 0.9.3, dcor 0.6, gdown). code 1916031 | Drive h5ad (md5 e4a5a42e...) + GenePT pickle (md5 1377dfe7...) anonymous download OK; 111,122 cells x 5,044 genes, 235 conditions (104 single, 130 combo) | sclambda.utils.data_split seeds 0-9 regenerated; seed 0 identical to author tutorial output |  |  |  |  |  | 2026-12-10T12:49:47 |
+| 13 biolord | added | 環境構築中 | rba-biolord 作成中 (python3.10, torch 2.0.1+cu118, scvi-tools 0.20.0, biolord git 247f205, GEARS git aa1e003) | figshare norman2019_biolord.h5ad (md5一致, 89,357x5,045) + Dataverse 6894431 取得済み。6154020版と X/obs/DE リスト同一 |  |  |  |  |  |  | 2026-12-10T12:48:28 |
+| 14 GenePert | added | Baseline Audit完了 | rba-genepert (py3.11, sklearn 1.5.2, scanpy 1.10.4, numpy 1.26.4, torch 2.4.1 cpu)。原著に requirements なし。CPU のみ | Norman: GEARS norman.zip 版（共有 raw）。GenePT 埋め込み Zenodo 10833191（md5 一致）。Wessels: 著者データ非公開 → scPerturb WesselsSatija2023（THP-1）から独自再構成（同一性未確認） | KFold(5, shuffle, random_state=2024) on obs['condition'].unique()（原著コード）。validation なし。ctrl は両データとも fold 0 の test。Norman 2 重 131（fold 23/28/34/23/23） | Norman: 非公開部分（ドライバ）の独自再実装＋公式関数無修正。Table 3 GPT-4 RMSE 3.51/r 0.853（報告 3.50/0.85）、GPT-3.5 4.16/0.806（4.22/0.80）、Train mean 6.16/0.532（6.16/0.53）→ 数値・順位一致（ただし原著の条件名ずれバグを含む集計）。ESM2/Geneformer/scGPT 行は埋め込み非公開で実行不能。Wessels: 実行したが再現できなかった（RMSE 5.44 vs 3.53、corr 0.80 vs 0.78） | Norman: 適用 91/131（fold0 の 23 件は ctrl が test のため no_control_in_training）。RMSE 4.16 / r 0.886（同集合 GenePert 3.73/0.871） | Norman: 推定可能 129/131、λ=0.1（train 内 CV）。RMSE 3.46 / r 0.904（同集合 GenePert 3.77/0.876） | 暫定: Norman Single=評価尺度によって異なる（RMSE 優位性縮小 / r 明確な差なし・点推定逆転）、Regression=逆転（RMSE・r とも有意、遺伝子クラスター bootstrap では非有意）。Wessels=判定不能（再現不能） |  | 2026-12-10T13:00:09 |
+| 15 scGenePT | added | 環境構築中 | envs/15_scGenePT.yml 作成中（Python 3.10, torch 2.1.2 cu121, cell-gears 0.0.2, scgpt 0.2.1; flash-attn 1.0.4 は後でビルド試行） | S3 (czi-scgenept-public) 匿名取得可。取得中 |  |  |  |  |  |  | 2026-12-10T12:45:44 |
+| 16 SC-MAMBA2 | added | 環境構築中 | envs/16_SC-MAMBA2.yml 作成、conda 作成をキュー投入（tmux 16_condaenv） | Zenodo 重み取得中 |  |  |  |  |  |  | 2026-12-10T12:48:26 |
+| 17 SAMS-VAE | added | 環境構築中 | 公式 explicit lock (env/conda-linux-64.lock) から rba-sams-vae を作成中（ピン留め yml は nvidia チャネルで解けず） | Norman sc-pert (figshare 34027562) 取得済み。著者 S3 の norman.h5ad（匿名 HTTPS で取得、認証情報不使用）と md5/sha256 が完全一致 → 前処理差なし。著者の per-run 指標 CSV と f=0.75 の best checkpoint 25 個も匿名取得 |  |  |  |  |  |  | 2026-12-10T12:53:00 |
 
 ## Running jobs
 
 | Method | Command | Log | tmux / PID | Start | Done when |
 |---|---|---|---|---|---|
-| (none) | | | | | |
+| 02 GEARS | `scripts/gpu_run.sh 02_GEARS pilot_seed1_ep1 -- run_gears.py --seed 1 --epochs 1` | `/data/rba/logs/02_GEARS/pilot_seed1_ep1.log` | 02_pilot / 57402 | 2026-12-10T12:50:32 (queued) | gpu_queue.tsv に pilot_seed1_ep1 END |
+| 02 GEARS | `scripts/gpu_run.sh 02_GEARS main_5seeds -- scripts/papers/02_GEARS/run_all.sh` | `/data/rba/logs/02_GEARS/main_5seeds.log` | 02_main / 64951 | 2026-12-10T12:59:30 (queued) | log に === ALL DONE、/data/rba/runs/02_GEARS/{gears,no_perturb}_seed{1..5}/run_info.json |

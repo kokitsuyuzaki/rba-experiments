@@ -1,0 +1,7 @@
+item	detail	impact
+environment	原著に requirements なし。2024-10 時点の版（sklearn 1.5.2 等）を選択	不明（決定的な ridge/kNN のため小さいと考えられる）
+driver	Norman/Wessels/Table 3 スクリプト非公開 → 公式関数を呼ぶドライバを独自再実装	Norman 再現値は報告値と ≤1.6% 差
+random vectors	埋め込み欠損条件の乱数ベクトルに np.random.seed(2024) を設定（原著は seed なし）	ctrl/RHOXF2BB/KIAA1804 を含む条件の予測のみ
+embedding subset	pickle を必要遺伝子の部分辞書（float64 配列）に変換。値は完全一致	なし
+Wessels data	scPerturb 版から独自再構成（HVG は全細胞で scanpy 既定 flavor）	RMSE が報告値の約 1.5 倍 → 再現失敗
+comparators	ESM2/Geneformer/scGPT/GenePT+ESM2 埋め込み非公開のため未実行	B* は GPT-3.5 と Train mean に限定

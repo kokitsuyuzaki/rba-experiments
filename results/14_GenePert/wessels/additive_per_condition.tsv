@@ -1,0 +1,633 @@
+variant	fold	condition	method	rmse	corr
+main_original_dict	0	EP300+GSE1	Additive-Single		
+main_original_dict	0	KDM1A+SMARCD1	Additive-Single		
+main_original_dict	0	SMARCD1+SSRP1	Additive-Single		
+main_original_dict	0	FLI1+SSRP1	Additive-Single		
+main_original_dict	0	SSRP1+VPRBP	Additive-Single		
+main_original_dict	0	HDAC3+KDM1A	Additive-Single		
+main_original_dict	0	GSE1+VPRBP	Additive-Single		
+main_original_dict	0	GFI1+SMARCD1	Additive-Single		
+main_original_dict	0	KDM1A+MED24	Additive-Single		
+main_original_dict	0	DOT1L+VPRBP	Additive-Single		
+main_original_dict	0	FLI1+IKZF1	Additive-Single		
+main_original_dict	0	KDM1A+VPRBP	Additive-Single		
+main_original_dict	0	MED14+MED19	Additive-Single		
+main_original_dict	0	MED13L+MED14	Additive-Single		
+main_original_dict	0	SUPT16H+SUPT6H	Additive-Single		
+main_original_dict	0	EP300+GFI1	Additive-Single		
+main_original_dict	0	DOT1L+HDAC3	Additive-Single		
+main_original_dict	0	HDAC3+RCOR1	Additive-Single		
+main_original_dict	0	GSE1+IKZF1	Additive-Single		
+main_original_dict	0	MED24+VPRBP	Additive-Single		
+main_original_dict	0	DOT1L+GSE1	Additive-Single		
+main_original_dict	0	MED16+MED19	Additive-Single		
+main_original_dict	0	HDAC3+MYB	Additive-Single		
+main_original_dict	0	EP300+SMARCD1	Additive-Single		
+main_original_dict	0	SUPT5H+SUPT6H	Additive-Single		
+main_original_dict	0	MED24+RCOR1	Additive-Single		
+main_original_dict	0	IKZF1+MYB	Additive-Single		
+main_original_dict	0	MED14+MED24	Additive-Single		
+main_original_dict	0	SSRP1+SUPT16H	Additive-Single		
+main_original_dict	0	HDAC3+IKZF1	Additive-Single		
+main_original_dict	0	GFI1+KDM1A	Additive-Single		
+main_original_dict	0	SMARCD1+VPRBP	Additive-Single		
+main_original_dict	0	KDM1A+RCOR1	Additive-Single		
+main_original_dict	0	EP300+GSE1	Additive-Regression	0.05340317020889351	0.828663123843807
+main_original_dict	0	KDM1A+SMARCD1	Additive-Regression	0.045800155732513136	0.9074757705652144
+main_original_dict	0	SMARCD1+SSRP1	Additive-Regression	0.04589882945252985	0.7551325739781845
+main_original_dict	0	FLI1+SSRP1	Additive-Regression	0.045546848808790036	0.8794657775064264
+main_original_dict	0	SSRP1+VPRBP	Additive-Regression	0.052233953090708954	0.6850164939701526
+main_original_dict	0	HDAC3+KDM1A	Additive-Regression	0.057488841753360526	0.9267778151857211
+main_original_dict	0	GSE1+VPRBP	Additive-Regression	0.059230869622699536	0.7661046818064001
+main_original_dict	0	GFI1+SMARCD1	Additive-Regression	0.05258416174496874	0.8429921848705961
+main_original_dict	0	KDM1A+MED24	Additive-Regression	0.05176287547173849	0.9259244297737355
+main_original_dict	0	DOT1L+VPRBP	Additive-Regression	0.04947004942758206	0.7104196947757978
+main_original_dict	0	FLI1+IKZF1	Additive-Regression	0.05410262329640731	0.846689293682505
+main_original_dict	0	KDM1A+VPRBP	Additive-Regression	0.05023050033649252	0.9088714448380127
+main_original_dict	0	MED14+MED19	Additive-Regression	0.06346333388030967	0.9060657563108657
+main_original_dict	0	MED13L+MED14	Additive-Regression	0.064656472837769	0.8709656930633694
+main_original_dict	0	SUPT16H+SUPT6H	Additive-Regression	0.06146605933882781	0.8167097287413063
+main_original_dict	0	EP300+GFI1	Additive-Regression	0.06475549794895033	0.8062445454181818
+main_original_dict	0	DOT1L+HDAC3	Additive-Regression	0.042129604481953166	0.8120398469349365
+main_original_dict	0	HDAC3+RCOR1	Additive-Regression	0.05426537168023565	0.596648224760082
+main_original_dict	0	GSE1+IKZF1	Additive-Regression	0.05056950380465192	0.7776808987254835
+main_original_dict	0	MED24+VPRBP	Additive-Regression	0.05022193344619394	0.8792493937215915
+main_original_dict	0	DOT1L+GSE1	Additive-Regression	0.04693662609954507	0.8585090122478658
+main_original_dict	0	MED16+MED19	Additive-Regression	0.06660822955200739	0.8511330902227487
+main_original_dict	0	HDAC3+MYB	Additive-Regression	0.0693317249308653	0.9064840274295118
+main_original_dict	0	EP300+SMARCD1	Additive-Regression	0.053017258964867475	0.8749820333616509
+main_original_dict	0	SUPT5H+SUPT6H	Additive-Regression	0.06845649182368498	0.7135928240997906
+main_original_dict	0	MED24+RCOR1	Additive-Regression	0.049654329864346564	0.8883008914553521
+main_original_dict	0	IKZF1+MYB	Additive-Regression	0.061826512550637015	0.8395746520100174
+main_original_dict	0	MED14+MED24	Additive-Regression	0.055976318989292985	0.917210849651783
+main_original_dict	0	SSRP1+SUPT16H	Additive-Regression	0.060707511999554764	0.7452925484738155
+main_original_dict	0	HDAC3+IKZF1	Additive-Regression	0.04926510182143784	0.7204120255542117
+main_original_dict	0	GFI1+KDM1A	Additive-Regression	0.06006006430207308	0.9042184504258693
+main_original_dict	0	SMARCD1+VPRBP	Additive-Regression	0.05039438089870259	0.7724423555316906
+main_original_dict	0	KDM1A+RCOR1	Additive-Regression	0.05793191588164831	0.8876804654441534
+main_original_dict	1	INTS1+RING1	Additive-Single		
+main_original_dict	1	MED24+SSRP1	Additive-Single		
+main_original_dict	1	IKZF1+INTS1	Additive-Single		
+main_original_dict	1	FLI1+INTS1	Additive-Single	0.06646963626013094	0.71314500792514
+main_original_dict	1	EP300+GATA2	Additive-Single		
+main_original_dict	1	GATA2+VPRBP	Additive-Single		
+main_original_dict	1	HDAC3+INTS1	Additive-Single	0.068119562549192	0.6677389303871736
+main_original_dict	1	DOT1L+EP300	Additive-Single	0.08468394460291875	0.742665314452544
+main_original_dict	1	INTS1+SMARCD1	Additive-Single	0.07592157786301756	0.5026469202038786
+main_original_dict	1	GSE1+RING1	Additive-Single		
+main_original_dict	1	RCOR1+SMARCD1	Additive-Single	0.08539189619238328	0.5429445294355666
+main_original_dict	1	GFI1+HDAC3	Additive-Single	0.09996547909278782	0.715702429510612
+main_original_dict	1	INTS1+KDM1A	Additive-Single	0.07957598885695594	0.7878783259754736
+main_original_dict	1	RING1+VPRBP	Additive-Single		
+main_original_dict	1	DOT1L+SMARCD1	Additive-Single	0.0786560954180105	0.6361516318232232
+main_original_dict	1	FLI1+MED24	Additive-Single	0.0813155635037302	0.8614518216192831
+main_original_dict	1	MED16+MED22	Additive-Single	0.10337908586108636	0.8207905666168775
+main_original_dict	1	GFI1+IKZF1	Additive-Single		
+main_original_dict	1	DOT1L+SSRP1	Additive-Single		
+main_original_dict	1	EP300+VPRBP	Additive-Single	0.10468168639472944	0.6896436176957393
+main_original_dict	1	RING1+SMARCD1	Additive-Single		
+main_original_dict	1	MED13L+MED19	Additive-Single	0.10362655725298844	0.6937844183999353
+main_original_dict	1	GATA2+SSRP1	Additive-Single		
+main_original_dict	1	MED19+MED24	Additive-Single	0.09247756558559626	0.8594444127029066
+main_original_dict	1	GFI1+RCOR1	Additive-Single	0.09878209091769223	0.6658310477656635
+main_original_dict	1	FLI1+VPRBP	Additive-Single	0.09414799359489924	0.6921037874086786
+main_original_dict	1	MED14+MED22	Additive-Single	0.12526919988528118	0.8691004770895795
+main_original_dict	1	RCOR1+SSRP1	Additive-Single		
+main_original_dict	1	MYB+RCOR1	Additive-Single	0.1237041278667566	0.641423193491446
+main_original_dict	1	GFI1+MYB	Additive-Single	0.12986353029655012	0.6985499202709401
+main_original_dict	1	MYB+RING1	Additive-Single		
+main_original_dict	1	INTS1+RING1	Additive-Regression	0.047956754410194674	0.6295974419585337
+main_original_dict	1	MED24+SSRP1	Additive-Regression	0.04893292513135398	0.9021350563383776
+main_original_dict	1	IKZF1+INTS1	Additive-Regression	0.045949688365612314	0.5993321864318999
+main_original_dict	1	FLI1+INTS1	Additive-Regression	0.04089928737777991	0.8453630126960158
+main_original_dict	1	EP300+GATA2	Additive-Regression	0.04991246955307864	0.8508117085844811
+main_original_dict	1	GATA2+VPRBP	Additive-Regression	0.044525740822754116	0.7305414351450736
+main_original_dict	1	HDAC3+INTS1	Additive-Regression	0.04318909050257748	0.8026582866680033
+main_original_dict	1	DOT1L+EP300	Additive-Regression	0.04781960510704917	0.8756362975740168
+main_original_dict	1	INTS1+SMARCD1	Additive-Regression	0.04455315722552787	0.6635006492520044
+main_original_dict	1	GSE1+RING1	Additive-Regression	0.04897573531731097	0.8492773402148764
+main_original_dict	1	RCOR1+SMARCD1	Additive-Regression	0.04616116190255935	0.7159676005602442
+main_original_dict	1	GFI1+HDAC3	Additive-Regression	0.06398165195651552	0.8864578601445487
+main_original_dict	1	INTS1+KDM1A	Additive-Regression	0.04912632627614943	0.9059964454721763
+main_original_dict	1	RING1+VPRBP	Additive-Regression	0.050907455022490375	0.7386126201501231
+main_original_dict	1	DOT1L+SMARCD1	Additive-Regression	0.04659868804202857	0.8074710660248112
+main_original_dict	1	FLI1+MED24	Additive-Regression	0.044337603465869915	0.9313615085678029
+main_original_dict	1	MED16+MED22	Additive-Regression	0.05855643921585473	0.8741915025749447
+main_original_dict	1	GFI1+IKZF1	Additive-Regression	0.06592165182211203	0.7778173459512026
+main_original_dict	1	DOT1L+SSRP1	Additive-Regression	0.06777676866310631	0.6350033183797937
+main_original_dict	1	EP300+VPRBP	Additive-Regression	0.05263070776061133	0.8357464287080558
+main_original_dict	1	RING1+SMARCD1	Additive-Regression	0.04549868998284452	0.7286753372906957
+main_original_dict	1	MED13L+MED19	Additive-Regression	0.06268149446500183	0.8340219184301557
+main_original_dict	1	GATA2+SSRP1	Additive-Regression	0.05880087196326349	0.46586921628734534
+main_original_dict	1	MED19+MED24	Additive-Regression	0.05014495145122811	0.9208436015266244
+main_original_dict	1	GFI1+RCOR1	Additive-Regression	0.061907728431525186	0.7969312985969996
+main_original_dict	1	FLI1+VPRBP	Additive-Regression	0.048640617175760195	0.8593215029057164
+main_original_dict	1	MED14+MED22	Additive-Regression	0.05435987182898782	0.9143238247033766
+main_original_dict	1	RCOR1+SSRP1	Additive-Regression	0.05199532239844821	0.6850802476142553
+main_original_dict	1	MYB+RCOR1	Additive-Regression	0.07279463371597177	0.8917651964194955
+main_original_dict	1	GFI1+MYB	Additive-Regression	0.0733344374760874	0.8642057698315555
+main_original_dict	1	MYB+RING1	Additive-Regression	0.07163245930646096	0.8163966102063802
+main_original_dict	2	SUPT16H+SUPT5H	Additive-Single	0.09373317596204707	0.8007523972576485
+main_original_dict	2	DOT1L+INTS1	Additive-Single		
+main_original_dict	2	DOT1L+GFI1	Additive-Single		
+main_original_dict	2	GATA2+GFI1	Additive-Single	0.10466283913248783	0.6768481856877078
+main_original_dict	2	GSE1+INTS1	Additive-Single		
+main_original_dict	2	FLI1+GFI1	Additive-Single	0.10621871192780007	0.7488601352800472
+main_original_dict	2	RCOR1+RING1	Additive-Single	0.08238489509861892	0.30284570907862474
+main_original_dict	2	MED22+MED24	Additive-Single		
+main_original_dict	2	FLI1+SMARCD1	Additive-Single	0.08113089921418488	0.7699518651163185
+main_original_dict	2	GATA2+RING1	Additive-Single	0.07935549127445585	0.3655630337395243
+main_original_dict	2	HDAC3+MED24	Additive-Single		
+main_original_dict	2	IKZF1+VPRBP	Additive-Single		
+main_original_dict	2	GATA2+GSE1	Additive-Single	0.0847548133754047	0.6693400078480244
+main_original_dict	2	GATA2+HDAC3	Additive-Single		
+main_original_dict	2	DOT1L+GATA2	Additive-Single		
+main_original_dict	2	EP300+KDM1A	Additive-Single	0.11412364603797392	0.7190266320554759
+main_original_dict	2	EP300+INTS1	Additive-Single		
+main_original_dict	2	FLI1+GATA2	Additive-Single	0.08173628915102021	0.7476597239765754
+main_original_dict	2	DOT1L+RING1	Additive-Single		
+main_original_dict	2	GFI1+VPRBP	Additive-Single		
+main_original_dict	2	RCOR1+VPRBP	Additive-Single		
+main_original_dict	2	EP300+MED24	Additive-Single		
+main_original_dict	2	IKZF1+MED24	Additive-Single		
+main_original_dict	2	SSRP1+SUPT5H	Additive-Single	0.09445270934397886	0.7566292514027009
+main_original_dict	2	GSE1+SMARCD1	Additive-Single	0.08527937602147838	0.6732594341949572
+main_original_dict	2	MYB+SSRP1	Additive-Single	0.130726777032068	0.6131275190050234
+main_original_dict	2	MED13L+MED16	Additive-Single		
+main_original_dict	2	GATA2+MYB	Additive-Single	0.11243526814619502	0.6881871260553255
+main_original_dict	2	EP300+HDAC3	Additive-Single		
+main_original_dict	2	GSE1+SSRP1	Additive-Single	0.09387128176425809	0.6519757676704944
+main_original_dict	2	SUPT16H+SUPT5H	Additive-Regression	0.05678247983057364	0.8211240902543802
+main_original_dict	2	DOT1L+INTS1	Additive-Regression	0.05029222952165091	0.5704691068079556
+main_original_dict	2	DOT1L+GFI1	Additive-Regression	0.05836178747773778	0.8298431874365737
+main_original_dict	2	GATA2+GFI1	Additive-Regression	0.05986234468096378	0.8389256038060438
+main_original_dict	2	GSE1+INTS1	Additive-Regression	0.04893621678581751	0.8447076492036995
+main_original_dict	2	FLI1+GFI1	Additive-Regression	0.0695219985699781	0.8557991193951058
+main_original_dict	2	RCOR1+RING1	Additive-Regression	0.04628700739973454	0.5787902527171401
+main_original_dict	2	MED22+MED24	Additive-Regression	0.05048796152216187	0.922815835335214
+main_original_dict	2	FLI1+SMARCD1	Additive-Regression	0.04788224177617217	0.8638579091146958
+main_original_dict	2	GATA2+RING1	Additive-Regression	0.046017384669689645	0.5274967616775907
+main_original_dict	2	HDAC3+MED24	Additive-Regression	0.05220090244442401	0.8843780325590999
+main_original_dict	2	IKZF1+VPRBP	Additive-Regression	0.050129999958969405	0.6310158097497057
+main_original_dict	2	GATA2+GSE1	Additive-Regression	0.04638137367288646	0.8232863493861363
+main_original_dict	2	GATA2+HDAC3	Additive-Regression	0.03979358350623388	0.7685952003664971
+main_original_dict	2	DOT1L+GATA2	Additive-Regression	0.04391619880006691	0.6472788562455924
+main_original_dict	2	EP300+KDM1A	Additive-Regression	0.06452384725777958	0.8237027460811215
+main_original_dict	2	EP300+INTS1	Additive-Regression	0.057245218447575345	0.8613986575841577
+main_original_dict	2	FLI1+GATA2	Additive-Regression	0.04327013518972396	0.866530626588977
+main_original_dict	2	DOT1L+RING1	Additive-Regression	0.044463687639648766	0.7337310507145638
+main_original_dict	2	GFI1+VPRBP	Additive-Regression	0.0649170922347325	0.8562151411541495
+main_original_dict	2	RCOR1+VPRBP	Additive-Regression	0.050381784439487744	0.7445155525598004
+main_original_dict	2	EP300+MED24	Additive-Regression	0.051054723743018025	0.9116714859846913
+main_original_dict	2	IKZF1+MED24	Additive-Regression	0.052631356206083134	0.8952549634023728
+main_original_dict	2	SSRP1+SUPT5H	Additive-Regression	0.06945586384522179	0.8044397815855555
+main_original_dict	2	GSE1+SMARCD1	Additive-Regression	0.05530835819658341	0.807138343087558
+main_original_dict	2	MYB+SSRP1	Additive-Regression	0.06894600297877689	0.8133105060437404
+main_original_dict	2	MED13L+MED16	Additive-Regression	0.05609047381621999	0.7917619362291091
+main_original_dict	2	GATA2+MYB	Additive-Regression	0.05614559431479541	0.9025002351191322
+main_original_dict	2	EP300+HDAC3	Additive-Regression	0.05034173360896169	0.7715622119743486
+main_original_dict	2	GSE1+SSRP1	Additive-Regression	0.046765284754904254	0.796198089989218
+main_original_dict	3	IKZF1+SMARCD1	Additive-Single		
+main_original_dict	3	GSE1+RCOR1	Additive-Single		
+main_original_dict	3	INTS1+RCOR1	Additive-Single		
+main_original_dict	3	GATA2+SMARCD1	Additive-Single		
+main_original_dict	3	FLI1+GSE1	Additive-Single		
+main_original_dict	3	INTS1+VPRBP	Additive-Single	0.08740982963987516	0.5393791917244992
+main_original_dict	3	DOT1L+RCOR1	Additive-Single		
+main_original_dict	3	MED16+MED24	Additive-Single	0.10429431739270478	0.7890850372233493
+main_original_dict	3	EP300+SSRP1	Additive-Single		
+main_original_dict	3	FLI1+KDM1A	Additive-Single		
+main_original_dict	3	KDM1A+RING1	Additive-Single		
+main_original_dict	3	GFI1+RING1	Additive-Single		
+main_original_dict	3	EP300+FLI1	Additive-Single		
+main_original_dict	3	GATA2+KDM1A	Additive-Single		
+main_original_dict	3	DOT1L+FLI1	Additive-Single		
+main_original_dict	3	GFI1+INTS1	Additive-Single		
+main_original_dict	3	EP300+RCOR1	Additive-Single		
+main_original_dict	3	IKZF1+RING1	Additive-Single	0.08487040585307168	0.38332266010676747
+main_original_dict	3	FLI1+HDAC3	Additive-Single		
+main_original_dict	3	DOT1L+MYB	Additive-Single	0.11410832742936979	0.6507300187155229
+main_original_dict	3	GFI1+MED24	Additive-Single		
+main_original_dict	3	SSRP1+SUPT6H	Additive-Single	0.10487152937787787	0.6329825243509803
+main_original_dict	3	GFI1+GSE1	Additive-Single		
+main_original_dict	3	FLI1+MYB	Additive-Single		
+main_original_dict	3	EP300+IKZF1	Additive-Single		
+main_original_dict	3	HDAC3+RING1	Additive-Single	0.08066785330427505	0.5085233586865769
+main_original_dict	3	MED24+MYB	Additive-Single	0.11818049882093289	0.7846351713881727
+main_original_dict	3	KDM1A+SSRP1	Additive-Single		
+main_original_dict	3	GSE1+MYB	Additive-Single	0.11702052334921571	0.6991724985928334
+main_original_dict	3	MYB+VPRBP	Additive-Single	0.1286811001042796	0.6311333307014748
+main_original_dict	3	HDAC3+SSRP1	Additive-Single	0.0888758020786739	0.6122764282756455
+main_original_dict	3	IKZF1+SMARCD1	Additive-Regression	0.04504692236924055	0.7518386201753033
+main_original_dict	3	GSE1+RCOR1	Additive-Regression	0.048353994796683106	0.7657726760988867
+main_original_dict	3	INTS1+RCOR1	Additive-Regression	0.04605475411263609	0.5625595603220162
+main_original_dict	3	GATA2+SMARCD1	Additive-Regression	0.04411222082401298	0.7268539682931957
+main_original_dict	3	FLI1+GSE1	Additive-Regression	0.05320529909355398	0.867468967479305
+main_original_dict	3	INTS1+VPRBP	Additive-Regression	0.049044205936674704	0.7910068205793244
+main_original_dict	3	DOT1L+RCOR1	Additive-Regression	0.04399822584358334	0.6536756186673693
+main_original_dict	3	MED16+MED24	Additive-Regression	0.06360411329788258	0.8472369090993457
+main_original_dict	3	EP300+SSRP1	Additive-Regression	0.05816585229369843	0.8442798524174133
+main_original_dict	3	FLI1+KDM1A	Additive-Regression	0.05628742624845571	0.8902252746045277
+main_original_dict	3	KDM1A+RING1	Additive-Regression	0.054942632792365255	0.8842874867757587
+main_original_dict	3	GFI1+RING1	Additive-Regression	0.05669365256424047	0.8470777377109155
+main_original_dict	3	EP300+FLI1	Additive-Regression	0.05294345550698138	0.8858024721631367
+main_original_dict	3	GATA2+KDM1A	Additive-Regression	0.04381904035731156	0.9186202756298296
+main_original_dict	3	DOT1L+FLI1	Additive-Regression	0.04673341055560991	0.8746085861076693
+main_original_dict	3	GFI1+INTS1	Additive-Regression	0.05631062639544491	0.8469589125403334
+main_original_dict	3	EP300+RCOR1	Additive-Regression	0.05784413703696862	0.8536585983871109
+main_original_dict	3	IKZF1+RING1	Additive-Regression	0.04700859372371814	0.6420252634753298
+main_original_dict	3	FLI1+HDAC3	Additive-Regression	0.0502119841360572	0.8749613304778604
+main_original_dict	3	DOT1L+MYB	Additive-Regression	0.05773220154851828	0.8925864521245792
+main_original_dict	3	GFI1+MED24	Additive-Regression	0.06312935354551412	0.8604278630277706
+main_original_dict	3	SSRP1+SUPT6H	Additive-Regression	0.06563817898936682	0.7595040035672014
+main_original_dict	3	GFI1+GSE1	Additive-Regression	0.06491509609786399	0.8560479344098479
+main_original_dict	3	FLI1+MYB	Additive-Regression	0.07058131184566113	0.9052533447076008
+main_original_dict	3	EP300+IKZF1	Additive-Regression	0.05178062370716364	0.8214308713381098
+main_original_dict	3	HDAC3+RING1	Additive-Regression	0.044859103189374805	0.7782889566943941
+main_original_dict	3	MED24+MYB	Additive-Regression	0.06227126926552029	0.9133303798801822
+main_original_dict	3	KDM1A+SSRP1	Additive-Regression	0.05342552087236046	0.8798225970963387
+main_original_dict	3	GSE1+MYB	Additive-Regression	0.06591013632198993	0.8893571020109261
+main_original_dict	3	MYB+VPRBP	Additive-Regression	0.0648423858266093	0.8661986827720709
+main_original_dict	3	HDAC3+SSRP1	Additive-Regression	0.047102306879633245	0.779560999929205
+main_original_dict	4	GATA2+INTS1	Additive-Single	0.0800450733249529	0.3611539448499973
+main_original_dict	4	HDAC3+SMARCD1	Additive-Single	0.08556627276264586	0.5724971767008615
+main_original_dict	4	INTS1+MED24	Additive-Single	0.0703735529905799	0.7963656280086233
+main_original_dict	4	MED24+SMARCD1	Additive-Single	0.08439324071564444	0.8451331454796681
+main_original_dict	4	GATA2+IKZF1	Additive-Single	0.09066510107308395	0.43144917866603305
+main_original_dict	4	MED13L+MED22	Additive-Single		
+main_original_dict	4	MED24+RING1	Additive-Single	0.07935913106089025	0.7652826003231036
+main_original_dict	4	EP300+RING1	Additive-Single	0.0877163293830015	0.6632694315416232
+main_original_dict	4	MED19+MED22	Additive-Single		
+main_original_dict	4	INTS1+SSRP1	Additive-Single	0.08418984059978579	0.4683493654574353
+main_original_dict	4	DOT1L+MED24	Additive-Single	0.07841814677438393	0.8032854308005436
+main_original_dict	4	GFI1+SSRP1	Additive-Single	0.1051945544422478	0.7134227832557981
+main_original_dict	4	MED13L+MED24	Additive-Single		
+main_original_dict	4	GATA2+RCOR1	Additive-Single	0.0898837971075384	0.4067933710425398
+main_original_dict	4	DOT1L+KDM1A	Additive-Single	0.0835263354960033	0.7956364077063103
+main_original_dict	4	EP300+MYB	Additive-Single	0.12641057493882119	0.734984617254342
+main_original_dict	4	DOT1L+IKZF1	Additive-Single	0.08364160368419248	0.43756758739129553
+main_original_dict	4	GSE1+HDAC3	Additive-Single	0.07844586546308926	0.738665334496587
+main_original_dict	4	GSE1+KDM1A	Additive-Single	0.0994100363179394	0.8303738951450642
+main_original_dict	4	FLI1+RING1	Additive-Single	0.07729141885657774	0.6737733739188767
+main_original_dict	4	INTS1+MYB	Additive-Single	0.11467759780396608	0.6161331420300538
+main_original_dict	4	GSE1+MED24	Additive-Single	0.07833991180516425	0.8400677569587056
+main_original_dict	4	RING1+SSRP1	Additive-Single	0.09750861857288216	0.37751675626878867
+main_original_dict	4	MYB+SMARCD1	Additive-Single	0.11501432922651574	0.6967923339114928
+main_original_dict	4	IKZF1+KDM1A	Additive-Single	0.09365482206052107	0.7461759894960562
+main_original_dict	4	GATA2+MED24	Additive-Single	0.082614568593701	0.8179535118769962
+main_original_dict	4	FLI1+RCOR1	Additive-Single	0.07760602869978882	0.7234280586806916
+main_original_dict	4	HDAC3+VPRBP	Additive-Single	0.09284732780006175	0.6142055889614203
+main_original_dict	4	IKZF1+SSRP1	Additive-Single	0.10153992371130162	0.47001402122886193
+main_original_dict	4	MED14+MED16	Additive-Single	0.10122658595643268	0.7860981562837225
+main_original_dict	4	IKZF1+RCOR1	Additive-Single	0.0881868445189649	0.37048710672557933
+main_original_dict	4	SMARCA5+SMARCD1	Additive-Single		
+main_original_dict	4	KDM1A+MYB	Additive-Single	0.13385205665216507	0.7053116151604213
+main_original_dict	4	GATA2+INTS1	Additive-Regression	0.04086430040370141	0.6091038597347915
+main_original_dict	4	HDAC3+SMARCD1	Additive-Regression	0.04416007071206716	0.7954384654040164
+main_original_dict	4	INTS1+MED24	Additive-Regression	0.05662832520546608	0.8925851595645309
+main_original_dict	4	MED24+SMARCD1	Additive-Regression	0.04892070689976232	0.914975395198908
+main_original_dict	4	GATA2+IKZF1	Additive-Regression	0.04652089419399783	0.6202204935663191
+main_original_dict	4	MED13L+MED22	Additive-Regression	0.05438406870929627	0.8599110462955094
+main_original_dict	4	MED24+RING1	Additive-Regression	0.05416372766379227	0.9126624505393905
+main_original_dict	4	EP300+RING1	Additive-Regression	0.05513359196422977	0.8429137417627403
+main_original_dict	4	MED19+MED22	Additive-Regression	0.05510619697950802	0.8888247241664387
+main_original_dict	4	INTS1+SSRP1	Additive-Regression	0.04513476318474211	0.6375696730846492
+main_original_dict	4	DOT1L+MED24	Additive-Regression	0.049481573498915334	0.9050493870004979
+main_original_dict	4	GFI1+SSRP1	Additive-Regression	0.06884614167239723	0.8356844656510098
+main_original_dict	4	MED13L+MED24	Additive-Regression	0.055998652658348996	0.8890677780448093
+main_original_dict	4	GATA2+RCOR1	Additive-Regression	0.04896123333205926	0.556059957012957
+main_original_dict	4	DOT1L+KDM1A	Additive-Regression	0.050699010589958855	0.9327449481877046
+main_original_dict	4	EP300+MYB	Additive-Regression	0.07162286649106457	0.8792466746461858
+main_original_dict	4	DOT1L+IKZF1	Additive-Regression	0.04764251962749883	0.6247586102301714
+main_original_dict	4	GSE1+HDAC3	Additive-Regression	0.05068765660486907	0.8859236503428952
+main_original_dict	4	GSE1+KDM1A	Additive-Regression	0.04935159130563252	0.9105406188411691
+main_original_dict	4	FLI1+RING1	Additive-Regression	0.04655471792113288	0.8692469870357543
+main_original_dict	4	INTS1+MYB	Additive-Regression	0.05955250994726799	0.9019551952826259
+main_original_dict	4	GSE1+MED24	Additive-Regression	0.04969673866332926	0.921185249720259
+main_original_dict	4	RING1+SSRP1	Additive-Regression	0.060937868416327805	0.5838706049594418
+main_original_dict	4	MYB+SMARCD1	Additive-Regression	0.06179144939645447	0.874299559198792
+main_original_dict	4	IKZF1+KDM1A	Additive-Regression	0.05162389101634798	0.8864026416441593
+main_original_dict	4	GATA2+MED24	Additive-Regression	0.047005396650388165	0.915746764653468
+main_original_dict	4	FLI1+RCOR1	Additive-Regression	0.04387347839873679	0.8579480643524325
+main_original_dict	4	HDAC3+VPRBP	Additive-Regression	0.051468055605094425	0.8250900026246961
+main_original_dict	4	IKZF1+SSRP1	Additive-Regression	0.058024011924135255	0.6340897460022007
+main_original_dict	4	MED14+MED16	Additive-Regression	0.05998509144985263	0.8728690219167614
+main_original_dict	4	IKZF1+RCOR1	Additive-Regression	0.049629068056799334	0.5583042762159163
+main_original_dict	4	SMARCA5+SMARCD1	Additive-Regression		
+main_original_dict	4	KDM1A+MYB	Additive-Regression	0.07482527194795262	0.8735146281297957
+sens_pooled_cells	0	EP300+GSE1	Additive-Single		
+sens_pooled_cells	0	KDM1A+SMARCD1	Additive-Single		
+sens_pooled_cells	0	SMARCD1+SSRP1	Additive-Single		
+sens_pooled_cells	0	FLI1+SSRP1	Additive-Single		
+sens_pooled_cells	0	SSRP1+VPRBP	Additive-Single		
+sens_pooled_cells	0	HDAC3+KDM1A	Additive-Single		
+sens_pooled_cells	0	GSE1+VPRBP	Additive-Single		
+sens_pooled_cells	0	GFI1+SMARCD1	Additive-Single		
+sens_pooled_cells	0	KDM1A+MED24	Additive-Single		
+sens_pooled_cells	0	DOT1L+VPRBP	Additive-Single		
+sens_pooled_cells	0	FLI1+IKZF1	Additive-Single		
+sens_pooled_cells	0	KDM1A+VPRBP	Additive-Single		
+sens_pooled_cells	0	MED14+MED19	Additive-Single		
+sens_pooled_cells	0	MED13L+MED14	Additive-Single		
+sens_pooled_cells	0	SUPT16H+SUPT6H	Additive-Single		
+sens_pooled_cells	0	EP300+GFI1	Additive-Single		
+sens_pooled_cells	0	DOT1L+HDAC3	Additive-Single		
+sens_pooled_cells	0	HDAC3+RCOR1	Additive-Single		
+sens_pooled_cells	0	GSE1+IKZF1	Additive-Single		
+sens_pooled_cells	0	MED24+VPRBP	Additive-Single		
+sens_pooled_cells	0	DOT1L+GSE1	Additive-Single		
+sens_pooled_cells	0	MED16+MED19	Additive-Single		
+sens_pooled_cells	0	HDAC3+MYB	Additive-Single		
+sens_pooled_cells	0	EP300+SMARCD1	Additive-Single		
+sens_pooled_cells	0	SUPT5H+SUPT6H	Additive-Single		
+sens_pooled_cells	0	MED24+RCOR1	Additive-Single		
+sens_pooled_cells	0	IKZF1+MYB	Additive-Single		
+sens_pooled_cells	0	MED14+MED24	Additive-Single		
+sens_pooled_cells	0	SSRP1+SUPT16H	Additive-Single		
+sens_pooled_cells	0	HDAC3+IKZF1	Additive-Single		
+sens_pooled_cells	0	GFI1+KDM1A	Additive-Single		
+sens_pooled_cells	0	SMARCD1+VPRBP	Additive-Single		
+sens_pooled_cells	0	KDM1A+RCOR1	Additive-Single		
+sens_pooled_cells	0	EP300+GSE1	Additive-Regression	0.05340317094791656	0.8286631206880843
+sens_pooled_cells	0	KDM1A+SMARCD1	Additive-Regression	0.04580015461047784	0.9074757762640527
+sens_pooled_cells	0	SMARCD1+SSRP1	Additive-Regression	0.04589882854530118	0.7551325855738336
+sens_pooled_cells	0	FLI1+SSRP1	Additive-Regression	0.04554684798232122	0.8794657821050171
+sens_pooled_cells	0	SSRP1+VPRBP	Additive-Regression	0.05223395216930769	0.685016496451449
+sens_pooled_cells	0	HDAC3+KDM1A	Additive-Regression	0.05748884447650707	0.9267778119837147
+sens_pooled_cells	0	GSE1+VPRBP	Additive-Regression	0.059230869110638434	0.766104688059519
+sens_pooled_cells	0	GFI1+SMARCD1	Additive-Regression	0.0525841612019267	0.8429921880073814
+sens_pooled_cells	0	KDM1A+MED24	Additive-Regression	0.05176287622118762	0.9259244278745619
+sens_pooled_cells	0	DOT1L+VPRBP	Additive-Regression	0.04947004868882491	0.7104197055818955
+sens_pooled_cells	0	FLI1+IKZF1	Additive-Regression	0.054102622384521036	0.8466892947001363
+sens_pooled_cells	0	KDM1A+VPRBP	Additive-Regression	0.05023050042393094	0.9088714448988064
+sens_pooled_cells	0	MED14+MED19	Additive-Regression	0.0634633332797102	0.9060657563716559
+sens_pooled_cells	0	MED13L+MED14	Additive-Regression	0.06465647165959021	0.8709656986799863
+sens_pooled_cells	0	SUPT16H+SUPT6H	Additive-Regression	0.06146606065370826	0.8167097184745715
+sens_pooled_cells	0	EP300+GFI1	Additive-Regression	0.06475549663200073	0.806244549822429
+sens_pooled_cells	0	DOT1L+HDAC3	Additive-Regression	0.04212960516308637	0.8120398391249071
+sens_pooled_cells	0	HDAC3+RCOR1	Additive-Regression	0.054265372785156224	0.59664819743832
+sens_pooled_cells	0	GSE1+IKZF1	Additive-Regression	0.05056950447483538	0.777680893377273
+sens_pooled_cells	0	MED24+VPRBP	Additive-Regression	0.05022193291840642	0.8792493922204522
+sens_pooled_cells	0	DOT1L+GSE1	Additive-Regression	0.04693662572171855	0.8585090122857475
+sens_pooled_cells	0	MED16+MED19	Additive-Regression	0.06660822996557039	0.8511330912639592
+sens_pooled_cells	0	HDAC3+MYB	Additive-Regression	0.06933172471070746	0.9064840314036139
+sens_pooled_cells	0	EP300+SMARCD1	Additive-Regression	0.05301725951030752	0.8749820314067516
+sens_pooled_cells	0	SUPT5H+SUPT6H	Additive-Regression	0.06845649252684194	0.7135928159058307
+sens_pooled_cells	0	MED24+RCOR1	Additive-Regression	0.04965433178242238	0.8883008834358381
+sens_pooled_cells	0	IKZF1+MYB	Additive-Regression	0.0618265121047069	0.8395746566153459
+sens_pooled_cells	0	MED14+MED24	Additive-Regression	0.055976318352334214	0.9172108516474912
+sens_pooled_cells	0	SSRP1+SUPT16H	Additive-Regression	0.06070751269616387	0.7452925407401768
+sens_pooled_cells	0	HDAC3+IKZF1	Additive-Regression	0.04926510231962397	0.7204120108437857
+sens_pooled_cells	0	GFI1+KDM1A	Additive-Regression	0.06006006428761943	0.9042184493514825
+sens_pooled_cells	0	SMARCD1+VPRBP	Additive-Regression	0.05039438066628906	0.7724423571186556
+sens_pooled_cells	0	KDM1A+RCOR1	Additive-Regression	0.057931915330887346	0.8876804714856938
+sens_pooled_cells	1	INTS1+RING1	Additive-Single		
+sens_pooled_cells	1	MED24+SSRP1	Additive-Single		
+sens_pooled_cells	1	IKZF1+INTS1	Additive-Single		
+sens_pooled_cells	1	FLI1+INTS1	Additive-Single	0.06646962940163242	0.7131451341105056
+sens_pooled_cells	1	EP300+GATA2	Additive-Single		
+sens_pooled_cells	1	GATA2+VPRBP	Additive-Single		
+sens_pooled_cells	1	HDAC3+INTS1	Additive-Single	0.06811954727910953	0.6677390717846106
+sens_pooled_cells	1	DOT1L+EP300	Additive-Single	0.08468394535497874	0.7426652793373563
+sens_pooled_cells	1	INTS1+SMARCD1	Additive-Single	0.07592157695691987	0.5026470009465595
+sens_pooled_cells	1	GSE1+RING1	Additive-Single		
+sens_pooled_cells	1	RCOR1+SMARCD1	Additive-Single	0.08539189946163192	0.5429445345677829
+sens_pooled_cells	1	GFI1+HDAC3	Additive-Single	0.0999654735400347	0.7157024452603711
+sens_pooled_cells	1	INTS1+KDM1A	Additive-Single	0.07957598224221377	0.7878783810735661
+sens_pooled_cells	1	RING1+VPRBP	Additive-Single		
+sens_pooled_cells	1	DOT1L+SMARCD1	Additive-Single	0.07865610144049513	0.6361515915998152
+sens_pooled_cells	1	FLI1+MED24	Additive-Single	0.08131557604704145	0.8614518360242411
+sens_pooled_cells	1	MED16+MED22	Additive-Single	0.10337909048683233	0.8207905831056448
+sens_pooled_cells	1	GFI1+IKZF1	Additive-Single		
+sens_pooled_cells	1	DOT1L+SSRP1	Additive-Single		
+sens_pooled_cells	1	EP300+VPRBP	Additive-Single	0.1046816874402437	0.689643605742285
+sens_pooled_cells	1	RING1+SMARCD1	Additive-Single		
+sens_pooled_cells	1	MED13L+MED19	Additive-Single	0.10362656317680673	0.6937844226828151
+sens_pooled_cells	1	GATA2+SSRP1	Additive-Single		
+sens_pooled_cells	1	MED19+MED24	Additive-Single	0.09247758345989752	0.859444398899333
+sens_pooled_cells	1	GFI1+RCOR1	Additive-Single	0.0987820939361474	0.6658310375344918
+sens_pooled_cells	1	FLI1+VPRBP	Additive-Single	0.09414799981461212	0.6921038334657135
+sens_pooled_cells	1	MED14+MED22	Additive-Single	0.12526921029785346	0.8691004770582083
+sens_pooled_cells	1	RCOR1+SSRP1	Additive-Single		
+sens_pooled_cells	1	MYB+RCOR1	Additive-Single	0.12370412690933853	0.6414231994521693
+sens_pooled_cells	1	GFI1+MYB	Additive-Single	0.1298635216118795	0.6985499655065901
+sens_pooled_cells	1	MYB+RING1	Additive-Single		
+sens_pooled_cells	1	INTS1+RING1	Additive-Regression	0.047956754898611724	0.6295974353968741
+sens_pooled_cells	1	MED24+SSRP1	Additive-Regression	0.048932927405537105	0.9021350477020376
+sens_pooled_cells	1	IKZF1+INTS1	Additive-Regression	0.04594968954061464	0.599332172017899
+sens_pooled_cells	1	FLI1+INTS1	Additive-Regression	0.04089928832079495	0.8453630111649332
+sens_pooled_cells	1	EP300+GATA2	Additive-Regression	0.049912470100994366	0.8508117051329492
+sens_pooled_cells	1	GATA2+VPRBP	Additive-Regression	0.04452574133943328	0.7305414273614503
+sens_pooled_cells	1	HDAC3+INTS1	Additive-Regression	0.04318909154252794	0.8026582749814014
+sens_pooled_cells	1	DOT1L+EP300	Additive-Regression	0.04781960695667011	0.8756362872978908
+sens_pooled_cells	1	INTS1+SMARCD1	Additive-Regression	0.044553158427215245	0.6635006329026032
+sens_pooled_cells	1	GSE1+RING1	Additive-Regression	0.048975735498109636	0.8492773399577422
+sens_pooled_cells	1	RCOR1+SMARCD1	Additive-Regression	0.04616116152923975	0.7159676072475201
+sens_pooled_cells	1	GFI1+HDAC3	Additive-Regression	0.06398165488670238	0.8864578534858709
+sens_pooled_cells	1	INTS1+KDM1A	Additive-Regression	0.04912632667884222	0.9059964386813413
+sens_pooled_cells	1	RING1+VPRBP	Additive-Regression	0.05090745453932135	0.7386126256046672
+sens_pooled_cells	1	DOT1L+SMARCD1	Additive-Regression	0.046598688165723316	0.8074710630841668
+sens_pooled_cells	1	FLI1+MED24	Additive-Regression	0.04433760296360196	0.9313615095832131
+sens_pooled_cells	1	MED16+MED22	Additive-Regression	0.05855643904643914	0.8741915091138897
+sens_pooled_cells	1	GFI1+IKZF1	Additive-Regression	0.06592165215762773	0.7778173430811814
+sens_pooled_cells	1	DOT1L+SSRP1	Additive-Regression	0.0677767692164375	0.6350033113067596
+sens_pooled_cells	1	EP300+VPRBP	Additive-Regression	0.05263070755772766	0.8357464280962572
+sens_pooled_cells	1	RING1+SMARCD1	Additive-Regression	0.04549868976540629	0.7286753396595533
+sens_pooled_cells	1	MED13L+MED19	Additive-Regression	0.06268149444900592	0.8340219182854658
+sens_pooled_cells	1	GATA2+SSRP1	Additive-Regression	0.05880087171204149	0.46586921980786183
+sens_pooled_cells	1	MED19+MED24	Additive-Regression	0.0501449490095777	0.9208436072551863
+sens_pooled_cells	1	GFI1+RCOR1	Additive-Regression	0.061907729520029604	0.7969312907462228
+sens_pooled_cells	1	FLI1+VPRBP	Additive-Regression	0.04864061677084619	0.8593215059535528
+sens_pooled_cells	1	MED14+MED22	Additive-Regression	0.05435987309427233	0.9143238210279554
+sens_pooled_cells	1	RCOR1+SSRP1	Additive-Regression	0.05199532134230477	0.6850802628662198
+sens_pooled_cells	1	MYB+RCOR1	Additive-Regression	0.07279463360906482	0.8917651955768997
+sens_pooled_cells	1	GFI1+MYB	Additive-Regression	0.07333443574456613	0.8642057759982033
+sens_pooled_cells	1	MYB+RING1	Additive-Regression	0.0716324588571747	0.8163966113719408
+sens_pooled_cells	2	SUPT16H+SUPT5H	Additive-Single	0.0937331929140552	0.8007523429006727
+sens_pooled_cells	2	DOT1L+INTS1	Additive-Single		
+sens_pooled_cells	2	DOT1L+GFI1	Additive-Single		
+sens_pooled_cells	2	GATA2+GFI1	Additive-Single	0.10466284057325	0.6768481865137073
+sens_pooled_cells	2	GSE1+INTS1	Additive-Single		
+sens_pooled_cells	2	FLI1+GFI1	Additive-Single	0.10621871154925087	0.7488601788317886
+sens_pooled_cells	2	RCOR1+RING1	Additive-Single	0.08238489993215928	0.30284576416489306
+sens_pooled_cells	2	MED22+MED24	Additive-Single		
+sens_pooled_cells	2	FLI1+SMARCD1	Additive-Single	0.08113090269357144	0.7699518918238707
+sens_pooled_cells	2	GATA2+RING1	Additive-Single	0.07935549714826863	0.36556301484558745
+sens_pooled_cells	2	HDAC3+MED24	Additive-Single		
+sens_pooled_cells	2	IKZF1+VPRBP	Additive-Single		
+sens_pooled_cells	2	GATA2+GSE1	Additive-Single	0.0847548198749648	0.6693399934498798
+sens_pooled_cells	2	GATA2+HDAC3	Additive-Single		
+sens_pooled_cells	2	DOT1L+GATA2	Additive-Single		
+sens_pooled_cells	2	EP300+KDM1A	Additive-Single	0.11412364770856259	0.7190266199401111
+sens_pooled_cells	2	EP300+INTS1	Additive-Single		
+sens_pooled_cells	2	FLI1+GATA2	Additive-Single	0.08173629491917789	0.7476597686764568
+sens_pooled_cells	2	DOT1L+RING1	Additive-Single		
+sens_pooled_cells	2	GFI1+VPRBP	Additive-Single		
+sens_pooled_cells	2	RCOR1+VPRBP	Additive-Single		
+sens_pooled_cells	2	EP300+MED24	Additive-Single		
+sens_pooled_cells	2	IKZF1+MED24	Additive-Single		
+sens_pooled_cells	2	SSRP1+SUPT5H	Additive-Single	0.09445272100838083	0.7566292281162257
+sens_pooled_cells	2	GSE1+SMARCD1	Additive-Single	0.08527937840113123	0.6732594319175607
+sens_pooled_cells	2	MYB+SSRP1	Additive-Single	0.1307267798432777	0.613127525666997
+sens_pooled_cells	2	MED13L+MED16	Additive-Single		
+sens_pooled_cells	2	GATA2+MYB	Additive-Single	0.11243526712920035	0.6881871395431574
+sens_pooled_cells	2	EP300+HDAC3	Additive-Single		
+sens_pooled_cells	2	GSE1+SSRP1	Additive-Single	0.09387129184311324	0.6519757371086907
+sens_pooled_cells	2	SUPT16H+SUPT5H	Additive-Regression	0.0567824794401114	0.8211240929605148
+sens_pooled_cells	2	DOT1L+INTS1	Additive-Regression	0.050292227934694574	0.5704691378182745
+sens_pooled_cells	2	DOT1L+GFI1	Additive-Regression	0.0583617874731011	0.8298431876008647
+sens_pooled_cells	2	GATA2+GFI1	Additive-Regression	0.059862345278514535	0.8389256018866785
+sens_pooled_cells	2	GSE1+INTS1	Additive-Regression	0.04893621614683874	0.8447076505757327
+sens_pooled_cells	2	FLI1+GFI1	Additive-Regression	0.06952199826926547	0.8557991206822765
+sens_pooled_cells	2	RCOR1+RING1	Additive-Regression	0.04628700756745299	0.5787902461479686
+sens_pooled_cells	2	MED22+MED24	Additive-Regression	0.05048796054788534	0.9228158385597522
+sens_pooled_cells	2	FLI1+SMARCD1	Additive-Regression	0.04788224087700262	0.8638579152685576
+sens_pooled_cells	2	GATA2+RING1	Additive-Regression	0.04601738416007721	0.5274967675737345
+sens_pooled_cells	2	HDAC3+MED24	Additive-Regression	0.05220090199505879	0.884378037454312
+sens_pooled_cells	2	IKZF1+VPRBP	Additive-Regression	0.05013000012397363	0.6310158140779136
+sens_pooled_cells	2	GATA2+GSE1	Additive-Regression	0.04638137332903934	0.8232863510061903
+sens_pooled_cells	2	GATA2+HDAC3	Additive-Regression	0.039793582453469464	0.7685952049824092
+sens_pooled_cells	2	DOT1L+GATA2	Additive-Regression	0.04391619879723968	0.647278854559395
+sens_pooled_cells	2	EP300+KDM1A	Additive-Regression	0.06452384745077352	0.8237027439001731
+sens_pooled_cells	2	EP300+INTS1	Additive-Regression	0.057245220605704	0.8613986426374562
+sens_pooled_cells	2	FLI1+GATA2	Additive-Regression	0.04327013486484418	0.8665306286706194
+sens_pooled_cells	2	DOT1L+RING1	Additive-Regression	0.044463688202713965	0.7337310412547642
+sens_pooled_cells	2	GFI1+VPRBP	Additive-Regression	0.06491709180954894	0.8562151439659013
+sens_pooled_cells	2	RCOR1+VPRBP	Additive-Regression	0.05038178482166015	0.7445155474607064
+sens_pooled_cells	2	EP300+MED24	Additive-Regression	0.05105472489958203	0.9116714798524735
+sens_pooled_cells	2	IKZF1+MED24	Additive-Regression	0.05263135586125846	0.8952549615823542
+sens_pooled_cells	2	SSRP1+SUPT5H	Additive-Regression	0.069455862247055	0.8044397998586598
+sens_pooled_cells	2	GSE1+SMARCD1	Additive-Regression	0.05530835741530905	0.8071383464567071
+sens_pooled_cells	2	MYB+SSRP1	Additive-Regression	0.06894600140865997	0.8133105137793706
+sens_pooled_cells	2	MED13L+MED16	Additive-Regression	0.0560904740772668	0.7917619286157964
+sens_pooled_cells	2	GATA2+MYB	Additive-Regression	0.0561455946215081	0.902500233828238
+sens_pooled_cells	2	EP300+HDAC3	Additive-Regression	0.050341731703801795	0.7715622157869266
+sens_pooled_cells	2	GSE1+SSRP1	Additive-Regression	0.04676528397775789	0.7961980978380232
+sens_pooled_cells	3	IKZF1+SMARCD1	Additive-Single		
+sens_pooled_cells	3	GSE1+RCOR1	Additive-Single		
+sens_pooled_cells	3	INTS1+RCOR1	Additive-Single		
+sens_pooled_cells	3	GATA2+SMARCD1	Additive-Single		
+sens_pooled_cells	3	FLI1+GSE1	Additive-Single		
+sens_pooled_cells	3	INTS1+VPRBP	Additive-Single	0.08740982546128356	0.5393793269316428
+sens_pooled_cells	3	DOT1L+RCOR1	Additive-Single		
+sens_pooled_cells	3	MED16+MED24	Additive-Single	0.1042943272046169	0.7890850597316731
+sens_pooled_cells	3	EP300+SSRP1	Additive-Single		
+sens_pooled_cells	3	FLI1+KDM1A	Additive-Single		
+sens_pooled_cells	3	KDM1A+RING1	Additive-Single		
+sens_pooled_cells	3	GFI1+RING1	Additive-Single		
+sens_pooled_cells	3	EP300+FLI1	Additive-Single		
+sens_pooled_cells	3	GATA2+KDM1A	Additive-Single		
+sens_pooled_cells	3	DOT1L+FLI1	Additive-Single		
+sens_pooled_cells	3	GFI1+INTS1	Additive-Single		
+sens_pooled_cells	3	EP300+RCOR1	Additive-Single		
+sens_pooled_cells	3	IKZF1+RING1	Additive-Single	0.08487040728892634	0.38332270161127063
+sens_pooled_cells	3	FLI1+HDAC3	Additive-Single		
+sens_pooled_cells	3	DOT1L+MYB	Additive-Single	0.11410832190257161	0.6507300496353494
+sens_pooled_cells	3	GFI1+MED24	Additive-Single		
+sens_pooled_cells	3	SSRP1+SUPT6H	Additive-Single	0.10487153490038059	0.6329825317383873
+sens_pooled_cells	3	GFI1+GSE1	Additive-Single		
+sens_pooled_cells	3	FLI1+MYB	Additive-Single		
+sens_pooled_cells	3	EP300+IKZF1	Additive-Single		
+sens_pooled_cells	3	HDAC3+RING1	Additive-Single	0.08066784816181766	0.5085234075118759
+sens_pooled_cells	3	MED24+MYB	Additive-Single	0.11818050483762349	0.7846351734709585
+sens_pooled_cells	3	KDM1A+SSRP1	Additive-Single		
+sens_pooled_cells	3	GSE1+MYB	Additive-Single	0.11702051843617917	0.6991725285754757
+sens_pooled_cells	3	MYB+VPRBP	Additive-Single	0.1286811003712963	0.6311333439577695
+sens_pooled_cells	3	HDAC3+SSRP1	Additive-Single	0.088875798954143	0.6122764762872444
+sens_pooled_cells	3	IKZF1+SMARCD1	Additive-Regression	0.04504692227347545	0.7518386236075506
+sens_pooled_cells	3	GSE1+RCOR1	Additive-Regression	0.04835399396838489	0.765772686004224
+sens_pooled_cells	3	INTS1+RCOR1	Additive-Regression	0.04605475325775157	0.5625595624614763
+sens_pooled_cells	3	GATA2+SMARCD1	Additive-Regression	0.04411222086543701	0.7268539684753708
+sens_pooled_cells	3	FLI1+GSE1	Additive-Regression	0.05320529747115611	0.8674689755685283
+sens_pooled_cells	3	INTS1+VPRBP	Additive-Regression	0.04904420596729577	0.791006823115121
+sens_pooled_cells	3	DOT1L+RCOR1	Additive-Regression	0.04399822578575893	0.6536756194163171
+sens_pooled_cells	3	MED16+MED24	Additive-Regression	0.06360411011423045	0.8472369054039008
+sens_pooled_cells	3	EP300+SSRP1	Additive-Regression	0.058165853069298085	0.84427984741877
+sens_pooled_cells	3	FLI1+KDM1A	Additive-Regression	0.05628742734556366	0.8902252722826085
+sens_pooled_cells	3	KDM1A+RING1	Additive-Regression	0.05494263250281797	0.8842874865899973
+sens_pooled_cells	3	GFI1+RING1	Additive-Regression	0.05669365290477685	0.8470777361374595
+sens_pooled_cells	3	EP300+FLI1	Additive-Regression	0.052943457792041654	0.8858024629207193
+sens_pooled_cells	3	GATA2+KDM1A	Additive-Regression	0.04381904032513925	0.9186202744232583
+sens_pooled_cells	3	DOT1L+FLI1	Additive-Regression	0.046733410309878404	0.8746085872944283
+sens_pooled_cells	3	GFI1+INTS1	Additive-Regression	0.056310625843276785	0.8469589177128185
+sens_pooled_cells	3	EP300+RCOR1	Additive-Regression	0.05784413730356756	0.8536585954912974
+sens_pooled_cells	3	IKZF1+RING1	Additive-Regression	0.04700859383455869	0.6420252622322105
+sens_pooled_cells	3	FLI1+HDAC3	Additive-Regression	0.05021198289769934	0.874961338096377
+sens_pooled_cells	3	DOT1L+MYB	Additive-Regression	0.05773220197871399	0.8925864504703336
+sens_pooled_cells	3	GFI1+MED24	Additive-Regression	0.06312935282371573	0.8604278649923032
+sens_pooled_cells	3	SSRP1+SUPT6H	Additive-Regression	0.06563817861126121	0.759504008845517
+sens_pooled_cells	3	GFI1+GSE1	Additive-Regression	0.06491509592120887	0.8560479356061823
+sens_pooled_cells	3	FLI1+MYB	Additive-Regression	0.07058131259783966	0.9052533406671014
+sens_pooled_cells	3	EP300+IKZF1	Additive-Regression	0.05178062299569296	0.8214308765873231
+sens_pooled_cells	3	HDAC3+RING1	Additive-Regression	0.044859103250402745	0.7782889553194599
+sens_pooled_cells	3	MED24+MYB	Additive-Regression	0.06227126961791034	0.9133303787357119
+sens_pooled_cells	3	KDM1A+SSRP1	Additive-Regression	0.0534255214886411	0.87982259385433
+sens_pooled_cells	3	GSE1+MYB	Additive-Regression	0.06591013639322903	0.8893571003542186
+sens_pooled_cells	3	MYB+VPRBP	Additive-Regression	0.06484238576147536	0.8661986830723578
+sens_pooled_cells	3	HDAC3+SSRP1	Additive-Regression	0.04710230748767561	0.7795609944617989
+sens_pooled_cells	4	GATA2+INTS1	Additive-Single	0.08004507322065132	0.3611539911809688
+sens_pooled_cells	4	HDAC3+SMARCD1	Additive-Single	0.08556626684840582	0.5724971936929861
+sens_pooled_cells	4	INTS1+MED24	Additive-Single	0.07037353906886636	0.7963657425034887
+sens_pooled_cells	4	MED24+SMARCD1	Additive-Single	0.08439324579100607	0.8451331562205223
+sens_pooled_cells	4	GATA2+IKZF1	Additive-Single	0.09066510149574517	0.43144921954746784
+sens_pooled_cells	4	MED13L+MED22	Additive-Single		
+sens_pooled_cells	4	MED24+RING1	Additive-Single	0.0793591314187541	0.765282636669397
+sens_pooled_cells	4	EP300+RING1	Additive-Single	0.08771632965863918	0.6632693923356959
+sens_pooled_cells	4	MED19+MED22	Additive-Single		
+sens_pooled_cells	4	INTS1+SSRP1	Additive-Single	0.08418984815876043	0.4683493622041274
+sens_pooled_cells	4	DOT1L+MED24	Additive-Single	0.07841815453351339	0.8032854317620174
+sens_pooled_cells	4	GFI1+SSRP1	Additive-Single	0.10519455806270964	0.7134227780382658
+sens_pooled_cells	4	MED13L+MED24	Additive-Single		
+sens_pooled_cells	4	GATA2+RCOR1	Additive-Single	0.08988380061248268	0.4067934015115272
+sens_pooled_cells	4	DOT1L+KDM1A	Additive-Single	0.08352633370746133	0.7956364290538933
+sens_pooled_cells	4	EP300+MYB	Additive-Single	0.12641056210842136	0.7349846604979239
+sens_pooled_cells	4	DOT1L+IKZF1	Additive-Single	0.08364160578809805	0.43756756932033686
+sens_pooled_cells	4	GSE1+HDAC3	Additive-Single	0.07844586329732113	0.7386653419241294
+sens_pooled_cells	4	GSE1+KDM1A	Additive-Single	0.09941003949884426	0.8303739079785657
+sens_pooled_cells	4	FLI1+RING1	Additive-Single	0.07729141779976112	0.6737734391534379
+sens_pooled_cells	4	INTS1+MYB	Additive-Single	0.114677589570649	0.6161331861431756
+sens_pooled_cells	4	GSE1+MED24	Additive-Single	0.07833991576861597	0.8400677728735059
+sens_pooled_cells	4	RING1+SSRP1	Additive-Single	0.09750862719703793	0.37751676230048514
+sens_pooled_cells	4	MYB+SMARCD1	Additive-Single	0.11501432682428528	0.6967923416710091
+sens_pooled_cells	4	IKZF1+KDM1A	Additive-Single	0.09365481784446927	0.7461760166580851
+sens_pooled_cells	4	GATA2+MED24	Additive-Single	0.08261456993364981	0.8179535596539595
+sens_pooled_cells	4	FLI1+RCOR1	Additive-Single	0.0776060362849383	0.7234281033497061
+sens_pooled_cells	4	HDAC3+VPRBP	Additive-Single	0.0928473237474296	0.614205629227054
+sens_pooled_cells	4	IKZF1+SSRP1	Additive-Single	0.10153992848948151	0.4700140165537929
+sens_pooled_cells	4	MED14+MED16	Additive-Single	0.10122659009780316	0.7860981587532481
+sens_pooled_cells	4	IKZF1+RCOR1	Additive-Single	0.08818684471579649	0.37048715801417326
+sens_pooled_cells	4	SMARCA5+SMARCD1	Additive-Single		
+sens_pooled_cells	4	KDM1A+MYB	Additive-Single	0.13385205516344625	0.7053116295811448
+sens_pooled_cells	4	GATA2+INTS1	Additive-Regression	0.04086430062459001	0.6091038518026279
+sens_pooled_cells	4	HDAC3+SMARCD1	Additive-Regression	0.044160070061155285	0.7954384691477631
+sens_pooled_cells	4	INTS1+MED24	Additive-Regression	0.05662832385203332	0.8925851668502045
+sens_pooled_cells	4	MED24+SMARCD1	Additive-Regression	0.048920707223347924	0.914975392289298
+sens_pooled_cells	4	GATA2+IKZF1	Additive-Regression	0.04652089375624547	0.6202205052976957
+sens_pooled_cells	4	MED13L+MED22	Additive-Regression	0.05438406864924014	0.859911045140189
+sens_pooled_cells	4	MED24+RING1	Additive-Regression	0.05416372732665036	0.9126624539877171
+sens_pooled_cells	4	EP300+RING1	Additive-Regression	0.05513359237455127	0.8429137415236433
+sens_pooled_cells	4	MED19+MED22	Additive-Regression	0.05510619697358674	0.8888247229110883
+sens_pooled_cells	4	INTS1+SSRP1	Additive-Regression	0.04513476273680096	0.637569679353128
+sens_pooled_cells	4	DOT1L+MED24	Additive-Regression	0.049481573542086446	0.9050493868647831
+sens_pooled_cells	4	GFI1+SSRP1	Additive-Regression	0.06884614221691722	0.8356844640465415
+sens_pooled_cells	4	MED13L+MED24	Additive-Regression	0.05599865272845774	0.8890677773988667
+sens_pooled_cells	4	GATA2+RCOR1	Additive-Regression	0.04896123301093298	0.5560599665933035
+sens_pooled_cells	4	DOT1L+KDM1A	Additive-Regression	0.05069901059536816	0.9327449470341376
+sens_pooled_cells	4	EP300+MYB	Additive-Regression	0.07162286767709064	0.8792466690905143
+sens_pooled_cells	4	DOT1L+IKZF1	Additive-Regression	0.04764251993370334	0.6247586073293586
+sens_pooled_cells	4	GSE1+HDAC3	Additive-Regression	0.05068765702248791	0.8859236512980482
+sens_pooled_cells	4	GSE1+KDM1A	Additive-Regression	0.04935159178087294	0.9105406203041828
+sens_pooled_cells	4	FLI1+RING1	Additive-Regression	0.04655471748860334	0.8692469892155529
+sens_pooled_cells	4	INTS1+MYB	Additive-Regression	0.059552511847242584	0.9019551854794997
+sens_pooled_cells	4	GSE1+MED24	Additive-Regression	0.049696737514472136	0.9211852527819737
+sens_pooled_cells	4	RING1+SSRP1	Additive-Regression	0.060937868733773035	0.5838705979860499
+sens_pooled_cells	4	MYB+SMARCD1	Additive-Regression	0.06179144960319838	0.8742995579833787
+sens_pooled_cells	4	IKZF1+KDM1A	Additive-Regression	0.05162389094799561	0.886402640516288
+sens_pooled_cells	4	GATA2+MED24	Additive-Regression	0.04700539526799754	0.9157467672034989
+sens_pooled_cells	4	FLI1+RCOR1	Additive-Regression	0.04387347866212846	0.8579480683871431
+sens_pooled_cells	4	HDAC3+VPRBP	Additive-Regression	0.051468056670674445	0.8250900004199295
+sens_pooled_cells	4	IKZF1+SSRP1	Additive-Regression	0.05802401073992596	0.6340897628296202
+sens_pooled_cells	4	MED14+MED16	Additive-Regression	0.05998508981122672	0.8728690322607222
+sens_pooled_cells	4	IKZF1+RCOR1	Additive-Regression	0.04962906816768375	0.5583042780836868
+sens_pooled_cells	4	SMARCA5+SMARCD1	Additive-Regression		
+sens_pooled_cells	4	KDM1A+MYB	Additive-Regression	0.07482527124307195	0.8735146299857893

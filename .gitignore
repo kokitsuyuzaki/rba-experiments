@@ -1,0 +1,30 @@
+# Large / generated artifacts: never push to GitHub
+data/
+models/
+checkpoints/
+results/**/raw/
+*.h5ad
+*.h5
+*.loom
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.npz
+*.pkl
+*.zarr/
+*.tar
+*.tar.gz
+*.zip
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+.venv/
+# Editors / OS
+.DS_Store
+*.swp
+# Claude local settings
+.claude/settings.local.json

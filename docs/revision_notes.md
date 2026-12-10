@@ -30,3 +30,39 @@ Phase 0 成果物（commit `f1b8da6`）に対するレビュー指示（2026-12-
 - `docs/phase0_report.md` §4 の「10 PertAdapt・09 scLong は単一 L40S で原著条件を満たせない可能性」は Phase 0 の commit 直前に修正済み。
 - `docs/literature_audit.md` §7 で「biolord の組合せ予測は単独効果の和」と記載した点は、候補調査により**出力空間での和**
   （ŷ_A + ŷ_B − 対照平均）であると確認した（`docs/literature/candidates/C02_biolord.md`）。
+
+---
+
+# Phase 1 レビュー後の修正（2026-12-10、Phase 2/3 開始時）
+
+## A. 実験計画書 v0.2 → v0.3
+| 指示 | 変更 | 箇所 |
+|---|---|---|
+| 2 コホート拡大 | 17 論文（初期 11 + 追加 6）。SC-MAMBA2 は再現性の懸念があっても除外しない | §3 |
+| 2 biolord | 構造的に加法の特殊例。モデル推定単独効果の和と実測単独効果の和を区別し、一致を仮定しない | §5.5 |
+| 4.1 学習データ範囲 | 主: train、副: train+val。原著の validation 利用を論文ごとに確認。train+val 使用時は情報量の差を明記。test は学習・前処理推定・ハイパーパラメータ選択に不使用 | §5.0 |
+| 3.2 対照細胞 | 学習範囲に対照が無ければ Additive-Single 適用不能。共通参照として提供される場合のみ外部参照。test fold の対照は使わない。Regression は切片を含む識別可能性で判定 | §5.0 |
+| 3.1 位置情報 | 原著がモデル上区別する場合は positional モード | §5.0 |
+| 4.2 加法モデル | 2 手法を独立評価（v0.2 から継続） | §5.0, §8 |
+| 4.3 同等性 | 今回はマージンを設定しない。有意差なしは「明確な差なし」 | §8.2, §8.3 |
+| 4.4 尺度の適用可能性 | 「判定不能（評価尺度が加法モデルに定義不能）」を追加。別尺度への置換禁止 | §8.3 |
+| 4.5 再現区分 | 7 区分（公式実装 / 最小限修正 / 独自再実装 / 公開予測値の再評価 / 報告値参照 / 実行不能 / 実行したが再現できず）。同一の再現成功として集計しない。ライセンス・アクセス方針（ユーザー決定）を明記 | §6.2 |
+| 8.1 部分集合比較 | 全テスト条件の報告値と部分集合の加法モデル値を直接比較して順位逆転を主張しない。不適用条件に恣意的な値を代入しない | §8.3 |
+| 5 進め方 | Phase 2/3 は論文ごとに独立進行。Claim Audit は暫定 | §10 |
+
+## B. 共通関数 `scripts/rba_additive.py`
+- `mode="set"`（既定）/ `mode="positional"`（guide 位置を (遺伝子, 位置) 特徴量として保持。`A+ctrl` ≠ `ctrl+A`）。`ordered=True` は positional の別名。
+  モードは学習済みモデルに保存され、予測・適用判定（`applicability_table`, `estimable`）・リーク検証（`assert_disjoint`）・`pseudobulk` で一貫して使われる。
+- 対照: 学習範囲に対照が無い場合、Additive-Single は全条件適用不能（理由 `no_control_in_training`）。`ctrl_reference` で外部参照を明示的に与えた場合のみ使用。
+- `assert_disjoint` の既定を `allow_control=False` に変更（対照が test 側にある設計で train の対照を使うとエラー）。
+- Regression の CV で推定不能として除外した保持条件数を記録（`cv_skipped_not_estimable`）。
+- 出力列名は互換性のため維持（`n_genes`, `n_genes_unseen_in_train` 等）。`control_in_training_scope`, `single_reason` を追加。
+
+## C. テスト
+- 既存 9 件 + 追加 4 件（Test 8 位置キーと非統合、Test 9 positional での学習・予測・適用判定・リーク、Test 10 対照なし／外部参照／対照リーク、Test 11 対照なしでも識別可能な場合）= **13 件すべて合格**。
+- 修正前後で Phase 1 の GEARS 分割の適用可能数（40 行: seed × 情報範囲 × サブグループ）が完全に一致することを確認。
+- `notebooks/00_additive_validation.ipynb` を再実行。
+
+## D. 運用基盤
+- `scripts/gpu_run.sh`（GPU 全体キュー）、`scripts/conda_create.sh`（環境作成の逐次化）、`scripts/update_progress.py`（進捗集約）、`docs/subagent_brief.md`（論文別サブエージェントの共通指示）。
+- README / CLAUDE.md / literature_audit / audit_registry / registry / resource_plan を 17 論文に対応。台帳に `cohort` 列（initial / added）。

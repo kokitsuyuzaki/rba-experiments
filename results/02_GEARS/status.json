@@ -1,0 +1,17 @@
+{
+ "id": "02",
+ "method": "GEARS",
+ "cohort": "initial",
+ "state": "環境構築中",
+ "environment": "rba-gears 作成中 (cell-gears 0.1.1, torch 2.3.1+cu121, PyG 2.5.3)",
+ "data": "",
+ "split": "",
+ "reproduction": "",
+ "additive_single": "",
+ "additive_regression": "",
+ "claim_audit": "",
+ "blocker": "",
+ "running_jobs": [],
+ "gpu_estimate": {},
+ "updated": "2026-12-10T12:42:54"
+}

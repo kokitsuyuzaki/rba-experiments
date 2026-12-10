@@ -1,0 +1,50 @@
+# 13 biolord (Piran et al. 2024 Nat Biotechnol). Pins follow biolord_reproducibility/requirements.txt (commit 1d9e150, 2023-10-25)
+# where available: torch 2.0.1, scvi-tools 0.20.0, pytorch-lightning 1.9.0, anndata 0.9.1, scanpy 1.9.3, numpy 1.22.4,
+# pandas 1.5.3, scipy 1.10.1, jax/jaxlib 0.4.11, flax 0.6.10, numpyro 0.12.1, torchmetrics 0.11.4, wandb 0.15.3.
+# biolord: git commit 247f205 (2023-03-25; package state when the Norman notebooks/figshare data were produced, 2023-03-27/28).
+# GEARS: git commit aa1e003 (2023-03-15; last GEARS master commit before 2023-03-27 that has PertData(gene_path=...) and
+#        model_initialize(go_path=...), the API used by the biolord preprocessing notebook). torch_geometric not pinned upstream -> 2.3.1.
+# Deviations: python 3.10 (not recorded upstream), CUDA 11.8 wheel (cu117 also possible; L40S sm_89 needs >=11.8),
+# scikit-learn 1.2.2 instead of 0.23.2 (no py3.10 wheel).
+name: rba-biolord
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - git
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu118
+    - torch==2.0.1+cu118
+    - numpy==1.22.4
+    - pandas==1.5.3
+    - scipy==1.10.1
+    - scikit-learn==1.2.2
+    - anndata==0.9.1
+    - scanpy==1.9.3
+    - h5py==3.8.0
+    - matplotlib==3.7.1
+    - seaborn==0.12.2
+    - networkx==2.8.8
+    - tqdm
+    - dcor==0.6
+    - jax==0.4.11
+    - jaxlib==0.4.11
+    - flax==0.6.10
+    - optax==0.1.5
+    - chex==0.1.7
+    - numpyro==0.12.1
+    - pyro-ppl==1.8.5
+    - ml-collections==0.1.1
+    - mudata==0.2.3
+    - torchmetrics==0.11.4
+    - pytorch-lightning==1.9.0
+    - lightning==2.0.2
+    - scvi-tools==0.20.0
+    - rich==13.4.1
+    - session-info==1.0.0
+    - wandb==0.15.3
+    - torch_geometric==2.3.1
+    - git+https://github.com/nitzanlab/biolord.git@247f205
+    - git+https://github.com/snap-stanford/GEARS.git@aa1e003
+    - pytest

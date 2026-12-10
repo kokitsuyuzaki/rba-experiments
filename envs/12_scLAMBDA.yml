@@ -1,0 +1,29 @@
+# 12 scLAMBDA (preprint-era commit 1916031). Original environment.yml (1916031):
+#   python>=3.7, pytorch>=1.6.0,<=1.13.1, scanpy>=1.7.2, anndata>=0.7.6, pandas=1.1.5, numpy>=1.19.0,
+#   umap-learn>=0.4.6, numba>=0.49.1, matplotlib<3.7, scikit-learn>=1.3.0, scipy>=1.10.1, tqdm
+# Choices: python 3.8 (author's tutorial output path shows python3.8), torch 1.13.1 (upper pin) with CUDA 11.7 wheel
+# (L40S sm_89 runs sm_86 SASS). pandas pinned to 1.1.5 as in original.
+# Additions (not in original): POT (W2, paper ref [30]; eval code not public), gdown (anonymous Drive download), ipykernel, pytest.
+name: rba-sclambda
+channels:
+  - conda-forge
+dependencies:
+  - python=3.8
+  - pip
+  - numpy=1.23
+  - pandas=1.1.5
+  - scipy=1.10.1
+  - scikit-learn=1.3.2
+  - scanpy=1.9.3
+  - anndata=0.8.0
+  - h5py
+  - umap-learn=0.5.3
+  - numba
+  - matplotlib=3.6.3
+  - tqdm
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu117
+    - torch==1.13.1+cu117
+    - POT==0.9.3
+    - gdown==5.2.0
+    - dcor==0.6

@@ -1,0 +1,20 @@
+# GenePert (zou-group/GenePert @ 31c0034, 2024-10-29). The repo has no requirements/env file.
+# Versions chosen = releases current at the commit date (Oct 2024); CPU only (ridge/kNN; torch only imported for the unused MLP).
+name: rba-genepert
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy=1.26
+  - scipy=1.14
+  - pandas=2.2
+  - scikit-learn=1.5.2
+  - anndata=0.10
+  - scanpy=1.10
+  - h5py
+  - matplotlib=3.9
+  - seaborn=0.13
+  - tqdm
+  - pytorch=2.4=*cpu*
+  - ipykernel
+  - pytest

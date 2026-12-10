@@ -1,0 +1,17 @@
+{
+ "id": "03",
+ "method": "AttentionPert",
+ "cohort": "initial",
+ "state": "環境構築中",
+ "environment": "",
+ "data": "",
+ "split": "",
+ "reproduction": "",
+ "additive_single": "",
+ "additive_regression": "",
+ "claim_audit": "",
+ "blocker": "",
+ "running_jobs": [],
+ "gpu_estimate": {},
+ "updated": "2026-12-10T13:00:00"
+}

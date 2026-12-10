@@ -27,6 +27,20 @@
 4. `python -m ipykernel install --user --name <env>` で kernel 登録。
 5. **注意**: L40S は compute capability 8.9（Ada）。CUDA 10.x / 11.0 系の PyTorch（例: 01 CPA の torch 1.10+cu102）は sm_89 用カーネルを含まず GPU 上で動かない可能性が高い。その場合は「原著環境の再現不能（ハードウェア制約）」として、CUDA 11.8 系への最小限の更新か CPU 実行かを逸脱として記録し、ユーザーに相談する。
 
+## 0a. Phase 2/3 の運用（17 論文並列）
+
+| 資源 | 規則 |
+|---|---|
+| GPU（L40S ×1、実測 46,068 MiB） | **`scripts/gpu_run.sh` 経由のみ**。`flock /data/rba/locks/gpu.lock` で全体 1 ジョブずつ。tmux セッション `<NN>_<label>` 内で起動（SSH 切断耐性）。キュー記録 `/data/rba/logs/gpu_queue.tsv`、ログ `/data/rba/logs/<NN>_<Method>/<label>.log` |
+| Conda 環境作成 | `scripts/conda_create.sh`（`/data/rba/locks/conda.lock` で逐次。共有 pkgs キャッシュの破損防止）。ログ `/data/rba/logs/conda/` |
+| CPU スレッド | CPU 処理は 1 プロセス `OMP/MKL/OPENBLAS/NUMEXPR_NUM_THREADS ≤ 4`、GPU ジョブは 8（gpu_run.sh が設定） |
+| RAM | 1 論文あたり常用 ≤ 40 GB、例外時も ≤ 100 GB（`free -g` を確認して status.json に記録） |
+| ストレージ | `/data` のみ。共有 raw は読み取り専用扱い、論文別に `processed/ runs/ models/ cache/ <NN>_<Method>/` |
+| 進捗 | `results/<NN>_<Method>/status.json` → `scripts/update_progress.py` → `docs/progress_table.md` |
+
+GPU を使う論文の実行順は GPU キューへの投入順で決まる。統括エージェントは、軽量な第 1 群（02, 03, 08, 12, 13, 14）が先に投入されるよう、
+重い論文（05, 09, 10, 15）の本格学習は所要時間の見積もり後に投入させる。
+
 ## 1. 確認された計算環境
 
 | 項目 | 確認結果 |

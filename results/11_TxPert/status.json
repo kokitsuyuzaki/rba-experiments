@@ -1,0 +1,17 @@
+{
+ "id": "11",
+ "method": "TxPert",
+ "cohort": "initial",
+ "state": "未着手",
+ "environment": "",
+ "data": "",
+ "split": "",
+ "reproduction": "",
+ "additive_single": "",
+ "additive_regression": "",
+ "claim_audit": "",
+ "blocker": "",
+ "running_jobs": [],
+ "gpu_estimate": {},
+ "updated": "2026-12-10T12:40:49"
+}

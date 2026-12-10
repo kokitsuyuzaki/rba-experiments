@@ -12,6 +12,7 @@
 ## 1. 研究目的（変更禁止）
 - 研究名称: Retrospective Benchmark Audit（RBA、後ろ向きベンチマーク監査）
 - 対象: 多重遺伝子摂動に対するトランスクリプトーム予測手法の**原著論文のベンチマーク**とその結論。
+  監査コホートは **17 論文**（初期 11: 01–11、追加 6: 12 scLAMBDA, 13 biolord, 14 GenePert, 15 scGenePT, 16 SC-MAMBA2, 17 SAMS-VAE。2026-12-10 承認）。
 - 方法: 各原著のベンチマークを可能な限り忠実に再現し、原著の評価条件を維持したまま加法モデル
   （Additive-Single, Additive-Regression）を追加し、原著の結論が維持されるかを検証する。
 - 中心となる問い: RQ2（加法モデル追加による順位の変化）, RQ3（原著の優位性の主張が維持されるか）。
@@ -46,11 +47,11 @@
 
 ## 3. 実装方針
 - Snakemake は使わない。Jupyter Notebook + Conda のシンプルな構成。
-- 原則 1 論文 = 1 Notebook（`notebooks/<Method>.ipynb`）。共通テンプレート `templates/RBA.ipynb` に基づく。
+- 原則 1 論文 = 1 Notebook（`notebooks/<NN>_<Method>.ipynb`）。共通テンプレート `templates/RBA.ipynb` に基づく。
   共通化するのは監査項目と出力形式であり、ベンチマークの実験条件ではない。
 - Notebook は上から順に実行可能にし、重い処理は中間結果を保存して再実行を省けるようにする。
 - `scripts/` は Notebook から呼ぶ必要最小限の補助コードのみ。過剰な抽象化・独自ワークフローエンジンは作らない。
-- 手法ごとに独立した Conda 環境（`envs/<Method>.yml`）。原著の依存関係を維持し、Python/PyTorch/CUDA 等のバージョンを記録する。
+- 手法ごとに独立した Conda 環境（`envs/<NN>_<Method>.yml`、作成は `scripts/conda_create.sh` で全体ロックにより逐次）。原著の依存関係を維持し、Python/PyTorch/CUDA 等のバージョンを記録する。
   異なる手法の依存関係を一つの環境に統合しない。
 
 ## 4. 計算資源・データの扱い
@@ -65,6 +66,10 @@
   Jupyter は外部公開しない（`--ip=127.0.0.1`、利用は SSH ポートフォワード経由）。
 - 共通環境: `rba-jupyter`（JupyterLab）、`rba-additive`（加法モデル・検証）、`rba-gears-split`（GEARS 分割の確認専用, CPU）、`rba-gpucheck`（GPU 動作確認専用）。
 - 加法モデルの共通関数は `scripts/rba_additive.py`、検証は `tests/test_additive.py`（`python -m pytest -q tests/`）。
+  `mode="set"`（既定、順序・位置を区別しない）/ `mode="positional"`（guide 位置を区別）。対照が学習範囲に無い場合 Additive-Single は適用不能。
+- **GPU ジョブは必ず `scripts/gpu_run.sh` 経由**（`flock /data/rba/locks/gpu.lock` で全体 1 ジョブずつ、tmux 内で起動）。キュー記録 `/data/rba/logs/gpu_queue.tsv`。
+- 論文別サブエージェントの共通指示は `docs/subagent_brief.md`。状態は `results/<NN>_<Method>/status.json`、集約は `scripts/update_progress.py` → `docs/progress_table.md`。
+- 論文ごとに分割・キャッシュを別ディレクトリに置く（cell-gears の版間で分割ファイル名が衝突する）。
 - ダウンロード前に必要容量を見積もり、`docs/resource_plan.md` に記録する。
 - 同一データセットは共有ディレクトリに 1 つだけ置き、論文ごとの前処理済みデータは別ディレクトリに分ける。
 - ユーザーの明示的な承認なしに、ディスクのフォーマット・パーティション変更・データ削除・AWSリソース追加作成・
@@ -112,7 +117,7 @@ Claude Code は指示された作業範囲を完了したら commit・push し�
 
 ### 5.5 サブエージェント
 - 各論文は独立したサブエージェントが担当してよい。サブエージェントにも本ファイルの全ルールを適用する。
-- サブエージェントは担当論文の成果を `docs/literature/NN_<Method>.md`（Phase 0）や担当 Notebook・報告書に書き、
+- サブエージェントは担当論文の成果を `docs/literature/NN_<Method>.md`（Phase 0）、`docs/audits/NN_<Method>.md`（Phase 2/3）、担当 Notebook に書き、
   commit は行わない。統括エージェントが取りまとめ、品質確認、commit・push を行う。
 - 統括エージェントの担当: 研究目的と監査方針の管理、共通テンプレート、サブエージェントへの指示、監査台帳
   （`docs/audit_registry.tsv`）の管理、計算資源の割り当て、Notebook の品質管理、結果の集約。

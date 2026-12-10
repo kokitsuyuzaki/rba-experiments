@@ -1,0 +1,28 @@
+# 02 GEARS (Roohani et al. 2023 Nat Biotechnol) — Phase 2/3 environment.
+# cell-gears pinned to 0.1.1: GEARS_misc/paper/fig2_train.py (the authors' Fig. 2 training script) states
+# "Tested with GEARS v 0.1.1". GEARS requirements at v0.1.1 are unpinned (numpy, pandas, tqdm, scikit-learn,
+# torch, scanpy, networkx, dcor); torch/PyG are chosen for the L40S (sm_89, needs CUDA >= 11.8).
+# torch 2.3.1+cu121 / torch_geometric 2.5.3 = same torch/PyG minor as Phase 1 rba-gears-split (cell-gears 0.1.2, CPU).
+name: rba-gears
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy=1.26
+  - pandas=2.2
+  - scipy=1.14
+  - scikit-learn=1.5
+  - scanpy=1.10
+  - anndata
+  - networkx=3.3
+  - tqdm
+  - matplotlib
+  - seaborn
+  - pytest
+  - pip:
+    - --extra-index-url https://download.pytorch.org/whl/cu121
+    - torch==2.3.1+cu121
+    - torch_geometric==2.5.3
+    - dcor
+    - cell-gears==0.1.1

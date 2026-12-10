@@ -1,0 +1,17 @@
+{
+ "id": "12",
+ "method": "scLAMBDA",
+ "cohort": "added",
+ "state": "文献確認中",
+ "environment": "",
+ "data": "",
+ "split": "",
+ "reproduction": "",
+ "additive_single": "",
+ "additive_regression": "",
+ "claim_audit": "",
+ "blocker": "",
+ "running_jobs": [],
+ "gpu_estimate": {},
+ "updated": "2026-12-10T12:41:39"
+}

@@ -1,6 +1,6 @@
-paper_id	method	figure_table	split_definition	seed	metric	subgroup	n_test_conditions	n_single_applicable_train	n_regression_estimable_train	n_single_applicable_trainval	n_regression_estimable_trainval	reported_value	reproduced_value	verdict_additive_single	verdict_additive_regression
-02	GEARS	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	1	mse_top20_de_non_dropout / No-perturb	combo_seen2	19	15	15	19	19				
-02	GEARS	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	2	mse_top20_de_non_dropout / No-perturb	combo_seen2	16	15	15	16	16				
-02	GEARS	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	3	mse_top20_de_non_dropout / No-perturb	combo_seen2	19	9	9	19	19				
-02	GEARS	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	4	mse_top20_de_non_dropout / No-perturb	combo_seen2	18	12	12	18	18				
-02	GEARS	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	5	mse_top20_de_non_dropout / No-perturb	combo_seen2	18	13	13	18	18				
+paper_id	method	cohort	figure_table	split_definition	seed	metric	subgroup	n_test_conditions	n_single_applicable_train	n_regression_estimable_train	n_single_applicable_trainval	n_regression_estimable_trainval	reported_value	reproduced_value	verdict_additive_single	verdict_additive_regression
+02	GEARS	initial	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	1	mse_top20_de_non_dropout / No-perturb	combo_seen2	19	15	15	19	19				
+02	GEARS	initial	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	2	mse_top20_de_non_dropout / No-perturb	combo_seen2	16	15	15	16	16				
+02	GEARS	initial	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	3	mse_top20_de_non_dropout / No-perturb	combo_seen2	19	9	9	19	19				
+02	GEARS	initial	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	4	mse_top20_de_non_dropout / No-perturb	combo_seen2	18	12	12	18	18				
+02	GEARS	initial	Fig 2f	GEARS simulation (cell-gears 0.1.2; original version unconfirmed)	5	mse_top20_de_non_dropout / No-perturb	combo_seen2	18	13	13	18	18				

@@ -192,3 +192,103 @@ def test_applicability_summary_groups():
     t = ra.applicability_table(tr_conds, test)
     s = ra.applicability_summary(t, group=pd.Series(["seen2", "seen1", "seen0"]))
     assert s.loc["seen2", "n_single_applicable"] == 1 and s.loc["seen0", "n_single_applicable"] == 0
+
+
+# ================================================================ Phase 2 additions (positional mode, control)
+def _pos_truth(cond_slots):
+    """Ground truth where a gene's effect depends on its guide slot: slot-1 effect = 0.5 * slot-0 effect."""
+    y = CTRL.copy()
+    for i, g in enumerate(cond_slots):
+        if g != "ctrl":
+            y = y + BETA[g] * (1.0 if i == 0 else 0.5)
+    return y
+
+
+def _pos_table(labels):
+    return ra.canonicalize_index(pd.DataFrame([_pos_truth(lab.split("+")) if lab != "ctrl" else CTRL for lab in labels],
+                                              index=labels, columns=G_OUT), mode="positional")
+
+
+def test8_positional_keys_and_no_merge():
+    assert ra.canonical_condition("A+ctrl", mode="positional") == ("A", "ctrl")
+    assert ra.canonical_condition("ctrl+A", mode="positional") == ("ctrl", "A")
+    assert ra.canonical_condition("ctrl+ctrl", mode="positional") == ra.canonical_condition("ctrl", mode="positional") == ()
+    assert ra.canonical_condition("B+A", ordered=True) == ("B", "A")
+    # positional mode keeps A+ctrl and ctrl+A as two conditions; set mode must refuse to silently merge them
+    labels = ["ctrl", "A+ctrl", "ctrl+A"]
+    tab = _pos_table(labels)
+    assert len(tab) == 3
+    raw = pd.DataFrame(np.zeros((3, len(G_OUT))), index=labels, columns=G_OUT)
+    with pytest.raises(ValueError):
+        ra.canonicalize_index(raw, mode="set")
+    # pseudobulk: set mode pools the two orientations, positional keeps them apart
+    X = np.vstack([np.full((2, len(G_OUT)), 1.0), np.full((2, len(G_OUT)), 3.0)])
+    labs = ["A+ctrl"] * 2 + ["ctrl+A"] * 2
+    assert len(ra.pseudobulk(X, labs, genes=G_OUT, mode="set")) == 1
+    assert len(ra.pseudobulk(X, labs, genes=G_OUT, mode="positional")) == 2
+
+
+def test9_positional_fit_predict_applicability_leakage():
+    train = ["ctrl", "A+ctrl", "ctrl+B", "C+ctrl", "ctrl+A"]
+    tab = _pos_table(train)
+    m1 = ra.fit_additive_single(tab)                       # mode taken from the table
+    assert m1["mode"] == "positional"
+    test = ["A+B", "B+A", "C+A", "A+C"]
+    p, ok = ra.predict_additive_single(m1, test)
+    # A+B uses (A,slot0) and (B,slot1): both available. B+A needs (B,slot0): missing. C+A: (C,0),(A,1) ok. A+C needs (C,1): missing
+    assert ok.tolist() == [True, False, True, False]
+    np.testing.assert_allclose(p.iloc[0].to_numpy(), _pos_truth(["A", "B"]), atol=1e-10)
+    np.testing.assert_allclose(p.iloc[2].to_numpy(), _pos_truth(["C", "A"]), atol=1e-10)
+    m2 = ra.fit_additive_regression(tab, lam=0.0)
+    p2, ok2 = ra.predict_additive_regression(m2, test)
+    assert ok2.tolist() == [True, False, True, False]
+    np.testing.assert_allclose(p2.iloc[0].to_numpy(), _pos_truth(["A", "B"]), atol=1e-8)
+    t = ra.applicability_table(train, test, mode="positional")
+    assert t.additive_single_applicable.tolist() == [True, False, True, False]
+    # leakage check respects positional identity: ctrl+A in train does not collide with A+ctrl in test
+    ra.assert_disjoint(["ctrl", "ctrl+A"], ["A+ctrl"], mode="positional")
+    with pytest.raises(AssertionError):
+        ra.assert_disjoint(["ctrl", "ctrl+A"], ["A+ctrl"], mode="set")
+    # set-mode result on the same data is unchanged by the new code path (A+ctrl, ctrl+A pooled)
+    s_tab = ra.pseudobulk(np.vstack([_pos_truth(l.split("+")) if l != "ctrl" else CTRL for l in train]), train, genes=G_OUT)
+    assert len(s_tab) == 4
+
+
+def test10_no_control_in_training():
+    # control assigned to a test fold (GenePert-like): Additive-Single must be not applicable
+    tr = table([("A",), ("B",), ("A", "C"), ("C",)])     # no () row
+    test = [("A", "B")]
+    m = ra.fit_additive_single(tr)
+    assert m["ctrl"] is None
+    p, ok = ra.predict_additive_single(m, test)
+    assert not ok.iloc[0] and p.isna().all().all()
+    t = ra.applicability_table(list(tr.index), test)
+    assert t.single_reason.iloc[0] == "no_control_in_training"
+    # Regression on {A, B, A+C, C} (no control) is full rank (4 rows, 4 params), so control and A+B
+    # ARE identifiable from the combination: mu = A + C - (A+C). Regression handles this via the design.
+    assert ra.estimable(list(tr.index), test).iloc[0]
+    # With only {A, B} (no control), intercept and main effects are confounded: A+B is not estimable.
+    tr2 = table([("A",), ("B",)])
+    assert not ra.estimable(list(tr2.index), test).iloc[0]
+    p2, ok2 = ra.predict_additive_regression(ra.fit_additive_regression(tr2), test)
+    assert not ok2.iloc[0] and p2.isna().all().all()
+    assert ra.estimable(list(tr2.index), [("A",)]).iloc[0]
+    # with an explicit external control reference the Single model works
+    m_ref = ra.fit_additive_single(tr, ctrl_reference=CTRL)
+    assert m_ref["ctrl_source"] == "external_reference"
+    p3, ok3 = ra.predict_additive_single(m_ref, test)
+    np.testing.assert_allclose(p3.iloc[0].to_numpy(), truth(("A", "B")), atol=1e-10)
+    # control present in BOTH train and test is a leak by default
+    with pytest.raises(AssertionError):
+        ra.assert_disjoint([(), ("A",)], [(), ("A", "B")])
+    assert ra.assert_disjoint([(), ("A",)], [(), ("A", "B")], allow_control=True)
+
+
+def test11_regression_identifiable_without_control():
+    # {A, B, A+B} without control: mu, beta_A, beta_B are identifiable (3 rows, rank 3)
+    tr = table([("A",), ("B",), ("A", "B")])
+    assert ra.estimable(list(tr.index), [()]).iloc[0]          # control itself estimable
+    m = ra.fit_additive_regression(tr, lam=0.0)
+    p, ok = ra.predict_additive_regression(m, [()])
+    assert ok.iloc[0]
+    np.testing.assert_allclose(p.iloc[0].to_numpy(), CTRL, atol=1e-8)

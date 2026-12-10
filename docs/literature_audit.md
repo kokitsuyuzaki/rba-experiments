@@ -1,4 +1,7 @@
-# Literature Audit — Cross-paper Summary (Phase 0)
+# Literature Audit — Cross-paper Summary
+
+> **2026-12-10 更新: 監査コホートは 17 論文**（初期 01–11 + 追加 12 scLAMBDA, 13 biolord, 14 GenePert, 15 scGenePT, 16 SC-MAMBA2, 17 SAMS-VAE）。
+> 以下 §1–6 は初期 11 論文の Phase 0 横断まとめ。追加 6 論文は §7a と `docs/candidate_screening.md`、個別監査は `docs/literature/candidates/`。
 
 Date: 2026-12-10 / Status: Phase 0 desk research（コード実行・データ取得なし）
 論文ごとの詳細（全 20 項目、出典付き）は `docs/literature/NN_<Method>.md`、機械可読の一覧は `docs/audit_registry.tsv`。
@@ -143,11 +146,24 @@ train+val では 100%。combo_seen0/1・unseen_single は全 seed で 0%。
 5. **ライセンス**: 11 TxPert（Recursion 非商用 EULA）、05 scFoundation 重み（非商用、中国法準拠）、03/06/09/10 は LICENSE ファイルなし。
 6. **ホスティングの不安定性**: SharePoint/OneDrive 経由（03, 09, 10, 05）、Google Drive（04）。
 
-## 7. 追加監査候補（Phase 1 で調査済み）
+## 7a. 追加 6 論文の横断要点（正式コホート）
+
+| ID | 手法 | 個別監査 | 多重摂動ベンチマーク | 分割 | 原著の加法比較 | 特記 |
+|---|---|---|---|---|---|---|
+| 12 | scLAMBDA | candidates/C01 | Fig. 5（Norman） | GEARS 型、10 run | なし | 評価スクリプト非公開 |
+| 13 | biolord | candidates/C02 | Extended Data Fig. 2b | GEARS 5 split | 暗黙（組合せ = モデル推定単独効果の和） | 構造的に加法の特殊例（plan v0.3 §5.5） |
+| 14 | GenePert | candidates/C04 | Table 3（Norman, Wessels） | 条件単位 5-fold | なし | λ を test fold で選択、対照が test fold に入りうる |
+| 15 | scGenePT | candidates/C06 | Table 5/17, 3/16 | cell-gears 0.0.2 seed 1 | なし | seen 0/2 で mean/random が上回る（原著値） |
+| 16 | SC-MAMBA2 | candidates/C05 | Fig. 4a（図のみ） | cell-gears 0.0.2 seed 1 | なし | 公開コードがそのままでは動かない見込み（除外しない） |
+| 17 | SAMS-VAE | candidates/C07 | Fig. 4 左 | 33 組合せ hold-out、5 split | 部分的（Fig. 9） | IWELBO は加法モデルに定義不能 |
+
+集計（分母 17）: 原著で明示的な加法比較 2/17（09, 11）、部分的・暗黙 5/17（01, 02, 08, 13, 17）、なし 10/17。
+
+## 7. 追加監査候補（Phase 1 で調査済み → 6 件を正式採用）
 
 Phase 1 で 4 つの採用基準により調査した。結果と採否案は `docs/candidate_screening.md`、個別監査は `docs/literature/candidates/`。
 採用推奨: scLAMBDA, biolord（特殊例）, GenePert, scGenePT, SAMS-VAE。保留: SC-MAMBA2。情報不足: scELMo, GeneMamba。除外: GenBio FM 論文, GPerturb。
-**コホートはユーザー承認まで 11 論文のまま。**
+**2026-12-10 ユーザー承認により、採用推奨 5 件と SC-MAMBA2 の計 6 件を正式採用（コホート 17）。** scELMo, GeneMamba, GenBio FM 論文, GPerturb は採用しない。
 
 関連する批判的ベンチマーク研究（監査対象ではなく文脈資料）: Ahlmann-Eltze et al. 2025; Csendes et al. 2025 BMC Genomics;
 PertEval-scFM; Systema (Nat Biotechnol 2025); "Deep learning perturbation models can outperform baselines on calibrated metrics"

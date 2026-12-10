@@ -187,3 +187,72 @@ def t_interval(x, conf=0.95):
     m, se = x.mean(), x.std(ddof=1) / np.sqrt(n)
     h = stats.t.ppf(0.5 + conf / 2, n - 1) * se
     return m - h, m + h, n
+
+
+# ---------------------------------------------------------------------------
+# Section 5.5: biolord's single effects (model-estimated vs observed)
+def first_label(gene, categories):
+    """Label biolord uses for a gene: first of 'G+ctrl'/'ctrl+G' in adata.obs['condition'].cat.categories order
+    (df_single_pert_val.isin([p]) -> row [0]; base_experiment_norman.py L74-92, L215-216, L218)."""
+    for l in categories:
+        if l in (f"{gene}+ctrl", f"ctrl+{gene}"):
+            return l
+    return None
+
+
+def biolord_structure(adata, cond, name_map, run_dir, seeds=range(1, 6)):
+    """Per (seed, two-gene test condition): source of each single term in biolord's sum, and MSE(top-20 DE) of
+    (i) biolord as run, (ii) 'model-only' variant (decoder output for both singles), (iii) first-orientation
+    observed sum; plus max |biolord - Additive-Single[train]| over all genes and over DE genes."""
+    cats = list(adata.obs["condition"].cat.categories)
+    labs = set(cond)
+    X, genes = adata.X, list(adata.var_names)
+    cm = condition_means(X, cond)
+    ctrl = cm.loc["ctrl"].to_numpy()
+    rows, srows = [], []
+    for s in seeds:
+        p = Path(run_dir) / f"model_single_split{s}.pkl"
+        if not p.exists():
+            continue
+        ms = safe_load(p)
+        model_single, train_perts = ms["model_single"], set(ms["train_perts"])
+        sets, sub = split_sets(adata, s)
+        test2 = [c for g in COMBOS for c in sub[g]]
+        grp = {c: g for g in COMBOS for c in sub[g]}
+        ps, oks, _, _, _, _ = additive_predictions(X, cond, genes, sets["train"], test2)
+        # single-level comparison (every single label biolord can use)
+        for l in model_single:
+            if l == "ctrl":
+                continue
+            gene = [x for x in l.split("+") if x != "ctrl"][0]
+            idx = de_index(adata, name_map, l)
+            obs, mod = cm.loc[l].to_numpy(), model_single[l]
+            srows.append({"seed": s, "label": l, "gene": gene, "used_by_biolord": first_label(gene, cats) == l,
+                          "in_train": gene in train_perts, "dual_orientation": f"{gene}+ctrl" in labs and f"ctrl+{gene}" in labs,
+                          "mse_de_model_vs_observed": mse_de(mod, obs, idx),
+                          "mse_de_ctrl_vs_observed": mse_de(ctrl, obs, idx),
+                          "pearson_de_effect": float(np.corrcoef(mod[idx] - ctrl[idx], obs[idx] - ctrl[idx])[0, 1])})
+        bl = {g: biolord_run_preds(run_dir, s, g) for g in COMBOS}
+        for c in test2:
+            g1, g2 = c.split("+")
+            t = cm.loc[c].to_numpy()
+            idx = de_index(adata, name_map, c)
+            l1, l2 = first_label(g1, cats), first_label(g2, cats)
+            src = "+".join("obs" if gg in train_perts else "model" for gg in (g1, g2))
+            mo = model_single[l1] + model_single[l2] - ctrl
+            fo = cm.loc[l1].to_numpy() + cm.loc[l2].to_numpy() - ctrl
+            tr_, pr_, idx_ = bl[grp[c]][name_map[c]]
+            r = {"seed": s, "condition": c, "subgroup": grp[c], "biolord_source": src,
+                 "dual_orientation_genes": sum(f"{gg}+ctrl" in labs and f"ctrl+{gg}" in labs for gg in (g1, g2)),
+                 "mse_de_biolord": mse_de(pr_, t, idx), "mse_de_model_only": mse_de(mo, t, idx),
+                 "mse_de_first_orientation_observed": mse_de(fo, t, idx),
+                 "AS_applicable[train]": bool(oks.loc[c])}
+            if oks.loc[c]:
+                a_ = ps.loc[c].to_numpy()
+                r.update({"mse_de_additive_single": mse_de(a_, t, idx),
+                          "maxabs_biolord_minus_AS_all": float(np.abs(pr_ - a_).max()),
+                          "maxabs_biolord_minus_AS_de": float(np.abs(pr_[idx] - a_[idx]).max()),
+                          "mse_de_biolord_vs_AS": mse_de(pr_, a_, idx),
+                          "maxabs_biolord_minus_firstorient_all": float(np.abs(pr_ - fo).max())})
+            rows.append(r)
+    return pd.DataFrame(rows), pd.DataFrame(srows)

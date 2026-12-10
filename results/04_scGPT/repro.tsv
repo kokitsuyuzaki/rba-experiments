@@ -1,0 +1,7 @@
+figure_table	metric	subgroup	split_or_seed	method	reported	reported_sd	reproduced	reproduced_sd	n_rep_reported	n_rep_reproduced	implementation	note	abs_diff	rel_diff	within_5pct	within_10pct	within_20pct
+Supp Table 6 (Norman)	pearson_delta	all test (pooled, 116)	-	scGPT	0.583				未確認	0	run pending (GPU queue)	未実行（実行待ち）			False	False	False
+Supp Table 6 (Norman)	pearson_de_delta	all test (pooled, 116)	-	scGPT	0.742				未確認	0	run pending (GPU queue)	未実行（実行待ち）			False	False	False
+Supp Table 6 (Norman)	pearson_delta	all test (pooled, 116)	-	GEARS	0.547				未確認	0	run pending (GPU queue)	未実行（実行待ち）			False	False	False
+Supp Table 6 (Norman)	pearson_de_delta	all test (pooled, 116)	-	GEARS	0.715				未確認	0	run pending (GPU queue)	未実行（実行待ち）			False	False	False
+Supp Table 6 (Norman)	pearson_delta	all test (pooled, 116)	-	LR	0.532				未確認	0	not run (definition unconfirmed)	報告値参照のみ			False	False	False
+Supp Table 6 (Norman)	pearson_de_delta	all test (pooled, 116)	-	LR	0.697				未確認	0	not run (definition unconfirmed)	報告値参照のみ			False	False	False

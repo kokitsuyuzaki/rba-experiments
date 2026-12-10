@@ -1,0 +1,23 @@
+{
+  "dataset": "GEARS Norman (Dataverse 6154020, perturb_processed.h5ad md5 0b7f5cd2...)",
+  "split": "GEARS simulation, cell-gears 0.1.2, train_gene_set_size=0.75, seeds 1-5 (TxPert config seed=1)",
+  "batch_variants": {
+    "gem": "batch = 10x GEM group (barcode suffix 1-8) [primary]",
+    "nobatch": "single batch [sensitivity]"
+  },
+  "metric": "gspp.metrics.pearson_delta via compute_metrics(match_cntr=True), per condition, mean over conditions",
+  "additive_mode": "set",
+  "regression_lambdas": [
+    0,
+    0.001,
+    0.01,
+    0.1,
+    1,
+    10
+  ],
+  "regression_cv_folds": 5,
+  "info_scope": {
+    "primary": "train",
+    "sensitivity": "train+val"
+  }
+}

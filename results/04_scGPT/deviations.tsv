@@ -1,0 +1,7 @@
+item	original	rba	reason
+python	3.7.13 (notebook metadata); pyproject >=3.7.13,<3.11	3.9.23	allowed range; all poetry.lock pins have 3.9 wheels
+cell-gears	<0.0.3 (poetry.lock 0.0.1)	0.0.2	0.0.1 vs 0.0.2 differ only in gears/model.py; split/data/inference identical
+flash-attn	^1.0.1 (lock 1.0.1), README <1.0.5	1.0.1 built from sdist with CUDA 11.7.1 nvcc (user-level toolkit), sm_80 cubin on sm_89	GPU L40S (sm_89)
+GPU	unconfirmed (A100 in Supp Table 7 for integration)	NVIDIA L40S	available hardware
+wandb	online logging	WANDB_MODE=disabled	no external logging; no effect on training
+code patch	Fig3_AB_PerturbPred.py	scripts/papers/04_scGPT/Fig3_AB_PerturbPred.rba.patch	paths, env-var seed/epochs, extra saving of per-condition means and VRAM log; no change to model/training/eval logic

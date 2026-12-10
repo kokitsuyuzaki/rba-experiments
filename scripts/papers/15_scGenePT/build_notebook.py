@@ -78,7 +78,9 @@ md("""- S3 バケット `czi-scgenept-public` は**匿名 HTTPS で取得可能*
 - 学習データは cell-gears 0.0.2 の `PertData.load('norman')` が使う Dataverse 6154020 版（共有 raw）。S3 ミラー `training_data/norman_pert_data_adata.h5ad.gz` とは md5 は異なるが、**X・obs_names・var_names・condition・uns のキーが一致**することを確認した（`X` の最大差 0.0）。""")
 
 md("## 6. Data Preprocessing")
-code("""adata = R.load_adata()
+code("""with warnings.catch_warnings():
+    warnings.simplefilter("ignore")   # anndata OldFormatWarning for the 2022 GEARS h5ad
+    adata = R.load_adata()
 X = adata.X
 rs = np.asarray(np.expm1(X[:2000].toarray()).sum(1)).ravel()
 PREPROC = {"expression_scale": "GEARS 処理版 'log-normalized'（原著 §4.1）。expm1 の行和は一定でない（下記）ため、log1p(CP10k) かどうかは未確認",
@@ -174,6 +176,16 @@ for mt in MODEL_NAMES:
             if p.exists(): FT.setdefault((MODEL_NAMES[mt], path), {})[s] = load_percond(p)
 print("published checkpoints evaluated:", list(PUB))
 print("fine-tune runs available:", {k: sorted(v) for k, v in FT.items()})""")
+code("""# GPU timing (1-epoch runs, seed 42) and published-checkpoint evaluation cost
+TIM = []
+for p in sorted((RUNS / "timing").glob("norman/*/seed_42/rba_run_info.json")) + sorted((RUNS / "published_seed42").glob("*/rba_run_info.json")):
+    j = json.loads(p.read_text()); j["file"] = str(p.relative_to(RUNS)); TIM.append(j)
+TIM_DF = pd.DataFrame(TIM)
+for p in sorted((RUNS / "timing").glob("norman/*/seed_42/run.log")):
+    ep = [l.strip() for l in p.read_text().splitlines() if "end of epoch" in l]
+    print(p.parent.parent.name, ep[:1])
+TIM_DF[[c for c in ["file", "train_seconds", "eval_seconds_one_model", "total_seconds", "seconds", "peak_gpu_mem_gb", "peak_rss_gb", "flash_attn_used", "best_model_ckpt_bytes"] if c in TIM_DF]] if len(TIM_DF) else "timing runs not yet executed"
+""")
 code("""def summarize(pc):
     out = {f"T5/{sg}": pc.loc[pc.subgroup == sg, "pearson_delta_de"].mean() for sg in R.SUBGROUP_ORDER}
     out.update({f"T3/{m}": pc[m].mean() for m in R.METRICS})

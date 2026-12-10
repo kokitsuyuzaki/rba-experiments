@@ -13,7 +13,7 @@
 | 分割 | **実行済み**。公式分割関数で 5 split × 5 f を再生成（CPU） |
 | 報告値 | **取得済み**。著者の per-run 指標 CSV に `figures.ipynb` と同じ集計を適用し、Notebook 保存出力と一致 |
 | 加法モデル 2 種（Baseline Audit） | **実行済み**（CPU、公式評価関数で評価） |
-| 原著モデルの再学習（100 run） | **実行中（GPU キュー待ち）**。§5.3 |
+| 原著モデルの再学習（100 run） | **未投入**（config・スクリプト準備済み。smoke の時間実測後に投入）。§5.3 |
 | 著者公開 checkpoint（f=0.75, 25 個）の再評価 | **実行中（GPU キュー待ち）**。§5.2 |
 | 暫定 Claim Audit | 現時点では **報告値参照比較（§6.4）のみ**。再学習完了後に主解析（再現値）で確定する |
 
@@ -23,7 +23,10 @@ GPU 使用ジョブ（すべて `scripts/gpu_run.sh` 経由、全体キューで
 |---|---|---|---|
 | `17_smoke` | `smoke` / `/data/rba/logs/17_SAMS-VAE/smoke.log` | 著者 checkpoint 1 個の公式評価 + 1,000 step 学習と評価（時間・VRAM 実測） | ログ末尾 `# end: ... rc=0`、`/data/rba/runs/17_SAMS-VAE/smoke_timing.json` |
 | `17_authors_eval` | `authors_eval` | 著者 checkpoint 25 個の公式評価 | 25 個の `*_test_metrics.csv` |
-| `17_train_<model>`（4 本） | `train_sams_vae_correlated` / `train_cpa_vae` / `train_conditional_vae` / `train_svaeplus` | 各 25 run（5 f × 5 split）の学習 30,000 step + 公式評価 | 各 run の `results/<name>/test_metrics.csv`（`run_log.jsonl` に時間・VRAM） |
+| （未投入）`17_train_<model>`（4 本） | `train_sams_vae_correlated` / `train_cpa_vae` / `train_conditional_vae` / `train_svaeplus` | 各 25 run（5 f × 5 split）の学習 30,000 step + 公式評価 | 各 run の `results/<name>/test_metrics.csv`（`run_log.jsonl` に時間・VRAM） |
+
+学習 4 ジョブは一度キューに入れたが、時間実測（smoke）の前だったため取り消した（`gpu_queue.tsv` に `CANCELLED_BY_17`）。smoke 完了後、実測時間を status.json に書いてから `scripts/papers/17_SAMS-VAE/queue_training.sh` で投入する（完了済み run は自動でスキップ）。
+CPU での動作確認（各モデル 130 step、ATE 50 粒子、`/data/rba/logs/17_SAMS-VAE/cpu_smoke.log`）で、Conditional VAE の学習 → best checkpoint → 公式評価が最後まで通ることを確認した（CPU は 2.5 s/step で遅いため、他 3 モデルは実行中）。**小規模テストの成功は再現成功ではない。**
 
 完了後の再開手順: `collect_runs.py /data/rba/runs/17_SAMS-VAE results/17_SAMS-VAE/reproduced_per_split.tsv` → `build_notebook.py` → Notebook を `rba-sams-vae` kernel で再実行（§8.3・§14 が再現値で自動的に埋まる）→ 本報告の §5・§7 を更新。
 
@@ -76,7 +79,7 @@ GPU 使用ジョブ（すべて `scripts/gpu_run.sh` 経由、全体キューで
 f = 0.75 の 25 checkpoint（5 モデル × 5 split）を公式評価コードで再評価するジョブを投入済み（**未実行、GPU キュー待ち**）。split の同一性（公式分割関数の再生成結果が著者の split と同じか）と評価パイプラインの確認を兼ねる。結果は Notebook §8.2 に自動で入る。
 
 ### 5.3 再学習（区分: 公式実装による再現、予定）
-Fig. 4 左に必要な 100 run（4 モデル × 5 f × 5 split、各 30,000 step）を投入済み（**未実行、GPU キュー待ち**）。設定は公式 sweep yaml から生成（`make_configs.py`）。run あたりの時間は smoke ジョブで実測予定（status.json の `gpu_estimate` は未記入）。
+Fig. 4 左に必要な 100 run（4 モデル × 5 f × 5 split、各 30,000 step）の config と実行スクリプトは準備済み（**未投入**。smoke の時間実測後に投入）。設定は公式 sweep yaml から生成（`make_configs.py`）。run あたりの時間は smoke ジョブで実測予定（status.json の `gpu_estimate` は未記入）。
 
 **現時点の再現区分: 未完了（実行中）。** 再現値・順位・結論の再現可否は未確定。
 

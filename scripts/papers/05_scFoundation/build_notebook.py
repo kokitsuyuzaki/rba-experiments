@@ -278,7 +278,7 @@ def eval_means(mean_pred: dict, label):
     _, mp = compute_metrics(r)
     deep = deeper_analysis(adata, r)
     df = pd.DataFrame({c: {'mse_de': mp[c]['mse_de'], 'mse': mp[c]['mse'], 'pearson_de': mp[c]['pearson_de'],
-                           'frac_in_range_45_55': deep[c]['frac_in_range_45_55']} for c in conds}).T
+                           'frac_in_range_45_55': deep[c].get('frac_in_range_45_55', np.nan)} for c in conds}).T
     df['subgroup'] = [cond2sg[c] for c in df.index]
     return df
 for scope, f in FITS.items():
@@ -296,7 +296,7 @@ for name, d in MODEL_RUNS.items():
     r = {k: (np.asarray(v) if k != 'pert_cat' else v) for k, v in r.items()}
     _, mp = compute_metrics(r); deep = deeper_analysis(adata, r)
     df = pd.DataFrame({c: {'mse_de': mp[c]['mse_de'], 'mse': mp[c]['mse'], 'pearson_de': mp[c]['pearson_de'],
-                           'frac_in_range_45_55': deep[c]['frac_in_range_45_55']} for c in np.unique(r['pert_cat'])}).T
+                           'frac_in_range_45_55': deep[c].get('frac_in_range_45_55', np.nan)} for c in np.unique(r['pert_cat'])}).T
     df['subgroup'] = [cond2sg[c] for c in df.index]
     PERT[(name, 'model')] = df; del r
 per_pert = pd.concat({f'{m}|{s}': v for (m, s), v in PERT.items() if len(v)}, names=['method_scope', 'condition']).reset_index()
@@ -405,9 +405,9 @@ for k, v in GI.items():
         cs = [c for c in cs if c in v]
         if len(cs) < 3: continue
         pm = np.array([v[c]['mag'] for c in cs]); tm = np.array([GI['truth'][c]['mag'] for c in cs])
-        r = pearsonr(pm, tm) if np.ptp(pm) > 1e-6 else (np.nan, np.nan)
+        r = pearsonr(pm, tm) if np.ptp(pm) > 1e-3 else (np.nan, np.nan)
         gi_rows.append({'method': k[0], 'scope': k[1], 'subset': subset_name, 'n': len(cs), 'mag_pred_min': pm.min(), 'mag_pred_max': pm.max(),
-                        'mag_pearson': r[0], 'p': r[1], 'note': '' if np.ptp(pm) > 1e-6 else 'mag 予測が定数 → PCC 定義不能'})
+                        'mag_pearson': r[0], 'p': r[1], 'note': '' if np.ptp(pm) > 1e-3 else 'mag 予測が定数 → PCC 定義不能'})
 GITAB = pd.DataFrame(gi_rows); GITAB.to_csv(RES_DIR / 'gi_magnitude.tsv', sep='\t', index=False); GITAB
 """)
 

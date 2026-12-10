@@ -1,0 +1,6 @@
+item	reason
+原著の torch/PyG/CUDA 版	repo・論文に記載なし
+原著の対照細胞割り当て	seed なし。cell_graphs.pkl 非公開
+出版版本文の Methods	購読制で未閲覧
+Fig.5b/5c の数値	数値表なし。Plot.ipynb 保存 PNG の読み取り値（±1px ≈ ±0.0011 MSE）
+CPA（Supp Fig 6c）	Phase 2 の範囲では未実行（GEARS_misc の CPA_reproduce を要する）

@@ -1,0 +1,9 @@
+info_scope	subgroup	n_test	n_single_applicable	n_regression_estimable	n_with_gene_unseen	rate_single	rate_regression	figure_table	split_or_seed
+train	Seen0	9	0	0	9	0.0	0.0	Fig4a	seed1
+train	Seen1	52	0	0	52	0.0	0.0	Fig4a	seed1
+train	Seen2	18	14	14	4	0.7777777777777778	0.7777777777777778	Fig4a	seed1
+train	Single Unseen	37	0	0	37	0.0	0.0	Fig4a	seed1
+train+val	Seen0	9	0	0	9	0.0	0.0	Fig4a	seed1
+train+val	Seen1	52	0	0	52	0.0	0.0	Fig4a	seed1
+train+val	Seen2	18	18	18	0	1.0	1.0	Fig4a	seed1
+train+val	Single Unseen	37	0	0	37	0.0	0.0	Fig4a	seed1

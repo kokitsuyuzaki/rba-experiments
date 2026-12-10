@@ -1,0 +1,9 @@
+group	n_test_conditions	n_single_applicable	single_rate	n_regression_estimable	regression_rate	info_scope	figure_table
+combo_seen0	10	0	0.0	0	0.0	train	Fig5b/5c (seed1)
+combo_seen1	60	0	0.0	0	0.0	train	Fig5b/5c (seed1)
+combo_seen2	14	9	0.6428571428571429	9	0.6428571428571429	train	Fig5b/5c (seed1)
+unseen_single	25	0	0.0	0	0.0	train	Fig5b/5c (seed1)
+combo_seen0	10	0	0.0	0	0.0	train+val	Fig5b/5c (seed1)
+combo_seen1	60	0	0.0	0	0.0	train+val	Fig5b/5c (seed1)
+combo_seen2	14	14	1.0	14	1.0	train+val	Fig5b/5c (seed1)
+unseen_single	25	0	0.0	0	0.0	train+val	Fig5b/5c (seed1)

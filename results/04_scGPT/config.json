@@ -1,0 +1,18 @@
+{
+  "dataset": "GEARS-processed Norman (Dataverse 6154020, perturb_processed.h5ad md5 0b7f5cd2...)",
+  "split": "GEARS simulation, cell-gears 0.0.2 prepare_split(split='simulation', seed=1), train_gene_set_size=0.75, combo_seen2_train_frac=0.75",
+  "scgpt_train_seeds": [],
+  "gears_train_seeds": [],
+  "bootstrap_n": 10000,
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5
+}

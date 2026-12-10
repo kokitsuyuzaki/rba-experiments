@@ -6,10 +6,10 @@
  "environment": "rba-sams-vae: 公式 explicit lock から作成（Python 3.9.16, PyTorch 2.0.1+cu117, Lightning 2.0.2, Pyro 1.8.4）。lock の numba 0.53.1 と numpy 1.24.3 が非互換で scanpy は import 不可（sams_vae は scanpy 不使用のため影響なし）",
  "data": "Norman sc-pert (figshare 34027562) 取得済み。著者 S3 の norman.h5ad（匿名 HTTPS で取得、認証情報不使用）と md5/sha256 が完全一致 → 前処理差なし。著者の per-run 指標 CSV と f=0.75 の best checkpoint 25 個も匿名取得",
  "split": "公式 _get_split_labels で 5 split × 5 f を再生成。各 split test=33 組合せ（guide_identity 132 = 遺伝子組合せ 131 + TGFBR2_IGDCC3 の guide 違い 2 種）。全組合せで両単独が train に存在",
- "reproduction": "",
+ "reproduction": "未完了。区分（予定）: 公式実装による再現。報告値（著者 per-run CSV を figures.ipynb と同処理で集計）は取得済み。smoke（時間実測）と著者 checkpoint 25 個の再評価を GPU キューに投入済み・待機中。100 run 学習は smoke 後に queue_training.sh で投入",
  "additive_single": "実行済み（CPU）: ATE-Pearson(test) 0.885±0.014（train, f に依らず一定）",
  "additive_regression": "実行済み（CPU）: f=0:0.885, 0.25:0.834, 0.5:0.861, 0.75:0.871, 1.0:0.939（train）",
- "claim_audit": "",
+ "claim_audit": "暫定（報告値参照比較のみ）: ATE-Pearson は f=0/0.25/0.5/0.75 の全セルで両加法モデルとも「逆転」（Δ=-0.11〜-0.20, 95%CI 全て<0）。IWELBO は「判定不能（評価尺度が加法モデルに定義不能）」。主解析（再現値）は未実施",
  "blocker": "GPU 共有キュー待ち。smoke（時間実測）完了後に 100 run の学習ジョブを投入する（一度投入した 4 ジョブは時間実測前のため取り消し）",
  "running_jobs": [
   {
@@ -29,6 +29,13 @@
    "done_when": "'# end: ... rc=0' in log"
   }
  ],
- "gpu_estimate": {},
- "updated": "2026-12-10T13:38:19"
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": null,
+  "ckpt_gb": 0.053,
+  "total_gpu_hours": null,
+  "note": "smoke 未実行。CPU では 2.5 s/step（参考）。ckpt は著者 best ckpt のサイズ（~53 MB/run, best のみ保持）"
+ },
+ "updated": "2026-12-10T14:07:40"
 }

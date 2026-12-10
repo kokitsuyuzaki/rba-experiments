@@ -2,16 +2,25 @@
  "id": "16",
  "method": "SC-MAMBA2",
  "cohort": "added",
- "state": "環境構築中",
- "environment": "envs/16_SC-MAMBA2.yml 作成、conda 作成をキュー投入（tmux 16_condaenv）",
+ "state": "小規模テスト中",
+ "environment": "rba-sc-mamba2: Python 3.10, torch 2.1.2+cu121, mamba-ssm 2.2.2 / causal-conv1d 1.4.0 (公式 prebuilt wheel cu122/torch2.1), cell-gears 0.0.2, scgpt 0.2.1, numpy 1.23.2。transformers 4.44.2 (原著 4.45.0.dev0), flash_attn/faiss 省略, jax 系は resolver 任せ (requirements.txt が numpy と chex で矛盾)",
  "data": "GEARS 版 Norman (md5 0b7f5cd2…, 91,205 cells × 5,045 genes) を /data/rba/processed/16_SC-MAMBA2/data/norman に symlink。Zenodo 重み md5 一致 (24 Mamba 層, 72.1M params fp32)",
  "split": "cell-gears 0.0.2 simulation seed 1 再生成: train/val/test 138/30/116 条件; test Seen0/1/2/SingleUnseen = 9/52/18/37",
- "reproduction": "",
+ "reproduction": "公式コードは無修正では import 時に失敗 (No module named 'scmamba')。最小限の修正 9 件 (diff: scripts/papers/16_SC-MAMBA2/patches/) を適用し GPU smoke test を投入",
  "additive_single": "Seen2 のみ適用 (train 14/18, train+val 18/18)。Seen2 pearson_delta 0.908 / de 0.967 (train)",
  "additive_regression": "Seen2 のみ推定可能 (train 14/18, train+val 18/18)。Seen2 pearson_delta 0.901 / de 0.970 (train, λ=0.1)",
  "claim_audit": "",
  "blocker": "",
- "running_jobs": [],
+ "running_jobs": [
+  {
+   "cmd": "scripts/papers/16_SC-MAMBA2/run_fig4.sh /data/rba/runs/16_SC-MAMBA2/smoke 50",
+   "log": "/data/rba/logs/16_SC-MAMBA2/smoke.log",
+   "tmux": "16_smoke",
+   "pid": "",
+   "start": "2026-12-10T13:43:46",
+   "done_when": "log に '# end:' 行"
+  }
+ ],
  "gpu_estimate": {},
- "updated": "2026-12-10T13:06:34"
+ "updated": "2026-12-10T13:43:46"
 }

@@ -1,0 +1,8 @@
+item	detail
+environment	pyproject.toml の全依存ではなく、gspp/main.py が import するパッケージのみを同じ版でインストール（envs/11_TxPert.yml）
+official code	mode=baseline に trainer.test() を追加（main.py は評価しない）。CACHE_DIR を /data に変更。Zenodo 自動ダウンロードは不使用（Norman を含まない）
+data	TxPert の Norman キャッシュは非公開。GEARS 版 Norman（log 正規化済み, 5,045 遺伝子）をそのまま使用。TxPert 記載の 4000 正規化 + log1p は Replogle 系の記述で、Norman での前処理は未確認
+batch	Norman の batch 定義は未記載。主: barcode 接尾辞の GEM group (1-8)、感度: 単一 batch
+split	GEARS 分割の版・seed は未記載。cell-gears 0.1.2 simulation split, seed 1-5 を使用（TxPert config の seed=1 を主に参照）
+cell_line label	GEARS h5ad の cell_type='A549' は誤記。TxPert の検証を通すため cell_line='K562' とした（値には影響しない）
+TxPert model	実行不能。学習コード・Norman 用 config/ckpt・非公開 KG (PxMap/TxMap) が無い

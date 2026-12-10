@@ -1,0 +1,18 @@
+{
+  "dataset": "GEARS Norman (Dataverse 6154020), no GO filter",
+  "split": "cell-gears 0.0.2 simulation, seed 1 (train_gene_set_size=0.75)",
+  "seeds": [
+    1
+  ],
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5
+}

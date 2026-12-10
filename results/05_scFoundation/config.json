@@ -1,0 +1,21 @@
+{
+  "dataset": "Norman 2019, scFoundation re-processed (figshare 24049200 file 44477939), 19,264 genes",
+  "split": "GEARS simulation (fork data_utils.DataSplitter), seed=1, train_gene_set_size=0.75, combo_seen2_train_frac=0.75",
+  "seeds": [
+    1
+  ],
+  "info_scope_primary": "train",
+  "info_scope_sensitivity": "train+val",
+  "regression_lambdas": [
+    0.0,
+    0.001,
+    0.01,
+    0.1,
+    1.0,
+    10.0
+  ],
+  "regression_cv_folds": 5,
+  "regression_cv_seed": 0,
+  "additive_mode": "set",
+  "bootstrap_n": 10000
+}

@@ -1,0 +1,8 @@
+item	original	rba	reason
+PyTorch/PyG/CUDA	未記載（Reporting Summary: GEARS==0.1.0, scanpy==1.9.1; NB kernel Python 3.10.10）	torch 2.1.2+cu121, PyG 2.3.1, Python 3.10, scanpy 1.9.1, matplotlib 3.6.3	L40S(sm_89) 対応と fork の torch_geometric.data.DataLoader 互換
+cell-gears PyPI	README: pip install cell-gears（依存関係のため）	未インストール（fork 同梱の gears/ を使用）	import の取り違え防止。コードは fork のもののみ
+np.random seed	対照細胞の割り当て(create_cell_graph_dataset)・GI_predict の対照抽出は seed なし	np.random.seed(0) をデータ処理前に設定（run_fork.py --np_seed 0）	再作成可能性のため。手順自体は不変。原著と同一の対照割り当ては再現不能
+split 作成パス	train.py 初回は GO フィルタなしで分割作成	GO フィルタ後（load() パス）で分割作成	Plot.ipynb のサブグループ件数(10/60/14/25)と一致するのは後者
+GEARS baseline ハイパーパラメータ	run_sh: epochs 20, batch 10 / 論文・NB パス: epochs 15, batch 30	epochs 15, batch 30, hidden 128, lr 1e-3	NB(図を作ったモデル)のパスに一致させた
+scFoundation epochs	論文: 15 / run_sh(norman): 15 / NB パス: epochs_15	15	(依頼文の「run script 20」は baseline の run_singlecell_norman.sh の値。scFoundation 用 run_sh は 15)
+GI_genes_file	GI_predict 既定 './genes_with_hi_mean.npy'（cwd 相対、NB の cwd は未確認）	GEARS/gears/genes_with_hi_mean.npy を明示	repo 内で唯一の同名ファイル

@@ -142,8 +142,15 @@ code("""
 def pooled(meth, metric, conds=None):
     vals = [PERCOND[(meth, s)][metric].reindex(conds if conds is not None else test_conds).mean() for s in (SCGPT_SEEDS if meth == "scGPT" else GEARS_SEEDS)]
     return np.mean(vals), (np.std(vals, ddof=1) if len(vals) > 1 else np.nan), len(vals), vals
+AVAIL = [m for m, ss in (("scGPT", SCGPT_SEEDS), ("GEARS", GEARS_SEEDS)) if ss]
+print("methods with finished runs:", AVAIL)
 for meth in ("scGPT", "GEARS"):
     for metric in ("pearson_delta", "pearson_de_delta"):
+        if meth not in AVAIL:
+            REPRO.append({"figure_table": "Supp Table 6 (Norman)", "metric": metric, "subgroup": "all test (pooled, 116)", "split_or_seed": "-", "method": meth,
+                          "reported": REPORTED[(meth, metric)], "reported_sd": np.nan, "reproduced": np.nan, "reproduced_sd": np.nan, "n_rep_reported": "未確認",
+                          "n_rep_reproduced": 0, "implementation": "run pending (GPU queue)", "note": "未実行（実行待ち）"})
+            continue
         m, sd, n, vals = pooled(meth, metric)
         REPRO.append({"figure_table": "Supp Table 6 (Norman)", "metric": metric, "subgroup": "all test (pooled, 116)", "split_or_seed": "split seed 1; train seeds " + str(SCGPT_SEEDS if meth == "scGPT" else GEARS_SEEDS),
                       "method": meth, "reported": REPORTED[(meth, metric)], "reported_sd": np.nan, "reproduced": m, "reproduced_sd": sd,
@@ -160,11 +167,11 @@ code("""
 # per-subgroup values from the same predictions (paper reports pooled only -> no reported value)
 SUBG = []
 for g, cs in sub["test_subgroup"].items():
-    for meth in ("scGPT", "GEARS"):
+    for meth in AVAIL:
         for metric in ("pearson_delta", "pearson_de_delta"):
             m, sd, n, vals = pooled(meth, metric, sorted(cs))
             SUBG.append({"subgroup": g, "n_conditions": len(cs), "method": meth, "metric": metric, "mean_over_seeds": m, "sd_over_seeds": sd, "n_seeds": n})
-subg = pd.DataFrame(SUBG).pivot_table(index=["subgroup", "n_conditions"], columns=["metric", "method"], values="mean_over_seeds")
+subg = pd.DataFrame(SUBG) if not SUBG else pd.DataFrame(SUBG).pivot_table(index=["subgroup", "n_conditions"], columns=["metric", "method"], values="mean_over_seeds")
 subg.round(3)
 """),
 code("""
@@ -179,7 +186,7 @@ tr = []
 for s in SCGPT_SEEDS:
     for l in open(RUNS / f"scgpt_seed{s}" / "val_metrics_by_epoch.jsonl"):
         tr.append({"seed": s, **json.loads(l)})
-tr = pd.DataFrame(tr); tr.round(4)
+tr = pd.DataFrame(tr); tr.round(4) if len(tr) else "no scGPT run finished yet"
 """),
 md("## 9. Additive-Single"),
 code("""
@@ -230,7 +237,7 @@ def seedavg(meth):
     keys = [k for k in PERCOND if k[0] == meth]
     return sum(PERCOND[k] for k in keys) / len(keys)          # per-condition metric averaged over training seeds
 
-METHODS = ["scGPT", "GEARS", "Additive-Single[train]", "Additive-Regression[train]", "Additive-Single[train+val]", "Additive-Regression[train+val]"]
+METHODS = AVAIL + ["Additive-Single[train]", "Additive-Regression[train]", "Additive-Single[train+val]", "Additive-Regression[train+val]"]
 SA = {m: seedavg(m) for m in METHODS}
 RES = []
 for scope in scopes:
@@ -255,7 +262,7 @@ code("""
 RANK = []
 for (scope, sname, n, metric), row in res_w.iterrows():
     if "∩" not in sname: continue
-    orig = row[["scGPT", "GEARS"]].dropna()
+    orig = row[[m for m in AVAIL if m in row.index]].dropna()
     allm = row.dropna()
     for m in allm.index:
         RANK.append({"info_scope": scope, "condition_set": sname, "metric": metric, "method": m, "value": allm[m],
@@ -277,9 +284,11 @@ axes[0].legend(fontsize=7, loc="lower left")
 ax = axes[2]
 sub_t = res[(res.info_scope == "train") & res.condition_set.str.contains("Single-applicable")]
 mlist = ["scGPT", "GEARS", "Additive-Single[train]", "Additive-Regression[train]"]
+mlist_avail = [m for m in mlist if m in METHODS]
 cols = ["#2f6db5", "#e08a2c", "#3a9b5b", "#8b5fbf"]
 for i, metric in enumerate(("pearson_delta", "pearson_de_delta")):
     for j, m in enumerate(mlist):
+        if m not in mlist_avail: continue
         v = sub_t[(sub_t.metric == metric) & (sub_t.method == m)].value
         ax.bar(i + (j - 1.5) * 0.2, v, 0.2, color=cols[j], label=m if i == 0 else None)
 ax.set_xticks([0, 1]); ax.set_xticklabels(["pearson_delta", "pearson_de_delta"]); ax.set_ylim(0, 1)
@@ -304,12 +313,20 @@ for scope in scopes:
         cs = t[(t.subgroup == "combo_seen2") & t[col]].condition_label.tolist()
         D = f"Additive-{model}[{scope}]"
         for cid, metric in (("C1", "pearson_delta"), ("C2", "pearson_de_delta")):
-            a, d, b = SA["scGPT"][metric].reindex(cs), SA[D][metric].reindex(cs), SA["GEARS"][metric].reindex(cs)
+            d = SA[D][metric].reindex(cs)
+            if "scGPT" not in AVAIL:
+                CL.append({"claim_id": cid, "metric": metric, "subgroup": f"combo_seen2 ∩ {model}-applicable", "info_scope": scope,
+                           "additive_model": f"Additive-{model}", "n_applicable": len(cs), "n_total_subgroup": int((t.subgroup == 'combo_seen2').sum()),
+                           "n_total_test": len(test_conds), "M_additive": d.mean(), "verdict": "判定保留（scGPT 再現 run 実行待ち）",
+                           "note": "additive value computed; scGPT/GEARS values on the same subset pending"})
+                continue
+            a = SA["scGPT"][metric].reindex(cs)
+            b = SA["GEARS"][metric].reindex(cs) if "GEARS" in AVAIL else pd.Series(np.nan, index=cs)
             est, lo, hi, n = rba04.paired_bootstrap(a, d, CONFIG["bootstrap_n"])
             _, glo, ghi, _ = rba04.gene_cluster_bootstrap(a, d, CONFIG["bootstrap_n"])
             sig = "original_better" if lo > 0 else ("additive_better" if hi < 0 else "no_clear_difference")
             MD, MB = d.mean(), b.mean()
-            verdict = {"original_better": "優位性維持" if MD <= MB else "優位性縮小", "additive_better": "逆転", "no_clear_difference": "明確な差なし"}[sig]
+            verdict = {"original_better": ("優位性維持" if MD <= MB else "優位性縮小") if np.isfinite(MB) else "原著が有意に優位（B* 未再現のため維持/縮小は保留）", "additive_better": "逆転", "no_clear_difference": "明確な差なし"}[sig]
             CL.append({"claim_id": cid, "metric": metric, "subgroup": f"combo_seen2 ∩ {model}-applicable", "info_scope": scope,
                        "additive_model": f"Additive-{model}", "n_applicable": n, "n_total_subgroup": int((t.subgroup == 'combo_seen2').sum()), "n_total_test": len(test_conds),
                        "M_scGPT": a.mean(), "M_additive": MD, "M_GEARS(B*)": MB, "delta (M(A)-M(D))": est, "ci_low": lo, "ci_high": hi,
@@ -342,7 +359,7 @@ code(tpl.cells[-1].source.replace("# save_outputs()", """save_outputs()
 res.to_csv(RES_DIR / "baseline_audit_subset_values.tsv", sep="\\t", index=False)
 rank.to_csv(RES_DIR / "baseline_audit_ranks.tsv", sep="\\t", index=False)
 pd.DataFrame(SUBG).to_csv(RES_DIR / "subgroup_values.tsv", sep="\\t", index=False)
-tr.to_csv(RES_DIR / "scgpt_val_trace.tsv", sep="\\t", index=False)
+if len(tr): tr.to_csv(RES_DIR / "scgpt_val_trace.tsv", sep="\\t", index=False)
 pd.concat({f"{k[0]}|{k[1]}": v for k, v in PERCOND.items()}).to_csv(RES_DIR / "per_condition_metrics.tsv", sep="\\t")
 pd.concat(APP).to_csv(RES_DIR / "applicability_by_condition.tsv", sep="\\t")""")),
 ]

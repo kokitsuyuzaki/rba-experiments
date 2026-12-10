@@ -1,0 +1,12 @@
+{
+  "n_cells": 89357,
+  "n_genes": 5045,
+  "dtype": "float32",
+  "max_abs_diff_vs_dataverse6894431": 0.0,
+  "var_order_equal": true,
+  "n_conditions": 277,
+  "n_ctrl_cells": 7353,
+  "X_max": 8.904580116271973,
+  "de_lists_equal": true,
+  "n_genes_with_both_orientations": 46
+}

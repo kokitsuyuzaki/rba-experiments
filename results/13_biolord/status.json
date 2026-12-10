@@ -2,16 +2,40 @@
  "id": "13",
  "method": "biolord",
  "cohort": "added",
- "state": "環境構築中",
- "environment": "rba-biolord 作成中 (python3.10, torch 2.0.1+cu118, scvi-tools 0.20.0, biolord git 247f205, GEARS git aa1e003)",
+ "state": "原著再現実行中",
+ "environment": "rba-biolord: python 3.10, torch 2.0.1+cu118, scvi-tools 0.20.0, biolord git 247f205, GEARS git aa1e003, jax 0.4.11 (conda-forge)。lock: envs/13_biolord.lock.yml",
  "data": "figshare norman2019_biolord.h5ad (md5一致, 89,357x5,045) + Dataverse 6894431 取得済み。6154020版と X/obs/DE リスト同一",
- "split": "",
+ "split": "GEARS aa1e003 で 5 seed 再生成 → figshare h5ad の split/subgroup 列および Phase1 cell-gears 0.1.2 分割と完全一致（results/13_biolord/split_check.tsv）",
  "reproduction": "",
  "additive_single": "",
  "additive_regression": "",
  "claim_audit": "",
  "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T12:48:28"
+ "running_jobs": [
+  {
+   "cmd": "tmux 13_gpu: gpu_run.sh 13_biolord gears_timing_ep1 → gears_main_5seeds_ep15 → biolord_gpu_lr0.1_seed42",
+   "log": "/data/rba/logs/13_biolord/gears_timing_ep1.log, gears_main_5seeds_ep15.log, biolord_gpu_lr0.1_seed42.log",
+   "tmux": "13_gpu",
+   "pid": "",
+   "start": "2026-12-10T13:46:57 (QUEUED)",
+   "done_when": "/data/rba/runs/13_biolord/gears/gears/seed{1..5}/per_condition_metrics.tsv が揃う"
+  },
+  {
+   "cmd": "tmux 13_biolord_cpu: /data/rba/runs/13_biolord/cpu_runs.sh (biolord CPU lr0.1/0.01, model seeds 0-2)",
+   "log": "/data/rba/logs/13_biolord/cpu_*.log",
+   "tmux": "13_biolord_cpu",
+   "pid": "",
+   "start": "2026-12-10T13:36",
+   "done_when": "/data/rba/logs/13_biolord/cpu_runs.done"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": null,
+  "ckpt_gb": 0.01,
+  "total_gpu_hours": null,
+  "note": "GEARS GPU timing 未計測（キュー待ち）。CPU 実測 2.1 s/step（1,557 step/epoch → 約 55 分/epoch）のため CPU 実行は断念。biolord は CPU 12 分/5 split、RSS 4.8 GB"
+ },
+ "updated": "2026-12-10T13:57:53"
 }

@@ -1,3 +1,19 @@
+diff --git a/scgpt/utils/util.py b/scgpt/utils/util.py
+index 2dd026c..3abe82a 100644
+--- a/scgpt/utils/util.py
++++ b/scgpt/utils/util.py
+@@ -11,7 +11,10 @@ import numpy as np
+ import torch
+ import pandas as pd
+ from anndata import AnnData
+-import scib
++try:  # [RBA patch] scib imports rpy2 (needs R); scib is used only by eval_scib_metrics (integration), not perturbation
++    import scib
++except ImportError:
++    scib = None
+ from matplotlib import pyplot as plt
+ from matplotlib import axes
+ from IPython import get_ipython
 diff --git a/tutorials/Fig3_AB_PerturbPred.py b/tutorials/Fig3_AB_PerturbPred.py
 index aea25cd..76c68fc 100644
 --- a/tutorials/Fig3_AB_PerturbPred.py

@@ -1,0 +1,25 @@
+info_scope	condition_set	metric	method	value	rank_original_only	rank_with_additive
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Regression[train+val]	0.9696203208182802		2
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Regression[train]	0.9699950700886736		1
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Single[train+val]	0.9669855182536878		3
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Single[train]	0.9669855182536878		3
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Regression[train+val]	0.9043141532708839		3
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Regression[train]	0.9013743980611457		4
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Single[train+val]	0.9075401719016822		1
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Single[train]	0.9075401719016822		1
+train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Regression[train+val]	0.9696203208182802		2
+train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Regression[train]	0.9699950700886736		1
+train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Single[train+val]	0.9669855182536878		3
+train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Single[train]	0.9669855182536878		3
+train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Regression[train+val]	0.9043141532708839		3
+train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Regression[train]	0.9013743980611457		4
+train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Single[train+val]	0.9075401719016822		1
+train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Single[train]	0.9075401719016822		1
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_de_delta	Additive-Regression[train+val]	0.9697889963135372		1
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_de_delta	Additive-Single[train+val]	0.9655849737768677		2
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_delta	Additive-Regression[train+val]	0.9086373761089201		2
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_delta	Additive-Single[train+val]	0.9119332235582013		1
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_de_delta	Additive-Regression[train+val]	0.9697889963135372		1
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_de_delta	Additive-Single[train+val]	0.9655849737768677		2
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_delta	Additive-Regression[train+val]	0.9086373761089201		2
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_delta	Additive-Single[train+val]	0.9119332235582013		1

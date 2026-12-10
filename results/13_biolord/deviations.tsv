@@ -1,0 +1,13 @@
+item	original	rba	reason
+python	未記載	3.10	requirements.txt に記載なし
+biolord	requirements.txt: biolord==0.0.1（2023-10 の pip freeze）	git 247f205 (2023-03-25)	Norman ノートブック・figshare データ作成時（2023-03-27/28）の状態。0.0.1 PyPI は train_classifiers 引数を持たずスクリプトが動かない
+GEARS	版未記載（API から 2022-12〜2023-03 の git master）	git aa1e003	該当期間の最終 commit。simulation split コードは期間中不変
+scikit-learn	0.23.2	1.2.2	py3.10 wheel なし（MSE 計算のみに使用）
+jax/jaxlib 等	jax 0.4.11	jax/jaxlib 0.4.11 (conda-forge CPU), ml-dtypes 0.2.0, orbax-checkpoint 0.2.3, tensorstore 除去	PyPI から jaxlib 0.4.11 が削除。biolord の計算は torch のみ
+biolord 実行デバイス	GPU（CUDA 版不明）	CPU (4 threads)。GPU 確認実行は §8 で比較（完了した場合）	GPU キューが長く、学習が 100 行の pseudo-bulk で極小のため
+biolord スクリプト	base_experiment_norman.py（そのままでは動かない）	最小限の修正（diff 保存）	compute_metrics_cpu 未定義、import 名の誤記、unknown_attribute_penalty キー欠落、DATA_DIR の型
+latent_lr	SI Table 12 / parameters_norman.py: 0.1、norman_optimal_config.py: 0.01	主 0.1、副 0.01（事前指定）	不一致。報告値を生んだ値は未確認
+unknown_attribute_penalty	norman_optimal_config.py に無い	1e4（parameters_norman.py）	KeyError 回避
+GEARS cell_graphs.pkl	Dataverse 6894431 同梱の pkl	GEARS コードで再生成（np.random.seed(0)）	外部 pickle を読み込まないため。対照細胞の割り当てが乱数で変わる
+GEARS train() の戻り値	改変版 GEARS が subgroup_analysis を返す	同じ関数（evaluate, compute_metrics）で学習後に再計算	公開版は値を返さない
+GEARS seed	設定なし	torch.manual_seed(split seed)	再現性のため

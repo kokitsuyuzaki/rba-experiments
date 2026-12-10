@@ -2,16 +2,48 @@
  "id": "04",
  "method": "scGPT",
  "cohort": "initial",
- "state": "環境構築中",
- "environment": "rba-scgpt: python3.9, torch 1.13.0+cu117, torchtext 0.14.0, cell-gears 0.0.2, pyg 2.3.0, flash-attn 1.0.1 (build pending; CUDA 11.7.1 nvcc user-level)",
+ "state": "小規模テスト中",
+ "environment": "rba-scgpt 作成済: python3.9, torch 1.13.0+cu117, torchtext 0.14.0, cell-gears 0.0.2, pyg 2.3.0, flash-attn 1.0.1 (CUDA 11.7.1 nvcc でビルド), scib 1.0.3 --no-deps; 追加 pin (aiohttp/pyarrow/sentry-sdk/einops) は envs/04_scGPT.yml に記録",
  "data": "GEARS Norman (Dataverse 6154020; md5 0b7f5cd2) symlinked to /data/rba/processed/04_scGPT/norman; whole-human ckpt (run name = paper load_model) anonymously retrieved",
- "split": "cell-gears 0.0.2 simulation seed 1 precheck: test 116 = seen0 9 / seen1 52 / seen2 18 / unseen_single 37 (matches expectation); train 138 / val 30 conditions",
- "reproduction": "",
- "additive_single": "combo_seen2 applicable 14/18 (train), 18/18 (train+val); seen0/seen1/unseen_single 0",
- "additive_regression": "same as Single (14/18 train, 18/18 train+val)",
- "claim_audit": "",
- "blocker": "",
- "running_jobs": [],
- "gpu_estimate": {},
- "updated": "2026-12-10T13:16:30"
+ "split": "cell-gears 0.0.2 simulation seed 1 を公式 PertData で生成: train 138 / val 30 / test 116 条件; test = seen0 9 / seen1 52 / seen2 18 / unseen_single 37（期待値と一致）",
+ "reproduction": "未実行（GPU キュー待ち）: smoke (1 epoch, 200 batch) → scGPT seed0/1/2 (15 epoch) と GEARS 0.0.2 seed0/1/2 を連鎖投入済み",
+ "additive_single": "適用 combo_seen2 14/18 (train), 18/18 (train+val); 他サブグループ 0。部分集合値 pearson_delta 0.908 / pearson_de_delta 0.967 (train, n=14)",
+ "additive_regression": "推定可能 14/18 (train), 18/18 (train+val); λ=0.1 (train CV)。pearson_delta 0.901 / pearson_de_delta 0.970 (train, n=14)",
+ "claim_audit": "保留（scGPT 再現値待ち）",
+ "blocker": "GPU キュー待ち（他論文ジョブ多数）",
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 04_scGPT smoke -- run_scgpt.sh 0 /data/rba/runs/04_scGPT/smoke 1 200",
+   "log": "/data/rba/logs/04_scGPT/smoke.log",
+   "tmux": "04_smoke",
+   "pid": "",
+   "start": "2026-12-10T14:01:28",
+   "done_when": "log に '# end: ... rc=0'"
+  },
+  {
+   "cmd": "scripts/gpu_run.sh 04_scGPT gears_seed0 -- run_gears_baseline.py",
+   "log": "/data/rba/logs/04_scGPT/gears_seed0.log",
+   "tmux": "04_gears0",
+   "pid": "",
+   "start": "2026-12-10T14:01:28",
+   "done_when": "/data/rba/runs/04_scGPT/gears_seed0/test_condition_means.npz"
+  },
+  {
+   "cmd": "scripts/papers/04_scGPT/chain_main.sh (smoke rc=0 後に scgpt_seed0 → gears_seed1,2 → scgpt_seed1 → scgpt_seed2)",
+   "log": "/data/rba/logs/04_scGPT/chain_main.log, /data/rba/logs/04_scGPT/scgpt_seed{0,1,2}.log",
+   "tmux": "04_chain",
+   "pid": "",
+   "start": "2026-12-10T14:01:28",
+   "done_when": "/data/rba/runs/04_scGPT/scgpt_seed2/test_condition_means.npz"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": null,
+  "ckpt_gb": 0.2,
+  "total_gpu_hours": null,
+  "note": "smoke test 未実行のため未測定"
+ },
+ "updated": "2026-12-10T14:01:28"
 }

@@ -1,0 +1,41 @@
+claim_id	metric	subgroup	additive_model	info_scope	n_applicable	n_total	additive_value	verdict	note
+C1	mse_de	combo_seen2	Additive-Single	train	9	14	0.03214918073758276	判定保留（原著手法の再現実行中）	
+C1	mse_de	combo_seen2	Additive-Regression	train	9	14	0.018405652440075453	判定保留（原著手法の再現実行中）	
+C1	mse_de	combo_seen1	Additive-Single	train	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	combo_seen1	Additive-Regression	train	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	combo_seen0	Additive-Single	train	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	combo_seen0	Additive-Regression	train	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	unseen_single	Additive-Single	train	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	unseen_single	Additive-Regression	train	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen2	Additive-Single	train	9	14	0.3749815715759988	判定保留（原著手法の再現実行中）	
+C2	frac_in_range_45_55	combo_seen2	Additive-Regression	train	9	14	0.40953141124871	判定保留（原著手法の再現実行中）	
+C2	frac_in_range_45_55	combo_seen1	Additive-Single	train	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen1	Additive-Regression	train	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen0	Additive-Single	train	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen0	Additive-Regression	train	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	unseen_single	Additive-Single	train	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	unseen_single	Additive-Regression	train	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C3	mag_pearson	test combos	Additive-Single	train	9	84		判定不能（評価尺度が加法モデルに定義不能）	mag ≡ √2（定数）で PCC 定義不能
+C4	top20 GI overlap	test combos	Additive-Single	train	9	84		判定不能（評価尺度が加法モデルに定義不能）	適用可能 9 組 < 20 で top-20 の定義が成立しない; Single は mag 定数で順位付け不能
+C3	mag_pearson	test combos	Additive-Regression	train	9	84		判定保留（原著手法の再現実行中）	mag はほぼ定数（μ̂≠ctrl 平均による微小な揺らぎのみ）
+C4	top20 GI overlap	test combos	Additive-Regression	train	9	84		判定不能（加法比較不能）	適用可能 9 組 < 20 で top-20 の定義が成立しない
+C1	mse_de	combo_seen2	Additive-Single	train+val	14	14	0.03028608695188138	判定保留（原著手法の再現実行中）	
+C1	mse_de	combo_seen2	Additive-Regression	train+val	14	14	0.017186002402533113	判定保留（原著手法の再現実行中）	
+C1	mse_de	combo_seen1	Additive-Single	train+val	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	combo_seen1	Additive-Regression	train+val	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	combo_seen0	Additive-Single	train+val	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	combo_seen0	Additive-Regression	train+val	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	unseen_single	Additive-Single	train+val	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C1	mse_de	unseen_single	Additive-Regression	train+val	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen2	Additive-Single	train+val	14	14	0.3785600880028124	判定保留（原著手法の再現実行中）	
+C2	frac_in_range_45_55	combo_seen2	Additive-Regression	train+val	14	14	0.33708139126095776	判定保留（原著手法の再現実行中）	
+C2	frac_in_range_45_55	combo_seen1	Additive-Single	train+val	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen1	Additive-Regression	train+val	0	60		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen0	Additive-Single	train+val	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	combo_seen0	Additive-Regression	train+val	0	10		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	unseen_single	Additive-Single	train+val	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C2	frac_in_range_45_55	unseen_single	Additive-Regression	train+val	0	25		判定不能（加法比較不能）	構成遺伝子が学習範囲に無い
+C3	mag_pearson	test combos	Additive-Single	train+val	14	84		判定不能（評価尺度が加法モデルに定義不能）	mag ≡ √2（定数）で PCC 定義不能
+C4	top20 GI overlap	test combos	Additive-Single	train+val	14	84		判定不能（評価尺度が加法モデルに定義不能）	適用可能 14 組 < 20 で top-20 の定義が成立しない; Single は mag 定数で順位付け不能
+C3	mag_pearson	test combos	Additive-Regression	train+val	14	84		判定保留（原著手法の再現実行中）	mag はほぼ定数（μ̂≠ctrl 平均による微小な揺らぎのみ）
+C4	top20 GI overlap	test combos	Additive-Regression	train+val	14	84		判定不能（加法比較不能）	適用可能 14 組 < 20 で top-20 の定義が成立しない

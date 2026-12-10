@@ -1,0 +1,7 @@
+item	original	rba	reason
+python	記載なし	3.10	scgpt<3.11, mamba-ssm cp310 wheel
+mamba-ssm/causal-conv1d	2.2.2/1.4.0 (build 方法記載なし)	公式 prebuilt wheel cu122 torch2.1	pip install が取得する wheel と同一; sm_89 ソースビルドなし
+transformers	4.45.0.dev0	4.44.2	dev 版は未公開
+flash_attn, faiss-gpu	1.0.4, 1.7.2	省略	摂動予測の経路で未使用
+jax/flax/chex/optax/orbax-checkpoint	固定	resolver 任せ	requirements.txt が numpy 1.23.2 と chex 0.1.86 で矛盾
+gears	同梱 gears (DistributedSampler) か pip 0.0.2 か不明	pip cell-gears 0.0.2	同梱版は単一 GPU で失敗; inference.py は同一

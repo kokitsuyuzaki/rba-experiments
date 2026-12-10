@@ -1,0 +1,9 @@
+claim_id	metric	subgroup	info_scope	additive_model	n_applicable	n_total_subgroup	n_total_test	M_additive	verdict	note
+C1	pearson_delta	combo_seen2 ∩ Single-applicable	train	Additive-Single	14	18	116	0.9075401719016822	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending
+C2	pearson_de_delta	combo_seen2 ∩ Single-applicable	train	Additive-Single	14	18	116	0.9669855182536878	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending
+C1	pearson_delta	combo_seen2 ∩ Regression-applicable	train	Additive-Regression	14	18	116	0.9013743980611457	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending
+C2	pearson_de_delta	combo_seen2 ∩ Regression-applicable	train	Additive-Regression	14	18	116	0.9699950700886736	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending
+C1	pearson_delta	combo_seen2 ∩ Single-applicable	train+val	Additive-Single	18	18	116	0.9119332235582013	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending
+C2	pearson_de_delta	combo_seen2 ∩ Single-applicable	train+val	Additive-Single	18	18	116	0.9655849737768677	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending
+C1	pearson_delta	combo_seen2 ∩ Regression-applicable	train+val	Additive-Regression	18	18	116	0.9086373761089201	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending
+C2	pearson_de_delta	combo_seen2 ∩ Regression-applicable	train+val	Additive-Regression	18	18	116	0.9697889963135372	判定保留（scGPT 再現 run 実行待ち）	additive value computed; scGPT/GEARS values on the same subset pending

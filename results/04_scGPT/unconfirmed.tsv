@@ -1,0 +1,6 @@
+item	reason
+LR baseline definition	main text paywalled; no code in Zenodo snapshot
+GEARS hyperparameters / version used for Supp Table 6	not described in SI; preprint v2 says same setting
+number of runs / seeds behind Supp Table 6	no SD reported
+byte identity of public whole-human checkpoint with the run used in the paper	only run name matches (args.json save_dir)
+control-cell pairing (random, created at load) used by authors	data_pyg/cell_graphs.pkl not published

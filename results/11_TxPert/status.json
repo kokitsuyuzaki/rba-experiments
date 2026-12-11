@@ -1,23 +1,30 @@
 {
- "id": "11",
- "method": "TxPert",
- "cohort": "initial",
- "state": "Baseline Audit完了",
- "environment": "rba-txpert 作成済み (python 3.12, torch 2.6.0+cu124, pyg 2.6.1, lightning 2.5.1, scanpy 1.11.1, anndata 0.11.4)",
- "data": "GEARS 版 Norman から TxPert 形式キャッシュ作成済み (89,357 cells x 5,045 genes, 277 conditions; batch=GEM group / 単一 batch の2版)",
- "split": "GEARS simulation split (cell-gears 0.1.2, seed 1-5) 再生成、Phase 1 と md5 一致。seed 1 が Fig.11 の General/Exp.repro 報告値と一致（推定: 原著は seed 1 相当）",
- "reproduction": "TxPert 本体: 実行不能（学習ループ・Norman 用 config/ckpt 非公開、最良モデルは非公開 KG PxMap/TxMap）。General baseline / Exp. reproducibility: 公式実装の最小限の修正で再現（seed 1 で Fig.11 の 8 値と差 ≤0.007、Fig.3B General 0.822 vs 0.836）",
- "additive_single": "適用 combo_seen2 64/90 (train), 90/90 (train+val); seen1/seen0/unseen single 0。適用可能部分集合 Pearson Δ 0.918 (=General 0.918; 単一 batch で完全一致)。combo_seen2 全体 (train+val) 0.911",
- "additive_regression": "推定可能 64/90 (train), 90/90 (train+val)。適用可能部分集合 0.914、combo_seen2 全体 (train+val) 0.912。λ=0.1 (train CV)",
- "claim_audit": "暫定: C1 (Fig.3B/11 Both) 両加法モデルとも 判定不能（再現不能）。報告値参照: TxPert 0.829/0.843 vs AS/AR(train+val, seed1 同一19条件) 0.911/0.911。One/None: 判定不能（加法比較不能）",
- "blocker": "TxPert の予測値が得られない（非公開 KG・学習設定）",
- "running_jobs": [],
- "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": 0,
-  "peak_ram_gb": 12.7,
-  "ckpt_gb": 0,
-  "total_gpu_hours": 0
- },
- "updated": "2026-12-10T14:20:00"
+  "id": "11",
+  "method": "TxPert",
+  "cohort": "initial",
+  "state": "Baseline Audit完了",
+  "environment": "rba-txpert 作成済み (python 3.12, torch 2.6.0+cu124, pyg 2.6.1, lightning 2.5.1, scanpy 1.11.1, anndata 0.11.4)",
+  "data": "GEARS 版 Norman から TxPert 形式キャッシュ作成済み (89,357 cells x 5,045 genes, 277 conditions; batch=GEM group / 単一 batch の2版)",
+  "split": "GEARS simulation split (cell-gears 0.1.2, seed 1-5) 再生成、Phase 1 と md5 一致。seed 1 が Fig.11 の General/Exp.repro 報告値と一致（推定: 原著は seed 1 相当）",
+  "reproduction": "TxPert 本体: 実行不能（学習ループ・Norman 用 config/ckpt 非公開、最良モデルは非公開 KG PxMap/TxMap）。General baseline / Exp. reproducibility: 公式実装の最小限の修正で再現（seed 1 で Fig.11 の 8 値と差 ≤0.007、Fig.3B General 0.822 vs 0.836）",
+  "additive_single": "適用 combo_seen2 64/90 (train), 90/90 (train+val); seen1/seen0/unseen single 0。適用可能部分集合 Pearson Δ 0.918 (=General 0.918; 単一 batch で完全一致)。combo_seen2 全体 (train+val) 0.911",
+  "additive_regression": "推定可能 64/90 (train), 90/90 (train+val)。適用可能部分集合 0.914、combo_seen2 全体 (train+val) 0.912。λ=0.1 (train CV)",
+  "claim_audit": "暫定: C1 (Fig.3B/11 Both) 両加法モデルとも 判定不能（再現不能）。報告値参照: TxPert 0.829/0.843 vs AS/AR(train+val, seed1 同一19条件) 0.911/0.911。One/None: 判定不能（加法比較不能）",
+  "blocker": "TxPert の予測値が得られない（非公開 KG・学習設定）",
+  "running_jobs": [],
+  "gpu_estimate": {
+    "epoch_minutes": null,
+    "peak_vram_gb": 0,
+    "peak_ram_gb": 12.7,
+    "ckpt_gb": 0,
+    "total_gpu_hours": 0
+  },
+  "updated": "2026-12-10T14:20:00",
+  "user_decisions": [
+    {
+      "date": "2026-12-11",
+      "decision": "TxPert 公開KG再学習: 実施しない",
+      "by": "user"
+    }
+  ]
 }

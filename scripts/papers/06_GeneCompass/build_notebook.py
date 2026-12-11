@@ -64,7 +64,7 @@ cells.append(md("""
 2. **GEARS 用 GeneCompass embedding は依然非公開**（issue #21/#25 未回答、fork 23 件に追加ファイルなし、ScienceDB の 2 データセット
    SUZOdk1y（Base/Small 重み）と Z7juIn（issue #20 で案内、Immune/CPA データと 55M id_value_fourPrior モデル）にも GEARS/Norman 関連なし）。
    `id_only` は prior を使わない事前学習アブレーション版であり、公開 checkpoint（4 prior 込みの Base/Small）とは別モデル。768→64 の変換方法はどこにも記述がない。
-   → **embedding 再生成は論文・コードの記述では一意に決まらず、独自再実装は行わない**（ユーザー判断事項）。
+   → **embedding 再生成は論文・コードの記述では一意に決まらない。2026-12-11 ユーザー判断により独自再生成は実施しない。**
 3. **評価集合の推定**: 論文の "102 one-gene and 128 two-gene" は、GEARS 0.0.3 の GO フィルタ後 Norman の全摂動（単独 102 遺伝子／148 ラベル、組合せ 128）と**完全一致**。
    simulation seed 1 の test（組合せ 71）とは一致しない。著者コード `geares/gears.py` `plot_perturbation` は `predict()` で任意の摂動を予測し
    top20 non-dropout DEG の |median(真の変化) − 予測変化| を計算する（Fig. 5g/S9h–j の作図コード）。
@@ -140,10 +140,10 @@ print("GEARS comparator (10 epochs) finished:", GEARS_DONE)
 """))
 cells.append(md("""
 ### 8.1 GeneCompass arm: 実行不能
-非公開の embedding（`id_only_emb.pickle` 等）と生成手順（768→64 変換を含む）が無いため実行しない（§3）。区分: **実行不能（非公開）**。
+非公開の embedding（`id_only_emb.pickle` 等）と生成手順（768→64 変換を含む）が無いため実行しない（§3）。区分: **実行不能（非公開）**（2026-12-11 ユーザー判断: 独自再生成は実施しない）。
 
 ### 8.2 GEARS comparator arm（cell-gears 0.0.3）
-GPU キューで実行（`tmux 06_gears003`、ログ `/data/rba/logs/06_GeneCompass/gears003_{smoke_ep1,main_ep10}.log`）。終了後に本 Notebook を再実行すると下表が埋まる。
+GPU キューで実行済み（`gears003_main_ep10` rc=0, 2026-12-11T00:09:59Z、ログ `/data/rba/logs/06_GeneCompass/gears003_{smoke_ep1,main_ep10}.log`）。
 """))
 cells.append(code("""
 # (re)run additive evaluation (+ GEARS comparator predictions if present) and paired bootstrap
@@ -239,7 +239,7 @@ for cid, metric, sub in [("C1", "top20_DE_MSE", "all"), ("C2", "spearman_change"
                        "n_applicable": None, "n_total": None, "delta (M(A)-M(D))": None, "ci_low": None, "ci_high": None,
                        "ci_method": "-", "sig_direction": "-", "rank_reversal_point_estimate": "-", "equivalence_margin": "not set (v0.3)",
                        "tost_result": "-", "verdict": "判定不能（再現不能）",
-                       "note": "原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開）。報告値参照比較は §11 図・報告書 §6（主判定と区別）"})
+                       "note": "原著手法 A=GeneCompass(GEARS+embedding) を実行できない（embedding 非公開、独自再生成は実施しない=2026-12-11 ユーザー判断）。報告値参照比較は §11 図・報告書 §6（主判定と区別）"})
 pd.DataFrame(CLAIMS)
 """))
 cells.append(C[26])

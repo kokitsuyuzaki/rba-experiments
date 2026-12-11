@@ -8,15 +8,15 @@
 
 | 項目 | 状態 |
 |---|---|
-| 原著手法（GEARS + GeneCompass embedding） | **実行不能（非公開）**。GEARS 用 GeneCompass embedding・生成手順・再前処理済み Norman が 2026-12-10 時点でも非公開。独自再実装は**未実施**（§8 のユーザー判断事項） |
+| 原著手法（GEARS + GeneCompass embedding） | **実行不能（非公開）**。GEARS 用 GeneCompass embedding・生成手順・再前処理済み Norman が 2026-12-10 時点でも非公開。独自再実装は**実施しない**（2026-12-11 ユーザー判断、§8） |
 | 原著データの再構成 | **実行済み**。3,040 遺伝子の集合を作者公開 config と完全一致する形で再構成（細胞選択・発現値は未確認） |
 | 分割 | **実行済み**。著者の geares（GEARS 0.0.3 ベース）で simulation seed 1 を再生成 |
-| 比較手法 GEARS（cell-gears 0.0.3）の再現 | **実行中（GPU キュー待ち）**。tmux `06_gears003`、1 epoch の動作確認 → 10 epoch 本番を連続実行 |
+| 比較手法 GEARS（cell-gears 0.0.3）の再現 | **実行済み**（1 epoch 動作確認 → 10 epoch 本番、`gears003_main_ep10` rc=0、2026-12-11T00:09:59Z 終了） |
 | Additive-Single / Additive-Regression | **実行済み**（train 主解析、train+val 感度解析） |
 | 報告値参照比較（§6.4） | **実行済み**（図読み値。条件集合が一致しないため参考） |
-| 暫定 Claim Audit | **判定不能（再現不能）**（全主張・両加法モデル） |
+| 暫定 Claim Audit | **判定不能（再現不能）**（全主張・両加法モデル。独自再実装を行わない判断により確定） |
 
-state = `ユーザー判断待ち`（GEARS comparator は実行中）。
+state = `Baseline Audit完了`（2026-12-11 更新）。原著手法 GeneCompass は実行不能のまま確定（**2026-12-11 ユーザー判断: embedding の独自再生成は実施しない**）。比較手法 GEARS の再現と、加法モデル 2 種の追加（GEARS 比較・報告値参照比較）は完了。Claim Audit は全項目「判定不能（再現不能）」で確定。
 
 ## 2. 環境
 
@@ -92,7 +92,7 @@ test サブグループ: combo_seen0 9 / combo_seen1 43 / combo_seen2 19 / unsee
 | arm | 区分 | 理由 |
 |---|---|---|
 | GeneCompass（GEARS + embedding） | **実行不能** | embedding・生成手順（768→64 変換、使用 checkpoint `id_only` を含む）・細胞選択が非公開 |
-| GEARS（比較手法） | 公式実装（cell-gears 0.0.3）を再構成データで実行中 | 比較手法の学習条件は論文に記載なし。GeneCompass 側 config（hidden 64）と `gears_work.py`（10 epochs, bs 16/64）に合わせた（仮定） |
+| GEARS（比較手法） | 公式実装（cell-gears 0.0.3）を再構成データで実行（無修正。データは §3.3 の再構成版） | 比較手法の学習条件は論文に記載なし。GeneCompass 側 config（hidden 64）と `gears_work.py`（10 epochs, bs 16/64）に合わせた（仮定） |
 
 ### 5.2 報告値（図読み、`results/06_GeneCompass/reported_values.tsv`）
 数値表・source data が無いため、Fig. 5（Springer の PNG、表示 1708 px 幅）と Supp. Fig. S9（PDF を 440 dpi でラスタ化）の棒の端の画素位置を軸目盛から線形換算した（精度 ±2 px 程度）。
@@ -111,9 +111,28 @@ test サブグループ: combo_seen0 9 / combo_seen1 43 / combo_seen2 19 / unsee
 | S9f | 誤方向数 | **two-gene** | **≈173** | **≈159** |
 | S9f | 誤方向数 | one-gene | ≈164 | ≈131 |
 
-### 5.3 再現値
-GEARS comparator は**未完了**（GPU キュー待ち。§9）。完了後に `notebooks/06_GeneCompass.ipynb` を再実行すると §8 の `REPRO` 表に E1/E2 それぞれの再現値が入る。
-E2 で GEARS の報告値（ρ 0.854、誤方向 ≈173、deviation ≈7.24）に近く、E1 で離れれば仮説 H_all を支持する材料になる（逆も同様）。
+### 5.3 再現値（GEARS comparator、cell-gears 0.0.3、単一 run）
+実行: `/data/rba/logs/06_GeneCompass/gears003_main_ep10.log`（10 epoch、学習 1,047 秒 = 約 105 秒/epoch、peak VRAM 1.7 GB、peak RSS 10.5 GB）。
+best epoch は val top-20 DE MSE 最小の epoch 2（0.2059）。出力: `/data/rba/runs/06_GeneCompass/gears003_seed1/`（`run_info_ep10.json`, `pred_all_perts.pkl`, `pred_test_loader.pkl`）。
+GEARS 組み込みの test 指標: Top20 DE MSE 0.180（1+2 遺伝子 test 107 条件）。
+
+| 図 | 尺度 | サブグループ | 報告値（図読み） | 再現: E2 全 128 組合せ | 再現: E1 seed1 test 71 組合せ |
+|---|---|---|---|---|---|
+| Fig. 5b | Top20 DE MSE | 全摂動（報告）/ test（再現） | 0.201 | — | 0.180（test 全 107 条件, −10%） |
+| S9b | Spearman ρ | two-gene | 0.854 | 0.876（+2.6%） | 0.866（+1.4%） |
+| S9f | 誤方向数（合計） | two-gene | ≈173 | 309（+79%） | 182（+5%） |
+| Fig. 5e | deviation（median, コード） | two-gene | ≈7.24 | 8.55（+18%） | 9.32（+29%） |
+| Fig. 5e | deviation（mean, 本文） | two-gene | ≈7.24 | 7.03（−3%） | 7.75（+7%） |
+
+（`results/06_GeneCompass/repro.tsv`。E1 の値は `predict()` による予測。GEARS の test loader（ランダム対照細胞と対応付け）による予測でもほぼ同じ: ρ 0.863、誤方向 188、deviation median 9.31。）
+
+所見:
+- Spearman ρ は両評価集合で報告値の ±3% 以内。Top20 DE MSE は −10%。
+- 誤方向数は合計値なので評価集合の大きさに依存する。E1（71 組合せ）の 182 が報告値 ≈173 に近く、E2（128 組合せ）の 309 は大きく離れる。
+  deviation は mean 版で E2（7.03）が近く、median 版（著者コード）ではどちらも報告値より大きい。
+  → **評価集合の仮説 H_all（全 128 組合せ）は誤方向数では支持されず、尺度によって近い集合が異なる。評価集合は確定できない（未確認のまま）。**
+- GEARS 比較条件・細胞選択・発現値が未確認のため、数値差の原因は特定できない。単一 run（原著も反復なし）。
+- 原著の結論（GeneCompass > GEARS）は、原著手法を実行できないため検証できない。
 
 ### 5.4 逸脱
 scikit-learn 1.7.2、前処理環境（§2、同一性確認済み）、細胞選択なし・再正規化なし（§3.3）、GEARS 比較条件（§5.1）、GeneCompass arm 不実行。
@@ -153,18 +172,45 @@ scikit-learn 1.7.2、前処理環境（§2、同一性確認済み）、細胞�
 
 注意: E2 の Additive-Regression は train 組合せ 39 件で**当該組合せを学習に含む**（in-sample）。仮説 H_all の下では原著手法も同じ組合せを学習しているが、加法モデルの性能としては楽観的である。Additive-Single は組合せ自体を使わない。
 
-### 6.4 報告値参照比較（§6.4、主判定ではない）
-図: `results/06_GeneCompass/figures/fig5e_S9bf_reference_comparison.{png,svg}`（Notebook §11）。
-報告値（two-gene、128 組合せ全体と推定）: GEARS ρ 0.854 / 誤方向 ≈173（1.35/摂動）/ deviation ≈7.24、GeneCompass ρ 0.865 / ≈159（1.24/摂動）/ ≈6.96。
+### 6.4 同一条件での比較: 再現 GEARS（B*）vs 加法モデル
+加法モデルが適用可能な組合せ上で、再現 GEARS も同じ組合せで再集計（`results/06_GeneCompass/metrics_summary.tsv` の `common_additive_applicable[...]`）。
+不確かさ: 条件単位の対応付き bootstrap 10,000 回（主）、遺伝子クラスター bootstrap 2,000 回（感度）。`results/06_GeneCompass/paired_bootstrap_gears_vs_additive.tsv`。
+Δ は「GEARS が良いと正」の向き（損失型尺度は符号反転）。
+
+**E1（simulation seed1 test、主）**
+
+| 加法モデル（情報範囲） | n | 尺度 | GEARS | 加法 | Δ | 95% CI（条件 bootstrap） | 95% CI（遺伝子クラスター） |
+|---|---|---|---|---|---|---|---|
+| Additive-Single (train) | 15 | Top20 DE MSE | 0.175 | 0.043 | −0.133 | [−0.177, −0.088] | [−0.204, −0.051] |
+| Additive-Single (train) | 15 | deviation (median) | 8.58 | 4.09 | −4.49 | [−6.12, −3.04] | [−7.06, −1.84] |
+| Additive-Single (train) | 15 | deviation (mean) | 7.21 | 3.34 | −3.86 | [−5.09, −2.64] | [−5.79, −1.57] |
+| Additive-Single (train) | 15 | 誤方向数（合計） | 26 | 1 | −25 | [−54, −5] | [−81, 0] |
+| Additive-Regression (train) | 15 | Top20 DE MSE | 0.175 | 0.047 | −0.129 | [−0.172, −0.087] | [−0.197, −0.052] |
+| Additive-Regression (train) | 15 | deviation (median) | 8.58 | 4.66 | −3.92 | [−4.96, −2.89] | [−5.59, −2.00] |
+| Additive-Regression (train) | 15 | deviation (mean) | 7.21 | 3.36 | −3.85 | [−4.91, −2.79] | [−5.44, −1.77] |
+| Additive-Regression (train) | 15 | 誤方向数（合計） | 26 | 2 | −24 | [−51, −5] | [−74, 0] |
+| Additive-Single (train+val) | 19 | Top20 DE MSE | 0.207 | 0.046 | −0.161 | [−0.205, −0.118] | [−0.232, −0.073] |
+| Additive-Regression (train+val) | 19 | Top20 DE MSE | 0.207 | 0.040 | −0.168 | [−0.214, −0.123] | [−0.249, −0.080] |
+
+Spearman ρ（プール, 同じ 15 組合せ）: GEARS 0.904、Additive-Single 0.956、Additive-Regression 0.952（プール相関のため bootstrap 未実施）。
+train+val の deviation・誤方向数も同方向（表は TSV 参照）。
+
+- 適用可能な 15 組合せ（GEARS 定義の combo_seen2 のうち構成単独が train にあるもの）では、両加法モデルとも全尺度で再現 GEARS より点推定が良く、
+  条件単位 bootstrap の CI は全て 0 を含まない（誤方向数の遺伝子クラスター CI の上端のみ 0）。
+- combo_seen0/seen1（52 件）は加法モデル比較不能。順位の比較は seen2 の適用可能部分集合に限られる。
+- これは比較手法 B*（GEARS）との比較であり、原著手法 A（GeneCompass）との比較ではない。
+
+**E2（全 128 組合せ、参考）**: Additive-Single（train, n=59）でも Δ は全尺度で負（例: Top20 DE MSE −0.069 [−0.101, −0.033]）。
+ただし E2 では train 組合せを GEARS も学習しており、Additive-Regression は train 組合せで in-sample（§6.3）。
+
+### 6.5 報告値参照比較（§6.4、主判定ではない）
+図: `results/06_GeneCompass/figures/fig5e_S9bf_reference_comparison.{png,svg}`（Notebook §11。誤方向数は摂動あたりに正規化）。
+報告値（two-gene）: GEARS ρ 0.854 / 誤方向 ≈173 / deviation ≈7.24、GeneCompass ρ 0.865 / ≈159 / ≈6.96。
 加法モデルは適用可能な 15–59 組合せで ρ 0.95–0.98、誤方向 0.03–0.17/摂動、deviation 3.5–4.7。
+条件集合・データ・評価集合が一致しないため、**この比較から順位逆転を主張しない**（experiment_plan §8.3）。
 
-**この比較から順位逆転を主張しない**（experiment_plan §8.3）。理由: (1) 条件集合が異なる（加法モデルは単独摂動が train にある組合せ＝相対的に予測しやすい部分集合のみ）、
-(2) 原著のデータ（細胞選択・発現値）・評価集合が確定していない、(3) 報告値は図読みで単一 run。
-同一条件での比較は GEARS comparator の完了後に E1/E2 の共通部分集合で行う（`scripts/papers/06_GeneCompass/bootstrap_compare.py`: 条件単位の対応付き bootstrap 10,000 回、遺伝子クラスター bootstrap を感度解析）。
-ただし比較対象は再現した GEARS（B*）であり、原著手法 A（GeneCompass）ではない。
-
-### 6.5 不確かさ
-単一 split・単一 seed（原著も反復なし）。split 内の条件単位 bootstrap と遺伝子クラスター bootstrap のみ可能（GEARS 完了後に算出）。報告値には反復・誤差棒がない。
+### 6.6 不確かさ
+単一 split・単一 seed（原著も反復なし）。上記 CI は split 内の test 条件の標本変動のみを表し、学習乱数・split 間の変動は含まない。適用可能条件は 15–19 件と少ない。
 
 ## 7. 暫定 Claim Audit
 
@@ -176,7 +222,7 @@ scikit-learn 1.7.2、前処理環境（§2、同一性確認済み）、細胞�
 | C4 deviation 減少（Fig. 5e/f） | deviation / better 割合 | two-gene | 判定不能（再現不能） | 判定不能（再現不能） |
 
 - 原著手法 A = GeneCompass embedding 版 GEARS を実行できないため、§8.3 の機械的判定は全て「判定不能（再現不能）」。
-- 副次情報（主判定と区別）: E1 では combo_seen0/seen1（52/71 件）で加法モデルは比較不能、seen2 でのみ適用可能。報告値参照比較では加法モデルの値が報告値より良い方向にあるが、条件集合が異なり順位逆転とはしない（§6.4）。
+- 副次情報（主判定と区別）: E1 の加法適用可能 15 組合せでは、両加法モデルとも再現 GEARS（原著の比較手法 B*）より全尺度で有意に良い（§6.4）。仮に原著手法 A が GEARS と同程度であれば M(D) > M(B*) の状況にあたるが、A を実行できないため §8.3 の判定には用いない。combo_seen0/seen1（52/71 件）は加法比較不能。報告値参照比較（§6.5）は条件集合が異なり順位逆転としない。
 - C4 の "better 割合"（Fig. 5f）は原著手法と比較手法の摂動単位の予測を必要とし、原著手法の予測が無いため計算不能。
 
 ## 8. 問題と対応、未確認事項、ユーザー判断が必要な事項
@@ -185,7 +231,7 @@ scikit-learn 1.7.2、前処理環境（§2、同一性確認済み）、細胞�
 1. embedding 非公開 → 公開物を全数確認（§3.1）。再生成は行わず停止。
 2. 3,040 遺伝子の不明点 → 公開 config から遺伝子集合を確定し、再構成データを作成。
 3. 評価集合の不一致 → E1/E2 を併記し、GEARS comparator の再現値で仮説を検証する設計にした。
-4. GPU キューが長い（02 GEARS 5 seeds 等が先行） → 1 epoch 確認と本番を 1 つの tmux で連続投入、CPU 側の処理（分割・加法モデル・評価コード）を先に完了。
+4. GPU キューが長い（02 GEARS 5 seeds 等が先行） → 1 epoch 確認と本番を 1 つの tmux で連続投入、CPU 側の処理（分割・加法モデル・評価コード）を先に完了。両ジョブとも rc=0 で終了。
 5. 最初に投入した smoke ジョブ（`gears003_smoke_ep1`、13:08 QUEUED）は、データ前処理を GPU ロック外で先に済ませるため開始前に取り消した。`/data/rba/logs/gpu_queue.tsv` に END の無い QUEUED 行が 1 行残る（13:08:52、pid 76055）。
 
 ### 未確認事項
@@ -197,19 +243,18 @@ scikit-learn 1.7.2、前処理環境（§2、同一性確認済み）、細胞�
 6. GEARS 比較条件（版・遺伝子集合・epoch・hidden）。
 7. 論文 loss 記述（top20 MSE）と実装（GEARS autofocus loss）の不一致（Phase 0 と同じ）。
 
-### ユーザー判断が必要な事項
-- **GeneCompass embedding の独自再実装を行うか。** 行う場合に必要な仮定（すべて論文・コードに記述なし）:
+### ユーザー判断（記録）
+- **2026-12-11 ユーザー判断: GeneCompass embedding の独自再生成は実施しない。**（統括エージェント経由で通知）
+  これにより原著手法 A は「実行不能（非公開）」で確定し、Claim Audit C1–C4 は両加法モデルとも「判定不能（再現不能）」で確定する。再現 GEARS（B*）との比較（§6.4）と報告値参照比較（§6.5）は副次結果として残す。
+- 判断時に提示した内容（参考として保存）: **GeneCompass embedding の独自再実装を行うか。** 行う場合に必要な仮定（すべて論文・コードに記述なし）:
   (a) checkpoint: 公開 Base（4 prior 込み）で代用（論文コードの既定は非公開の `id_only`）、
   (b) 入力: Norman 細胞を GeneCompass 前処理（正規化中央値辞書・上位 2048 遺伝子への順位付け。issue #12/#26 で辞書ファイル欠落の報告あり）で token 化、
   (c) 768 → 64 変換: PCA / ランダム射影 / 学習可能な線形層のいずれか（根拠なし）、
   (d) 細胞ごと 2048×64 の文脈依存 embedding を全細胞分保持（fp32 で約 89,357 × 2048 × 64 × 4 B ≈ 47 GB。`free -g`: total 248 / available 240 GB を確認済み、上限 100 GB 内）。
   これは「非公開部分の独自再実装」であり、結果は公式実装による再現と区別される。仮定 (c) の選択が結果を左右する可能性が高く、原著の主張の検証としての価値は限定的と考える。
-- 上記を行わない場合、本論文の Claim Audit は「判定不能（再現不能）」で確定し、報告値参照比較と GEARS comparator との比較を副次結果として残す。
+- 上記を行わない場合、本論文の Claim Audit は「判定不能（再現不能）」で確定し、報告値参照比較と GEARS comparator との比較を副次結果として残す。→ この方針で確定。
 
 ## 9. 次の作業
-1. GEARS comparator（tmux `06_gears003`）の完了を待つ。完了条件: `/data/rba/runs/06_GeneCompass/gears003_seed1/run_info_ep10.json` の存在。
-   ログ: `/data/rba/logs/06_GeneCompass/gears003_smoke_ep1.log`, `/data/rba/logs/06_GeneCompass/gears003_main_ep10.log`。
-   1 epoch の実測（時間・VRAM・RAM）は `run_info_ep1.json` に出力され、status.json の gpu_estimate に転記する。
-2. 完了後: `python scripts/papers/06_GeneCompass/build_notebook.py` → `jupyter nbconvert --execute`（kernel `rba-genecompass`）で Notebook を再実行
-   （`evaluate.py` が GEARS 予測を取り込み、`bootstrap_compare.py` が対応付き比較を作る）。本報告書 §5.3・§6 を更新。
-3. ユーザー判断（§8）に応じて embedding の独自再実装を行うか決める。
+1. （完了）GEARS comparator の 10 epoch 学習と Notebook 再実行（E1/E2 再現値・対応付き bootstrap を反映）。
+2. （決定済み）GeneCompass embedding の独自再生成は実施しない（2026-12-11 ユーザー判断）。
+3. 評価集合の不一致（§5.3 所見）は未確認事項として残す。著者への問い合わせ（issue）を行うかは統括・ユーザー判断。

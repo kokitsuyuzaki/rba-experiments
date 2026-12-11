@@ -11,6 +11,12 @@ E1_test_all_combos	common_additive_applicable[train+val]	Additive-Single	train+v
 E1_test_all_combos	method_applicable	Additive-Regression	train+val	71	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
 E1_test_all_combos	common_additive_applicable[train]	Additive-Regression	train+val	71	15	0.04256989079965422	0.002075914274581814	4.332568481372849	2.907580966397812	2.0	0.9553399482216468
 E1_test_all_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	71	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
+E1_test_all_combos	method_applicable	GEARS(reproduced)	train	71	71	0.17978997727934742	0.007708194173715064	9.315112903084554	7.74795808254833	182.0	0.8656563591339852
+E1_test_all_combos	common_additive_applicable[train]	GEARS(reproduced)	train	71	15	0.17532902794579666	0.0059509162635852896	8.580967076619466	7.205999596913656	26.0	0.9035975955288391
+E1_test_all_combos	common_additive_applicable[train+val]	GEARS(reproduced)	train	71	19	0.20708641125575492	0.006868365527081646	8.78650881114759	7.512866873490183	47.0	0.8503941381719731
+E1_test_all_combos	method_applicable	GEARS(reproduced,test_loader)	train	71	71	0.18021169775755894	0.007842205740301542	9.310565535451325	7.746394123829586	188.0	0.8629903584432683
+E1_test_all_combos	common_additive_applicable[train]	GEARS(reproduced,test_loader)	train	71	15	0.17343513779342173	0.006014254145945112	8.552548011144003	7.2021623134613035	31.0	0.9016193513261257
+E1_test_all_combos	common_additive_applicable[train+val]	GEARS(reproduced,test_loader)	train	71	19	0.20455454534998066	0.006915809991034238	8.724850968310708	7.48349058000665	50.0	0.848824146252653
 E1_test_combo_seen0	method_applicable	Additive-Single	train	9	0						
 E1_test_combo_seen0	common_additive_applicable[train]	Additive-Single	train	9	0						
 E1_test_combo_seen0	common_additive_applicable[train+val]	Additive-Single	train	9	0						
@@ -23,6 +29,12 @@ E1_test_combo_seen0	common_additive_applicable[train+val]	Additive-Single	train+
 E1_test_combo_seen0	method_applicable	Additive-Regression	train+val	9	0						
 E1_test_combo_seen0	common_additive_applicable[train]	Additive-Regression	train+val	9	0						
 E1_test_combo_seen0	common_additive_applicable[train+val]	Additive-Regression	train+val	9	0						
+E1_test_combo_seen0	method_applicable	GEARS(reproduced)	train	9	9	0.14015323089228737	0.0071740771850777995	8.430575423770481	7.1679793993632	17.0	0.8982026194224102
+E1_test_combo_seen0	common_additive_applicable[train]	GEARS(reproduced)	train	9	0						
+E1_test_combo_seen0	common_additive_applicable[train+val]	GEARS(reproduced)	train	9	0						
+E1_test_combo_seen0	method_applicable	GEARS(reproduced,test_loader)	train	9	9	0.14435644716852242	0.00751270576276713	8.467861652374268	7.178291002909343	17.0	0.9003652376102144
+E1_test_combo_seen0	common_additive_applicable[train]	GEARS(reproduced,test_loader)	train	9	0						
+E1_test_combo_seen0	common_additive_applicable[train+val]	GEARS(reproduced,test_loader)	train	9	0						
 E1_test_combo_seen1	method_applicable	Additive-Single	train	43	0						
 E1_test_combo_seen1	common_additive_applicable[train]	Additive-Single	train	43	0						
 E1_test_combo_seen1	common_additive_applicable[train+val]	Additive-Single	train	43	0						
@@ -35,6 +47,12 @@ E1_test_combo_seen1	common_additive_applicable[train+val]	Additive-Single	train+
 E1_test_combo_seen1	method_applicable	Additive-Regression	train+val	43	0						
 E1_test_combo_seen1	common_additive_applicable[train]	Additive-Regression	train+val	43	0						
 E1_test_combo_seen1	common_additive_applicable[train+val]	Additive-Regression	train+val	43	0						
+E1_test_combo_seen1	method_applicable	GEARS(reproduced)	train	43	43	0.17602482546380785	0.008191073177988792	9.73381790449453	7.973226480705794	118.0	0.8645738543988498
+E1_test_combo_seen1	common_additive_applicable[train]	GEARS(reproduced)	train	43	0						
+E1_test_combo_seen1	common_additive_applicable[train+val]	GEARS(reproduced)	train	43	0						
+E1_test_combo_seen1	method_applicable	GEARS(reproduced,test_loader)	train	43	43	0.1769601431307058	0.008320508508531506	9.745749529017958	7.981466110362563	121.0	0.8597587246916989
+E1_test_combo_seen1	common_additive_applicable[train]	GEARS(reproduced,test_loader)	train	43	0						
+E1_test_combo_seen1	common_additive_applicable[train+val]	GEARS(reproduced,test_loader)	train	43	0						
 E1_test_combo_seen2	method_applicable	Additive-Single	train	19	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
 E1_test_combo_seen2	common_additive_applicable[train]	Additive-Single	train	19	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
 E1_test_combo_seen2	common_additive_applicable[train+val]	Additive-Single	train	19	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
@@ -47,39 +65,63 @@ E1_test_combo_seen2	common_additive_applicable[train+val]	Additive-Single	train+
 E1_test_combo_seen2	method_applicable	Additive-Regression	train+val	19	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
 E1_test_combo_seen2	common_additive_applicable[train]	Additive-Regression	train+val	19	15	0.04256989079965422	0.002075914274581814	4.332568481372849	2.907580966397812	2.0	0.9553399482216468
 E1_test_combo_seen2	common_additive_applicable[train+val]	Additive-Regression	train+val	19	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
+E1_test_combo_seen2	method_applicable	GEARS(reproduced)	train	19	19	0.20708641125575492	0.006868365527081646	8.78650881114759	7.512866873490183	47.0	0.8503941381719731
+E1_test_combo_seen2	common_additive_applicable[train]	GEARS(reproduced)	train	19	15	0.17532902794579666	0.0059509162635852896	8.580967076619466	7.205999596913656	26.0	0.9035975955288391
+E1_test_combo_seen2	common_additive_applicable[train+val]	GEARS(reproduced)	train	19	19	0.20708641125575492	0.006868365527081646	8.78650881114759	7.512866873490183	47.0	0.8503941381719731
+E1_test_combo_seen2	method_applicable	GEARS(reproduced,test_loader)	train	19	19	0.20455454534998066	0.006915809991034238	8.724850968310708	7.48349058000665	50.0	0.848824146252653
+E1_test_combo_seen2	common_additive_applicable[train]	GEARS(reproduced,test_loader)	train	19	15	0.17343513779342173	0.006014254145945112	8.552548011144003	7.2021623134613035	31.0	0.9016193513261257
+E1_test_combo_seen2	common_additive_applicable[train+val]	GEARS(reproduced,test_loader)	train	19	19	0.20455454534998066	0.006915809991034238	8.724850968310708	7.48349058000665	50.0	0.848824146252653
 E2_all_128_combos	method_applicable	Additive-Single	train	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
-E2_all_128_combos	common_additive_applicable[train]	Additive-Single	train	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
-E2_all_128_combos	common_additive_applicable[train+val]	Additive-Single	train	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
+E2_all_128_combos	common_additive_applicable[train]	Additive-Single	train	128	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Single	train	128	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
 E2_all_128_combos	method_applicable	Additive-Regression	train	128	59	0.01972275288115944	0.0009640400025940566	3.5198719668008027	1.9468996719980385	2.0	0.9753184057740317
-E2_all_128_combos	common_additive_applicable[train]	Additive-Regression	train	128	59	0.01972275288115944	0.0009640400025940566	3.5198719668008027	1.9468996719980385	2.0	0.9753184057740317
-E2_all_128_combos	common_additive_applicable[train+val]	Additive-Regression	train	128	59	0.01972275288115944	0.0009640400025940566	3.5198719668008027	1.9468996719980385	2.0	0.9753184057740317
+E2_all_128_combos	common_additive_applicable[train]	Additive-Regression	train	128	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Regression	train	128	15	0.04655446870359293	0.0022180871852084338	4.661669368642166	3.355244958991281	2.0	0.9523670263002921
 E2_all_128_combos	method_applicable	Additive-Single	train+val	128	76	0.05415115190045826	0.0022400197294845975	4.0430589933533865	3.279626022260281	11.0	0.9544160349063425
-E2_all_128_combos	common_additive_applicable[train]	Additive-Single	train+val	128	59	0.05644126375281711	0.0023449588679584406	4.259173598497228	3.381905250789675	10.0	0.9517937344595886
-E2_all_128_combos	common_additive_applicable[train+val]	Additive-Single	train+val	128	76	0.05415115190045826	0.0022400197294845975	4.0430589933533865	3.279626022260281	11.0	0.9544160349063425
+E2_all_128_combos	common_additive_applicable[train]	Additive-Single	train+val	128	15	0.04281367973853409	0.0020652009835633494	4.09343393908625	3.3432701970028806	1.0	0.955499061100679
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Single	train+val	128	19	0.04578817812638742	0.0022603978798943704	4.042384452177717	3.392317568789763	1.0	0.9536763813424864
 E2_all_128_combos	method_applicable	Additive-Regression	train+val	128	76	0.015846462040004842	0.000754098331062737	3.1107931352299625	1.6502282607007814	2.0	0.9832875893548667
-E2_all_128_combos	common_additive_applicable[train]	Additive-Regression	train+val	128	59	0.016444890336266307	0.0007972264505851218	3.2462444879049204	1.6673186620323064	2.0	0.9828951863483607
-E2_all_128_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	128	76	0.015846462040004842	0.000754098331062737	3.1107931352299625	1.6502282607007814	2.0	0.9832875893548667
+E2_all_128_combos	common_additive_applicable[train]	Additive-Regression	train+val	128	15	0.04256989079965422	0.002075914274581814	4.332568481372849	2.907580966397812	2.0	0.9553399482216468
+E2_all_128_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	128	19	0.03946114135909174	0.0019068391857617205	4.076716888035074	2.839521877570615	2.0	0.9567446341114041
+E2_all_128_combos	method_applicable	GEARS(reproduced)	train	128	128	0.16280647667008452	0.006671746984466154	8.552731553092599	7.025121891871095	309.0	0.8764313185014827
+E2_all_128_combos	common_additive_applicable[train]	GEARS(reproduced)	train	128	15	0.17532902794579666	0.0059509162635852896	8.580967076619466	7.205999596913656	26.0	0.9035975955288391
+E2_all_128_combos	common_additive_applicable[train+val]	GEARS(reproduced)	train	128	19	0.20708641125575492	0.006868365527081646	8.78650881114759	7.512866873490183	47.0	0.8503941381719731
+E2_all_128_combos	method_applicable	GEARS(reproduced,test_loader)	train	128	71	0.18021169775755894	0.007842205740301542	9.310565535451325	7.746394123829586	188.0	0.8629903584432683
+E2_all_128_combos	common_additive_applicable[train]	GEARS(reproduced,test_loader)	train	128	15	0.17343513779342173	0.006014254145945112	8.552548011144003	7.2021623134613035	31.0	0.9016193513261257
+E2_all_128_combos	common_additive_applicable[train+val]	GEARS(reproduced,test_loader)	train	128	19	0.20455454534998066	0.006915809991034238	8.724850968310708	7.48349058000665	50.0	0.848824146252653
 E2_train_combos	method_applicable	Additive-Single	train	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
-E2_train_combos	common_additive_applicable[train]	Additive-Single	train	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
-E2_train_combos	common_additive_applicable[train+val]	Additive-Single	train	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	common_additive_applicable[train]	Additive-Single	train	39	0						
+E2_train_combos	common_additive_applicable[train+val]	Additive-Single	train	39	0						
 E2_train_combos	method_applicable	Additive-Regression	train	39	39	0.007324439259784774	0.0003157821476291499	2.9470443546147833	1.2365966365109702	0.0	0.9916173179367235
-E2_train_combos	common_additive_applicable[train]	Additive-Regression	train	39	39	0.007324439259784774	0.0003157821476291499	2.9470443546147833	1.2365966365109702	0.0	0.9916173179367235
-E2_train_combos	common_additive_applicable[train+val]	Additive-Regression	train	39	39	0.007324439259784774	0.0003157821476291499	2.9470443546147833	1.2365966365109702	0.0	0.9916173179367235
+E2_train_combos	common_additive_applicable[train]	Additive-Regression	train	39	0						
+E2_train_combos	common_additive_applicable[train+val]	Additive-Regression	train	39	0						
 E2_train_combos	method_applicable	Additive-Single	train+val	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
-E2_train_combos	common_additive_applicable[train]	Additive-Single	train+val	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
-E2_train_combos	common_additive_applicable[train+val]	Additive-Single	train+val	39	39	0.0638383005898696	0.0023863253561467687	4.272578662914354	3.3935198450534245	9.0	0.9516045833787975
+E2_train_combos	common_additive_applicable[train]	Additive-Single	train+val	39	0						
+E2_train_combos	common_additive_applicable[train+val]	Additive-Single	train+val	39	0						
 E2_train_combos	method_applicable	Additive-Regression	train+val	39	39	0.00733402122855015	0.00034137872666680847	2.8573137389699035	1.187378163123684	0.0	0.9919979133127085
-E2_train_combos	common_additive_applicable[train]	Additive-Regression	train+val	39	39	0.00733402122855015	0.00034137872666680847	2.8573137389699035	1.187378163123684	0.0	0.9919979133127085
-E2_train_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	39	39	0.00733402122855015	0.00034137872666680847	2.8573137389699035	1.187378163123684	0.0	0.9919979133127085
+E2_train_combos	common_additive_applicable[train]	Additive-Regression	train+val	39	0						
+E2_train_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	39	0						
+E2_train_combos	method_applicable	GEARS(reproduced)	train	39	39	0.10026814014865802	0.004825703235558019	6.740887372921675	5.2515040544363165	61.0	0.930657980396721
+E2_train_combos	common_additive_applicable[train]	GEARS(reproduced)	train	39	0						
+E2_train_combos	common_additive_applicable[train+val]	GEARS(reproduced)	train	39	0						
+E2_train_combos	method_applicable	GEARS(reproduced,test_loader)	train	39	0						
+E2_train_combos	common_additive_applicable[train]	GEARS(reproduced,test_loader)	train	39	0						
+E2_train_combos	common_additive_applicable[train+val]	GEARS(reproduced,test_loader)	train	39	0						
 E2_val_combos	method_applicable	Additive-Single	train	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
-E2_val_combos	common_additive_applicable[train]	Additive-Single	train	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
-E2_val_combos	common_additive_applicable[train+val]	Additive-Single	train	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
+E2_val_combos	common_additive_applicable[train]	Additive-Single	train	18	0						
+E2_val_combos	common_additive_applicable[train+val]	Additive-Single	train	18	0						
 E2_val_combos	method_applicable	Additive-Regression	train	18	5	0.03593445166058136	0.002258309723477198	4.562535136327658	3.262227487817442	0.0	0.935265526552655
-E2_val_combos	common_additive_applicable[train]	Additive-Regression	train	18	5	0.03593445166058136	0.002258309723477198	4.562535136327658	3.262227487817442	0.0	0.935265526552655
-E2_val_combos	common_additive_applicable[train+val]	Additive-Regression	train	18	5	0.03593445166058136	0.002258309723477198	4.562535136327658	3.262227487817442	0.0	0.935265526552655
+E2_val_combos	common_additive_applicable[train]	Additive-Regression	train	18	0						
+E2_val_combos	common_additive_applicable[train+val]	Additive-Regression	train	18	0						
 E2_val_combos	method_applicable	Additive-Single	train+val	18	18	0.04198991316825293	0.0019015139351729114	3.546478391656716	2.913903884871795	1.0	0.9603376569263652
-E2_val_combos	common_additive_applicable[train]	Additive-Single	train+val	18	5	0.03962712846665674	0.0028615739132747593	4.65183307427657	3.4072165768928064	0.0	0.9279567956795679
-E2_val_combos	common_additive_applicable[train+val]	Additive-Single	train+val	18	18	0.04198991316825293	0.0019015139351729114	3.546478391656716	2.913903884871795	1.0	0.9603376569263652
+E2_val_combos	common_additive_applicable[train]	Additive-Single	train+val	18	0						
+E2_val_combos	common_additive_applicable[train+val]	Additive-Single	train+val	18	0						
 E2_val_combos	method_applicable	Additive-Regression	train+val	18	18	0.00936347785023162	0.00043154212729387784	2.640412310276916	1.3977046543107798	0.0	0.9900595940812299
-E2_val_combos	common_additive_applicable[train]	Additive-Regression	train+val	18	5	0.00913466798628858	0.0005167752251578888	3.0209323491942617	1.6900676404230446	0.0	0.9855625562556255
-E2_val_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	18	18	0.00936347785023162	0.00043154212729387784	2.640412310276916	1.3977046543107798	0.0	0.9900595940812299
+E2_val_combos	common_additive_applicable[train]	Additive-Regression	train+val	18	0						
+E2_val_combos	common_additive_applicable[train+val]	Additive-Regression	train+val	18	0						
+E2_val_combos	method_applicable	GEARS(reproduced)	train	18	18	0.231315731174416	0.006583300082840853	9.471223062939114	8.016773343086243	66.0	0.8045527614667808
+E2_val_combos	common_additive_applicable[train]	GEARS(reproduced)	train	18	0						
+E2_val_combos	common_additive_applicable[train+val]	GEARS(reproduced)	train	18	0						
+E2_val_combos	method_applicable	GEARS(reproduced,test_loader)	train	18	0						
+E2_val_combos	common_additive_applicable[train]	GEARS(reproduced,test_loader)	train	18	0						
+E2_val_combos	common_additive_applicable[train+val]	GEARS(reproduced,test_loader)	train	18	0						

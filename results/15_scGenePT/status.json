@@ -2,40 +2,57 @@
  "id": "15",
  "method": "scGenePT",
  "cohort": "added",
- "state": "小規模テスト中",
+ "state": "原著再現実行中",
  "environment": "rba-scgenept: Python 3.10.22, torch 2.1.2+cu121, torch_geometric 2.5.3, torchtext 0.16.2, cell-gears 0.0.2, scgpt 0.2.1, flash-attn 1.0.4（ソースビルド成功; conda-forge CUDA 12.1 nvcc + gcc 11 + setuptools 69.5.1 をビルド用に追加）。requirements_conda.txt のピンどおり",
  "data": "S3 czi-scgenept-public 匿名取得（provenance.tsv）。Norman = Dataverse 6154020（md5 0b7f5cd2…, 91,205×5,045）。S3 ミラー h5ad と X/obs/var 完全一致",
  "split": "cell-gears 0.0.2 seed 1 を /data/rba/processed/15_scGenePT で再生成。subgroup pkl は同梱 pickle とバイト一致（md5 66b49231…）。test 9/52/18/37（116 条件, 31,898 細胞）、train 138 条件（ctrl 含む）、val 30。04 scGPT precheck・09・16 の seed1 pkl と同一ハッシュ",
- "reproduction": "未完了: 公開 seed42 checkpoint 再評価と 1 epoch 計測を GPU キューに投入済み（未開始）。現時点の区分は「原著の報告値を参照した比較」のみ",
+ "reproduction": "公式実装（公開 seed42 checkpoint 再評価, batch 64）: scGenePT 5 本完了。seen2 GO-all 0.865 (報告 0.874), NCBI+UniProt 0.857 (0.872); 多くのセルで |差|≤0.03。scGPT は OOM（断片化）で再実行待ち。5 seed 再学習 15 本は了承済み・実行待ち",
  "additive_single": "seen 2/2 のみ適用: train 14/18, train+val 18/18（他サブグループ 0）。計算済み（notebook §9–11）",
  "additive_regression": "seen 2/2 のみ: train 14/18（λ=0.1 train-CV, rank 71/71）, train+val 18/18（λ=0.1, rank 79/79）",
- "claim_audit": "暫定判定保留: 主要比較（Pearson ΔTop20 × seen 2/2）で原著手法の部分集合再集計が GPU 待ち。seen0/1/single は判定不能（加法比較不能）。加法モデル seen2 値 0.966–0.970 vs 原著報告 seen2 ≤0.874（条件集合が異なる参考値）",
- "blocker": "GPU キュー待ち（12_scLAMBDA main 実行中、他論文ジョブ多数待機）。再学習 15 本は計測後に統括の了承が必要（brief §9）",
+ "claim_audit": "暫定（A=公開 seed42 checkpoint, 1 seed）: Pearson ΔTop20 × seen2 (train 14 条件) で GO-all / NCBI+UniProt とも Additive-Single・Regression に対し逆転（Δ≈−0.11〜−0.12, 95%CI 0 を含まず; 遺伝子クラスター CI も同方向）。B*=scGPT 未取得。seen0/1/single は判定不能（加法比較不能）",
+ "blocker": "GPU キュー待ち（published_eval_bs16 → 再学習 15 本）",
  "running_jobs": [
   {
-   "cmd": "scripts/gpu_run.sh 15_scGenePT published_eval -- scripts/papers/15_scGenePT/eval_published.sh",
-   "log": "/data/rba/logs/15_scGenePT/published_eval.log",
-   "tmux": "15_pubeval",
-   "pid": "102038",
-   "start": "2026-12-10T13:27 (QUEUED)",
-   "done_when": "log に '# end:' と /data/rba/runs/15_scGenePT/published_seed42/*/rba_run_info.json 6 個"
+   "cmd": "scripts/gpu_run.sh 15_scGenePT published_eval_scgpt -- scripts/papers/15_scGenePT/eval_published_scgpt.sh",
+   "log": "/data/rba/logs/15_scGenePT/published_eval_scgpt.log",
+   "tmux": "15_pubscgpt",
+   "pid": "",
+   "start": "2026-12-11T01:37 QUEUED",
+   "done_when": "/data/rba/runs/15_scGenePT/published_seed42/scgpt/rba_run_info.json（約 16 分）"
   },
   {
-   "cmd": "scripts/gpu_run.sh 15_scGenePT timing_ep1 -- scripts/papers/15_scGenePT/timing.sh",
-   "log": "/data/rba/logs/15_scGenePT/timing_ep1.log",
-   "tmux": "15_timing",
-   "pid": "110940",
-   "start": "2026-12-10T13:33 (QUEUED)",
-   "done_when": "/data/rba/runs/15_scGenePT/timing/norman/*/seed_42/rba_run_info.json 2 個"
+   "cmd": "scripts/papers/15_scGenePT/run_queue.sh '42 23 89 30 12' 'scgpt scgenept_go_all_gpt_concat scgenept_ncbi+uniprot_gpt'（各 run は gpu_run.sh ラベル full_<model>_s<seed>）",
+   "log": "/data/rba/logs/15_scGenePT/run_queue.log, full_*.log",
+   "tmux": "15_queue",
+   "pid": "",
+   "start": "2026-12-11T01:36 開始（full_scgpt_s42 QUEUED）",
+   "done_when": "run_queue.log に QUEUE_DONE、outputs/norman/*/seed_*/rba_run_info.json 15 個（上限 約 33.5 GPU h）"
   }
  ],
  "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": null,
-  "peak_ram_gb": null,
-  "ckpt_gb": 0.95,
-  "total_gpu_hours": null,
-  "note": "timing_ep1 完了後に記入。計画: 3 モデル×5 seed×最大20 epoch + test 評価 2 回/run。ckpt は scGenePT 0.95 GB / scGPT 0.21 GB（S3 公開重みの大きさ）"
+  "epoch_minutes": {
+   "scgpt": 5.5,
+   "scgenept_go_all": 6.2
+  },
+  "peak_vram_gb": {
+   "scgpt_torch_alloc": 19.2,
+   "scgenept_torch_alloc": 22.9,
+   "nvidia_smi_max_total": 30.2
+  },
+  "peak_ram_gb": 24.5,
+  "ckpt_gb": {
+   "scgpt": 0.21,
+   "scgenept": 0.95
+  },
+  "test_eval_minutes_per_model": 7.6,
+  "per_run_hours_20ep": {
+   "scgpt": 2.1,
+   "scgenept": 2.3
+  },
+  "total_gpu_hours": 33.5,
+  "plan": "3 モデル (scgpt, scgenept_go_all_gpt_concat, scgenept_ncbi+uniprot_gpt) × 5 seed = 15 run（early stop が無い場合の上限 ≈33.5 h）。残り 4 変種 × 5 seed を加えると +約 46 h",
+  "measured": "timing_ep1 (2026-12-10 22:00–22:45, 1 epoch, seed 42, flash-attn 1.0.4 on L40S 動作確認済み)",
+  "approval": "2026-12-10 統括エージェントが 15 本（約 33.5 GPU h）を了承。run_queue.sh で投入（published_eval_bs16 終了後に開始）。残り 4 変種（約 46 h）は統括判断により未実施（GPU 時間の優先順位、Phase 4 以降の候補）"
  },
- "updated": "2026-12-10T14:15:25"
+ "updated": "2026-12-11T01:40:03"
 }

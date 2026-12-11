@@ -1,5 +1,5 @@
 item	original	rba	impact
 flash-attn 1.0.4 build	flash_attn==1.0.4 (H100, CUDA 未記載)	ソースビルド（conda-forge CUDA 12.1 nvcc, gcc 11, setuptools 69.5.1 をビルド用に追加）。sm_80 コードを L40S (sm_89) で実行	数値演算の差は小さいと想定（未検証）
 GPU	H100	L40S 48GB	batch size 等は原著どおり
-published checkpoint evaluation	evaluate-perturbation.py (flash-attn 無効)	同じ（load_trained_scgenept_model は use_fast_transformer=False）	なし
+published checkpoint evaluation	evaluate-perturbation.py (flash-attn 無効)	同じ経路・同じ batch 64（cell-gears 0.0.2 の test loader は第 1 引数 batch_size を使う）。scGenePT 5 本は無修正で完了。scGPT は CUDA メモリ断片化で OOM → expandable_segments allocator で再実行（失敗時のみ batch 16）	allocator 設定は数値に影響しない。batch 16 に落とした場合のみ逸脱（推論のみで予測は不変と想定）
 control pairing cache	不明（cell_graphs.pkl 作成時の numpy RNG 状態）	set_seed(42) 直後の load で作成（seed 42 の初回 train.py 実行と同じ状態）	test 入力 control 細胞の対応付けが原著と異なりうる

@@ -197,6 +197,7 @@ dependencies:
       - torch==2.9.1+cu130
       - torch-einops-utils==0.2.10
       - torch-geometric==2.7.0
+      - torchvision==0.24.1+cu130
       - triton==3.5.1
       - urllib3==2.8.0
       - xxhash==4.1.0

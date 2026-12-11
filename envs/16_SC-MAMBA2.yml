@@ -17,6 +17,7 @@ channels:
 dependencies:
   - python=3.10
   - pip
+  - gcc=12   # added 2026-12-10 after smoke failure: triton JIT (mamba-ssm Mamba2 kernels) needs a C compiler; host has none
   - pip:
     - numpy==1.23.2
     - pandas==2.2.2

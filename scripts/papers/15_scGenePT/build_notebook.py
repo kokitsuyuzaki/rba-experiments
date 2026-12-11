@@ -66,7 +66,7 @@ code(env_src.replace('for m in ["numpy", "pandas", "scipy", "scanpy", "anndata",
 code("""DEVIATIONS += [
  {"item": "flash-attn 1.0.4 build", "original": "flash_attn==1.0.4 (H100, CUDA 未記載)", "rba": "ソースビルド（conda-forge CUDA 12.1 nvcc, gcc 11, setuptools 69.5.1 をビルド用に追加）。sm_80 コードを L40S (sm_89) で実行", "impact": "数値演算の差は小さいと想定（未検証）"},
  {"item": "GPU", "original": "H100", "rba": "L40S 48GB", "impact": "batch size 等は原著どおり"},
- {"item": "published checkpoint evaluation", "original": "evaluate-perturbation.py (flash-attn 無効)", "rba": "同じ経路（use_fast_transformer=False）。ただし eval batch 64 は L40S 48GB で OOM（標準 attention, 系列長 5,045）のため eval batch を 16 に変更", "impact": "推論のみ・eval モードで各細胞は独立のため予測値は不変と想定（数値丸め差のみ。未検証）"},
+ {"item": "published checkpoint evaluation", "original": "evaluate-perturbation.py (flash-attn 無効)", "rba": "同じ経路・同じ batch 64（cell-gears 0.0.2 の test loader は第 1 引数 batch_size を使う）。scGenePT 5 本は無修正で完了。scGPT は CUDA メモリ断片化で OOM → expandable_segments allocator で再実行（失敗時のみ batch 16）", "impact": "allocator 設定は数値に影響しない。batch 16 に落とした場合のみ逸脱（推論のみで予測は不変と想定）"},
  {"item": "control pairing cache", "original": "不明（cell_graphs.pkl 作成時の numpy RNG 状態）", "rba": "set_seed(42) 直後の load で作成（seed 42 の初回 train.py 実行と同じ状態）", "impact": "test 入力 control 細胞の対応付けが原著と異なりうる"},
 ]
 pd.DataFrame(DEVIATIONS)""")
@@ -355,20 +355,23 @@ md("""## 14. Claim Audit（暫定）
 B* = 原著比較手法のうち再現値で最良のもの（再現したのは scGPT のみ。GEARS / random / non-ctrl-mean は原著報告値で参考比較のみ）。
 主要比較 = Pearson ΔTop20 × seen 2/2（train 範囲）。その他は副次的比較（多重性未調整）。""")
 code("""def verdict(lo, hi, mD, mB):
-    if lo > 0: return "優位性維持" if mD <= mB else "優位性縮小"
+    if lo > 0:
+        if not np.isfinite(mB): return "原著手法が有意に優位（B* 未取得のため維持/縮小は未判定）"
+        return "優位性維持" if mD <= mB else "優位性縮小"
     if hi < 0: return "逆転"
     return "明確な差なし"
 CL = []
 for src in SOURCES:
     MP = method_percond(src)
     for A in ["scGenePT_GO-all", "scGenePT_NCBI+UniProt"]:
-        if A not in MP or "scGPT" not in MP: continue
+        if A not in MP: continue
         for scope in ADD:
             for kind in ("single", "regression"):
                 D = ADD_EVAL[(scope, kind)]; app = list(D.index)
                 for m in R.METRICS:
                     sgn = 1 if R.HIGHER_BETTER[m] else -1
-                    a, d, b = sgn * MP[A].loc[app, m], sgn * D[m], sgn * MP["scGPT"].loc[app, m]
+                    a, d = sgn * MP[A].loc[app, m], sgn * D[m]
+                    b = sgn * MP["scGPT"].loc[app, m] if "scGPT" in MP else pd.Series(np.nan, index=app)  # B* missing -> NaN
                     delta, lo, hi, n = R.paired_bootstrap(a, d)
                     _, glo, ghi, _ = R.gene_cluster_bootstrap(a, d)
                     CL.append({"source": src, "claim_id": "C1/C3", "original_method": A, "metric": R.METRICS[m], "subgroup": "seen 2/2 (applicable)",

@@ -77,6 +77,7 @@
 ### 5.3 scFoundation+PertAdapt（未実行）
 - GPU 計測ジョブ: `tmux 10_profile_bs4` → `scripts/gpu_run.sh 10_PertAdapt profile_bs4_fp32 -- scripts/papers/10_PertAdapt/profile_step.py 4 30 0`（batch 4, fp32, 30 学習ステップ + 5 評価ステップ）。ログ `/data/rba/logs/10_PertAdapt/profile_bs4_fp32.log`。2026-12-10 13:38 投入、GPU キュー待ち。
 - 規模: seed 1 の train 45,359 細胞（ctrl 含む）→ batch 4 で 11,340 micro-step/epoch、val 5,301 細胞、test 33,483 細胞。20 epoch。原著は 4 GPU。1 GPU では原著の約 4 倍の時間がかかる。
+- 1 回目の計測ジョブ `profile_bs4_fp32`（2026-12-10 22:50Z 開始）は **rc=1 で失敗**: `modules/encoders.py` L17 の `import torchvision` で `ModuleNotFoundError`。原因は環境ファイル作成時に torchvision を落としたこと（原著 `environment.yml` には torchvision 0.24.1+cu130 がある）。`envs/10_PertAdapt.yml` に torchvision==0.24.1+cu130 を追加し、環境へ pip で追加インストール（conda ロック下）、lock を再出力した。原著の実験条件の変更ではない。CPU 上で scFoundation エンコーダの読み込み（`MAEAutobinencoder`, `torch.load` を含む）が通ることを確認してから `profile_bs4_fp32_r2` として再投入した。失敗ジョブのピーク RSS は 42 GB（cell graph 13 GB の読み込みと co-expression ネットワーク計算。brief の常用上限 40 GB をわずかに超えたので記録。空きは 227 GB）。
 - 本番の予定設定: lr **0.01**（配布スクリプトの値。論文本文は 1e-3）。論文の数値を生んだ設定はスクリプト側だと判断する根拠はなく（未確認）、公式スクリプトを優先した（experiment_plan §6.3）。他の論文とコードの差（StepLR、loss×5、L_all の非ゼロ遺伝子限定、val `mse_de` でのモデル選択）はコードどおり。
 - 文献監査の VRAM 推定（全遺伝子 masked attention 47 GB fp32 at batch 4）は、`nn.MultiheadAttention` に float マスクを与えた場合に PyTorch 2.9 が memory-efficient SDPA を使えばはるかに小さくなる可能性がある。実測で確認する。batch 4 が載らない場合は batch 縮小 + 累積増 / bf16 を逸脱として記録する。
 

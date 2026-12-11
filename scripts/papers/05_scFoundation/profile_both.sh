@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # GPU timing for paper 05 (run via scripts/gpu_run.sh). 20 train steps + 20 eval steps each, then exit.
-set -u
+set -eu
 PY=/data/conda/envs/rba-scfoundation/bin/python
 COMMON="--gears_dir /data/rba/raw/scfoundation/repo/GEARS --data_dir /data/rba/processed/05_scFoundation/data/ --data_name gse133344_k562gi_oe_pert227_84986_19264_withtotalcount --seed 1 --np_seed 0 --mode profile --profile_steps 20"
 /usr/bin/time -v $PY -u /home/ubuntu/rba-experiments/scripts/papers/05_scFoundation/run_fork.py $COMMON \

@@ -33,3 +33,4 @@ dependencies:
     - torch_geometric==2.3.1
     - dcor==0.6
     - matplotlib-venn
+    - local-attention==1.4.4   # needed by model/pretrainmodels/performer.py (LocalAttention(rel_pos_emb_config=...)); added after the 1st GPU profile failed

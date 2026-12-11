@@ -28,6 +28,7 @@
   3. `transformers==4.45.0.dev0`（未リリースの開発版）→ 4.44.2。摂動予測で使われるのは tokenizer モジュールの import のみ。
   4. `flash_attn==1.0.4`, `faiss-gpu==1.7.2` は省略（摂動予測の実行経路で import されない。scgpt は flash_attn を try/except で import し警告のみ）。
   5. `requirements.txt` 自体が整合しない: `chex==0.1.86` は numpy>=1.24.1 を要求するが `numpy==1.23.2` が固定されている（1 回目の環境作成で pip が ResolutionImpossible。ログ `/data/rba/logs/conda/rba-sc-mamba2.attempt1.log`）。numpy 1.23.2 を維持し、jax/flax/chex/optax/orbax-checkpoint の固定を外して resolver に任せた（結果: jax 0.4.30, chex 0.1.7, flax 0.10.2。scgpt→orbax 経由の依存のみで、摂動予測コードは使わない）。
+  6. conda-forge `gcc=12` を環境に追加（Triton JIT 用の C コンパイラ。ホストに無いため。原著の requirements には無いが計算結果には影響しない。§5.2.1）。
 - 単一 GPU 版スクリプト（`reproduce/Fig4_PerturbPred.py`）の `gears` は pip の cell-gears 0.0.2 を使う（リポジトリ同梱の `gears/pertdata.py` は `DistributedSampler` を常に使い、プロセスグループ未初期化の単一 GPU 実行では失敗するため。同梱版の `inference.py` は 0.0.2 と同一: 文献監査 §7）。
 
 ## 3. データ
@@ -105,6 +106,13 @@ import を直した後に順に現れる（または現れることを確認し�
 - CPU での確認（GPU を隠して実行, `/data/rba/logs/16_SC-MAMBA2/cpu_dryrun.log`）: 分割の読み込み（9/52/18/37）、`ctrl` 除外、dataloader 作成、**語彙一致 4,547/5,045 遺伝子**（498 遺伝子は `<pad>` に写像）、モデル構築まで通過。重みの読み込みは CUDA 上で保存された重みのため CPU では停止（GPU 実行時は問題にならない）。24 層での strict 読み込みは別途 CPU で成功（201/210 キー; `decoder`, `mvc_decoder` は prefix 外で読み込まれない = 原著どおり）。
 - GPU 実行: `scripts/papers/16_SC-MAMBA2/smoke_then_full.sh` を 1 つのキュー枠で投入。(1) smoke（学習 120 バッチ、val/test 評価は全件）で ms/batch を実測し、(2) 本番の推定が 6 GPU 時間未満なら `[PS]` 設定の本番を続けて実行（6 時間以上なら自動停止して統括エージェントに了承を求める）。机上見積もり: 学習 ~2,700 バッチ（ctrl 除外後の train 約 4.4 万細胞 / 16）、合計 1–2 GPU 時間程度（未実測）。
 - mamba-ssm 2.2.2 の sm_89 での動作は **未確認**（smoke test で確認する）。prebuilt wheel は sm_80 系の SASS を含むとみられ、Ada（sm_89）は同じメジャー世代として実行可能な見込みだが、実測前に断定しない。
+
+### 5.2.1 GPU 実行 1 回目の失敗と対応（2026-12-10）
+- `smoke_then_full`（23:48–23:50Z, ログ `/data/rba/logs/16_SC-MAMBA2/smoke_then_full.attempt1_noCC.log`, `smoke_inner.attempt1_noCC.log`）は **rc=1**。L40S（`torch 2.1.2+cu121`, capability (8, 9)）上で、分割・dataloader・語彙対応（4,547/5,045）・24 層重みの読み込みまでは成功し、最初の学習 forward で失敗した。
+- 原因: mamba-ssm 2.2.2 の Mamba2 は Triton カーネル（`ssd_combined.py` → `_chunk_cumsum_fwd_kernel`）を初回に JIT コンパイルする。Triton 2.1 はこの際、C ランチャー（stub）をホストの C コンパイラでビルドするが、ホストに `gcc`/`cc` が無く `RuntimeError: Failed to find C compiler. Please specify via CC environment variable.`（`triton/common/build.py` L73）となった。原著コードや設定の問題ではなく、実行環境の不足。
+- 対応（**実験条件は変更しない**）: conda 環境 `rba-sc-mamba2` に conda-forge `gcc=12` を追加し（環境内のみ。システムへの変更なし。`envs/16_SC-MAMBA2.yml` と lock を更新、ログ `/data/rba/logs/conda/rba-sc-mamba2.gcc.log`）、`run_fig4.sh` で `CC=<env>/bin/gcc` を指定した。torch / numpy などの版は変わっていない（確認済み）。Triton と同じ形の stub（`cuda.h` + `Python.h`, `-lcuda`）が環境の gcc でビルドできることを CPU 上で確認した。
+- 同じ `smoke_then_full` を `gpu_run.sh` で再投入（tmux `16_smokefull2`）。full の自動投入条件（推定 6 GPU 時間未満）は従来どおり。
+- これにより、L40S（sm_89）上で CUDA 初期化と重み読み込みは確認できたが、Mamba2 カーネルの実行（sm_89 での動作）はまだ確認できていない。
 
 ### 5.3 報告値（Fig. 4a）の読み取り方法
 - 数値表は本文に無く、Supplement は未入手（文献監査 §4）。v2 PDF（md5 `8089afb0…`）の p.6 を `pdftocairo -svg` で SVG に変換し、Fig. 4a の棒（塗りつぶし矩形、手法ごとの固有色）の上端座標を機械的に取得した（`scripts/papers/16_SC-MAMBA2/read_fig4a.py`）。図はラスター画像ではなくベクター図形である（p.6 の埋め込み画像はロゴのみ）。
@@ -196,7 +204,8 @@ Seen0 / Seen1 / Single Unseen は構成遺伝子の少なくとも 1 つが学�
   1. 公式コードは無修正では import できない（§5.1）。最小限の修正 7 件（[fix]）で実行可能にした。再実装は不要だった。
   2. `requirements.txt` の依存関係が自己矛盾（numpy 1.23.2 と chex 0.1.86）。jax 系の固定を外して解決（§2）。
   3. 重みの層数（24）・パラメータ数（72.1M）が `args.json`（12 層）・本文（625M）と一致しない。公開コードの `MambaModel` の属性名とも一致しない。
-  4. GPU キューが混雑しており（キュー待ち 30 件超、先行ジョブ 02_GEARS main_5seeds 約 3.3 h）、smoke test がまだ始まっていない。
+  4. GPU 実行 1 回目が C コンパイラ不在（Triton JIT）で失敗。環境に gcc 12 を追加して再投入（§5.2.1）。
+  5. GPU キューが混雑しており（キュー待ち 30 件超、先行ジョブ 02_GEARS main_5seeds 約 3.3 h）、smoke test がまだ始まっていない。
 - **未確認事項**: Fig. 4a を生成したスクリプト・重み・epoch・層数（公開版 `[PS]` epochs=1 か `[DDP]` 30 epoch か）/ 比較手法の実行条件 / Supplement の数値表 / v1 の n=138 が何を数えたか / L40S（sm_89）での mamba-ssm prebuilt wheel の動作（smoke で確認予定）/ 学習乱数による変動（`[PS]` は seed 0 の 1 回のみ。原著も反復の記載なし）。
 - **ユーザー判断が必要な事項**: なし（現時点）。ただし本番の推定が 6 GPU 時間を超えた場合は自動停止し、統括エージェントの了承を求める。`[DDP]` 設定（30 epoch、test を 5 epoch ごとに評価）での追加実行は、重みが非公開で test 選択のリスクがあるため行わない方針（必要なら別途承認）。
 

@@ -1,4 +1,8 @@
-{"id": "10", "method": "PertAdapt", "cohort": "initial", "state": "小規模テスト中",
+{
+ "id": "10",
+ "method": "PertAdapt",
+ "cohort": "initial",
+ "state": "小規模テスト中",
  "environment": "rba-pertadapt: python 3.12.12, torch 2.9.1+cu130, PyG 2.7.0, scanpy 1.12, anndata 0.12.6, numpy 2.4.2; pandas 2.3（原著 3.0.1 は anndata 0.12.6 と conda で両立不能）。公式コード 63882d6 + 最小パッチ（GO mask パスの環境変数化、test pseudobulk 保存）",
  "data": "著者 OneDrive 匿名共有（ログインなし）から取得。models.ckpt・go.csv は 05 の公式版と md5 一致、h5ad は scFoundation figshare 版と X・条件・top-20 DE 一致",
  "split": "公式 DataSplitter seed1–5 生成（配布スクリプトは seed1 のみ、論文の 5 split の seed は未確認）。seed1 test 109 = seen0 10 / seen1 60 / seen2 14 / unseen single 25",
@@ -6,7 +10,24 @@
  "additive_single": "seen2 適用 seed1 9/14（train）, 14/14（train+val）; seed1 MSE 0.033 / Pearson 0.876; seed1–5 平均 0.025 / 0.790。seen0/seen1/unseen single 適用 0",
  "additive_regression": "seen2 推定可能 seed1 9/14（train）; λ=0.1（train 内 CV）; seed1 MSE 0.019 / Pearson 0.879; seed1–5 平均 0.018 / 0.816",
  "claim_audit": "判定不能（再現未完了: 提案手法の再現値なし）。seen0/seen1 は判定不能（加法比較不能）。報告値参照比較（副）: seen2 MSE は加法 0.018–0.025 < PertAdapt 報告 0.070、Pearson は PertAdapt 報告 0.902 > 加法 0.79–0.82",
- "blocker": "GPU キュー待ち（profile_bs4_fp32）。本番学習は 6 GPU 時間超の見込みのため計測後に統括エージェントの了承が必要（brief §9）",
- "running_jobs": [{"cmd": "scripts/gpu_run.sh 10_PertAdapt profile_bs4_fp32 -- bash -c 'cd .../PertAdapter && PERTADAPT_GO_MASK=... python scripts/papers/10_PertAdapt/profile_step.py 4 30 0'", "log": "/data/rba/logs/10_PertAdapt/profile_bs4_fp32.log", "tmux": "10_profile_bs4", "pid": "140186 (gpu_run.sh, flock 待ち)", "start": "2026-12-10T13:38:18 queued", "done_when": "ログに 'RESULT {...}' 行と '# end' 行（数分のジョブ。OOM なら Traceback）"}],
- "gpu_estimate": {"epoch_minutes": null, "peak_vram_gb": null, "peak_ram_gb": 29.2, "ckpt_gb": null, "total_gpu_hours": null, "note": "1 epoch = 11,340 micro-steps (batch 4) + val 5,301 cells; 20 epochs; 計測後に記入"},
- "updated": "2026-12-10T14:10:00"}
+ "blocker": "1回目の profile_bs4_fp32 は rc=1（torchvision 未導入で modules/encoders.py の import 失敗）。env に torchvision 0.24.1+cu130（原著 environment.yml の版）を追加して修正、CPU でエンコーダ読込を確認後 profile_bs4_fp32_r2 を再投入、GPU キュー待ち。本番学習は計測後に了承が必要",
+ "running_jobs": [
+  {
+   "cmd": "scripts/gpu_run.sh 10_PertAdapt profile_bs4_fp32_r2 -- profile_step.py 4 30 0",
+   "log": "/data/rba/logs/10_PertAdapt/profile_bs4_fp32_r2.log",
+   "tmux": "10_profile_bs4_r2",
+   "pid": "",
+   "start": "2026-12-10T22:53:50Z queued",
+   "done_when": "ログに RESULT 行と '# end' 行"
+  }
+ ],
+ "gpu_estimate": {
+  "epoch_minutes": null,
+  "peak_vram_gb": null,
+  "peak_ram_gb": 29.2,
+  "ckpt_gb": null,
+  "total_gpu_hours": null,
+  "note": "1 epoch = 11,340 micro-steps (batch 4) + val 5,301 cells; 20 epochs; 計測後に記入"
+ },
+ "updated": "2026-12-11T00:45:00Z"
+}

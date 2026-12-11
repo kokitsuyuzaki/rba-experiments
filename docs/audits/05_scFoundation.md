@@ -13,7 +13,7 @@
 | データ・重み取得 | **完了**（Norman scFoundation 版 figshare md5 一致。重みは公式 SharePoint から匿名取得、sha256 は HF ミラーと一致） |
 | 前処理（fork の `new_data_process`、DE 再計算、cell graph 作成） | **完了** |
 | 分割 | **完了**。Plot.ipynb のサブグループ件数（seen0 10 / seen1 60 / seen2 14 / unseen_single 25）と**完全一致** |
-| GPU 計測（1 step の時間・VRAM） | **キュー待ち**（tmux `05_profile`、ジョブ `05_scFoundation/profile`、2026-12-10 13:34 投入。本報告時点で未開始） |
+| GPU 計測（1 step の時間・VRAM） | GEARS baseline: **実測済み**（1 epoch 6.7 分、計 1.7 GPU 時間）。scFoundation: **計測失敗**（`local_attention` 未導入。修正・CPU で動作確認済み、再計測は未投入） |
 | GEARS baseline 本学習 | **未投入**（計測後に投入。スクリプト `scripts/papers/05_scFoundation/train_gears_baseline.sh` 準備済み） |
 | scFoundation 本学習 | **未投入**（計測・所要時間見積もり後に投入。`train_scfoundation.sh` 準備済み） |
 | Additive-Single / Additive-Regression | **実行済み**（train 主解析、train+val 副解析） |
@@ -91,8 +91,23 @@ DE 遺伝子（評価対象 top-20）は fork の `get_DE_genes` が test を含
 ### 5.2 再現値
 **未実行**。GPU 計測ジョブが共有キューで待機中のため、本学習は未投入（brief §2-7: 計測前の長時間ジョブ投入はしない）。再現区分（§6.2）は現時点で付けない。
 
-### 5.3 計算量（実測）
-未計測（計測ジョブ queued）。文献上の参考値（未実測）: 第三者報告で L40S 約 8 h/epoch（issue #47）、A100-80GB で 15 epoch 約 55 h（issue #68）。fork の `train()` は毎 epoch に train 全体と val を再評価する（forward のみ）ので、1 epoch ≈ 学習 step + 約 1.2 倍の評価 forward。15 epoch で **概算 100–150 GPU 時間（4–6 日）** を想定（要実測）。GEARS baseline は数時間規模と見込む（要実測）。計測スクリプト: `scripts/papers/05_scFoundation/profile_both.sh`（20 train step + 20 eval step、ピーク VRAM/RSS を `profile.json` に出力）。
+### 5.3 計算量（GPU 計測 2026-12-10T22:45–22:50Z、ログ `/data/rba/logs/05_scFoundation/profile.log`）
+**GEARS baseline（実測、`/data/rba/runs/05_scFoundation/profile_gears_baseline/profile.json`）**: batch 30、train 1,511 / val 177 / test 1,117 batch。
+学習 step 0.219 s、評価 step 0.042 s（中央値、20 step）→ 1 epoch ≈ **6.7 分**（学習 5.5 分 + fork の毎 epoch の train/val 再評価 1.2 分）、15 epoch + test 評価 ≈ **1.7 GPU 時間**（GI_predict を加えて 2 h 未満の見込み）。
+ピーク VRAM 6.5 GB（reserved 7.7 GB）、計測時 RSS 32 GB。本学習では `evaluate(train)` が 45,359 細胞 × 19,264 遺伝子の pred/truth（float32 各 3.5 GB、stack 時に一時的に倍）を保持するため、**RAM ピークは 45–50 GB 程度と推定**（未実測）。チェックポイント（hidden 128）は数十 MB 程度（未実測）。
+
+**scFoundation（計測失敗）**: モデル初期化で `ModuleNotFoundError: local_attention`（`model/pretrainmodels/performer.py` が import）。環境定義の漏れ（RBA 側の不備）で、`profile_both.sh` が最後のコマンドの終了コードを返したため rc=0 と記録された（`set -e` に修正済み）。
+`local-attention==1.4.4`（`LocalAttention(rel_pos_emb_config=...)` の引数を持つ版）を追加し、CPU で `MAEAutobinencoder` の読み込み（119.3 M パラメータ）と対照 2 細胞の forward（出力 2×19,264×512）が通ることを確認した。GPU での step 時間は**未実測**（再計測用 `scripts/papers/05_scFoundation/profile_scfoundation.sh`、約 5 分、未投入）。
+- 規模: batch 6（accumulation 5）、train 7,559 / val 884 / test 5,581 batch。1 epoch = 学習 7,559 step + 評価 forward 8,443 step。
+- 計測ジョブの失敗前 RSS: 43.8 GB（データ読み込み段階）。本学習の RAM ピークは **55–60 GB と推定**（上限 100 GB 以内、未実測）。
+- 総 GPU 時間（未実測の参考推定）: 第三者報告 L40S 約 8 h/epoch（issue #47）→ **15 epoch で約 120 h（5 日）+ test 評価・GI 数時間**。A100 では 15 epoch 約 55 h（issue #68）。
+
+**縮小案（いずれも逸脱。採用はユーザー/統括の承認後）**
+1. **毎 epoch の train 全体再評価を省略**（fork `GEARS.train` の `evaluate(train_loader)`。結果は log 出力のみでモデル選択に不使用）。評価 forward の約 9 割（7,559/8,443 step）を削減。学習・モデル選択は不変だが、train_loader（shuffle=True）の反復を 1 回減らすため torch 乱数列が変わり、以降のミニバッチ順が原著と異なる（軽微な逸脱）。
+2. **scFoundation 埋め込みのキャッシュ**: 本体は frozen・eval モードで、埋め込みは入力の対照細胞（≤7,275 個）だけで決まる。fp32 で約 287 GB（fp16 で約 143 GB）を `/data` に保存すれば、学習時の encoder forward を読み込みに置き換えられる（fp32 なら数値は同一、fork へのパッチが必要）。I/O 律速となるため効果は要計測。
+3. **混合精度（bf16 autocast）で encoder forward**: 数値が変わる逸脱。
+4. **epoch 数の削減**（例 5 epoch。StepLR γ=0.5/epoch で 6 epoch 目以降の lr は初期値の 1/32 以下）: 原著設定からの実質的な逸脱であり、主解析には推奨しない。
+推奨: まず scFoundation の 5 分計測を再投入し、実測値で総時間を確定する。原著設定のままの実行を第一候補とし、120 h 超が確定した場合のみ 1（必要なら 2）を逸脱として検討する。
 
 ### 5.4 逸脱（`results/05_scFoundation/deviations.tsv`）
 1. torch/PyG/CUDA 版（原著未記載）。2. cell-gears PyPI 未インストール。3. `np.random.seed(0)`（原著は seed なしなので、対照細胞の割り当ては原著と同一にはならない）。4. 分割は GO フィルタ後パスで作成（§4）。
@@ -152,11 +167,12 @@ split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き b
 ## 8. 問題と対応・未確認事項・ユーザー判断事項
 - **分割パスの不一致**（§4）: 原著 train.py 初回実行で作られる分割は図の件数と一致しない。図に一致する GO フィルタ後の分割を採用（逸脱ではなく、原著の数値を生んだ分割の特定。Notebook §3 に記録）。
 - **評価遺伝子に test 情報を使用**（原著の DE 計算）: 原著どおり全手法共通に適用。
-- **計算量**: scFoundation 本学習は数日規模（見積もり要実測）。GPU 1 枚を長時間占有するため、投入順序は統括エージェントの判断が必要。
-- **RAM**: fork は 13 GB の `cell_graphs.pkl` を読み込み（prep 時 RSS 33 GB）、学習中は各 epoch に train/val 全細胞の予測（19,264 遺伝子）を CPU に保持する。40 GB を超える見込み（§5.3 参照）。
+- **計算量**: scFoundation 本学習は数日規模（参考推定 約 120 GPU 時間、未実測）。§5.3 の縮小案を参照。GPU 1 枚を長時間占有するため、投入順序は統括エージェントの判断が必要。
+- **RAM**: fork は 13 GB の `cell_graphs.pkl` を読み込む（計測時 RSS: baseline 32 GB、scFoundation 43.8 GB）。学習中は各 epoch に train/val 全細胞の予測を CPU に保持するため、baseline 45–50 GB、scFoundation 55–60 GB と推定（40 GB 超、100 GB 以内）。
+- **環境の不備**: `local-attention` が環境に入っておらず scFoundation の計測が失敗した。1.4.4 を追加（yml・lock 更新）。
 - CPA（Supp. Fig. 6c）は未実行（GEARS_misc CPA_reproduce を要する。必要なら別途指示を）。
 - 未確認: 原著の torch/PyG/CUDA 版、対照細胞割り当て（seed なし）、出版版 Methods（購読制）、Fig. 5b/5c の正確な数値（図読み取りのみ）、摂動数 236 vs 227 の理由。
-- **ユーザー判断事項**: (1) scFoundation 本学習（推定 4–6 日の GPU 占有）の投入時期・優先度（統括エージェント/ユーザー）。(2) 学習中の RAM が 40 GB を超える見込み（実測後に status.json へ記録して実行予定、上限 100 GB 以内の見込み）。(3) CPA（Supp. Fig. 6c）の再現を行うか。
+- **ユーザー判断事項**: (1) scFoundation の 5 分計測の再投入と、その後の本学習（参考推定 約 120 GPU 時間）の投入時期・優先度、縮小案（§5.3）の採否。GEARS baseline 本学習（約 2 GPU 時間）の投入可否。(2) 学習中の RAM が 40 GB を超える見込み（実測後に status.json へ記録して実行予定、上限 100 GB 以内の見込み）。(3) CPA（Supp. Fig. 6c）の再現を行うか。
 
 ## 9. 次の作業
 1. GPU ジョブ完了後、本 Notebook を上から再実行（`build_notebook.py` → nbconvert）し、§5.2・§6.2 の同一部分集合比較、§6.4 の CI、§7 の判定を埋める。

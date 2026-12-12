@@ -11,7 +11,7 @@
 | データ・重み取得 | **完了**。著者 OneDrive の「リンクを知っている全員」共有に**匿名で**アクセスでき（ログインなし、ゲスト cookie のみ）、Norman h5ad・go.csv・go_mask・models.ckpt を取得 |
 | 環境 | **完了**（`rba-pertadapt`） |
 | 分割 | **完了**（公式 `DataSplitter`、seed 1–5） |
-| scFoundation+PertAdapt（提案手法）の学習・評価 | **未実行**。GPU 計測ジョブ（`profile_bs4_fp32`）を投入済み・**GPU キュー待ち**。本番学習（20 epoch）は見積もりが 6 GPU 時間を超える見込みのため、計測後に統括エージェントの了承を得てから投入する（brief §9） |
+| scFoundation+PertAdapt（提案手法）の学習・評価 | **未実行**。GPU 計測は完了（batch 4 fp32 で動作、1 epoch ≈ 4.7 h、seed 1 で約 97 GPU 時間）。本番投入は統括エージェントの了承待ち（brief §9） |
 | AIDO.Cell+PertAdapt | **未実行**（ModelGenerator への手作業組み込みが必要。今回の範囲外） |
 | No-Change（原著比較手法） | **実行済み**（独自再実装だが自明: 原著評価コードに PertAdapt と同じ対照細胞ペアを入力）。seed 1 で報告値とほぼ一致 |
 | Linear / GEARS / scGPT / GeneCompass / native scFoundation / native AIDO.Cell | **未実行**（ベースラインのコードは非公開。報告値のみ参照） |
@@ -78,6 +78,10 @@
 - GPU 計測ジョブ: `tmux 10_profile_bs4` → `scripts/gpu_run.sh 10_PertAdapt profile_bs4_fp32 -- scripts/papers/10_PertAdapt/profile_step.py 4 30 0`（batch 4, fp32, 30 学習ステップ + 5 評価ステップ）。ログ `/data/rba/logs/10_PertAdapt/profile_bs4_fp32.log`。2026-12-10 13:38 投入、GPU キュー待ち。
 - 規模: seed 1 の train 45,359 細胞（ctrl 含む）→ batch 4 で 11,340 micro-step/epoch、val 5,301 細胞、test 33,483 細胞。20 epoch。原著は 4 GPU。1 GPU では原著の約 4 倍の時間がかかる。
 - 1 回目の計測ジョブ `profile_bs4_fp32`（2026-12-10 22:50Z 開始）は **rc=1 で失敗**: `modules/encoders.py` L17 の `import torchvision` で `ModuleNotFoundError`。原因は環境ファイル作成時に torchvision を落としたこと（原著 `environment.yml` には torchvision 0.24.1+cu130 がある）。`envs/10_PertAdapt.yml` に torchvision==0.24.1+cu130 を追加し、環境へ pip で追加インストール（conda ロック下）、lock を再出力した。原著の実験条件の変更ではない。CPU 上で scFoundation エンコーダの読み込み（`MAEAutobinencoder`, `torch.load` を含む）が通ることを確認してから `profile_bs4_fp32_r2` として再投入した。失敗ジョブのピーク RSS は 42 GB（cell graph 13 GB の読み込みと co-expression ネットワーク計算。brief の常用上限 40 GB をわずかに超えたので記録。空きは 227 GB）。
+- **計測結果（`profile_bs4_fp32_r2`, 2026-12-12 02:47–02:49Z, rc=0, ログ `/data/rba/logs/10_PertAdapt/profile_bs4_fp32_r2.log`）**: batch 4・fp32（原著の GPU あたり batch と同じ）で L40S に載る。ピーク VRAM allocated 16.0 GB / reserved 43.4 GB（46 GB 中。キャッシュ込みで余裕は小さい）、ピーク RSS 32.5 GB。学習 1 micro-step（forward+backward+optimizer）中央値 1.395 s、評価 1 step 0.919 s。trainable 98.5M params（scFoundation 本体は凍結）。
+  - 見積もり（seed 1）: 学習 11,340 step × 1.395 s = 4.39 h、val 1,326 step × 0.919 s = 0.34 h → **1 epoch ≈ 4.7 h（284 分）**。20 epoch ≈ 95 h、test 評価（8,371 step）≈ 2.1 h → **約 97 GPU 時間**。5 seed で約 485 GPU 時間。checkpoint は full state_dict で約 0.8 GB（推定）。
+  - 文献監査の「47 GB fp32」の単純推定より VRAM は小さい（masked MHA が N×N の注意行列を保持しない実装で動いている可能性。未確認）。batch 縮小・混合精度の逸脱は不要。残る逸脱は 1 GPU 化（batch 4 × accumulation 8）のみ。
+  - 計測は optimizer を毎 step 実行し DDP ラッパー無しのため、本番の時間はこれよりわずかに短い可能性がある。
 - 本番の予定設定: lr **0.01**（配布スクリプトの値。論文本文は 1e-3）。論文の数値を生んだ設定はスクリプト側だと判断する根拠はなく（未確認）、公式スクリプトを優先した（experiment_plan §6.3）。他の論文とコードの差（StepLR、loss×5、L_all の非ゼロ遺伝子限定、val `mse_de` でのモデル選択）はコードどおり。
 - 文献監査の VRAM 推定（全遺伝子 masked attention 47 GB fp32 at batch 4）は、`nn.MultiheadAttention` に float マスクを与えた場合に PyTorch 2.9 が memory-efficient SDPA を使えばはるかに小さくなる可能性がある。実測で確認する。batch 4 が載らない場合は batch 縮小 + 累積増 / bf16 を逸脱として記録する。
 
@@ -132,6 +136,6 @@
 - ユーザー（統括）判断事項: (a) scFoundation+PertAdapt 本番学習の投入了承（見積もりは計測後に status.json に記入。seed 1 だけでも 6 GPU 時間を超える見込み）。(b) seed 2–5 の学習まで行うか（GPU 時間が 5 倍）。(c) AIDO.Cell+PertAdapt を対象に含めるか。
 
 ## 9. 次の作業
-1. GPU 計測（`profile_bs4_fp32`）の結果で epoch 時間・VRAM を確定し、status.json に見積もりを記入、本番投入の了承を依頼。
+1. （完了）GPU 計測。見積もり seed 1 約 97 GPU 時間を status.json に記入済み。本番投入の了承待ち。
 2. 了承後 `scripts/papers/10_PertAdapt/run_norman_rba.sh 1 4 8` を `gpu_run.sh` 経由で実行。
 3. `eval_additive.py 1 results/10_PertAdapt/seed1 /data/rba/runs/10_PertAdapt/results/seed1_bs4_acc8` → `analyze.py` で Table 1 再現表・同一部分集合比較・bootstrap・図を作成し、Claim Audit を判定。

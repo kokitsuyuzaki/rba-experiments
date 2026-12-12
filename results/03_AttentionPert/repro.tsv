@@ -26,15 +26,15 @@ main Table 1	pearson_delta_all	combo_seen1	1	GEARS	0.595	0.015			5	0	not run (re
 main Table 1	mse_de	combo_seen2	1	GEARS	0.13	0.007			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 main Table 1	rel_mse_de	combo_seen2	1	GEARS	21.6	1.1			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 main Table 1	pearson_delta_all	combo_seen2	1	GEARS	0.657	0.027			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
-main Table 1	mse_de	combo_seen0	1	AttentionPert	0.159	0.012			5	0	official (+ prediction-capture wrapper)							
-main Table 1	rel_mse_de	combo_seen0	1	AttentionPert	31.6	2.5			5	0	official (+ prediction-capture wrapper)							
-main Table 1	pearson_delta_all	combo_seen0	1	AttentionPert	0.574	0.016			5	0	official (+ prediction-capture wrapper)							
-main Table 1	mse_de	combo_seen1	1	AttentionPert	0.193	0.003			5	0	official (+ prediction-capture wrapper)							
-main Table 1	rel_mse_de	combo_seen1	1	AttentionPert	28.0	0.4			5	0	official (+ prediction-capture wrapper)							
-main Table 1	pearson_delta_all	combo_seen1	1	AttentionPert	0.617	0.005			5	0	official (+ prediction-capture wrapper)							
-main Table 1	mse_de	combo_seen2	1	AttentionPert	0.097	0.008			5	0	official (+ prediction-capture wrapper)							
-main Table 1	rel_mse_de	combo_seen2	1	AttentionPert	16.1	1.4			5	0	official (+ prediction-capture wrapper)							
-main Table 1	pearson_delta_all	combo_seen2	1	AttentionPert	0.684	0.013			5	0	official (+ prediction-capture wrapper)							
+main Table 1	mse_de	combo_seen0	1	AttentionPert	0.159	0.012	0.1891239434480667	0.0233757384121418	5	5	official (+ prediction-capture wrapper)		0.03012394344806671	0.18945876382431892	False	False	True	False
+main Table 1	rel_mse_de	combo_seen0	1	AttentionPert	31.6	2.5	37.575843811035156	4.6443772315979	5	5	official (+ prediction-capture wrapper)		5.975843811035155	0.189108981361872	False	False	True	False
+main Table 1	pearson_delta_all	combo_seen0	1	AttentionPert	0.574	0.016	0.559716954308976	0.022077005093551795	5	5	official (+ prediction-capture wrapper)		-0.01428304569102401	-0.02488335486241117	True	True	True	True
+main Table 1	mse_de	combo_seen1	1	AttentionPert	0.193	0.003	0.19411368668079376	0.00801920983940363	5	5	official (+ prediction-capture wrapper)		0.0011136866807937573	0.005770397309812214	True	True	True	True
+main Table 1	rel_mse_de	combo_seen1	1	AttentionPert	28.0	0.4	28.184785842895508	1.164367437362671	5	5	official (+ prediction-capture wrapper)		0.1847858428955078	0.006599494389125279	True	True	True	True
+main Table 1	pearson_delta_all	combo_seen1	1	AttentionPert	0.617	0.005	0.6223684845691296	0.006787281147080133	5	5	official (+ prediction-capture wrapper)		0.005368484569129639	0.00870094743781141	True	True	True	True
+main Table 1	mse_de	combo_seen2	1	AttentionPert	0.097	0.008	0.09792038798332214	0.008527200669050217	5	5	official (+ prediction-capture wrapper)		0.0009203879833221407	0.009488535910537532	True	True	True	True
+main Table 1	rel_mse_de	combo_seen2	1	AttentionPert	16.1	1.4	16.221839904785156	1.4126465320587158	5	5	official (+ prediction-capture wrapper)		0.12183990478515483	0.007567695949388498	True	True	True	True
+main Table 1	pearson_delta_all	combo_seen2	1	AttentionPert	0.684	0.013	0.6876793221406639	0.01035604031656238	5	5	official (+ prediction-capture wrapper)		0.003679322140663799	0.00537912593664298	True	True	True	True
 Supp Table 3	mse_de	combo_seen0	2	Ctrl	0.798		0.798480749130249		1	1	official eval code		0.0004807491302489808	0.0006024425191089984	True	True	True	
 Supp Table 3	rel_mse_de	combo_seen0	2	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
 Supp Table 3	pearson_delta_all	combo_seen0	2	Ctrl	-0.02		-0.020381322145590738		1	1	official eval code		-0.0003813221455907373	-0.019066107279536865	True	True	True	
@@ -62,15 +62,15 @@ Supp Table 3	pearson_delta_all	combo_seen1	2	GEARS	0.621	0.01			5	0	not run (rep
 Supp Table 3	mse_de	combo_seen2	2	GEARS	0.101	0.004			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	rel_mse_de	combo_seen2	2	GEARS	17.6	0.6			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	pearson_delta_all	combo_seen2	2	GEARS	0.643	0.014			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
-Supp Table 3	mse_de	combo_seen0	2	AttentionPert	0.329	0.021			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen0	2	AttentionPert	41.2	2.6			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen0	2	AttentionPert	0.592	0.011			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen1	2	AttentionPert	0.22	0.01			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen1	2	AttentionPert	31.9	1.5			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen1	2	AttentionPert	0.623	0.015			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen2	2	AttentionPert	0.088	0.007			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen2	2	AttentionPert	15.4	1.2			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen2	2	AttentionPert	0.679	0.007			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	2	AttentionPert	0.329	0.021	0.3134932816028595	0.011971267871558666	5	5	official (+ prediction-capture wrapper)		-0.015506718397140518	-0.0471328826660806	True	True	True	True
+Supp Table 3	rel_mse_de	combo_seen0	2	AttentionPert	41.2	2.6	39.2612190246582	1.499255895614624	5	5	official (+ prediction-capture wrapper)		-1.9387809753417997	-0.04705779066363591	True	True	True	True
+Supp Table 3	pearson_delta_all	combo_seen0	2	AttentionPert	0.592	0.011	0.5973461154806354	0.0056183720432293706	5	5	official (+ prediction-capture wrapper)		0.0053461154806354605	0.009030600474046387	True	True	True	True
+Supp Table 3	mse_de	combo_seen1	2	AttentionPert	0.22	0.01	0.2270585298538208	0.007983182556927204	5	5	official (+ prediction-capture wrapper)		0.0070585298538208	0.03208422660827636	True	True	True	True
+Supp Table 3	rel_mse_de	combo_seen1	2	AttentionPert	31.9	1.5	32.96215057373047	1.1589213609695435	5	5	official (+ prediction-capture wrapper)		1.0621505737304702	0.033296256229795304	True	True	True	True
+Supp Table 3	pearson_delta_all	combo_seen1	2	AttentionPert	0.623	0.015	0.6240316755756383	0.005127880135133025	5	5	official (+ prediction-capture wrapper)		0.0010316755756383245	0.0016559800572043732	True	True	True	True
+Supp Table 3	mse_de	combo_seen2	2	AttentionPert	0.088	0.007	0.10656663030385971	0.009351260960102081	5	5	official (+ prediction-capture wrapper)		0.018566630303859716	0.21098443527113314	False	False	False	False
+Supp Table 3	rel_mse_de	combo_seen2	2	AttentionPert	15.4	1.2	18.53715705871582	1.6266422271728516	5	5	official (+ prediction-capture wrapper)		3.13715705871582	0.2037114973192091	False	False	False	False
+Supp Table 3	pearson_delta_all	combo_seen2	2	AttentionPert	0.679	0.007	0.6652595885636503	0.010014828565985514	5	5	official (+ prediction-capture wrapper)		-0.013740411436349742	-0.02023624659256221	True	True	True	True
 Supp Table 3	mse_de	combo_seen0	3	Ctrl	0.951		0.9508522152900696		1	1	official eval code		-0.0001477847099303764	-0.0001553992743747386	True	True	True	
 Supp Table 3	rel_mse_de	combo_seen0	3	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
 Supp Table 3	pearson_delta_all	combo_seen0	3	Ctrl	0.01		0.00980312792080831		1	1	official eval code		-0.00019687207919169038	-0.019687207919169038	True	True	True	
@@ -98,15 +98,15 @@ Supp Table 3	pearson_delta_all	combo_seen1	3	GEARS	0.585	0.016			5	0	not run (re
 Supp Table 3	mse_de	combo_seen2	3	GEARS	0.146	0.009			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	rel_mse_de	combo_seen2	3	GEARS	19.2	1.1			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	pearson_delta_all	combo_seen2	3	GEARS	0.651	0.018			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
-Supp Table 3	mse_de	combo_seen0	3	AttentionPert	0.532	0.1			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen0	3	AttentionPert	55.9	10.5			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen0	3	AttentionPert	0.532	0.058			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen1	3	AttentionPert	0.198	0.014			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen1	3	AttentionPert	30.1	2.2			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen1	3	AttentionPert	0.584	0.021			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen2	3	AttentionPert	0.137	0.012			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen2	3	AttentionPert	18.0	1.5			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen2	3	AttentionPert	0.651	0.024			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	3	AttentionPert	0.532	0.1	0.4588002562522888	0.12889288365840912	5	5	official (+ prediction-capture wrapper)		-0.07319974374771121	-0.13759350328517145	False	False	True	True
+Supp Table 3	rel_mse_de	combo_seen0	3	AttentionPert	55.9	10.5	48.25148010253906	13.555510520935059	5	5	official (+ prediction-capture wrapper)		-7.648519897460936	-0.13682504288838884	False	False	True	True
+Supp Table 3	pearson_delta_all	combo_seen0	3	AttentionPert	0.532	0.058	0.5902632669450802	0.04618231168566532	5	5	official (+ prediction-capture wrapper)		0.058263266945080217	0.10951741906969965	False	False	True	True
+Supp Table 3	mse_de	combo_seen1	3	AttentionPert	0.198	0.014	0.18475660681724548	0.010531148873269558	5	5	official (+ prediction-capture wrapper)		-0.013243393182754526	-0.06688582415532589	False	True	True	True
+Supp Table 3	rel_mse_de	combo_seen1	3	AttentionPert	30.1	2.2	28.18303871154785	1.6064363718032837	5	5	official (+ prediction-capture wrapper)		-1.9169612884521499	-0.06368642154326079	False	True	True	True
+Supp Table 3	pearson_delta_all	combo_seen1	3	AttentionPert	0.584	0.021	0.6044779543916077	0.014670444217030239	5	5	official (+ prediction-capture wrapper)		0.02047795439160771	0.03506499039658855	True	True	True	True
+Supp Table 3	mse_de	combo_seen2	3	AttentionPert	0.137	0.012	0.13064034283161163	0.007919284515082836	5	5	official (+ prediction-capture wrapper)		-0.006359657168388377	-0.04642085524371078	True	True	True	True
+Supp Table 3	rel_mse_de	combo_seen2	3	AttentionPert	18.0	1.5	17.140987396240234	1.0390692949295044	5	5	official (+ prediction-capture wrapper)		-0.8590126037597656	-0.04772292243109809	True	True	True	True
+Supp Table 3	pearson_delta_all	combo_seen2	3	AttentionPert	0.651	0.024	0.6728912702561823	0.009171141337536454	5	5	official (+ prediction-capture wrapper)		0.021891270256182316	0.03362714325066408	True	True	True	True
 Supp Table 3	mse_de	combo_seen0	4	Ctrl	0.63		0.6295512318611145		1	1	official eval code		-0.0004487681388855025	-0.0007123303791833372	True	True	True	
 Supp Table 3	rel_mse_de	combo_seen0	4	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
 Supp Table 3	pearson_delta_all	combo_seen0	4	Ctrl	-5.609		-5.6088793412129835e-05		1	1	official eval code		5.6089439112065875	0.9999900002151163	False	False	False	
@@ -134,15 +134,15 @@ Supp Table 3	pearson_delta_all	combo_seen1	4	GEARS	0.583	0.022			5	0	not run (re
 Supp Table 3	mse_de	combo_seen2	4	GEARS	0.139	0.024			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	rel_mse_de	combo_seen2	4	GEARS	19.1	3.4			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	pearson_delta_all	combo_seen2	4	GEARS	0.621	0.034			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
-Supp Table 3	mse_de	combo_seen0	4	AttentionPert	0.275	0.037			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen0	4	AttentionPert	43.7	5.9			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen0	4	AttentionPert	0.516	0.016			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen1	4	AttentionPert	0.193	0.01			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen1	4	AttentionPert	31.8	1.7			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen1	4	AttentionPert	0.622	0.004			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen2	4	AttentionPert	0.099	0.002			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen2	4	AttentionPert	13.6	0.3			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen2	4	AttentionPert	0.697	0.008			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	4	AttentionPert	0.275	0.037	0.2864125072956085	0.03368715941905975	5	5	official (+ prediction-capture wrapper)		0.011412507295608498	0.041500026529485444	True	True	True	True
+Supp Table 3	rel_mse_de	combo_seen0	4	AttentionPert	43.7	5.9	45.494712829589844	5.350978851318359	5	5	official (+ prediction-capture wrapper)		1.794712829589841	0.041068943468875074	True	True	True	True
+Supp Table 3	pearson_delta_all	combo_seen0	4	AttentionPert	0.516	0.016	0.4983935001626919	0.038472467666838005	5	5	official (+ prediction-capture wrapper)		-0.01760649983730811	-0.03412112371571339	True	True	True	True
+Supp Table 3	mse_de	combo_seen1	4	AttentionPert	0.193	0.01	0.19600948691368103	0.01666014827787876	5	5	official (+ prediction-capture wrapper)		0.0030094869136810254	0.015593196443943136	True	True	True	True
+Supp Table 3	rel_mse_de	combo_seen1	4	AttentionPert	31.8	1.7	32.317996978759766	2.746920108795166	5	5	official (+ prediction-capture wrapper)		0.5179969787597649	0.016289213168546066	True	True	True	True
+Supp Table 3	pearson_delta_all	combo_seen1	4	AttentionPert	0.622	0.004	0.6190437231300161	0.017000198739551685	5	5	official (+ prediction-capture wrapper)		-0.002956276869983898	-0.004752856704154177	True	True	True	True
+Supp Table 3	mse_de	combo_seen2	4	AttentionPert	0.099	0.002	0.11409314721822739	0.019504021853208542	5	5	official (+ prediction-capture wrapper)		0.015093147218227382	0.1524560325073473	False	False	True	False
+Supp Table 3	rel_mse_de	combo_seen2	4	AttentionPert	13.6	0.3	15.697530746459961	2.683465003967285	5	5	official (+ prediction-capture wrapper)		2.0975307464599613	0.1542302019455854	False	False	True	False
+Supp Table 3	pearson_delta_all	combo_seen2	4	AttentionPert	0.697	0.008	0.682024167777249	0.011620207707209899	5	5	official (+ prediction-capture wrapper)		-0.014975832222751007	-0.021486129444406036	True	True	True	True
 Supp Table 3	mse_de	combo_seen0	5	Ctrl	0.637		0.6373371481895447		1	1	official eval code		0.0003371481895446671	0.0005292750228330723	True	True	True	
 Supp Table 3	rel_mse_de	combo_seen0	5	Ctrl	100.0		100.0		1	1	official eval code		0.0	0.0	True	True	True	
 Supp Table 3	pearson_delta_all	combo_seen0	5	Ctrl	0.006		0.0057793968877134		1	1	official eval code		-0.00022060311228659993	-0.036767185381099986	True	True	True	
@@ -170,12 +170,12 @@ Supp Table 3	pearson_delta_all	combo_seen1	5	GEARS	0.53	0.042			5	0	not run (rep
 Supp Table 3	mse_de	combo_seen2	5	GEARS	0.235	0.019			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	rel_mse_de	combo_seen2	5	GEARS	32.5	2.6			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
 Supp Table 3	pearson_delta_all	combo_seen2	5	GEARS	0.581	0.05			5	0	not run (reported only)	CPA/GEARS: 実行コード・設定が原著 repo に無く未実行						
-Supp Table 3	mse_de	combo_seen0	5	AttentionPert	0.338	0.01			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen0	5	AttentionPert	53.0	1.6			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen0	5	AttentionPert	0.484	0.01			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen1	5	AttentionPert	0.281	0.004			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen1	5	AttentionPert	41.8	0.5			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen1	5	AttentionPert	0.578	0.011			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	mse_de	combo_seen2	5	AttentionPert	0.205	0.009			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	rel_mse_de	combo_seen2	5	AttentionPert	28.4	1.2			5	0	official (+ prediction-capture wrapper)							
-Supp Table 3	pearson_delta_all	combo_seen2	5	AttentionPert	0.623	0.004			5	0	official (+ prediction-capture wrapper)							
+Supp Table 3	mse_de	combo_seen0	5	AttentionPert	0.338	0.01	0.3897664546966553	0.0865132287144661	5	5	official (+ prediction-capture wrapper)		0.05176645469665525	0.15315519141022263	False	False	True	False
+Supp Table 3	rel_mse_de	combo_seen0	5	AttentionPert	53.0	1.6	61.15545654296875	13.57417106628418	5	5	official (+ prediction-capture wrapper)		8.15545654296875	0.15387653854658018	False	False	True	False
+Supp Table 3	pearson_delta_all	combo_seen0	5	AttentionPert	0.484	0.01	0.45495277507008103	0.040932471864489665	5	5	official (+ prediction-capture wrapper)		-0.029047224929918958	-0.060014927541154874	False	True	True	False
+Supp Table 3	mse_de	combo_seen1	5	AttentionPert	0.281	0.004	0.2926445007324219	0.03816491365432739	5	5	official (+ prediction-capture wrapper)		0.011644500732421847	0.04143950438584287	True	True	True	False
+Supp Table 3	rel_mse_de	combo_seen1	5	AttentionPert	41.8	0.5	43.65665054321289	5.6934332847595215	5	5	official (+ prediction-capture wrapper)		1.8566505432128935	0.044417477110356304	True	True	True	False
+Supp Table 3	pearson_delta_all	combo_seen1	5	AttentionPert	0.578	0.011	0.5514416647157171	0.04228522599134795	5	5	official (+ prediction-capture wrapper)		-0.026558335284282863	-0.045948676962427104	True	True	True	False
+Supp Table 3	mse_de	combo_seen2	5	AttentionPert	0.205	0.009	0.21514356136322021	0.03170871362090111	5	5	official (+ prediction-capture wrapper)		0.010143561363220227	0.049480787137659646	True	True	True	True
+Supp Table 3	rel_mse_de	combo_seen2	5	AttentionPert	28.4	1.2	29.816728591918945	4.394506931304932	5	5	official (+ prediction-capture wrapper)		1.4167285919189467	0.049884809574610806	True	True	True	True
+Supp Table 3	pearson_delta_all	combo_seen2	5	AttentionPert	0.623	0.004	0.6015106841081648	0.05575422218746227	5	5	official (+ prediction-capture wrapper)		-0.021489315891835226	-0.034493283935530056	True	True	True	False

@@ -2,15 +2,15 @@
  "id": "10",
  "method": "PertAdapt",
  "cohort": "initial",
- "state": "ユーザー判断待ち",
+ "state": "Baseline Audit完了",
  "environment": "rba-pertadapt: python 3.12.12, torch 2.9.1+cu130, PyG 2.7.0, scanpy 1.12, anndata 0.12.6, numpy 2.4.2; pandas 2.3（原著 3.0.1 は anndata 0.12.6 と conda で両立不能）。公式コード 63882d6 + 最小パッチ（GO mask パスの環境変数化、test pseudobulk 保存）",
  "data": "著者 OneDrive 匿名共有（ログインなし）から取得。models.ckpt・go.csv は 05 の公式版と md5 一致、h5ad は scFoundation figshare 版と X・条件・top-20 DE 一致",
  "split": "公式 DataSplitter seed1–5 生成（配布スクリプトは seed1 のみ、論文の 5 split の seed は未確認）。seed1 test 109 = seen0 10 / seen1 60 / seen2 14 / unseen single 25",
- "reproduction": "No-Change（独自再実装・公式評価関数）seed1 Overall 0.380/0.722 vs 報告 0.380/0.726（全サブグループ 5% 以内、seed1–5 平均は離れる）。scFoundation+PertAdapt は未実行（GPU 計測完了、本番投入は了承待ち）",
+ "reproduction": "scFoundation+PertAdapt: 実行不能（計算資源: seed1 約97 GPU時間, ユーザー判断により本学習を実施せず）。GPU 計測のみ実施（batch4 fp32 で動作）。No-Change（独自再実装・公式評価関数）seed1 Overall 0.380/0.722 vs 報告 0.380/0.726（全サブグループ 5% 以内）。他の比較手法は報告値参照のみ",
  "additive_single": "seen2 適用 seed1 9/14（train）, 14/14（train+val）; seed1 MSE 0.033 / Pearson 0.876; seed1–5 平均 0.025 / 0.790。seen0/seen1/unseen single 適用 0",
  "additive_regression": "seen2 推定可能 seed1 9/14（train）; λ=0.1（train 内 CV）; seed1 MSE 0.019 / Pearson 0.879; seed1–5 平均 0.018 / 0.816",
- "claim_audit": "判定不能（再現未完了: 提案手法の再現値なし）。seen0/seen1 は判定不能（加法比較不能）。報告値参照比較（副）: seen2 MSE は加法 0.018–0.025 < PertAdapt 報告 0.070、Pearson は PertAdapt 報告 0.902 > 加法 0.79–0.82",
- "blocker": "本番学習（seed 1 で約 97 GPU 時間、5 seed で約 485 GPU 時間）は brief §9 の 6 GPU 時間を超えるため統括エージェントの了承待ち",
+ "claim_audit": "確定（暫定）: C1/C2 × MSE・Pearson × Overall・seen2 × 両加法モデル = 判定不能（再現未完了: 提案手法の再現値なし、ユーザー判断により本学習を実施せず）。seen0/seen1 = 判定不能（加法比較不能, 適用0件）。副次の報告値参照比較: seen2 MSE は加法 0.018–0.025 < PertAdapt 報告 0.070、Pearson は PertAdapt 報告 0.902 > 加法 0.79–0.82（部分集合・split が異なり順位逆転は主張しない）",
+ "blocker": "",
  "running_jobs": [],
  "gpu_estimate": {
   "epoch_minutes": 284,
@@ -21,5 +21,13 @@
   "total_gpu_hours": 97,
   "note": "profile_bs4_fp32_r2 (2026-12-12 02:47Z, rc=0): batch 4 fp32 は L40S に載る（原著の GPU あたり batch と同じ）。学習 1.395 s/micro-step（中央値）×11,340 step = 4.39 h + val 1,326 step×0.919 s = 0.34 h → 1 epoch ≈ 4.7 h。20 epoch ≈ 95 h + test 評価 8,371 step×0.919 s ≈ 2.1 h → seed 1 で約 97 GPU 時間。5 seed なら約 485 GPU 時間。ckpt は full state_dict（約 200M params fp32）の推定値"
  },
- "updated": "2026-12-12T02:55:00Z"
+ "updated": "2026-12-12T03:10:00Z",
+ "user_decisions": [
+  {
+   "date": "2026-12-12",
+   "decision": "PertAdapt（scFoundation+PertAdapt）本学習は seed 1 を含めて実施しない",
+   "context": "計測見積もり seed1 約 97 GPU 時間 / 5 seed 約 485 GPU 時間",
+   "source": "統括エージェント経由のユーザー判断"
+  }
+ ]
 }

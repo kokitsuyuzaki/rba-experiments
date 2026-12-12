@@ -11,12 +11,13 @@
 | データ・重み取得 | **完了**。著者 OneDrive の「リンクを知っている全員」共有に**匿名で**アクセスでき（ログインなし、ゲスト cookie のみ）、Norman h5ad・go.csv・go_mask・models.ckpt を取得 |
 | 環境 | **完了**（`rba-pertadapt`） |
 | 分割 | **完了**（公式 `DataSplitter`、seed 1–5） |
-| scFoundation+PertAdapt（提案手法）の学習・評価 | **未実行**。GPU 計測は完了（batch 4 fp32 で動作、1 epoch ≈ 4.7 h、seed 1 で約 97 GPU 時間）。本番投入は統括エージェントの了承待ち（brief §9） |
+| scFoundation+PertAdapt（提案手法）の学習・評価 | **実行不能（計算資源）— ユーザー判断（2026-12-12）により本学習を実施しない**。GPU 計測のみ実施（batch 4 fp32 で動作、1 epoch ≈ 4.7 h、seed 1 で約 97 GPU 時間、5 seed で約 485 GPU 時間） |
 | AIDO.Cell+PertAdapt | **未実行**（ModelGenerator への手作業組み込みが必要。今回の範囲外） |
 | No-Change（原著比較手法） | **実行済み**（独自再実装だが自明: 原著評価コードに PertAdapt と同じ対照細胞ペアを入力）。seed 1 で報告値とほぼ一致 |
 | Linear / GEARS / scGPT / GeneCompass / native scFoundation / native AIDO.Cell | **未実行**（ベースラインのコードは非公開。報告値のみ参照） |
 | Additive-Single / Additive-Regression | **実行済み**（公式評価関数に差し込み、seed 1–5、train / train+val） |
-| 暫定 Claim Audit | **判定不能（再現未完了）**。提案手法の再現値が無いため、同一部分集合での比較ができない。報告値参照比較（§6.4、副次）のみ記載 |
+| 暫定 Claim Audit | **確定: 判定不能（再現未完了: 提案手法の再現値なし、ユーザー判断により本学習を実施せず）**。報告値参照比較（§6.3、副次）は残す |
+| 状態 | **Baseline Audit完了**（加法モデル・No-Change・適用率・報告値参照比較まで。提案手法の再現は行わない） |
 
 ## 2. 環境
 - `envs/10_PertAdapt.yml` → `rba-pertadapt`（lock: `envs/10_PertAdapt.lock.yml`）: Python 3.12.12, torch 2.9.1+cu130, torch-geometric 2.7.0, scanpy 1.12, anndata 0.12.6, numpy 2.4.2, scipy 1.17.1, scikit-learn 1.8.0, dcor 0.7, local-attention 1.11.2, omegaconf 2.3.0, einops 0.8.2。
@@ -58,7 +59,7 @@
 ## 5. 原著再現
 
 ### 5.1 区分
-- scFoundation+PertAdapt: **未実行**（予定区分: 公式実装の最小限の修正による再現。ただし 1 GPU 化の逸脱あり）。
+- scFoundation+PertAdapt: **実行不能（計算資源）**。L40S 1 枚で seed 1 約 97 GPU 時間（§5.3 の計測）、論文どおり 5 split で約 485 GPU 時間。2026-12-12 のユーザー判断（統括エージェント経由）により、seed 1 を含めて本学習を実施しない。環境・データ・分割・計測までは完了しており、`scripts/papers/10_PertAdapt/run_norman_rba.sh` で再開可能。
 - No-Change: **非公開部分の独自再実装**（定義が自明。予測 = 入力の対照細胞。原著評価関数 `compute_metrics` をそのまま使用）。
 - その他の比較手法: **原著の報告値を参照した比較**のみ。
 
@@ -74,7 +75,7 @@
 - No-Change は対照細胞のランダム対応に依存するため、著者の対応とは異なる（それでも差は小さい）。
 - 評価の照合: 加法モデル・No-Change の評価は、条件ごとの細胞平均を 1 行として `compute_metrics` に渡した（同関数は条件内の細胞平均だけを使うので数学的に同一）。PertAdapt の学習後には、パッチで保存した条件別 pseudobulk で同じ再集計を行い、ログの値と一致することを確認する予定。
 
-### 5.3 scFoundation+PertAdapt（未実行）
+### 5.3 scFoundation+PertAdapt（計測のみ。本学習はユーザー判断により実施せず）
 - GPU 計測ジョブ: `tmux 10_profile_bs4` → `scripts/gpu_run.sh 10_PertAdapt profile_bs4_fp32 -- scripts/papers/10_PertAdapt/profile_step.py 4 30 0`（batch 4, fp32, 30 学習ステップ + 5 評価ステップ）。ログ `/data/rba/logs/10_PertAdapt/profile_bs4_fp32.log`。2026-12-10 13:38 投入、GPU キュー待ち。
 - 規模: seed 1 の train 45,359 細胞（ctrl 含む）→ batch 4 で 11,340 micro-step/epoch、val 5,301 細胞、test 33,483 細胞。20 epoch。原著は 4 GPU。1 GPU では原著の約 4 倍の時間がかかる。
 - 1 回目の計測ジョブ `profile_bs4_fp32`（2026-12-10 22:50Z 開始）は **rc=1 で失敗**: `modules/encoders.py` L17 の `import torchvision` で `ModuleNotFoundError`。原因は環境ファイル作成時に torchvision を落としたこと（原著 `environment.yml` には torchvision 0.24.1+cu130 がある）。`envs/10_PertAdapt.yml` に torchvision==0.24.1+cu130 を追加し、環境へ pip で追加インストール（conda ロック下）、lock を再出力した。原著の実験条件の変更ではない。CPU 上で scFoundation エンコーダの読み込み（`MAEAutobinencoder`, `torch.load` を含む）が通ることを確認してから `profile_bs4_fp32_r2` として再投入した。失敗ジョブのピーク RSS は 42 GB（cell graph 13 GB の読み込みと co-expression ネットワーク計算。brief の常用上限 40 GB をわずかに超えたので記録。空きは 227 GB）。
@@ -111,7 +112,7 @@
 - 副解析（pseudobulk を直接評価、`per_condition_metrics_direct_seeds1-5.tsv`）でも seen2 の MSE は 0.017–0.025 で同程度。
 - 図: `results/10_PertAdapt/figures/` は PertAdapt の再現値が出た後に作成する（`scripts/papers/10_PertAdapt/analyze.py`）。
 
-### 6.3 報告値参照比較（副次、§6.4。主判定には使わない）
+### 6.3 報告値参照比較（副次。主判定には使わない）
 報告 Table 1 の seen2（全 seen2 条件, 5 split 平均）: scFoundation+PertAdapt 0.070 / 0.902、AIDO.Cell+PertAdapt 0.080 / 0.890、最良の原著比較手法 Linear 0.122 / 0.877。
 加法モデル（適用可能な seen2 部分集合, seed 1–5 平均）: Additive-Single 0.025 / 0.790、Additive-Regression 0.018 / 0.816（train）。
 **MSE では加法モデルが報告値の PertAdapt より約 3–4 倍小さく、Pearson では低い**。ただし部分集合（適用可能条件のみ）・split・対照ペアが異なるため、この並置から順位逆転を主張しない（experiment_plan §8.3）。
@@ -120,22 +121,23 @@
 - 細胞数の少ない条件（例 FOXA3+FOXL2 97 細胞, CEBPB+CEBPA 50 細胞）では、top-20 DE（全データでの t 検定、|score| 順）が「対照で平均 0.03–0.07、当該条件で全細胞 0」の遺伝子で占められる。真値が定数なので Pearson は NaN → 0 となり、全手法で同じ 0 が入る。Pearson top-20 DE の平均が MSE と異なる序列を示しうる一因。
 - 発現値（Δ ではない）での Pearson のため No-Change でも 0.7 前後になる（文献監査 §10 の指摘どおり）。
 
-## 7. 暫定 Claim Audit
+## 7. 暫定 Claim Audit（2026-12-12 確定）
+判定は機械的に適用した（experiment_plan v0.3 §8.3）。提案手法の再現値が無いため、加法モデルとの同一部分集合比較・bootstrap は実施していない（`analyze.py` は未実行のまま保存）。§6.3 の報告値参照比較は副次として残し、主判定には使わない。
+
 | 主張 | 尺度 | サブグループ | 加法モデル | 判定 | 注記 |
 |---|---|---|---|---|---|
-| C1/C2（Table 1 で全シナリオ最良、seen2 で最大の改善） | MSE, Pearson | seen2 | Additive-Single | **判定不能（再現不能: 提案手法の再現が未完了）** | 報告値参照比較では MSE で加法が小さく Pearson で大きい PertAdapt（§6.3）。同一部分集合での比較は未実施 |
-| 同上 | MSE, Pearson | seen2 | Additive-Regression | 判定不能（同上） | 同上 |
-| 同上 | MSE, Pearson | Overall | 両モデル | 判定不能（同上）。適用率 8% | 適用可能部分集合は seen2 の適用可能条件と同じ |
+| C1/C2（Table 1 で全シナリオ最良、seen2 で最大の改善） | MSE, Pearson | seen2 | Additive-Single | **判定不能（再現未完了: 提案手法の再現値なし、ユーザー判断により本学習を実施せず）** | 報告値参照比較では MSE で加法が小さく Pearson で大きい PertAdapt（§6.3）。同一部分集合での比較は未実施 |
+| 同上 | MSE, Pearson | seen2 | Additive-Regression | 判定不能（再現未完了: 提案手法の再現値なし、ユーザー判断により本学習を実施せず） | 同上 |
+| 同上 | MSE, Pearson | Overall | 両モデル | 判定不能（再現未完了: 提案手法の再現値なし、ユーザー判断により本学習を実施せず）。適用率 8% | 適用可能部分集合は seen2 の適用可能条件と同じ |
 | 同上 | MSE, Pearson | seen0, seen1 | 両モデル | **判定不能（加法比較不能）**: 適用 0 件 | — |
 | C3（single-gene） | — | — | — | 対象外（多重摂動ではない） | — |
-不確かさの方法（判定前に指定）: PertAdapt は 1 split・1 学習 seed のため、split 内で test 条件単位の対応付き bootstrap（10,000 回）と遺伝子クラスター bootstrap（感度）を使う（`analyze.py`）。split 間変動は含まない。
+不確かさの方法（判定前に指定）: PertAdapt は 1 split・1 学習 seed のため、split 内で test 条件単位の対応付き bootstrap（10,000 回）と遺伝子クラスター bootstrap（感度）を使う（`analyze.py`）。split 間変動は含まない。提案手法の本学習を実施しないため、この方法は適用していない。
 
 ## 8. 問題と対応、未確認事項、ユーザー判断事項
 - 問題と対応: (1) 原著 env の pandas 3.0.1 が解決不能 → 2.3（§2）。(2) GO mask のハードコードパス → 環境変数化（パッチ）。(3) gene2go.pkl が配布物に無い → GEARS Dataverse 版（scFoundation と md5 一致）。(4) conda 作成のロック待ちが約 35 分、GPU キュー待ちが継続中。
 - 未確認: 5 split の seed 値（No-Change は seed 1 の値が報告値に近い）、著者の対照ペア、lr 0.01（スクリプト）と 1e-3（論文）のどちらで Table 1 を出したか、Linear Model の 2 重摂動への適用法、ベースラインのエポック数・early stopping 規則、Bioinformatics 版 Supplementary。
-- ユーザー（統括）判断事項: (a) scFoundation+PertAdapt 本番学習の投入了承（見積もりは計測後に status.json に記入。seed 1 だけでも 6 GPU 時間を超える見込み）。(b) seed 2–5 の学習まで行うか（GPU 時間が 5 倍）。(c) AIDO.Cell+PertAdapt を対象に含めるか。
+- ユーザー判断（2026-12-12、統括エージェント経由）: **PertAdapt 本学習は seed 1 を含めて実施しない**（見積もり seed 1 約 97 GPU 時間 / 5 seed 約 485 GPU 時間）。これにより (b) seed 2–5 の学習、(c) AIDO.Cell+PertAdapt も実施しない。`status.json` の `user_decisions` に記録。
 
 ## 9. 次の作業
-1. （完了）GPU 計測。見積もり seed 1 約 97 GPU 時間を status.json に記入済み。本番投入の了承待ち。
-2. 了承後 `scripts/papers/10_PertAdapt/run_norman_rba.sh 1 4 8` を `gpu_run.sh` 経由で実行。
-3. `eval_additive.py 1 results/10_PertAdapt/seed1 /data/rba/runs/10_PertAdapt/results/seed1_bs4_acc8` → `analyze.py` で Table 1 再現表・同一部分集合比較・bootstrap・図を作成し、Claim Audit を判定。
+- 本論文の Phase 2/3 は上記の範囲で完了（state: Baseline Audit完了）。GPU ジョブは投入しない。
+- 将来、計算資源の判断が変わった場合の再開手順: `scripts/papers/10_PertAdapt/run_norman_rba.sh 1 4 8`（`gpu_run.sh` 経由）→ `eval_additive.py 1 results/10_PertAdapt/seed1 /data/rba/runs/10_PertAdapt/results/seed1_bs4_acc8` → `analyze.py` で同一部分集合比較・bootstrap・図を作り Claim Audit を再判定。

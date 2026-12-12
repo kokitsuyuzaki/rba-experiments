@@ -15,11 +15,11 @@
 | biolord 再現（主設定 + latent_lr 0.01 + model seed 0/1/2） | **実行済み**（CPU） |
 | GEARS no_perturb（正規化分母）再実行 | **実行済み**（CPU、epochs=0） |
 | GEARS（比較手法）学習 5 seed × 15 epoch | **実行済み**（GPU、2026-12-12 04:52 終了 rc=0。1 seed 約 25 分 = 約 1.6 分/epoch（評価込み）、peak VRAM 0.92 GB。ログ `/data/rba/logs/13_biolord/gears_main_5seeds_ep15.log`） |
-| biolord GPU 確認実行 | **未実行（GPU キュー待ち、tmux `13_gpu`）** |
+| biolord GPU 確認実行 | **実行済み**（2026-12-12 12:41 終了 rc=0、9 分 45 秒、RSS 4.8 GB。ログ `/data/rba/logs/13_biolord/biolord_gpu_lr0.1_seed42.log`）。§5.4 |
 | Additive-Single / Additive-Regression | **実行済み**（train / train+val） |
 | 暫定 Claim Audit | **実行済み**（GEARS 再現値を反映。2026-12-12 更新） |
 
-state は `Baseline Audit完了`（biolord の GPU 確認実行のみ未了。CPU 実行の値で判定済み）。
+state は `Baseline Audit完了`。
 
 ## 2. 環境
 
@@ -34,7 +34,7 @@ state は `Baseline Audit完了`（biolord の GPU 確認実行のみ未了。CP
 | GEARS | 版未記載 | **git aa1e003（2023-03-15）** | ノートブックの API（`PertData(gene_path=)`, `model_initialize(go_path=)`）と出力文言が一致するのは GEARS git a3e5d5f（2022-12-17）〜aa1e003 のみ（PyPI のどの版とも不一致）。simulation split のコードはこの期間および cell-gears 0.1.2 と同一 |
 | scikit-learn | 0.23.2 | 1.2.2 | py3.10 wheel なし（MSE 計算のみ） |
 | jax 系 | jax/jaxlib 0.4.11 | jax/jaxlib 0.4.11（conda-forge CPU）, ml-dtypes 0.2.0, orbax-checkpoint 0.2.3, tensorstore 除去 | jaxlib 0.4.11 が PyPI から削除。biolord の計算は torch のみ |
-| 実行デバイス（biolord） | GPU | **CPU 4 threads** | GPU キューが長い（scLAMBDA 本番実行中＋20 件待ち）。学習は 100 行程度の pseudo-bulk で 1 run（5 split）12 分、RSS 4.8 GB |
+| 実行デバイス（biolord） | GPU | **CPU 4 threads（事前指定の主解析）+ GPU（原著と同じデバイスでの確認実行, §5.4）** | GPU キューが長かったため CPU で先行実行。1 run（5 split）CPU 12 分 / GPU 10 分、RSS 4.8 GB。**CPU と GPU でデコーダ予測を含む条件の値が実質的に異なる**（§5.4） |
 
 初回の環境作成では pip が jax 0.4.30 を引き込み、`pkg_resources` 不在で import できなかったため、その場で修正した（`/data/rba/logs/conda/rba-biolord.fix.log`、yml に反映済み）。
 
@@ -111,9 +111,25 @@ split ごとの対応差（M = −nMSE、Δ = M(biolord) − M(GEARS)）の 5 sp
 | seen2（0 unseen） | 0.201 / 0.278 | 0.158 / 0.251 | +0.093 [+0.017, +0.169] | 5/5 | 原著どおり（有意） |
 
 - biolord の model seed 0/1/2 でも、seen0 の点推定は全 4 run で GEARS が良い（ただし seed 0–2 では CI が 0 を含む）。seen2 は全 run で biolord が点推定で良い（seed 0, 2 では CI が 0 を含む）。
-- 判定（§6.2）: 実装の由来 = 公式実装の最小限の修正。結果 = **実行したが一部再現できなかった（seen0 で順位が逆転）**。seen1・seen2 の順位は再現。数値は全サブグループで報告平均 ±2SD 内。
+- 判定（§6.2）: 実装の由来 = 公式実装の最小限の修正。結果 = **実行したが一部再現できなかった（seen0 で順位が逆転）**。seen1・seen2 の順位は再現。数値は全サブグループで報告平均 ±2SD 内。GPU 実行でも同じ順位パターン（seen0 の逆転は非有意。§5.4）。
 - 本研究の GEARS は 1 回学習・seed 固定・cell_graphs 再生成であり、原著 GEARS 値の出所も未確認のため、seen0 の逆転が実装差か学習乱数によるかは切り分けられていない（seen0 は split あたり 3–12 条件で、split 間のばらつきが大きい）。
 - 原著の反復: 5 split × 1 学習（model seed 42）。本研究も同じ（主）。
+
+### 5.4 biolord の GPU 実行（原著と同じデバイス、lr 0.1, model seed 42）
+`results/13_biolord/repro.tsv` の `biolord[GPU]` 行。
+
+| サブグループ | 報告値 | GPU 再現値 | 相対差 | split 別の一致 |
+|---|---|---|---|---|
+| seen0 | 0.506 | 0.503 | −0.5% | split 2, 3 は差 ≤3e-6、split 5 は 6e-4、split 1, 4 は 5e-3–7e-3 |
+| seen1 | 0.347 | 0.343 | −1.1% | split 2, 3 は差 ≤1e-6、split 1 は 4e-4、split 4, 5 は 6e-3–1.2e-2 |
+| seen2 | 0.201 | 0.188 | −6.7% | split 2, 3, 5 は差 ≤1e-5、split 1 は 1.3e-3、split 4 は 0.302 → 0.236 |
+| unseen_single（副） | 0.699 | 0.689 | −1.4% | split 2, 3 は差 ≤4e-6、split 4 は 0.041 |
+
+- **GPU 実行は split 2・3 で原著の値を小数点以下 6 桁まで再現した**（seen2 split 5 もほぼ一致）。原著の数値はこのコード・データ・設定（lr 0.1 と 0.01 は同値）・model seed 42 から GPU で生成されたものと考えられる。split 1・4 の残差の原因（GPU の非決定性、CUDA/ドライバの版など）は未確認。
+- CPU 実行（§5.2）との差は、デコーダ予測を使う条件の差による（両単独が train にある seen2 の 64 条件はデバイスに依存せず同一）。CPU 実行の報告値との差（seen2 −22% など）の大部分は実行デバイスの違いで説明される。
+- **GPU 実行で C1 を再判定すると**（Δ = M(biolord) − M(GEARS) の 5 split t 区間）: seen0 0.503 vs 0.486, Δ −0.018 [−0.162, 0.127]（biolord が良い split 2/5）; seen1 0.343 vs 0.392, Δ +0.049 [−0.019, 0.118]（4/5）; seen2 0.188 vs 0.251, Δ +0.063 [−0.030, 0.157]（4/5）。点推定の順位は seen1・seen2 で原著どおり、seen0 で GEARS が良い（逆転、非有意）。3 サブグループとも統計的に明確な差は確認できない。
+- したがって C1 の再現判定は**実行デバイス・学習乱数に依存する**: 「seen2 で再現・seen1 で点推定のみ再現・seen0 は点推定で逆転」は CPU（主）と GPU の両方で共通。seen0 の逆転が有意か（CPU: 有意、GPU: 非有意）と seen2 の優位が有意か（CPU: 有意、GPU: 非有意）は実行により異なる。原著自身は検定をしていない。
+- Claim Audit（§7）の主解析（train 適用集合）は biolord の予測が観測平均の和で決定的なので、GPU でも値は同一（0.0964）で判定は変わらない。train+val（副）では GPU の biolord 0.1885 で、両加法モデルとも「逆転」のまま（Single Δ −0.099 [−0.154, −0.043]、Regression Δ −0.124 [−0.168, −0.081]）。
 
 ## 6. Baseline Audit
 
@@ -180,7 +196,7 @@ A = biolord（主設定）、B* = GEARS（再現値: train 適用集合 0.2387�
 - 原著 biolord の seen2 split 4（0.302）と再現値（0.108）の差の原因（条件別の原著予測が非公開）。
 - GEARS の前処理ノートブックで使われた改変版の内容。
 - 発現スケールの正確な正規化方法。
-- biolord の GPU 実行と CPU 実行の差（GPU 確認実行はキュー待ち）。
+- GPU 実行の split 1・4 で原著値と残差が残る原因。
 - ハイパーパラメータ選択に test 指標を使ったか（文献監査 §9。sweep の wandb ログ非公開）。
 - seen0 で GEARS が biolord を上回った原因（GEARS 実装差・学習乱数・biolord の学習乱数のいずれか）。
 
@@ -189,5 +205,5 @@ A = biolord（主設定）、B* = GEARS（再現値: train 適用集合 0.2387�
 
 ## 9. 次の作業
 1. （反映済み 2026-12-12）GEARS 再現値を表・図・順位・Claim Audit に反映した。
-2. biolord GPU 確認実行（キュー待ち）の値を CPU 値と比較し、§2 の逸脱の影響を記録する（Notebook の `biolord[GPU]` 列に自動で入る）。
+2. （反映済み 2026-12-12）biolord GPU 確認実行を §5.4 に反映した。
 3. Phase 4（未承認）: 位置情報を区別する Additive-Single（mode="positional"）や「片方の向きのみ」の加法予測を副解析として追加するか検討。

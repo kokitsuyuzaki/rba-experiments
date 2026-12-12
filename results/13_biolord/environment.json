@@ -1,7 +1,7 @@
 {
   "python": "3.10.22",
   "executable": "/data/conda/envs/rba-biolord/bin/python",
-  "repo_git": "f820bb6",
+  "repo_git": "8a867ba",
   "host": "ip-172-31-3-199",
   "numpy": "1.22.4",
   "pandas": "1.5.3",

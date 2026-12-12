@@ -2,32 +2,23 @@
  "id": "16",
  "method": "SC-MAMBA2",
  "cohort": "added",
- "state": "原著再現実行中",
+ "state": "Baseline Audit完了",
  "environment": "rba-sc-mamba2: Python 3.10, torch 2.1.2+cu121, mamba-ssm 2.2.2 / causal-conv1d 1.4.0 (公式 prebuilt wheel cu122/torch2.1), cell-gears 0.0.2, scgpt 0.2.1, numpy 1.23.2。transformers 4.44.2 (原著 4.45.0.dev0), flash_attn/faiss 省略, jax 系は resolver 任せ (requirements.txt が numpy と chex で矛盾)。2026-12-10 追加: conda-forge gcc 12（triton JIT 用 C コンパイラ。ホストに無い）",
  "data": "GEARS 版 Norman (md5 0b7f5cd2…, 91,205 cells × 5,045 genes) を /data/rba/processed/16_SC-MAMBA2/data/norman に symlink。Zenodo 重み md5 一致 (24 Mamba 層, 72.1M params fp32)",
  "split": "cell-gears 0.0.2 simulation seed 1 再生成: train/val/test 138/30/116 条件; test Seen0/1/2/SingleUnseen = 9/52/18/37",
- "reproduction": "実行したが再現できなかった（公式実装の最小限の修正, [PS] epochs=1, seed0, 1回）。再現/報告: Seen0 0.327/0.591 (de 0.231/0.843), Seen1 0.426/0.653 (0.550/0.755), Seen2 0.616/0.800 (0.780/0.906), SingleUnseen 0.340/0.407 (0.444/0.492), Average 0.427/0.613 (0.501/0.749)。報告比較手法に対し1位のセル無し",
- "additive_single": "Seen2 のみ適用 (train 14/18, train+val 18/18)。train 14条件: 0.908/0.967 vs SC-MAMBA2再現 0.587/0.747, Δ=-0.321 [-0.373,-0.270] / -0.220 [-0.307,-0.154]",
- "additive_regression": "Seen2 のみ推定可能 (train 14/18, train+val 18/18)。train 14条件 λ=0.1: 0.901/0.970, Δ=-0.314 [-0.365,-0.266] / -0.223 [-0.311,-0.154]",
- "claim_audit": "暫定確定: Seen2 = 判定不能（再現不能）（参考: 同一条件で両加法モデルが再現SC-MAMBA2より有意に良い＝逆転相当）。Average/Seen0/Seen1/Single Unseen = 判定不能（加法比較不能）",
+ "reproduction": "実行したが再現できなかった（公式実装の最小限の修正, [PS] epochs=1, 学習 seed 0/1/2）。3seed平均[範囲] vs 報告 (pearson_delta / de): Seen0 0.446[0.327,0.539]/0.267[0.163,0.406] vs 0.591/0.843; Seen1 0.515/0.583 vs 0.653/0.755; Seen2 0.616[0.529,0.703]/0.739[0.603,0.836] vs 0.800/0.906; SingleUnseen 0.421/0.503 vs 0.407/0.492; Average 0.499/0.523 vs 0.613/0.749。報告値は 8/10 セルで 3seed 範囲外→学習乱数では説明不能。報告比較手法に対し1位のセル無し",
+ "additive_single": "Seen2 のみ適用 (train 14/18, train+val 18/18)。train 14条件: 0.908/0.967 vs SC-MAMBA2 3seed平均 0.604/0.740, Δ=-0.304 [-0.357,-0.255] / -0.227 [-0.310,-0.161]; 全seedでΔ<0",
+ "additive_regression": "Seen2 のみ推定可能 (train 14/18, train+val 18/18)。train λ=0.1: 0.901/0.970, Δ=-0.297 [-0.352,-0.247] / -0.230 [-0.312,-0.163]; 全seedでΔ<0",
+ "claim_audit": "暫定確定（判定基準は事前登録どおり）: Seen2 = 判定不能（再現不能）（参考: 同一条件・3seed平均で両加法モデルが有意に良い＝逆転相当）。Average/Seen0/Seen1/Single Unseen = 判定不能（加法比較不能）。30 epoch [DDP] 単一GPU版は統括判断で未実施",
  "blocker": "",
- "running_jobs": [
-  {
-   "cmd": "RBA_SEED=1/2 scripts/gpu_run.sh 16_SC-MAMBA2 full_ps_seed{1,2} -- run_fig4.sh /data/rba/runs/16_SC-MAMBA2/full_ps_seed{1,2}（順に）",
-   "log": "/data/rba/logs/16_SC-MAMBA2/full_ps_seed1.log, full_ps_seed2.log",
-   "tmux": "16_seeds",
-   "pid": "2719063",
-   "start": "2026-12-12T10:13:01",
-   "done_when": "両ログに '# end:'; deeper_res.pkl 2 つ"
-  }
- ],
+ "running_jobs": [],
  "gpu_estimate": {
   "epoch_minutes": 55.0,
   "peak_vram_gb": 40.7,
   "peak_ram_gb": null,
   "ckpt_gb": 0.28,
-  "total_gpu_hours": 1.6,
-  "note": "smoke 1347s (2064 ms/batch incl. autotune) + full 4233s (1131 ms/batch steady); full 1 epoch=3300s; 追加 seed 1,2 (統括了承 2026-12-12, 計約 2.5 GPU h)"
+  "total_gpu_hours": 4.0,
+  "note": "smoke 1347s + full seed0 4233s + seed1/seed2 各約 4,240s (1 epoch 3,300s, 1131 ms/batch); 計約 4.0 GPU h"
  },
- "updated": "2026-12-12T10:13:01"
+ "updated": "2026-12-12T18:50:51"
 }

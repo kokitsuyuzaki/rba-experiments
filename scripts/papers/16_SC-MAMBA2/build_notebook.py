@@ -39,10 +39,12 @@ M("## 6. Data Preprocessing"), C("meta = json.loads((RES_DIR/'split'/'split_meta
 M("## 7. Original Data Split"), C("print(json.dumps({k: meta[k] for k in ['cell_gears_version','h5ad_md5','split_file_md5','subgroup_counts','sets']}, indent=1))\nsets = pd.read_csv(RES_DIR/'split'/'split_sets.tsv', sep='\\t')\nSPLITS = {1: {k: sets[sets.set==k].condition.tolist() for k in ('train','val','test')}}\nsplit_summary(SPLITS)"),
 M("## 8. Original Benchmark Reproduction\n報告値は Fig. 4a のベクター図形から読み取った値（`read_fig4a.py`）。再現値は最小限の修正を加えた公式単一 GPU スクリプト（`[PS]`, epochs=1）の実行結果（存在する場合）。"),
 C("rep = pd.read_csv(RES_DIR/'fig4a_reported_values.tsv', sep='\\t')\nprint(rep.pivot_table(index=['panel','metric'], columns='method', values='value').round(3))\n"
-  "import glob\nfor f in sorted(glob.glob(str(RES_DIR/'reproduced_subgroup_means_*.tsv'))):\n    lab = f.split('means_')[1][:-4]; r = pd.read_csv(f, sep='\\t', index_col=0)\n    print('\\nreproduced', lab); print(r.round(4))\n"
+  "import glob\nfor f in sorted(glob.glob(str(RES_DIR/'reproduced_subgroup_means_full_ps_seed*.tsv'))):\n    lab = f.split('means_')[1][:-4]; r = pd.read_csv(f, sep='\\t', index_col=0)\n    print('\\nreproduced', lab); print(r.round(4))\n"
   "    for p in r.index:\n        for m in r.columns:\n            v = rep[(rep.panel==p)&(rep.metric==m)&(rep.method=='SC-MAMBA2')].value\n"
   "            REPRO.append({'figure_table':'Fig4a','metric':m,'subgroup':p,'split_or_seed':'split seed1 / train seed0 ('+lab+')','method':'SC-MAMBA2','reported':float(v.iloc[0]),'reported_sd':np.nan,'reproduced':r.loc[p,m],'reproduced_sd':np.nan,'n_rep_reported':'報告なし','n_rep_reproduced':1,'implementation':'official_modified','note':'reported read from vector figure'})\n"
   "repro_table(REPRO)"),
+M("### 8.1 3 学習 seed（0, 1, 2）の平均と範囲\n統括了承（2026-12-12）による追加 seed。分割 seed 1 と control ペアリングは共通。"),
+C("pd.read_csv(RES_DIR/'repro_vs_reported_3seeds.tsv', sep='\\t').round(4)"),
 M("## 9. Additive-Single / 10. Additive-Regression\n`eval_additive.py`（`rba_additive` 無変更、mode=set、主: train、感度: train+val、λ は train 内 CV）。"),
 C("print(json.loads((RES_DIR/'additive'/'regression_fit.json').read_text()))\npd.read_csv(RES_DIR/'additive'/'additive_subgroup_means.tsv', sep='\\t')"),
 M("## 11. Baseline Audit"),

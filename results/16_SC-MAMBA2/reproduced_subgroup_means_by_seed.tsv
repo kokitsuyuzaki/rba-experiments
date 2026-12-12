@@ -1,0 +1,31 @@
+seed	panel	metric	value
+full_ps_seed0	Seen0	pearson_delta	0.3273877427255109
+full_ps_seed0	Seen0	pearson_delta_de	0.2308608153147204
+full_ps_seed0	Seen1	pearson_delta	0.42551209742329527
+full_ps_seed0	Seen1	pearson_delta_de	0.5502122844912111
+full_ps_seed0	Seen2	pearson_delta	0.6156776369470625
+full_ps_seed0	Seen2	pearson_delta_de	0.7796038699528794
+full_ps_seed0	Single Unseen	pearson_delta	0.33952821717981874
+full_ps_seed0	Single Unseen	pearson_delta_de	0.44399312846400835
+full_ps_seed0	Average	pearson_delta	0.42702642356892184
+full_ps_seed0	Average	pearson_delta_de	0.5011675245557048
+full_ps_seed1	Seen0	pearson_delta	0.470115508880377
+full_ps_seed1	Seen0	pearson_delta_de	0.1631181324884832
+full_ps_seed1	Seen1	pearson_delta	0.5317472198389661
+full_ps_seed1	Seen1	pearson_delta_de	0.5552585755488586
+full_ps_seed1	Seen2	pearson_delta	0.5286396435494375
+full_ps_seed1	Seen2	pearson_delta_de	0.6025040829489755
+full_ps_seed1	Single Unseen	pearson_delta	0.46221652721831086
+full_ps_seed1	Single Unseen	pearson_delta_de	0.5978988486607779
+full_ps_seed1	Average	pearson_delta	0.49817972487177287
+full_ps_seed1	Average	pearson_delta_de	0.47969490991177377
+full_ps_seed2	Seen0	pearson_delta	0.5391663004652024
+full_ps_seed2	Seen0	pearson_delta_de	0.40549902822457057
+full_ps_seed2	Seen1	pearson_delta	0.5876647813926679
+full_ps_seed2	Seen1	pearson_delta_de	0.6420142341621362
+full_ps_seed2	Seen2	pearson_delta	0.7030244649062064
+full_ps_seed2	Seen2	pearson_delta_de	0.8360961645810115
+full_ps_seed2	Single Unseen	pearson_delta	0.4598816670988672
+full_ps_seed2	Single Unseen	pearson_delta_de	0.4664768536114472
+full_ps_seed2	Average	pearson_delta	0.572434303465736
+full_ps_seed2	Average	pearson_delta_de	0.5875215701447913

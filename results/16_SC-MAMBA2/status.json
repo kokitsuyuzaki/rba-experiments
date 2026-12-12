@@ -2,7 +2,7 @@
  "id": "16",
  "method": "SC-MAMBA2",
  "cohort": "added",
- "state": "Baseline Audit完了",
+ "state": "原著再現実行中",
  "environment": "rba-sc-mamba2: Python 3.10, torch 2.1.2+cu121, mamba-ssm 2.2.2 / causal-conv1d 1.4.0 (公式 prebuilt wheel cu122/torch2.1), cell-gears 0.0.2, scgpt 0.2.1, numpy 1.23.2。transformers 4.44.2 (原著 4.45.0.dev0), flash_attn/faiss 省略, jax 系は resolver 任せ (requirements.txt が numpy と chex で矛盾)。2026-12-10 追加: conda-forge gcc 12（triton JIT 用 C コンパイラ。ホストに無い）",
  "data": "GEARS 版 Norman (md5 0b7f5cd2…, 91,205 cells × 5,045 genes) を /data/rba/processed/16_SC-MAMBA2/data/norman に symlink。Zenodo 重み md5 一致 (24 Mamba 層, 72.1M params fp32)",
  "split": "cell-gears 0.0.2 simulation seed 1 再生成: train/val/test 138/30/116 条件; test Seen0/1/2/SingleUnseen = 9/52/18/37",
@@ -11,14 +11,23 @@
  "additive_regression": "Seen2 のみ推定可能 (train 14/18, train+val 18/18)。train 14条件 λ=0.1: 0.901/0.970, Δ=-0.314 [-0.365,-0.266] / -0.223 [-0.311,-0.154]",
  "claim_audit": "暫定確定: Seen2 = 判定不能（再現不能）（参考: 同一条件で両加法モデルが再現SC-MAMBA2より有意に良い＝逆転相当）。Average/Seen0/Seen1/Single Unseen = 判定不能（加法比較不能）",
  "blocker": "",
- "running_jobs": [],
+ "running_jobs": [
+  {
+   "cmd": "RBA_SEED=1/2 scripts/gpu_run.sh 16_SC-MAMBA2 full_ps_seed{1,2} -- run_fig4.sh /data/rba/runs/16_SC-MAMBA2/full_ps_seed{1,2}（順に）",
+   "log": "/data/rba/logs/16_SC-MAMBA2/full_ps_seed1.log, full_ps_seed2.log",
+   "tmux": "16_seeds",
+   "pid": "2719063",
+   "start": "2026-12-12T10:13:01",
+   "done_when": "両ログに '# end:'; deeper_res.pkl 2 つ"
+  }
+ ],
  "gpu_estimate": {
   "epoch_minutes": 55.0,
   "peak_vram_gb": 40.7,
   "peak_ram_gb": null,
   "ckpt_gb": 0.28,
   "total_gpu_hours": 1.6,
-  "note": "smoke 1347s (2064 ms/batch incl. autotune) + full 4233s (1131 ms/batch steady); full 1 epoch=3300s"
+  "note": "smoke 1347s (2064 ms/batch incl. autotune) + full 4233s (1131 ms/batch steady); full 1 epoch=3300s; 追加 seed 1,2 (統括了承 2026-12-12, 計約 2.5 GPU h)"
  },
- "updated": "2026-12-12T10:12:09"
+ "updated": "2026-12-12T10:13:01"
 }

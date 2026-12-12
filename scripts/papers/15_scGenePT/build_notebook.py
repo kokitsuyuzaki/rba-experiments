@@ -407,6 +407,7 @@ code("""UNCONFIRMED += [
  {"item": "Table 3/16 全体値の集計方法", "detail": "116 条件の単純平均と仮定。原著のサブグループ値との整合性は scGPT 以外で取れない（文献監査 §10）"},
  {"item": "表中 ± の定義", "detail": "95% interval（半幅か SD か不明）"},
  {"item": "GEARS / random / non-ctrl-mean", "detail": "コード・設定非公開。再実行していない（報告値のみ）"},
+ {"item": "公開 scGPT checkpoint", "detail": "seed42 公開重みは報告値を大きく下回り（seen2 0.597 vs 0.844）、RBA の 1 epoch 学習 scGPT とほぼ同値。学習初期の重みの疑い（原因未確認）。RBA 再学習 scGPT は報告値に近い"},
  {"item": "control 対応付けの RNG", "detail": "cell_graphs.pkl 作成時の RNG 状態が原著と異なりうる"},
 ]
 lim = ["加法モデルの適用は seen 2/2 の 14/18（train）・18/18（train+val）に限られ、test 全体 116 条件の 12–16%。single / seen 0/2 / seen 1/2 の主張は加法モデルで検証できない。",

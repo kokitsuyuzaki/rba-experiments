@@ -8,6 +8,7 @@ S = W / "reproduce/Fig4_PerturbPred_rba.py"
 G = W / "scmamba2/model/generation_model.py"
 PP = W / "scmamba2/preprocess.py"
 EDITS = [
+ (S, "[rba] training seed override for the seed-replicate runs (default 0 = original)", "    seed=0,\n    data_name=\"norman\"", "    seed=int(os.environ.get('RBA_SEED', 0)),\n    data_name=\"norman\""),
  (S, "[path] do not pin GPU 4", "os.environ['CUDA_VISIBLE_DEVICES'] = '4'\n", ""),
  (S, "[fix] package is scmamba2, not scmamba", "from scmamba.model import MambaGenerator\n\nimport scmamba\nfrom scmamba.loss import masked_mse_loss, masked_relative_error\nfrom scmamba.tokenizer.gene_tokenizer import GeneVocab\nfrom scmamba.utils import",
   "from scmamba2.model import MambaGenerator\n\nimport scmamba2 as scmamba\nfrom scmamba2.loss import masked_mse_loss, masked_relative_error\nfrom scmamba2.tokenizer.gene_tokenizer import GeneVocab\nfrom scmamba2.utils import"),

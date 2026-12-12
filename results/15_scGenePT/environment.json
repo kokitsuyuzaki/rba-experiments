@@ -1,7 +1,7 @@
 {
   "python": "3.10.22",
   "executable": "/data/conda/envs/rba-scgenept/bin/python",
-  "git": "7618536",
+  "git": "71210d2",
   "host": "ip-172-31-3-199",
   "numpy": "1.26.4",
   "pandas": "2.2.3",

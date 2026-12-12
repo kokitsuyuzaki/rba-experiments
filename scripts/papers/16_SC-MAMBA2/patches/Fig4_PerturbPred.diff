@@ -1,5 +1,5 @@
 --- src/SC-MAMBA2/reproduce/Fig4_PerturbPred.py	2026-12-10 12:43:00.588875241 +0000
-+++ work/SC-MAMBA2/reproduce/Fig4_PerturbPred_rba.py	2026-12-10 13:37:30.762638058 +0000
++++ work/SC-MAMBA2/reproduce/Fig4_PerturbPred_rba.py	2026-12-12 10:12:33.629484080 +0000
 @@ -2,7 +2,6 @@
  import copy
  import json
@@ -29,8 +29,12 @@
  
  
  matplotlib.rcParams["savefig.transparent"] = False
-@@ -42,7 +43,7 @@
-     seed=0,
+@@ -39,10 +40,10 @@
+ # %%
+ 
+ config = SimpleNamespace(
+-    seed=0,
++    seed=int(os.environ.get('RBA_SEED', 0)),
      data_name="norman", #"norman" #"adamson" #"k562_1900_100_re_ctrl_sample"
      # load_model="/home/bowen.zhao/work/scMamba_fine_tuning/save/2024_whole_body/",
 -    load_model='/mnt/nas/data/personal/fan.zhang/2_Transcript/scMamba_exp/model_save/exp20-SC-MAMBA-24-BI-Smart-Flip-Share-Wholebody-2023-epoch6',

@@ -1,1 +1,11 @@
-
+figure_table	metric	subgroup	split_or_seed	method	reported	reported_sd	reproduced	reproduced_sd	n_rep_reported	n_rep_reproduced	implementation	note	abs_diff	rel_diff	within_5pct	within_10pct	within_20pct
+Fig4a	pearson_delta	Seen0	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.5906		0.3273877427255109		報告なし	1	official_modified	reported read from vector figure	-0.2632122572744891	-0.44566924699371674	False	False	False
+Fig4a	pearson_delta_de	Seen0	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.8426		0.2308608153147204		報告なし	1	official_modified	reported read from vector figure	-0.6117391846852795	-0.7260137487363868	False	False	False
+Fig4a	pearson_delta	Seen1	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.6533		0.4255120974232952		報告なし	1	official_modified	reported read from vector figure	-0.22778790257670478	-0.3486727423491578	False	False	False
+Fig4a	pearson_delta_de	Seen1	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.755		0.5502122844912111		報告なし	1	official_modified	reported read from vector figure	-0.20478771550878894	-0.2712420072964092	False	False	False
+Fig4a	pearson_delta	Seen2	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.8004		0.6156776369470625		報告なし	1	official_modified	reported read from vector figure	-0.18472236305293754	-0.23078756003615386	False	False	False
+Fig4a	pearson_delta_de	Seen2	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.9064		0.7796038699528794		報告なし	1	official_modified	reported read from vector figure	-0.12679613004712054	-0.13988981690988586	False	False	True
+Fig4a	pearson_delta	Single Unseen	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.4073		0.3395282171798188		報告なし	1	official_modified	reported read from vector figure	-0.0677717828201812	-0.16639278865745447	False	False	True
+Fig4a	pearson_delta_de	Single Unseen	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.4924		0.4439931284640083		報告なし	1	official_modified	reported read from vector figure	-0.04840687153599171	-0.09830802505278577	False	True	True
+Fig4a	pearson_delta	Average	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.6129		0.4270264235689219		報告なし	1	official_modified	reported read from vector figure	-0.1858735764310781	-0.3032690103297081	False	False	False
+Fig4a	pearson_delta_de	Average	split seed1 / train seed0 (full_ps_seed0)	SC-MAMBA2	0.7491		0.5011675245557048		報告なし	1	official_modified	reported read from vector figure	-0.2479324754442952	-0.3309738024887134	False	False	False

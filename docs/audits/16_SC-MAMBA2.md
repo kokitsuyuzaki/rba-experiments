@@ -4,19 +4,19 @@
 > 文献監査: `docs/literature/candidates/C05_SC-MAMBA2.md` / Notebook: `notebooks/16_SC-MAMBA2.ipynb` / 結果: `results/16_SC-MAMBA2/`
 > 状態の一次記録は `results/16_SC-MAMBA2/status.json`。
 
-> **現在の状態: 原著再現（GPU）は未実行で、GPU キュー待ち**（`gpu_run.sh 16_SC-MAMBA2 smoke_then_full`、tmux `16_smokefull`、ログ `/data/rba/logs/16_SC-MAMBA2/smoke_then_full.log`）。
-> CPU 側の作業（環境・分割・加法モデル・報告値参照比較・修正パッチ・CPU での読み込み確認）は完了。モデルの数値が得られたら §5.2, §5.4, §6.3, §7 を更新する。
+> **現在の状態（2026-12-12）: 原著再現は実行済み（公式実装の最小限の修正、`[PS]` 設定 epochs=1、seed 0、1 回）。再現値は報告値を大きく下回り、Fig. 4a の数値・順位・結論は再現されなかった（実行したが再現できなかった）。**
+> 暫定 Claim Audit は全評価単位で確定（Seen2 = 判定不能（再現不能）、それ以外 = 判定不能（加法比較不能））。参考として、同一条件で比べると両加法モデルは再現した SC-MAMBA2 より有意に良い（§6.3）。
 
 ## 1. 概要と状態
 
 | 項目 | 状態 |
 |---|---|
 | 公式コードの無修正実行 | **実行不能**（import 時に `ModuleNotFoundError: No module named 'scmamba'`。§5.1） |
-| 公式実装の最小限の修正による実行 | **準備完了・GPU 実行待ち**。最小限の修正 13 件（パス 4 件・RBA 出力 2 件を含む。§5.2）を適用し、CPU ではデータ読み込み・分割・語彙対応・モデル構築・重み読み込み（strict）まで通ることを確認。GPU smoke test → 本番（`[PS]` 設定, epochs=1）を 1 つのキュー枠で投入済み |
+| 公式実装の最小限の修正による実行 | **実行済み・再現できず**。最小限の修正 13 件（パス 4 件・RBA 出力 2 件を含む。§5.2）＋環境に gcc 追加（§5.2.1）。smoke と本番（`[PS]` 設定, epochs=1）を L40S で完走（本番 70.6 分）。再現値は報告値の 27–73%（相対）下回る（§5.4） |
 | 分割の再生成（cell-gears 0.0.2, GO フィルタなし, seed 1） | **実行済み**。test: Seen0 9 / Seen1 52 / Seen2 18 / Single Unseen 37 |
 | Additive-Single / Additive-Regression（原著評価コード） | **実行済み**。Seen2 のみ適用可能（train 14/18、train+val 18/18） |
 | 報告値参照比較（Fig. 4a） | **実行済み**（報告値は PDF のベクター図形から機械的に読み取り。§5.3） |
-| 暫定 Claim Audit | **一部のみ**。Seen0/Seen1/Single Unseen/Average は「判定不能（加法比較不能）」で確定。Seen2 は原著再現待ちで判定保留（報告値参照比較のみ実施） |
+| 暫定 Claim Audit | **確定（暫定）**。Seen2: 判定不能（再現不能）。参考の対応比較では加法モデル 2 種が有意に上回る。Average/Seen0/Seen1/Single Unseen: 判定不能（加法比較不能） |
 
 ## 2. 環境
 
@@ -114,6 +114,13 @@ import を直した後に順に現れる（または現れることを確認し�
 - 同じ `smoke_then_full` を `gpu_run.sh` で再投入（tmux `16_smokefull2`）。full の自動投入条件（推定 6 GPU 時間未満）は従来どおり。
 - これにより、L40S（sm_89）上で CUDA 初期化と重み読み込みは確認できたが、Mamba2 カーネルの実行（sm_89 での動作）はまだ確認できていない。
 
+### 5.2.2 GPU 実行 2 回目（smoke → 本番、2026-12-12、rc=0）
+- ジョブ `smoke_then_full`（08:35:44–10:08:44Z）。ログ `/data/rba/logs/16_SC-MAMBA2/{smoke_then_full,smoke_inner,full_inner}.log`。出力 `/data/rba/runs/16_SC-MAMBA2/{smoke,full_ps_seed0}/`。
+- L40S（sm_89）上で mamba-ssm 2.2.2 の Triton カーネルと causal-conv1d の CUDA カーネルが動作した（gcc 追加後）。
+- smoke（学習 120 バッチ + val/test 全件評価）: 1,347 s、最初の 100 バッチは 2,064 ms/batch（Triton autotune を含む）。本番の推定は 1.98 GPU 時間で、6 時間未満なので本番を自動で続けた。
+- 本番（`[PS]` 設定そのまま: epochs=1、2,745 バッチ、batch 16、lr 1e-4、bf16 autocast、seed 0）: 学習 1 epoch 3,300 s（定常 1,131 ms/batch）、全体 4,233 s（約 1.2 GPU 時間）。ピーク VRAM 40.7 GB（48 GB に収まり、batch 変更などの逸脱なし）。チェックポイント 278 MB。val `pearson` 0.9898 の epoch 1 モデルを best model として test を評価した（epochs=1 なので選択は実質的に行われない）。
+- 学習乱数の反復は 1 回のみ（`[PS]` の seed 0）。CUDA の seed は `set_seed` が設定しないため、厳密には再実行で値が変わりうる。
+
 ### 5.3 報告値（Fig. 4a）の読み取り方法
 - 数値表は本文に無く、Supplement は未入手（文献監査 §4）。v2 PDF（md5 `8089afb0…`）の p.6 を `pdftocairo -svg` で SVG に変換し、Fig. 4a の棒（塗りつぶし矩形、手法ごとの固有色）の上端座標を機械的に取得した（`scripts/papers/16_SC-MAMBA2/read_fig4a.py`）。図はラスター画像ではなくベクター図形である（p.6 の埋め込み画像はロゴのみ）。
 - y 軸の較正: 5 パネルの軸領域（白背景の矩形）はすべて同じ y 範囲（下端 371.67 pt = 0.2、上端 327.35 pt = 1.0、`sharey`）。目盛りラベル 0.2/0.4/0.6/0.8 の位置（11.08 pt 間隔 = 55.405 pt/単位）と一致。
@@ -136,7 +143,25 @@ import を直した後に順に現れる（または現れることを確認し�
 文献監査（目視 ±0.01–0.02）の値と全セルで 0.01 以内で一致した。
 
 ### 5.4 報告値 vs 再現値
-**未実行（GPU キュー待ち）**。報告値（§5.3）と比較する再現値は、本番完了後に `claim_audit.py` で `results/16_SC-MAMBA2/reproduced_subgroup_means_full_ps_seed0.tsv` に出力し、本節と Notebook §8 を更新する。
+再現値は `[PS]` 本番（§5.2.2）の `deeper_analysis` 出力をサブグループ内で平均し（原著コード `[PS]` L621–641 と同じ）、Average は 4 サブグループ平均の等重み平均（`[DDP]` `overall_average_` と同じ定義）。`results/16_SC-MAMBA2/repro_vs_reported_full_ps_seed0.tsv`, `reproduced_per_condition_full_ps_seed0.tsv`。
+
+| パネル | 指標 | 報告値（図読み取り） | 再現値 | 差 | 相対差 | 再現値を報告値の比較手法に入れたときの順位（4 手法中） / 報告値での順位 |
+|---|---|---|---|---|---|---|
+| Average | pearson_delta | 0.613 | 0.427 | −0.186 | −30% | 4 / 1 |
+| Average | pearson_delta_de | 0.749 | 0.501 | −0.248 | −33% | 4 / 1 |
+| Seen0 | pearson_delta | 0.591 | 0.327 | −0.263 | −45% | 4 / 1 |
+| Seen0 | pearson_delta_de | 0.843 | 0.231 | −0.612 | −73% | 4 / 1 |
+| Seen1 | pearson_delta | 0.653 | 0.426 | −0.228 | −35% | 4 / 1 |
+| Seen1 | pearson_delta_de | 0.755 | 0.550 | −0.205 | −27% | 3 / 3 |
+| Seen2 | pearson_delta | 0.800 | 0.616 | −0.185 | −23% | 2 / 1 |
+| Seen2 | pearson_delta_de | 0.906 | 0.780 | −0.127 | −14% | 2 / 1 |
+| Single Unseen | pearson_delta | 0.407 | 0.340 | −0.068 | −17% | 4 / 3 |
+| Single Unseen | pearson_delta_de | 0.492 | 0.444 | −0.048 | −10% | 3 / 3 |
+
+- 許容誤差の感度分析（§6.2）: 相対差 5% 以内 0/10、10% 以内 0/10（Single Unseen de が −9.8% で境界）、20% 以内 2/10（Single Unseen の 2 セル）。報告値に SD・反復の記載が無いので「報告平均 ± 2SD」の判定はできない。
+- 順位: 報告値では SC-MAMBA2 が 10 セル中 8 セルで 1 位。再現値を報告値の比較手法（GEARS/scFoundation/scGPT。いずれも再実行していない）と並べると、1 位のセルは無い。**原著の数値・順位・結論（C1, C2）は再現されなかった**（§6.2「実行したが再現できなかった」: 数値・順位・結論のすべて）。特に C2 の根拠である Seen0 pearson_delta_de は 0.843 → 0.231。
+- 参考（RBA 用の smoke、学習 120 バッチのみ）: Seen0/1/2/Single Unseen の pearson_delta = 0.351/0.338/0.362/0.277。本番（2,745 バッチ）でも Seen0 は改善しておらず、学習量だけで報告値との差を説明できるかは不明。
+- 差の原因の候補（いずれも**未確認**）: (a) Fig. 4a は `[DDP]`（30 epoch、非公開の 36 層・1536 次元重み、5 epoch ごとの test 評価）で作られた可能性、(b) 層数の指定（公開スクリプトの位置引数のままでは公開重みを読み込めないため 24 層とした）、(c) 学習乱数（反復 1 回）、(d) 報告値の誤り。公開物だけでは切り分けられない。
 注意: 公開スクリプト・公開重みが Fig. 4a を生成したものと同一かは確認できない（`[PS]` は epochs=1、`[DDP]` は 30 epoch で別の非公開重み）。再現値が報告値と異なっても、どちらの原因か（設定の違いか、報告値の誤りか）は切り分けられない。比較手法（GEARS, scGPT, scFoundation）の実行条件は記載が無く、本フェーズでは再実行しない（報告値のみ）。
 
 ## 6. Baseline Audit
@@ -159,32 +184,32 @@ import を直した後に順に現れる（または現れることを確認し�
 
 Seen0 / Seen1 / Single Unseen は構成遺伝子の少なくとも 1 つが学習情報範囲に一度も現れないため、両加法モデルとも適用不能（0 件）→「判定不能（加法比較不能）」。**Fig. 4a の Average パネル（Single Unseen を含む 4 サブグループの等重み平均）は加法モデルでは計算できない**（Seen2 以外の 3 サブグループが 0 件のため）。
 
-### 6.3 原著尺度での比較（Seen2）
-原著手法の再現値が未取得のため、現時点では**報告値参照比較（副次, experiment_plan §6.4）**のみ。主判定には使わない。
+### 6.3 原著尺度での比較（Seen2, 同一条件集合）
+原著手法の再現値（`[PS]` 本番）と加法モデルを、**同じ test 条件集合・同じ評価コード**で比べた（`results/16_SC-MAMBA2/paired_comparison_full_ps_seed0.tsv`）。Δ = M(SC-MAMBA2 再現) − M(加法)。CI は条件単位の対応付き bootstrap（10,000 回）、遺伝子 CI は遺伝子クラスター bootstrap（感度解析）。
 
-| 手法 | 条件集合 | n | pearson_delta | pearson_delta_de | 出典 |
-|---|---|---|---|---|---|
-| GEARS | Seen2 全 18 | 18 | 0.577 | 0.676 | 報告値（図読み取り） |
-| scFoundation | 同上 | 18 | 0.540 | 0.707 | 報告値（図読み取り）。データ版・分割は不明 |
-| scGPT | 同上 | 18 | 0.745 | 0.890 | 報告値（図読み取り） |
-| SC-MAMBA2 | 同上 | 18 | 0.800 | 0.906 | 報告値（図読み取り） |
-| Additive-Single（train） | Seen2 のうち適用可能 14 | 14 | 0.908 [0.882, 0.932] | 0.967 [0.955, 0.978] | RBA |
-| Additive-Regression（train, λ=0.1） | 同上 14 | 14 | 0.901 [0.874, 0.928] | 0.970 [0.954, 0.983] | RBA |
-| Additive-Single（train+val, 感度） | Seen2 全 18 | 18 | 0.912 [0.890, 0.933] | 0.966 [0.955, 0.975] | RBA |
-| Additive-Regression（train+val, 感度） | Seen2 全 18 | 18 | 0.909 [0.884, 0.932] | 0.970 [0.955, 0.982] | RBA |
+| 情報範囲 | 加法モデル | 条件 | 指標 | SC-MAMBA2（再現） | 加法 | Δ | 95% CI | 遺伝子クラスター 95% CI |
+|---|---|---|---|---|---|---|---|---|
+| train（主） | Additive-Single | 14 | pearson_delta | 0.587 | 0.908 | −0.321 | [−0.373, −0.270] | [−0.418, −0.241] |
+| train（主） | Additive-Single | 14 | pearson_delta_de | 0.747 | 0.967 | −0.220 | [−0.307, −0.154] | [−0.399, −0.116] |
+| train（主） | Additive-Regression | 14 | pearson_delta | 0.587 | 0.901 | −0.314 | [−0.365, −0.266] | [−0.415, −0.228] |
+| train（主） | Additive-Regression | 14 | pearson_delta_de | 0.747 | 0.970 | −0.223 | [−0.311, −0.154] | [−0.406, −0.112] |
+| train+val（感度） | Additive-Single | 18 | pearson_delta | 0.616 | 0.912 | −0.296 | [−0.346, −0.247] | [−0.391, −0.215] |
+| train+val（感度） | Additive-Single | 18 | pearson_delta_de | 0.780 | 0.966 | −0.186 | [−0.260, −0.126] | [−0.356, −0.090] |
+| train+val（感度） | Additive-Regression | 18 | pearson_delta | 0.616 | 0.909 | −0.293 | [−0.342, −0.245] | [−0.385, −0.213] |
+| train+val（感度） | Additive-Regression | 18 | pearson_delta_de | 0.780 | 0.970 | −0.190 | [−0.268, −0.130] | [−0.353, −0.096] |
 
-（[ ] は加法モデル自身の条件単位 bootstrap 95% CI。報告値には不確かさの情報が無い。`results/16_SC-MAMBA2/fig4a_reported_vs_additive.tsv`）
-
-- 主解析（train のみ）の加法モデルは Seen2 の 14 条件でしか定義されず、報告値（Seen2 全 18 条件の平均）と**同じ条件集合ではない**。experiment_plan §8.3 の規則により、この組み合わせから順位逆転を主張しない。
-- 感度解析（train+val）は Seen2 の全 18 条件を覆い、報告値と同じ条件集合での比較になる（ただし再生成した分割が原著の分割と同一である確認は、件数の一致まで）。点推定では両加法モデルとも、報告された SC-MAMBA2（0.800 / 0.906）と全比較手法を両指標で上回る。ただし (a) 加法モデルは val の単独摂動（ETS2, UBASH3A）を使っており、`[PS]` の SC-MAMBA2 はそれらの発現を学習に使っていない（val は best model 選択のみ）、(b) 報告値は図からの逆算で反復・CI が無い、(c) 公開コードが報告値を生成した設定か不明、のため**判定には使わない**。
-- 原著手法と加法モデルの対応比較（同一 14 / 18 条件、対応付き bootstrap と遺伝子クラスター bootstrap）は、再現値が得られたら `claim_audit.py` で実行する（スクリプト準備済み）。
+- 両加法モデル・両指標・両情報範囲・両 CI 法で、CI は全体として 0 より小さい（加法モデルが有意に良い）。適用可能 14 条件に限ると SC-MAMBA2 の値は全 18 条件の値（0.616/0.780）より低い（0.587/0.747）。
+- 不確かさの制約: split 1 つ・学習 1 回。CI は test 条件の標本変動のみを表し、学習乱数の変動は含まない。主要比較以外は多重性を補正していない。
+- 比較手法（GEARS/scGPT/scFoundation）は再実行していないので、B*（再現値での最良の比較手法）は決められない。
+- 報告値参照比較（副次, §6.4、判定には使わない）: Seen2 全 18 条件では、加法モデル（train+val）0.912/0.966（Single）、0.909/0.970（Regression）は、報告値の SC-MAMBA2 0.800/0.906 と全比較手法を点推定で上回る（詳細は `fig4a_reported_vs_additive.tsv`）。train のみの加法モデル（14 条件）は報告値（18 条件）と条件集合が違うので、報告値とは並べない。
 
 ### 6.4 図
 - `results/16_SC-MAMBA2/figures/fig4a_reported_plus_additive.png`（.svg）: Fig. 4a の報告値（図から読み取り）に加法モデル 2 種（train / train+val）を追加。加法モデルの棒は適用可能条件上の平均、誤差棒は条件単位 bootstrap 95% CI（加法モデル自身の値の不確かさのみ）。n/a は適用不能。
 
 ![Fig4a + additive](../../results/16_SC-MAMBA2/figures/fig4a_reported_plus_additive.png)
 
-- 順位（報告値 + 加法モデル、点推定、Seen2 のみ）: 加法モデル（train+val, 全 18 条件）> SC-MAMBA2 > scGPT > GEARS/scFoundation（両指標）。**同一条件・同一情報範囲での比較ではない**ため、順位の変化としては記録しない（再現値が得られた後に同一条件で再集計する）。
+- 図には報告値に加え、RBA の再現値（`SC-MAMBA2 (RBA full_ps_seed0)`）を表に含めた（`fig4a_reported_vs_additive.tsv`）。
+- 順位（同一条件、点推定、Seen2）: 主解析（train, 14 条件）、感度解析（train+val, 18 条件）とも、Additive-Single ≈ Additive-Regression > SC-MAMBA2（再現）。比較手法は再実行していないので、原著手法群だけの順位（再現値）は付けられない。
 
 ## 7. 暫定 Claim Audit
 判定は experiment_plan v0.3 §8 に従い、2 つの加法モデルを別々に付ける（`results/16_SC-MAMBA2/claims.tsv`）。
@@ -193,10 +218,12 @@ Seen0 / Seen1 / Single Unseen は構成遺伝子の少なくとも 1 つが学�
 |---|---|---|---|---|
 | C1「SC-MAMBA2 は他手法を一貫して上回り、少なくとも 5% 高い Pearson」（Fig. 4a） | Average | 両指標 | 判定不能（加法比較不能） | 判定不能（加法比較不能） |
 | C1 | Seen0 / Seen1 / Single Unseen | 両指標 | 判定不能（加法比較不能）（0/9, 0/52, 0/37） | 同左 |
-| C1 | Seen2 | 両指標 | **判定保留**（原著再現が未実行。適用 14/18） | **判定保留**（同左） |
+| C1 | Seen2 | 両指標 | **判定不能（再現不能）**（参考: 同一 14 条件で加法モデルが有意に上回る。Δ = −0.321 / −0.220） | **判定不能（再現不能）**（参考: Δ = −0.314 / −0.223、有意） |
 | C2「特に両遺伝子とも未学習の 2 遺伝子摂動で優れる」 | Seen0 | 両指標 | 判定不能（加法比較不能）（0/9） | 同左 |
 
-- Seen2 以外は、モデルの再現結果にかかわらず加法モデルの適用可能条件が 0 件なので、上の判定は確定（暫定 Claim Audit の範囲で）。
+- Seen2 の判定の根拠: experiment_plan §8.3 では「§6.2 で実行不能、または結論が再現されない」場合を判定不能（再現不能）とする。再現値は報告値と順位を再現しなかった（§5.4）ので、機械的に判定不能（再現不能）とした。そのうえで、同一条件での対応比較の結果（§6.3）は、再現した原著手法に対しては「逆転」の条件（加法モデルが有意に優れる）を満たす。この結果は `claims.tsv` の delta/CI/sig_direction/rank_reversal 欄に記録した。点推定の順位逆転は「あり（再現値に対して）」。
+- Seen2 以外は、加法モデルの適用可能条件が 0 件なので判定不能（加法比較不能）。加えて、これらのサブグループでも原著再現は成り立っていない。
+- 「at least 5%」（C1）: 報告値でも Average の scGPT 比は +3.4%/+3.7% にとどまる。再現値ではすべてのサブグループで報告値の比較手法を上回らない。
 - 加法モデルと無関係な、報告値どうしの記録（判定ではない）: 読み取り値では Seen1 の pearson_delta_de（GEARS 0.849 > SC-MAMBA2 0.755）と Single Unseen の両指標（scFoundation/scGPT/GEARS が上）で SC-MAMBA2 は最良ではない。Average の pearson_delta は scGPT 比 +0.020（相対 +3.4%）、pearson_delta_de は +0.027（+3.7%）で、本文の「at least 5%」とは一致しない（文献監査 §4 と同じ所見を、より精密な読み取りで確認）。
 
 ## 8. 問題と対応、未確認事項、ユーザー判断が必要な事項
@@ -205,11 +232,11 @@ Seen0 / Seen1 / Single Unseen は構成遺伝子の少なくとも 1 つが学�
   2. `requirements.txt` の依存関係が自己矛盾（numpy 1.23.2 と chex 0.1.86）。jax 系の固定を外して解決（§2）。
   3. 重みの層数（24）・パラメータ数（72.1M）が `args.json`（12 層）・本文（625M）と一致しない。公開コードの `MambaModel` の属性名とも一致しない。
   4. GPU 実行 1 回目が C コンパイラ不在（Triton JIT）で失敗。環境に gcc 12 を追加して再投入（§5.2.1）。
-  5. GPU キューが混雑しており（キュー待ち 30 件超、先行ジョブ 02_GEARS main_5seeds 約 3.3 h）、smoke test がまだ始まっていない。
-- **未確認事項**: Fig. 4a を生成したスクリプト・重み・epoch・層数（公開版 `[PS]` epochs=1 か `[DDP]` 30 epoch か）/ 比較手法の実行条件 / Supplement の数値表 / v1 の n=138 が何を数えたか / L40S（sm_89）での mamba-ssm prebuilt wheel の動作（smoke で確認予定）/ 学習乱数による変動（`[PS]` は seed 0 の 1 回のみ。原著も反復の記載なし）。
-- **ユーザー判断が必要な事項**: なし（現時点）。ただし本番の推定が 6 GPU 時間を超えた場合は自動停止し、統括エージェントの了承を求める。`[DDP]` 設定（30 epoch、test を 5 epoch ごとに評価）での追加実行は、重みが非公開で test 選択のリスクがあるため行わない方針（必要なら別途承認）。
+  5. GPU キューの待ちが長かった（投入から開始まで約 33 時間）。2 回目の実行（2026-12-12）は rc=0 で完了した。
+  6. 再現値が報告値を大きく下回った（§5.4）。原因は公開物だけでは切り分けられない。
+- **未確認事項**: Fig. 4a を生成したスクリプト・重み・epoch・層数（公開版 `[PS]` epochs=1 か `[DDP]` 30 epoch か）/ 比較手法の実行条件 / Supplement の数値表 / v1 の n=138 が何を数えたか / 学習乱数による変動（`[PS]` は seed 0 の 1 回のみ。原著も反復の記載なし）。
+- **ユーザー判断が必要な事項**: 必須のものはない。任意の追加実行として、(a) 学習 seed を増やして学習乱数の変動を測る（`[PS]` 1 回あたり約 1.2 GPU 時間）、(b) `[DDP]` 側の設定（30 epoch）を公開 24 層重みで単一 GPU 実行する（約 30 GPU 時間の見込み。6 時間を超えるので了承が必要）がある。(b) は原著の重みが非公開で、test を 5 epoch ごとに評価する設計（test による選択のリスク）なので、行うとしても追加解析として扱う。`[DDP]` 設定（30 epoch、test を 5 epoch ごとに評価）での追加実行は、重みが非公開で test 選択のリスクがあるため行わない方針（必要なら別途承認）。
 
 ## 9. 次の作業
-1. GPU ジョブ `smoke_then_full` の完了を待つ（`/data/rba/logs/16_SC-MAMBA2/smoke_then_full.log` の `# end:`）。smoke の結果（sm_89 での動作、ms/batch、ピーク VRAM）を status.json の `gpu_estimate` に記録。
-2. 本番完了後: `python scripts/papers/16_SC-MAMBA2/claim_audit.py /data/rba/runs/16_SC-MAMBA2/full_ps_seed0 results/16_SC-MAMBA2 full_ps_seed0`（再現値の集計、加法モデルとの対応比較と CI）→ `compare_reported.py results/16_SC-MAMBA2 results/16_SC-MAMBA2/reproduced_per_condition_full_ps_seed0.tsv`（図の更新）→ `build_notebook.py` と Notebook の再実行 → 本報告書 §5.4, §6.3, §7 を更新。
-3. 再現値と報告値の差、順位、C1 の「5%」の成否を §6.1 の記録項目で整理し、Seen2 の Claim Audit を付ける。
+1. 本論文の Phase 2/3 作業は完了（暫定 Claim Audit 確定）。統括エージェントの取りまとめを待つ。
+2. 任意（要承認）: §8 の追加実行 (a)(b)。Phase 4（Metric / Ablation Audit）は指示があれば行う。

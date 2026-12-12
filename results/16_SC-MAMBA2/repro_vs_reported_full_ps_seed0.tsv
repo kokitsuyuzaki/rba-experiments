@@ -1,0 +1,11 @@
+panel	metric	reported	reproduced	abs_diff	rel_diff
+Seen0	pearson_delta	0.591	0.3274	-0.2632	-0.446
+Seen0	pearson_delta_de	0.843	0.2309	-0.6117	-0.726
+Seen1	pearson_delta	0.653	0.4255	-0.2278	-0.349
+Seen1	pearson_delta_de	0.755	0.5502	-0.2048	-0.271
+Seen2	pearson_delta	0.8	0.6157	-0.1847	-0.231
+Seen2	pearson_delta_de	0.906	0.7796	-0.1268	-0.14
+Single Unseen	pearson_delta	0.407	0.3395	-0.0678	-0.166
+Single Unseen	pearson_delta_de	0.492	0.444	-0.0484	-0.098
+Average	pearson_delta	0.613	0.427	-0.1859	-0.303
+Average	pearson_delta_de	0.749	0.5012	-0.2479	-0.331

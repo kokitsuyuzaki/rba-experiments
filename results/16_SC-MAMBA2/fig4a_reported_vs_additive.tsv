@@ -47,3 +47,11 @@ Seen2	pearson_delta	Additive-Regression (train+val)	0.9086373616666668	18.0	RBA 
 Seen2	pearson_delta_de	Additive-Regression (train+val)	0.9697889161111113	18.0	RBA additive	0.9548629994583335	0.98147834575
 Seen2	pearson_delta	Additive-Single (train+val)	0.9119332250000001	18.0	RBA additive	0.8902230957222222	0.9327357066944444
 Seen2	pearson_delta_de	Additive-Single (train+val)	0.9655848266666668	18.0	RBA additive	0.9549837933472222	0.9752148125833333
+Seen0	pearson_delta	SC-MAMBA2 (RBA full_ps_seed0)	0.3273877427255109	9.0	RBA reproduction		
+Seen0	pearson_delta_de	SC-MAMBA2 (RBA full_ps_seed0)	0.2308608153147204	9.0	RBA reproduction		
+Seen1	pearson_delta	SC-MAMBA2 (RBA full_ps_seed0)	0.4255120974232953	52.0	RBA reproduction		
+Seen1	pearson_delta_de	SC-MAMBA2 (RBA full_ps_seed0)	0.5502122844912111	52.0	RBA reproduction		
+Seen2	pearson_delta	SC-MAMBA2 (RBA full_ps_seed0)	0.6156776369470625	18.0	RBA reproduction		
+Seen2	pearson_delta_de	SC-MAMBA2 (RBA full_ps_seed0)	0.7796038699528794	18.0	RBA reproduction		
+Single Unseen	pearson_delta	SC-MAMBA2 (RBA full_ps_seed0)	0.33952821717981874	37.0	RBA reproduction		
+Single Unseen	pearson_delta_de	SC-MAMBA2 (RBA full_ps_seed0)	0.44399312846400835	37.0	RBA reproduction		

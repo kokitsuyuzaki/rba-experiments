@@ -2,32 +2,34 @@
  "id": "09",
  "method": "scLong",
  "cohort": "initial",
- "state": "小規模テスト中",
+ "state": "Baseline Audit完了",
  "environment": "rba-sclong 作成済み（Python 3.9.19, torch 2.3.1+cu118, PyG 2.5.3, scanpy 1.10.1, anndata 0.10.8, cell-gears 0.1.2; 摂動コードは同梱 fork gears_reduce を使用）",
  "data": "Norman（GEARS dataverse 6154020, md5 0b7f5cd2…）を symlink。重み ckpt 12.1GB・gears_data・Fig2b 個別 run 値 pkl・Source Data を著者 SharePoint から匿名取得（ログイン不要）。provenance.tsv 記録済み",
  "split": "fork の prepare_split で seed 1–5 を再生成。原著は seed 1（No-Change MSE 0.503/0.689/0.604 が小数3桁で一致）。seed1 test: Seen0/2 9, 1/2 52, 2/2 18, 0/1 37。val はモデル選択のみ。細胞数は論文記載と不一致（未確認）",
- "reproduction": "scLong 本体: 未実行（GPU タイミング試験をキュー投入済み、待機中）。No-Change: 原著評価コードで Seen0/2,1/2,2/2 の MSE 報告値と一致、Seen0/1 は不一致(0.303 vs 0.912)",
+ "reproduction": "scLong 本体: 実施せず（ユーザー判断 2026-12-12。実測見積もり 1 run 16 epoch ≈173 GPU h, 5 run ≈860 GPU h）。区分: 原著の報告値を参照した比較。No-Change: 原著評価コードで Seen0/2,1/2,2/2 の MSE 報告値と一致、Seen0/1 は不一致(0.301 vs 0.912)",
  "additive_single": "seed1 Seen2/2: train 14/18 適用 MSE 0.058 Pearson 0.964; train+val 18/18 MSE 0.069 Pearson 0.964。他区分は適用0",
  "additive_regression": "seed1 Seen2/2: train 14/18 MSE 0.028 Pearson 0.967 (λ=0.1); train+val 18/18 MSE 0.044 Pearson 0.968",
- "claim_audit": "暫定: Seen0/2,1/2,0/1 は判定不能（加法比較不能）。Seen2/2 は scLong 再現待ちで保留。報告値参照比較（副次）では加法モデル2種とも scLong 報告値(0.123/0.884)を点推定で上回る",
- "blocker": "GPU キュー待ち（timing_bs16 が他論文ジョブの後ろ）。本格再現は 1 run ≈ 数十 GPU 時間の可能性（タイミング実測後に確定）",
- "running_jobs": [
-  {
-   "cmd": "scripts/gpu_run.sh 09_scLong timing_bs16 -- python scripts/papers/09_scLong/timing_test.py",
-   "log": "/data/rba/logs/09_scLong/timing_bs16.log",
-   "tmux": "09_timing",
-   "pid": "72874 (gpu_run, 待機中)",
-   "start": "2026-12-10T13:07 queued",
-   "done_when": "ログに RBA_TIMING 行 / # end 行"
-  }
- ],
+ "claim_audit": "暫定確定: Seen2/2 は判定不能（再現未完了: 提案手法の再現値なし、ユーザー判断により本学習を実施せず）。Seen0/2,1/2,0/1 は判定不能（加法比較不能）。副次の報告値参照比較では加法モデル2種とも scLong 報告値(0.123/0.884)を点推定で上回る（train+val, 18条件）",
+ "blocker": "なし（本学習はユーザー判断により実施しない）",
+ "running_jobs": [],
  "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": null,
-  "peak_ram_gb": null,
+  "epoch_minutes": 626.9,
+  "peak_vram_gb": 25.0,
+  "peak_ram_gb": 18.9,
   "ckpt_gb": 12.1,
-  "total_gpu_hours": null,
-  "note": "未実測（キュー待ち）。FLOP 概算では frozen 1B backbone forward が train ~51k 細胞/epoch で律速、1 run 16 epoch で数十時間規模の可能性"
+  "total_gpu_hours": 860,
+  "run_hours_16ep": 172.8,
+  "train_step_s_median_bs16": 10.15,
+  "eval_step_s_median_bs16": 10.14,
+  "source": "/data/rba/logs/09_scLong/timing_bs16.log RBA_TIMING (rc=0, 2026-12-10T17:07Z)",
+  "note": "batch 16 (原著 per-GPU batch) で VRAM 25.0GB に収まる。trainable 34.3M / total 1.04B params"
  },
- "updated": "2026-12-10T13:26:49+00:00"
+ "updated": "2026-12-12T06:36:45+00:00",
+ "user_decisions": [
+  {
+   "date": "2026-12-12",
+   "decision": "scLong 本学習は 1 run も含めて実施しない（見積もり 1 run ≈173 GPU h, 5 run ≈860 GPU h）。Seen2/2 の Claim Audit は判定不能（再現未完了）として確定し、報告値参照比較は副次として残す",
+   "via": "統括エージェント経由のユーザー判断"
+  }
+ ]
 }

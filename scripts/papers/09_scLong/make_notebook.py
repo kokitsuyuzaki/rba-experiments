@@ -149,7 +149,11 @@ for s in SUBS:
                   "reported": NOCH[("MSE", s)], "reported_sd": np.nan, "reproduced": t.loc[1, s], "reproduced_sd": np.nan,
                   "n_rep_reported": "報告なし", "n_rep_reproduced": 1, "implementation": "reimplementation (deterministic) + original eval code",
                   "note": "No-Change = control mean"})''')
-code('''# scLong fine-tuning runs (GPU). Filled when /data/rba/runs/09_scLong/rep*/ test logs exist.
+code('''# GPU timing test (batch 16 = original per-GPU batch). User decision 2026-12-12: full training NOT run.
+tl = [l for l in open("/data/rba/logs/09_scLong/timing_bs16.log") if l.startswith("RBA_TIMING")]
+TIM = json.loads(tl[-1].split(" ", 1)[1]); TIM["total_gpu_hours_5runs"] = 5 * TIM["run_hours_est_16ep"]
+TIMING.append({"step": "timing_bs16 (GPU)", **TIM}); display(pd.Series(TIM).round(3))
+# scLong fine-tuning runs: none (user decision). Code kept so the table shows "not run".
 def parse_run(log):
     out = {}
     for line in open(log, errors="ignore"):
@@ -168,7 +172,7 @@ for metric, key in (("MSE", "mse_top20_de_non_dropout"), ("Pearson", "pearson_de
         REPRO.append({"figure_table": "Fig 2b / SI Table 1", "metric": metric, "subgroup": s, "split_or_seed": "split seed 1", "method": "scLong",
                       "reported": r.reported_mean, "reported_sd": r.reported_sd, "reproduced": np.mean(vals) if vals else np.nan,
                       "reproduced_sd": np.std(vals, ddof=1) if len(vals) > 1 else np.nan, "n_rep_reported": 5, "n_rep_reproduced": len(vals),
-                      "implementation": "official_modified (single-GPU patch)", "note": "" if vals else "未実行（GPU キュー待ち）"})
+                      "implementation": "official_modified (single-GPU patch)", "note": "" if vals else "実施せず（ユーザー判断 2026-12-12、見積もり 1 run ≈173 GPU h）"})
 def repro_table(rows):
     df = pd.DataFrame(rows)
     df["abs_diff"] = df["reproduced"] - df["reported"]
@@ -246,15 +250,16 @@ md("## 13. Ablation Audit（文献上: 非加法成分を除く比較なし。�
 md("""## 14. Claim Audit（暫定）
 不確かさの階層（判定前に記述）: 原著は **split 1 つ（seed 1）× 学習 5 runs**。加法モデルは決定論的。
 主解析の CI: split が 1 つなので、test 条件単位の対応付き bootstrap（10,000 回）で Δ = M(scLong) − M(D) を推定（scLong は 5 run 平均の条件別予測を使用）。遺伝子クラスター bootstrap を感度解析とする。
-scLong の条件別予測は再現実行（GPU）の完了が必要 → 現時点では主解析の判定は **保留**。報告値参照比較（§6.4）は別記。""")
+scLong の条件別予測は再現実行（GPU）が必要だが、**ユーザー判断（2026-12-12）により本学習は実施しない**（実測見積もり 1 run ≈173 GPU h、5 run ≈860 GPU h）。
+→ Seen 2/2 の主判定は「判定不能（再現未完了）」で確定。報告値参照比較（§6.4）は副次として残す。""")
 code('''for cid in ["C1", "C3"]:
     for metric in ["MSE", "Pearson"]:
         for d in ["Additive-Single", "Additive-Regression"]:
             CLAIMS.append({"claim_id": cid, "metric": metric, "subgroup": "Seen 2/2", "additive_model": d, "n_applicable": 14, "n_total": 18,
                            "delta": np.nan, "ci_low": np.nan, "ci_high": np.nan, "ci_method": "paired condition bootstrap (planned)",
                            "sig_direction": "", "rank_reversal_point_estimate": "", "equivalence_margin": "not set (v0.3)", "tost_result": "",
-                           "verdict": "保留（scLong 再現実行待ち）",
-                           "note": "報告値参照比較（全18条件, train+val 加法）では加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない"})
+                           "verdict": "判定不能（再現未完了: 提案手法の再現値なし、ユーザー判断により本学習を実施せず）",
+                           "note": "副次（報告値参照比較 §6.4）: 全18条件・train+val 加法で、加法モデルが scLong 報告値を点推定で上回る（MSE・Pearson とも）。主判定ではない"})
         for s in ["Seen 0/2", "Seen 1/2", "Seen 0/1"]:
             for d in ["Additive-Single", "Additive-Regression"]:
                 CLAIMS.append({"claim_id": cid, "metric": metric, "subgroup": s, "additive_model": d, "n_applicable": 0, "n_total": None,

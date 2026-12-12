@@ -2,40 +2,40 @@
  "id": "05",
  "method": "scFoundation",
  "cohort": "initial",
- "state": "小規模テスト中",
+ "state": "原著再現実行中",
  "environment": "rba-scfoundation: py3.10, torch 2.1.2+cu121, PyG 2.3.1, scanpy 1.9.1, numpy 1.23.5, matplotlib 3.6.3, local-attention 1.4.4（計測失敗後に追加）",
  "data": "Norman(scFoundation版, figshare 44477939, md5一致)・重み(公式SharePoint匿名, sha256=HFミラーと一致)・go.csv(Dropbox) 取得済み",
  "split": "GEARS simulation seed1 (fork DataSplitter, GO-filtered 225 conds): test seen0 10 / seen1 60 / seen2 14 / unseen_single 25 = Plot.ipynb と完全一致。初回実行パス(GO filter なし)では 10/55/15/26 で不一致→不使用",
- "reproduction": "未実行。GEARS baseline は計測済み（15 epoch ≈1.7 GPU h）。scFoundation は計測失敗→修正済み・再計測未投入。本学習は未投入（承認待ち）",
+ "reproduction": "実行中。GEARS baseline 本学習（約 2 GPU h）実行中、scFoundation 本学習（原著設定、約 94 GPU h）を heavy キューに投入済み",
  "additive_single": "combo_seen2 のみ適用可（train 9/14、train+val 14/14）。MSE top20DE: 0.0321(train)/0.0303(train+val)。他サブグループ 0 件",
  "additive_regression": "combo_seen2 のみ推定可（train 9/14, λ=0.1 train-CV）。MSE top20DE: 0.0184(train)/0.0172(train+val)",
  "claim_audit": "判定保留（原著手法の学習完了待ち）。combo_seen1/0・unseen_single は判定不能（加法比較不能）、C3/C4 の Single は判定不能（尺度定義不能）",
- "blocker": "scFoundation 本学習は再計測後に統括判断（100 h 超ならユーザー判断）",
+ "blocker": "",
  "running_jobs": [
-  {
-   "cmd": "scripts/papers/05_scFoundation/profile_scfoundation.sh (20 train+20 eval steps)",
-   "log": "/data/rba/logs/05_scFoundation/profile_scfoundation.log",
-   "tmux": "05_prof_scf",
-   "pid": "",
-   "start": "2026-12-10 queued",
-   "done_when": "log に # end; /data/rba/runs/05_scFoundation/profile_scfoundation/profile.json"
-  },
   {
    "cmd": "scripts/papers/05_scFoundation/train_gears_baseline.sh (15 epochs, batch 30, hidden 128)",
    "log": "/data/rba/logs/05_scFoundation/gears_baseline_seed1.log",
    "tmux": "05_gears_base",
-   "pid": "",
-   "start": "2026-12-10 queued",
+   "pid": "891854",
+   "start": "2026-12-12T04:55:30Z",
    "done_when": "log に # end rc=0 と all done; 出力 /data/rba/runs/05_scFoundation/gears_baseline_seed1/{model.pt,test_res_best,gi_best}"
+  },
+  {
+   "cmd": "scripts/gpu_run_heavy.sh -> scripts/papers/05_scFoundation/train_scfoundation.sh (原著設定 15 epochs, batch 6 x accum 5, hidden 512, lr 0.01, frozen; PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)",
+   "log": "/data/rba/logs/05_scFoundation/scfoundation_seed1.log",
+   "tmux": "05_scf_main",
+   "pid": "2539767 (HEAVY_WAIT)",
+   "start": "2026-12-12T05:44:31Z queued (HEAVY_WAIT)",
+   "done_when": "log に # end rc=0 と all done（約 94 GPU h 後）; 出力 /data/rba/runs/05_scFoundation/scfoundation_seed1/{model.pt,test_res_best,gi_best}"
   }
  ],
  "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": null,
-  "peak_ram_gb": 58,
-  "ckpt_gb": null,
-  "total_gpu_hours": 120,
-  "status": "scFoundation 未実測（計測失敗）。total は第三者報告 L40S ~8 h/epoch × 15 からの参考推定。RAM は推定（失敗前 RSS 43.8 GB 実測）",
+  "epoch_minutes": 353.3,
+  "peak_vram_gb": 28.5,
+  "peak_ram_gb": 55,
+  "ckpt_gb": 0.6,
+  "total_gpu_hours": 90.3,
+  "status": "scFoundation 実測（2026-12-12 profile_scfoundation）。RAM peak 45–55 GB と ckpt は推定、profile RSS 32.0 GB 実測",
   "gears_baseline": {
    "epoch_minutes": 6.7,
    "peak_vram_gb": 6.5,
@@ -61,7 +61,25 @@
    "frozen埋め込みのキャッシュ(fp32 約287GB, 数値同一, パッチ要)",
    "bf16 autocast(数値が変わる)",
    "epoch削減(実質的逸脱, 非推奨)"
-  ]
+  ],
+  "peak_vram_reserved_gb": 44.5,
+  "total_gpu_hours_with_GI": 94,
+  "option1_skip_train_reeval_total_gpu_hours": 49.7,
+  "option1_with_GI": 53,
+  "scfoundation_train_step_s": 1.365,
+  "scfoundation_eval_step_s": 1.289
  },
- "updated": "2026-12-10T22:55:16"
+ "updated": "2026-12-12T05:44:45",
+ "user_decisions": [
+  {
+   "date": "2026-12-12",
+   "decision": "scFoundation 本学習を原著設定のまま実施（約 94 GPU h）。案 1（train 再評価省略）は不採用。gpu_run_heavy.sh 経由で投入。PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True を付与（数値を変えない allocator 設定として記録）",
+   "via": "統括エージェント経由のユーザー判断"
+  },
+  {
+   "date": "2026-12-10",
+   "decision": "scFoundation 再計測と GEARS baseline 本学習の投入を承認",
+   "via": "統括エージェント"
+  }
+ ]
 }

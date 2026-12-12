@@ -1,7 +1,7 @@
 {
   "python": "3.9.19",
   "executable": "/data/conda/envs/rba-sclong/bin/python",
-  "git": "a03e3f5",
+  "git": "4e70113",
   "host": "ip-172-31-3-199",
   "numpy": "1.26.4",
   "pandas": "2.2.1",

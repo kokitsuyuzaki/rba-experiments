@@ -112,6 +112,7 @@ DEVIATIONS += [
  {'item': 'split 作成パス', 'original': 'train.py 初回は GO フィルタなしで分割作成', 'rba': 'GO フィルタ後（load() パス）で分割作成', 'reason': 'Plot.ipynb のサブグループ件数(10/60/14/25)と一致するのは後者'},
  {'item': 'GEARS baseline ハイパーパラメータ', 'original': 'run_sh: epochs 20, batch 10 / 論文・NB パス: epochs 15, batch 30', 'rba': 'epochs 15, batch 30, hidden 128, lr 1e-3', 'reason': 'NB(図を作ったモデル)のパスに一致させた'},
  {'item': 'scFoundation epochs', 'original': '論文: 15 / run_sh(norman): 15 / NB パス: epochs_15', 'rba': '15', 'reason': '(依頼文の「run script 20」は baseline の run_singlecell_norman.sh の値。scFoundation 用 run_sh は 15)'},
+ {'item': 'PYTORCH_CUDA_ALLOC_CONF (scFoundation 本学習)', 'original': 'なし', 'rba': 'expandable_segments:True', 'reason': 'OOM 対策（profile で reserved 44.5/46 GB）。アロケータ設定のみで数値は不変。2026-12-12 ユーザー承認'},
  {'item': 'GI_genes_file', 'original': "GI_predict 既定 './genes_with_hi_mean.npy'（cwd 相対、NB の cwd は未確認）", 'rba': 'GEARS/gears/genes_with_hi_mean.npy を明示', 'reason': 'repo 内で唯一の同名ファイル'},
 ]
 pd.DataFrame(DEVIATIONS)

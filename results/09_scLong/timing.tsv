@@ -1,1 +1,2 @@
-
+step	data_load_s	model_init_s	train_step_s_median	eval_step_s_median	peak_vram_gb_train_bs16	peak_vram_gb_total	n_train_cells	n_val_cells	n_test_cells	params_trainable	params_total	peak_rss_gb	epoch_minutes_est_1gpu	run_hours_est_16ep	total_gpu_hours_5runs
+timing_bs16 (GPU)	43.770644187927246	111.79814124107361	10.149415254592896	10.141217947006226	25.02364928	25.02364928	51283	8024	31898	34264863	1040557148	18.871968	626.9433284459014	172.80093914935156	864.0046957467578

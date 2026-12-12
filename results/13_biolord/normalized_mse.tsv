@@ -4,6 +4,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	combo_seen0	biolord[seed0]	9	9	0.16473332171638808	0.36536023020744324	0.45087918195928506	all
 1	combo_seen0	biolord[seed1]	9	9	0.19908012449741364	0.36536023020744324	0.5448872319364931	all
 1	combo_seen0	biolord[seed2]	9	9	0.16709377533859676	0.36536023020744324	0.4573398019913791	all
+1	combo_seen0	GEARS	9	9	0.1358731070326434	0.36536023020744324	0.371888059506361	all
 1	combo_seen0	Additive-Single[train]	0	9		0.36536023020744324		all
 1	combo_seen0	Additive-Regression[train]	0	9		0.36536023020744324		all
 1	combo_seen0	Additive-Single[train+val]	0	9		0.36536023020744324		all
@@ -13,6 +14,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	combo_seen1	biolord[seed0]	43	43	0.20377923799462097	0.488387793302536	0.4172488354318638	all
 1	combo_seen1	biolord[seed1]	43	43	0.259029159192429	0.488387793302536	0.5303759896225972	all
 1	combo_seen1	biolord[seed2]	43	43	0.24615401471423548	0.488387793302536	0.5040134460562843	all
+1	combo_seen1	GEARS	43	43	0.18534960688719915	0.488387793302536	0.3795131848686127	all
 1	combo_seen1	Additive-Single[train]	0	43		0.488387793302536		all
 1	combo_seen1	Additive-Regression[train]	0	43		0.488387793302536		all
 1	combo_seen1	Additive-Single[train+val]	0	43		0.488387793302536		all
@@ -22,6 +24,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	combo_seen2	biolord[seed0]	19	19	0.11806635009615045	0.6092319488525391	0.19379540143704396	all
 1	combo_seen2	biolord[seed1]	19	19	0.1169651934975072	0.6092319488525391	0.19198795092379162	all
 1	combo_seen2	biolord[seed2]	19	19	0.10641719793018542	0.6092319488525391	0.17467435535942824	all
+1	combo_seen2	GEARS	19	19	0.1723477438484367	0.6092319488525391	0.2828934762417597	all
 1	combo_seen2	Additive-Single[train]	15	19		0.6092319488525391		all
 1	combo_seen2	Additive-Regression[train]	15	19		0.6092319488525391		all
 1	combo_seen2	Additive-Single[train+val]	19	19	0.0487191857671265	0.6092319488525391	0.07996820563807741	all
@@ -31,6 +34,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	unseen_single	biolord[seed0]	36	36	0.20951636663327614	0.30637770891189575	0.6838499033672395	all
 1	unseen_single	biolord[seed1]	36	36	0.24404677293366855	0.30637770891189575	0.7965552513608242	all
 1	unseen_single	biolord[seed2]	36	36	0.22803606413718727	0.30637770891189575	0.7442971779737507	all
+1	unseen_single	GEARS	36	36	0.19422056314134448	0.30637770891189575	0.633925241595158	all
 1	unseen_single	Additive-Single[train]	0	36		0.30637770891189575		all
 1	unseen_single	Additive-Regression[train]	0	36		0.30637770891189575		all
 1	unseen_single	Additive-Single[train+val]	0	36		0.30637770891189575		all
@@ -40,6 +44,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	combo_seen0	biolord[seed0]	12	12	0.42219075933098793	0.6817669868469238	0.6192596113865246	all
 2	combo_seen0	biolord[seed1]	12	12	0.37292733167608577	0.6817669868469238	0.5470011585641923	all
 2	combo_seen0	biolord[seed2]	12	12	0.5074970424175262	0.6817669868469238	0.7443848883980559	all
+2	combo_seen0	GEARS	12	12	0.45534105024610955	0.6817669868469238	0.6678836890474819	all
 2	combo_seen0	Additive-Single[train]	0	12		0.6817669868469238		all
 2	combo_seen0	Additive-Regression[train]	0	12		0.6817669868469238		all
 2	combo_seen0	Additive-Single[train+val]	0	12		0.6817669868469238		all
@@ -49,6 +54,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	combo_seen1	biolord[seed0]	52	52	0.16299272051009422	0.5526655316352844	0.29492108912204884	all
 2	combo_seen1	biolord[seed1]	52	52	0.15147185296966478	0.5526655316352844	0.27407508574213785	all
 2	combo_seen1	biolord[seed2]	52	52	0.16881712524291986	0.5526655316352844	0.3054598406805037	all
+2	combo_seen1	GEARS	52	52	0.2114185694551382	0.5526655316352844	0.382543432425704	all
 2	combo_seen1	Additive-Single[train]	0	52		0.5526655316352844		all
 2	combo_seen1	Additive-Regression[train]	0	52		0.5526655316352844		all
 2	combo_seen1	Additive-Single[train+val]	0	52		0.5526655316352844		all
@@ -58,6 +64,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	combo_seen2	biolord[seed0]	16	16	0.05424545593268704	0.5144702196121216	0.10543944793069795	all
 2	combo_seen2	biolord[seed1]	16	16	0.056170270589063875	0.5144702196121216	0.10918080084676768	all
 2	combo_seen2	biolord[seed2]	16	16	0.05632493626035284	0.5144702196121216	0.10948143179758457	all
+2	combo_seen2	GEARS	16	16	0.09503362677060065	0.5144702196121216	0.1847213369167414	all
 2	combo_seen2	Additive-Single[train]	15	16		0.5144702196121216		all
 2	combo_seen2	Additive-Regression[train]	15	16		0.5144702196121216		all
 2	combo_seen2	Additive-Single[train+val]	16	16	0.0470713120460516	0.5144702196121216	0.09149472651991485	all
@@ -67,6 +74,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	unseen_single	biolord[seed0]	37	37	0.2864131767906853	0.41096580028533936	0.6969270352711213	all
 2	unseen_single	biolord[seed1]	37	37	0.23892075054951617	0.41096580028533936	0.5813640706443945	all
 2	unseen_single	biolord[seed2]	37	37	0.284592910669744	0.41096580028533936	0.6924977953692184	all
+2	unseen_single	GEARS	37	37	0.26820778525182726	0.41096580028533936	0.652627992561928	all
 2	unseen_single	Additive-Single[train]	0	37		0.41096580028533936		all
 2	unseen_single	Additive-Regression[train]	0	37		0.41096580028533936		all
 2	unseen_single	Additive-Single[train+val]	0	37		0.41096580028533936		all
@@ -76,6 +84,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	combo_seen0	biolord[seed0]	4	4	0.391722958534956	0.7452218532562256	0.5256460969620439	all
 3	combo_seen0	biolord[seed1]	4	4	0.4148320183157921	0.7452218532562256	0.5566557348032608	all
 3	combo_seen0	biolord[seed2]	4	4	0.314673837274313	0.7452218532562256	0.42225524640663	all
+3	combo_seen0	GEARS	4	4	0.43508801981806744	0.7452218532562256	0.5838369042949596	all
 3	combo_seen0	Additive-Single[train]	0	4		0.7452218532562256		all
 3	combo_seen0	Additive-Regression[train]	0	4		0.7452218532562256		all
 3	combo_seen0	Additive-Single[train+val]	0	4		0.7452218532562256		all
@@ -85,6 +94,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	combo_seen1	biolord[seed0]	51	51	0.19422747107113109	0.5357590317726135	0.3625276655225198	all
 3	combo_seen1	biolord[seed1]	51	51	0.20224866281975717	0.5357590317726135	0.3774993062657232	all
 3	combo_seen1	biolord[seed2]	51	51	0.19285297744414387	0.5357590317726135	0.3599621583719645	all
+3	combo_seen1	GEARS	51	51	0.2320796488419029	0.5357590317726135	0.4331791627927273	all
 3	combo_seen1	Additive-Single[train]	0	51		0.5357590317726135		all
 3	combo_seen1	Additive-Regression[train]	0	51		0.5357590317726135		all
 3	combo_seen1	Additive-Single[train+val]	0	51		0.5357590317726135		all
@@ -94,6 +104,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	combo_seen2	biolord[seed0]	19	19	0.13165324186219982	0.5225222706794739	0.2519571877596748	all
 3	combo_seen2	biolord[seed1]	19	19	0.09400872778343528	0.5225222706794739	0.17991334160970568	all
 3	combo_seen2	biolord[seed2]	19	19	0.11463802249023788	0.5225222706794739	0.21939356257708537	all
+3	combo_seen2	GEARS	19	19	0.11079741235038165	0.5225222706794739	0.21204342583580923	all
 3	combo_seen2	Additive-Single[train]	9	19		0.5225222706794739		all
 3	combo_seen2	Additive-Regression[train]	9	19		0.5225222706794739		all
 3	combo_seen2	Additive-Single[train+val]	19	19	0.05513123934275678	0.5225222706794739	0.10550983649187928	all
@@ -103,6 +114,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	unseen_single	biolord[seed0]	35	35	0.21356350790177073	0.2615097761154175	0.8166559242034391	all
 3	unseen_single	biolord[seed1]	35	35	0.22031962628077184	0.2615097761154175	0.8424909751118966	all
 3	unseen_single	biolord[seed2]	35	35	0.2120749905838498	0.2615097761154175	0.8109639101608591	all
+3	unseen_single	GEARS	35	35	0.2191296706508313	0.2615097761154175	0.8379406456840004	all
 3	unseen_single	Additive-Single[train]	0	35		0.2615097761154175		all
 3	unseen_single	Additive-Regression[train]	0	35		0.2615097761154175		all
 3	unseen_single	Additive-Single[train+val]	0	35		0.2615097761154175		all
@@ -112,6 +124,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	combo_seen0	biolord[seed0]	4	4	0.1967276930809021	0.43063676357269287	0.45682976866347785	all
 4	combo_seen0	biolord[seed1]	4	4	0.16391492262482643	0.43063676357269287	0.3806338345684624	all
 4	combo_seen0	biolord[seed2]	4	4	0.1625880729407072	0.43063676357269287	0.3775527003125032	all
+4	combo_seen0	GEARS	4	4	0.11062753759324548	0.43063676357269287	0.25689292450427587	all
 4	combo_seen0	Additive-Single[train]	0	4		0.43063676357269287		all
 4	combo_seen0	Additive-Regression[train]	0	4		0.43063676357269287		all
 4	combo_seen0	Additive-Single[train+val]	0	4		0.43063676357269287		all
@@ -121,6 +134,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	combo_seen1	biolord[seed0]	52	52	0.14401645105905259	0.45155924558639526	0.31893146351600593	all
 4	combo_seen1	biolord[seed1]	52	52	0.1394429701881913	0.45155924558639526	0.3088032667941734	all
 4	combo_seen1	biolord[seed2]	52	52	0.1682414894637007	0.45155924558639526	0.37257899402596034	all
+4	combo_seen1	GEARS	52	52	0.1516932790042259	0.45155924558639526	0.33593217387728797	all
 4	combo_seen1	Additive-Single[train]	0	52		0.45155924558639526		all
 4	combo_seen1	Additive-Regression[train]	0	52		0.45155924558639526		all
 4	combo_seen1	Additive-Single[train+val]	0	52		0.45155924558639526		all
@@ -130,6 +144,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	combo_seen2	biolord[seed0]	18	18	0.06637358355025451	0.5045316815376282	0.13155483784085092	all
 4	combo_seen2	biolord[seed1]	18	18	0.06548880464914772	0.5045316815376282	0.12980117412956463	all
 4	combo_seen2	biolord[seed2]	18	18	0.11167826027505928	0.5045316815376282	0.22135034203343734	all
+4	combo_seen2	GEARS	18	18	0.1144273166234294	0.5045316815376282	0.22679907092196225	all
 4	combo_seen2	Additive-Single[train]	12	18		0.5045316815376282		all
 4	combo_seen2	Additive-Regression[train]	12	18		0.5045316815376282		all
 4	combo_seen2	Additive-Single[train+val]	18	18	0.03893339070574716	0.5045316815376282	0.0771673853802251	all
@@ -139,6 +154,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	unseen_single	biolord[seed0]	37	37	0.17810235344930678	0.23805367946624756	0.7481604730858992	all
 4	unseen_single	biolord[seed1]	37	37	0.17414626172064124	0.23805367946624756	0.7315419871312367	all
 4	unseen_single	biolord[seed2]	37	37	0.17475834880275903	0.23805367946624756	0.7341132016719664	all
+4	unseen_single	GEARS	37	37	0.151813508250524	0.23805367946624756	0.6377280476861895	all
 4	unseen_single	Additive-Single[train]	0	37		0.23805367946624756		all
 4	unseen_single	Additive-Regression[train]	0	37		0.23805367946624756		all
 4	unseen_single	Additive-Single[train+val]	0	37		0.23805367946624756		all
@@ -148,6 +164,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	combo_seen0	biolord[seed0]	3	3	0.5667804876963297	0.752053439617157	0.7536439006047988	all
 5	combo_seen0	biolord[seed1]	3	3	0.7942052781581879	0.752053439617157	1.0560489937556683	all
 5	combo_seen0	biolord[seed2]	3	3	0.3512900769710541	0.752053439617157	0.46710786556588724	all
+5	combo_seen0	GEARS	3	3	0.4114927351474762	0.752053439617157	0.5471589031717642	all
 5	combo_seen0	Additive-Single[train]	0	3		0.752053439617157		all
 5	combo_seen0	Additive-Regression[train]	0	3		0.752053439617157		all
 5	combo_seen0	Additive-Single[train+val]	0	3		0.752053439617157		all
@@ -157,6 +174,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	combo_seen1	biolord[seed0]	56	56	0.25147930304852445	0.6308644413948059	0.3986265298017397	all
 5	combo_seen1	biolord[seed1]	56	56	0.24906279136692838	0.6308644413948059	0.3947960528830322	all
 5	combo_seen1	biolord[seed2]	56	56	0.2799600768235645	0.6308644413948059	0.44377216158290433	all
+5	combo_seen1	GEARS	56	56	0.27102672250475734	0.6308644413948059	0.42961166412475627	all
 5	combo_seen1	Additive-Single[train]	0	56		0.6308644413948059		all
 5	combo_seen1	Additive-Regression[train]	0	56		0.6308644413948059		all
 5	combo_seen1	Additive-Single[train+val]	0	56		0.6308644413948059		all
@@ -166,6 +184,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	combo_seen2	biolord[seed0]	18	18	0.11623080659450756	0.5423223972320557	0.21432049863279623	all
 5	combo_seen2	biolord[seed1]	18	18	0.09667441212675637	0.5423223972320557	0.1782600398216453	all
 5	combo_seen2	biolord[seed2]	18	18	0.11361016421061423	0.5423223972320557	0.20948823945030856	all
+5	combo_seen2	GEARS	18	18	0.18921647593379015	0.5423223972320557	0.3489003531838753	all
 5	combo_seen2	Additive-Single[train]	13	18		0.5423223972320557		all
 5	combo_seen2	Additive-Regression[train]	13	18		0.5423223972320557		all
 5	combo_seen2	Additive-Single[train+val]	18	18	0.05025307889540523	0.5423223972320557	0.0926627392707558	all
@@ -175,6 +194,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	unseen_single	biolord[seed0]	40	40	0.25644805617630484	0.3988726735115051	0.6429321264819807	all
 5	unseen_single	biolord[seed1]	40	40	0.27119291594717654	0.3988726735115051	0.6798984587229544	all
 5	unseen_single	biolord[seed2]	40	40	0.2545970088802278	0.3988726735115051	0.638291429289613	all
+5	unseen_single	GEARS	40	40	0.258920592762297	0.3988726735115051	0.6491309381584615	all
 5	unseen_single	Additive-Single[train]	0	40		0.3988726735115051		all
 5	unseen_single	Additive-Regression[train]	0	40		0.3988726735115051		all
 5	unseen_single	Additive-Single[train+val]	0	40		0.3988726735115051		all
@@ -184,6 +204,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	combo_seen2	biolord[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
 1	combo_seen2	biolord[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
 1	combo_seen2	biolord[seed2]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	GEARS	15	15	0.13311645860473315	0.6155207137266795	0.21626641579416156	Additive-Single applicable [train]
 1	combo_seen2	Additive-Single[train]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Single applicable [train]
 1	combo_seen2	Additive-Regression[train]	15	15	0.04972405967674232	0.6155207137266795	0.080783730860473	Additive-Single applicable [train]
 1	combo_seen2	Additive-Single[train+val]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Single applicable [train]
@@ -193,6 +214,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	combo_seen2	biolord[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
 2	combo_seen2	biolord[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
 2	combo_seen2	biolord[seed2]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	GEARS	15	15	0.09231066281596818	0.5179323012630145	0.17822920600020914	Additive-Single applicable [train]
 2	combo_seen2	Additive-Single[train]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Single applicable [train]
 2	combo_seen2	Additive-Regression[train]	15	15	0.02160237355349071	0.5179323012630145	0.04170887488733913	Additive-Single applicable [train]
 2	combo_seen2	Additive-Single[train+val]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Single applicable [train]
@@ -202,6 +224,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	combo_seen2	biolord[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
 3	combo_seen2	biolord[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
 3	combo_seen2	biolord[seed2]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	GEARS	9	9	0.1107985712587833	0.6112310497814583	0.18127117609355517	Additive-Single applicable [train]
 3	combo_seen2	Additive-Single[train]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Single applicable [train]
 3	combo_seen2	Additive-Regression[train]	9	9	0.05790089600353327	0.6112310497814583	0.09472832904060643	Additive-Single applicable [train]
 3	combo_seen2	Additive-Single[train+val]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Single applicable [train]
@@ -211,6 +234,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	combo_seen2	biolord[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
 4	combo_seen2	biolord[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
 4	combo_seen2	biolord[seed2]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	GEARS	12	12	0.13125159327561656	0.5332351264854273	0.24614206145926795	Additive-Single applicable [train]
 4	combo_seen2	Additive-Single[train]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Single applicable [train]
 4	combo_seen2	Additive-Regression[train]	12	12	0.03370542944555579	0.5332351264854273	0.06320931943795514	Additive-Single applicable [train]
 4	combo_seen2	Additive-Single[train+val]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Single applicable [train]
@@ -220,6 +244,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	combo_seen2	biolord[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
 5	combo_seen2	biolord[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
 5	combo_seen2	biolord[seed2]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	GEARS	13	13	0.18906671381913695	0.5085453471312156	0.37177945857865397	Additive-Single applicable [train]
 5	combo_seen2	Additive-Single[train]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Single applicable [train]
 5	combo_seen2	Additive-Regression[train]	13	13	0.028794604091763577	0.5085453471312156	0.05662150731335657	Additive-Single applicable [train]
 5	combo_seen2	Additive-Single[train+val]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Single applicable [train]
@@ -229,6 +254,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	combo_seen2	biolord[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
 1	combo_seen2	biolord[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
 1	combo_seen2	biolord[seed2]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	GEARS	15	15	0.13311645860473315	0.6155207137266795	0.21626641579416156	Additive-Regression applicable [train]
 1	combo_seen2	Additive-Single[train]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Regression applicable [train]
 1	combo_seen2	Additive-Regression[train]	15	15	0.04972405967674232	0.6155207137266795	0.080783730860473	Additive-Regression applicable [train]
 1	combo_seen2	Additive-Single[train+val]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Regression applicable [train]
@@ -238,6 +264,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	combo_seen2	biolord[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
 2	combo_seen2	biolord[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
 2	combo_seen2	biolord[seed2]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	GEARS	15	15	0.09231066281596818	0.5179323012630145	0.17822920600020914	Additive-Regression applicable [train]
 2	combo_seen2	Additive-Single[train]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Regression applicable [train]
 2	combo_seen2	Additive-Regression[train]	15	15	0.02160237355349071	0.5179323012630145	0.04170887488733913	Additive-Regression applicable [train]
 2	combo_seen2	Additive-Single[train+val]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Regression applicable [train]
@@ -247,6 +274,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	combo_seen2	biolord[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
 3	combo_seen2	biolord[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
 3	combo_seen2	biolord[seed2]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	GEARS	9	9	0.1107985712587833	0.6112310497814583	0.18127117609355517	Additive-Regression applicable [train]
 3	combo_seen2	Additive-Single[train]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Regression applicable [train]
 3	combo_seen2	Additive-Regression[train]	9	9	0.05790089600353327	0.6112310497814583	0.09472832904060643	Additive-Regression applicable [train]
 3	combo_seen2	Additive-Single[train+val]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Regression applicable [train]
@@ -256,6 +284,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	combo_seen2	biolord[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
 4	combo_seen2	biolord[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
 4	combo_seen2	biolord[seed2]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	GEARS	12	12	0.13125159327561656	0.5332351264854273	0.24614206145926795	Additive-Regression applicable [train]
 4	combo_seen2	Additive-Single[train]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Regression applicable [train]
 4	combo_seen2	Additive-Regression[train]	12	12	0.03370542944555579	0.5332351264854273	0.06320931943795514	Additive-Regression applicable [train]
 4	combo_seen2	Additive-Single[train+val]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Regression applicable [train]
@@ -265,6 +294,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	combo_seen2	biolord[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
 5	combo_seen2	biolord[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
 5	combo_seen2	biolord[seed2]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	GEARS	13	13	0.18906671381913695	0.5085453471312156	0.37177945857865397	Additive-Regression applicable [train]
 5	combo_seen2	Additive-Single[train]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Regression applicable [train]
 5	combo_seen2	Additive-Regression[train]	13	13	0.028794604091763577	0.5085453471312156	0.05662150731335657	Additive-Regression applicable [train]
 5	combo_seen2	Additive-Single[train+val]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Regression applicable [train]
@@ -274,6 +304,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	combo_seen2	biolord[seed0]	19	19	0.11806635009615045	0.6151486446982936	0.19193141546147338	Additive-Single applicable [train+val]
 1	combo_seen2	biolord[seed1]	19	19	0.1169651934975072	0.6151486446982936	0.19014134958368326	Additive-Single applicable [train+val]
 1	combo_seen2	biolord[seed2]	19	19	0.10641719793018542	0.6151486446982936	0.17299428170304904	Additive-Single applicable [train+val]
+1	combo_seen2	GEARS	19	19	0.1723477438484367	0.6151486446982936	0.28017251656787207	Additive-Single applicable [train+val]
 1	combo_seen2	Additive-Single[train]	15	19		0.6151486446982936		Additive-Single applicable [train+val]
 1	combo_seen2	Additive-Regression[train]	15	19		0.6151486446982936		Additive-Single applicable [train+val]
 1	combo_seen2	Additive-Single[train+val]	19	19	0.0487191857671265	0.6151486446982936	0.07919904593307096	Additive-Single applicable [train+val]
@@ -283,6 +314,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	combo_seen2	biolord[seed0]	16	16	0.05424545593268704	0.4979720492847264	0.10893273229010292	Additive-Single applicable [train+val]
 2	combo_seen2	biolord[seed1]	16	16	0.056170270589063875	0.4979720492847264	0.11279803890548744	Additive-Single applicable [train+val]
 2	combo_seen2	biolord[seed2]	16	16	0.05632493626035284	0.4979720492847264	0.11310862997482783	Additive-Single applicable [train+val]
+2	combo_seen2	GEARS	16	16	0.09503362677060065	0.4979720492847264	0.19084128699011196	Additive-Single applicable [train+val]
 2	combo_seen2	Additive-Single[train]	15	16		0.4979720492847264		Additive-Single applicable [train+val]
 2	combo_seen2	Additive-Regression[train]	15	16		0.4979720492847264		Additive-Single applicable [train+val]
 2	combo_seen2	Additive-Single[train+val]	16	16	0.0470713120460516	0.4979720492847264	0.09452601228053574	Additive-Single applicable [train+val]
@@ -292,6 +324,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	combo_seen2	biolord[seed0]	19	19	0.13165324186219982	0.5242772785468811	0.2511137660344503	Additive-Single applicable [train+val]
 3	combo_seen2	biolord[seed1]	19	19	0.09400872778343528	0.5242772785468811	0.17931108524099232	Additive-Single applicable [train+val]
 3	combo_seen2	biolord[seed2]	19	19	0.11463802249023788	0.5242772785468811	0.21865914694601227	Additive-Single applicable [train+val]
+3	combo_seen2	GEARS	19	19	0.11079741235038165	0.5242772785468811	0.21133361464276026	Additive-Single applicable [train+val]
 3	combo_seen2	Additive-Single[train]	9	19		0.5242772785468811		Additive-Single applicable [train+val]
 3	combo_seen2	Additive-Regression[train]	9	19		0.5242772785468811		Additive-Single applicable [train+val]
 3	combo_seen2	Additive-Single[train+val]	19	19	0.05513123934275678	0.5242772785468811	0.10515664439161256	Additive-Single applicable [train+val]
@@ -301,6 +334,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	combo_seen2	biolord[seed0]	18	18	0.06637358355025451	0.5084957488709025	0.13052927914861587	Additive-Single applicable [train+val]
 4	combo_seen2	biolord[seed1]	18	18	0.06548880464914772	0.5084957488709025	0.12878928642877227	Additive-Single applicable [train+val]
 4	combo_seen2	biolord[seed2]	18	18	0.11167826027505928	0.5084957488709025	0.21962476682064117	Additive-Single applicable [train+val]
+4	combo_seen2	GEARS	18	18	0.1144273166234294	0.5084957488709025	0.2250310191924148	Additive-Single applicable [train+val]
 4	combo_seen2	Additive-Single[train]	12	18		0.5084957488709025		Additive-Single applicable [train+val]
 4	combo_seen2	Additive-Regression[train]	12	18		0.5084957488709025		Additive-Single applicable [train+val]
 4	combo_seen2	Additive-Single[train+val]	18	18	0.03893339070574716	0.5084957488709025	0.07656581356323514	Additive-Single applicable [train+val]
@@ -310,6 +344,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	combo_seen2	biolord[seed0]	18	18	0.11623080659450756	0.5336870493160354	0.2177883213457532	Additive-Single applicable [train+val]
 5	combo_seen2	biolord[seed1]	18	18	0.09667441212675637	0.5336870493160354	0.1811443846176382	Additive-Single applicable [train+val]
 5	combo_seen2	biolord[seed2]	18	18	0.11361016421061423	0.5336870493160354	0.2128778735706912	Additive-Single applicable [train+val]
+5	combo_seen2	GEARS	18	18	0.18921647593379015	0.5336870493160354	0.3545457514404498	Additive-Single applicable [train+val]
 5	combo_seen2	Additive-Single[train]	13	18		0.5336870493160354		Additive-Single applicable [train+val]
 5	combo_seen2	Additive-Regression[train]	13	18		0.5336870493160354		Additive-Single applicable [train+val]
 5	combo_seen2	Additive-Single[train+val]	18	18	0.05025307889540523	0.5336870493160354	0.09416207299729075	Additive-Single applicable [train+val]
@@ -319,6 +354,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 1	combo_seen2	biolord[seed0]	19	19	0.11806635009615045	0.6151486446982936	0.19193141546147338	Additive-Regression applicable [train+val]
 1	combo_seen2	biolord[seed1]	19	19	0.1169651934975072	0.6151486446982936	0.19014134958368326	Additive-Regression applicable [train+val]
 1	combo_seen2	biolord[seed2]	19	19	0.10641719793018542	0.6151486446982936	0.17299428170304904	Additive-Regression applicable [train+val]
+1	combo_seen2	GEARS	19	19	0.1723477438484367	0.6151486446982936	0.28017251656787207	Additive-Regression applicable [train+val]
 1	combo_seen2	Additive-Single[train]	15	19		0.6151486446982936		Additive-Regression applicable [train+val]
 1	combo_seen2	Additive-Regression[train]	15	19		0.6151486446982936		Additive-Regression applicable [train+val]
 1	combo_seen2	Additive-Single[train+val]	19	19	0.0487191857671265	0.6151486446982936	0.07919904593307096	Additive-Regression applicable [train+val]
@@ -328,6 +364,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 2	combo_seen2	biolord[seed0]	16	16	0.05424545593268704	0.4979720492847264	0.10893273229010292	Additive-Regression applicable [train+val]
 2	combo_seen2	biolord[seed1]	16	16	0.056170270589063875	0.4979720492847264	0.11279803890548744	Additive-Regression applicable [train+val]
 2	combo_seen2	biolord[seed2]	16	16	0.05632493626035284	0.4979720492847264	0.11310862997482783	Additive-Regression applicable [train+val]
+2	combo_seen2	GEARS	16	16	0.09503362677060065	0.4979720492847264	0.19084128699011196	Additive-Regression applicable [train+val]
 2	combo_seen2	Additive-Single[train]	15	16		0.4979720492847264		Additive-Regression applicable [train+val]
 2	combo_seen2	Additive-Regression[train]	15	16		0.4979720492847264		Additive-Regression applicable [train+val]
 2	combo_seen2	Additive-Single[train+val]	16	16	0.0470713120460516	0.4979720492847264	0.09452601228053574	Additive-Regression applicable [train+val]
@@ -337,6 +374,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 3	combo_seen2	biolord[seed0]	19	19	0.13165324186219982	0.5242772785468811	0.2511137660344503	Additive-Regression applicable [train+val]
 3	combo_seen2	biolord[seed1]	19	19	0.09400872778343528	0.5242772785468811	0.17931108524099232	Additive-Regression applicable [train+val]
 3	combo_seen2	biolord[seed2]	19	19	0.11463802249023788	0.5242772785468811	0.21865914694601227	Additive-Regression applicable [train+val]
+3	combo_seen2	GEARS	19	19	0.11079741235038165	0.5242772785468811	0.21133361464276026	Additive-Regression applicable [train+val]
 3	combo_seen2	Additive-Single[train]	9	19		0.5242772785468811		Additive-Regression applicable [train+val]
 3	combo_seen2	Additive-Regression[train]	9	19		0.5242772785468811		Additive-Regression applicable [train+val]
 3	combo_seen2	Additive-Single[train+val]	19	19	0.05513123934275678	0.5242772785468811	0.10515664439161256	Additive-Regression applicable [train+val]
@@ -346,6 +384,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 4	combo_seen2	biolord[seed0]	18	18	0.06637358355025451	0.5084957488709025	0.13052927914861587	Additive-Regression applicable [train+val]
 4	combo_seen2	biolord[seed1]	18	18	0.06548880464914772	0.5084957488709025	0.12878928642877227	Additive-Regression applicable [train+val]
 4	combo_seen2	biolord[seed2]	18	18	0.11167826027505928	0.5084957488709025	0.21962476682064117	Additive-Regression applicable [train+val]
+4	combo_seen2	GEARS	18	18	0.1144273166234294	0.5084957488709025	0.2250310191924148	Additive-Regression applicable [train+val]
 4	combo_seen2	Additive-Single[train]	12	18		0.5084957488709025		Additive-Regression applicable [train+val]
 4	combo_seen2	Additive-Regression[train]	12	18		0.5084957488709025		Additive-Regression applicable [train+val]
 4	combo_seen2	Additive-Single[train+val]	18	18	0.03893339070574716	0.5084957488709025	0.07656581356323514	Additive-Regression applicable [train+val]
@@ -355,6 +394,7 @@ seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
 5	combo_seen2	biolord[seed0]	18	18	0.11623080659450756	0.5336870493160354	0.2177883213457532	Additive-Regression applicable [train+val]
 5	combo_seen2	biolord[seed1]	18	18	0.09667441212675637	0.5336870493160354	0.1811443846176382	Additive-Regression applicable [train+val]
 5	combo_seen2	biolord[seed2]	18	18	0.11361016421061423	0.5336870493160354	0.2128778735706912	Additive-Regression applicable [train+val]
+5	combo_seen2	GEARS	18	18	0.18921647593379015	0.5336870493160354	0.3545457514404498	Additive-Regression applicable [train+val]
 5	combo_seen2	Additive-Single[train]	13	18		0.5336870493160354		Additive-Regression applicable [train+val]
 5	combo_seen2	Additive-Regression[train]	13	18		0.5336870493160354		Additive-Regression applicable [train+val]
 5	combo_seen2	Additive-Single[train+val]	18	18	0.05025307889540523	0.5336870493160354	0.09416207299729075	Additive-Regression applicable [train+val]

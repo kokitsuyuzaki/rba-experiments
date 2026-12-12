@@ -2,32 +2,32 @@
  "id": "13",
  "method": "biolord",
  "cohort": "added",
- "state": "Baseline Audit実行中",
+ "state": "Baseline Audit完了",
  "environment": "rba-biolord: python 3.10, torch 2.0.1+cu118, scvi-tools 0.20.0, biolord git 247f205, GEARS git aa1e003, jax 0.4.11 (conda-forge)。lock: envs/13_biolord.lock.yml",
  "data": "figshare norman2019_biolord.h5ad / single（md5 一致）+ Dataverse 6894431。X・DE リストが GEARS 版と同一、89,357×5,045（GO フィルタ後）",
  "split": "GEARS aa1e003 で 5 seed 再生成 → figshare h5ad の split/subgroup 列および Phase1 cell-gears 0.1.2 分割と完全一致（results/13_biolord/split_check.tsv）",
- "reproduction": "公式実装の最小限の修正による再現（biolord, CPU）。nMSE 5split平均 再現 vs 報告: seen0 0.549 vs 0.506 (+8.6%), seen1 0.385 vs 0.347 (+11%), seen2 0.158 vs 0.201 (-22%)、全て報告±2SD内。latent_lr 0.1/0.01 は結果同一（unknown_attributes=False）。GEARS 比較手法は GPU キュー待ちで未実行 → 原著結論(biolord<GEARS)の再現判定は保留",
+ "reproduction": "公式実装の最小限の修正による再現（biolord CPU, GEARS aa1e003 GPU）。nMSE 再現 vs 報告: biolord seen0/1/2 = 0.549/0.385/0.158 vs 0.506/0.347/0.201; GEARS = 0.486/0.392/0.251 vs 0.528/0.394/0.278（全て報告±2SD内）。C1(biolord<GEARS): seen2 再現(有意), seen1 点推定のみ再現(非有意), seen0 逆転(GEARS 有意に良い) → 一部再現できず",
  "additive_single": "seen2 のみ適用 64/90（train）, 90/90（train+val）; seen0/1 は 0。適用集合 nMSE: biolord 0.0964 vs AS 0.0906。biolord は各遺伝子の片方のガイド向きラベルの観測平均のみ使うため obs+obs 条件でも AS と一致しない（64/64）",
  "additive_regression": "適用集合は AS と同一。nMSE 0.0674（train）, 0.0641（train+val）",
- "claim_audit": "暫定: seen2/train: AS=明確な差なし（Δ -0.006 [-0.016, 0.004]）, AR=逆転（Δ -0.029 [-0.056, -0.002]）; train+val: 両方 逆転（副）; seen0/seen1: 判定不能（加法比較不能）。B*（GEARS）未取得",
- "blocker": "GEARS 学習（GPU）がキュー待ち（scLAMBDA 本番実行中＋約 20 件待ち）",
+ "claim_audit": "暫定: seen2/train: AS=明確な差なし（Δ -0.006 [-0.016, 0.004]）, AR=逆転（Δ -0.029 [-0.056, -0.002]）; train+val: 両方 逆転（副）; 順位 AR < AS < biolord < GEARS; seen0/seen1: 判定不能（加法比較不能）",
+ "blocker": "",
  "running_jobs": [
   {
-   "cmd": "tmux 13_gpu: gpu_run.sh 13_biolord gears_timing_ep1 → gears_main_5seeds_ep15 → biolord_gpu_lr0.1_seed42",
-   "log": "/data/rba/logs/13_biolord/gears_timing_ep1.log, gears_main_5seeds_ep15.log, biolord_gpu_lr0.1_seed42.log",
+   "cmd": "tmux 13_gpu: gpu_run.sh 13_biolord biolord_gpu_lr0.1_seed42 -- run_biolord.sh gpu_lr0.1_seed42 0.1",
+   "log": "/data/rba/logs/13_biolord/biolord_gpu_lr0.1_seed42.log",
    "tmux": "13_gpu",
-   "pid": "",
-   "start": "2026-12-10T13:46:57 (QUEUED)",
-   "done_when": "/data/rba/runs/13_biolord/gears/gears/seed{1..5}/per_condition_metrics.tsv が揃い、/data/rba/logs/13_biolord/biolord_gpu_lr0.1_seed42.log に \"# end\" 行。その後 notebooks/13_biolord.ipynb を再実行"
+   "pid": "202977",
+   "start": "2026-12-12T04:52:46 (QUEUED)",
+   "done_when": "/data/rba/runs/13_biolord/biolord/gpu_lr0.1_seed42/biolord_mse_de_seeds.csv が存在 → Notebook 再実行"
   }
  ],
  "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": null,
+  "epoch_minutes": 1.6,
+  "peak_vram_gb": 0.92,
   "peak_ram_gb": null,
   "ckpt_gb": 0.01,
-  "total_gpu_hours": null,
-  "note": "GEARS GPU timing 未計測（キュー待ち）。CPU 実測 2.1 s/step（1,557 step/epoch → 約 55 分/epoch）のため CPU 実行は断念。biolord は CPU 12 分/5 split、RSS 4.8 GB"
+  "total_gpu_hours": 2.05,
+  "note": "GEARS 5 seed x 15 epoch 実測 2.05 h（評価込み）。biolord GPU 確認は数分の見込み"
  },
- "updated": "2026-12-10T14:32:28"
+ "updated": "2026-12-12T04:55:24"
 }

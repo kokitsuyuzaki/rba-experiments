@@ -1,1 +1,4 @@
-
+subgroup	reported_biolord	reported_GEARS	reproduced_biolord	reproduced_GEARS	reported_biolord_better	reproduced_biolord_better
+combo_seen0	0.5055419999999999	0.5277698	0.5491259396076202	0.4855320802141227	True	False
+combo_seen1	0.34660640000000004	0.394332	0.3850594758987427	0.3921559178725155	True	True
+combo_seen2	0.2014408	0.2777256	0.15784687399864192	0.2510715413802947	True	True

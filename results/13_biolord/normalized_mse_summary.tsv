@@ -3,6 +3,7 @@ Additive-Regression applicable [train+val]	combo_seen2	Additive-Regression[train
 Additive-Regression applicable [train+val]	combo_seen2	Additive-Regression[train]			0	90
 Additive-Regression applicable [train+val]	combo_seen2	Additive-Single[train+val]	0.08992191783314903	0.0118810668487925	5	90
 Additive-Regression applicable [train+val]	combo_seen2	Additive-Single[train]			0	90
+Additive-Regression applicable [train+val]	combo_seen2	GEARS	0.25238483776672177	0.06601145796104138	5	90
 Additive-Regression applicable [train+val]	combo_seen2	biolord	0.15852910284102806	0.04447711677752142	5	90
 Additive-Regression applicable [train+val]	combo_seen2	biolord[lr0.01]	0.15852910284102806	0.04447711677752142	5	90
 Additive-Regression applicable [train+val]	combo_seen2	biolord[seed0]	0.18005910285607912	0.05942511026538887	5	90
@@ -12,6 +13,7 @@ Additive-Regression applicable [train]	combo_seen2	Additive-Regression[train+val
 Additive-Regression applicable [train]	combo_seen2	Additive-Regression[train]	0.06741035230794605	0.020734831213258954	5	64
 Additive-Regression applicable [train]	combo_seen2	Additive-Single[train+val]	0.0905717444074881	0.014879142462110749	5	64
 Additive-Regression applicable [train]	combo_seen2	Additive-Single[train]	0.0905717444074881	0.014879142462110749	5	64
+Additive-Regression applicable [train]	combo_seen2	GEARS	0.23873766358516954	0.07940965294626653	5	64
 Additive-Regression applicable [train]	combo_seen2	biolord	0.09644178389515637	0.020875187509103745	5	64
 Additive-Regression applicable [train]	combo_seen2	biolord[lr0.01]	0.09644178389515637	0.020875187509103745	5	64
 Additive-Regression applicable [train]	combo_seen2	biolord[seed0]	0.09644178389515637	0.020875187509103745	5	64
@@ -21,6 +23,7 @@ Additive-Single applicable [train+val]	combo_seen2	Additive-Regression[train+val
 Additive-Single applicable [train+val]	combo_seen2	Additive-Regression[train]			0	90
 Additive-Single applicable [train+val]	combo_seen2	Additive-Single[train+val]	0.08992191783314903	0.0118810668487925	5	90
 Additive-Single applicable [train+val]	combo_seen2	Additive-Single[train]			0	90
+Additive-Single applicable [train+val]	combo_seen2	GEARS	0.25238483776672177	0.06601145796104138	5	90
 Additive-Single applicable [train+val]	combo_seen2	biolord	0.15852910284102806	0.04447711677752142	5	90
 Additive-Single applicable [train+val]	combo_seen2	biolord[lr0.01]	0.15852910284102806	0.04447711677752142	5	90
 Additive-Single applicable [train+val]	combo_seen2	biolord[seed0]	0.18005910285607912	0.05942511026538887	5	90
@@ -30,6 +33,7 @@ Additive-Single applicable [train]	combo_seen2	Additive-Regression[train+val]	0.
 Additive-Single applicable [train]	combo_seen2	Additive-Regression[train]	0.06741035230794605	0.020734831213258954	5	64
 Additive-Single applicable [train]	combo_seen2	Additive-Single[train+val]	0.0905717444074881	0.014879142462110749	5	64
 Additive-Single applicable [train]	combo_seen2	Additive-Single[train]	0.0905717444074881	0.014879142462110749	5	64
+Additive-Single applicable [train]	combo_seen2	GEARS	0.23873766358516954	0.07940965294626653	5	64
 Additive-Single applicable [train]	combo_seen2	biolord	0.09644178389515637	0.020875187509103745	5	64
 Additive-Single applicable [train]	combo_seen2	biolord[lr0.01]	0.09644178389515637	0.020875187509103745	5	64
 Additive-Single applicable [train]	combo_seen2	biolord[seed0]	0.09644178389515637	0.020875187509103745	5	64
@@ -39,6 +43,7 @@ all	combo_seen0	Additive-Regression[train+val]			0	32
 all	combo_seen0	Additive-Regression[train]			0	32
 all	combo_seen0	Additive-Single[train+val]			0	32
 all	combo_seen0	Additive-Single[train]			0	32
+all	combo_seen0	GEARS	0.4855320961049685	0.16726075447924693	5	32
 all	combo_seen0	biolord	0.5491259549558738	0.16544779239488192	5	32
 all	combo_seen0	biolord[lr0.01]	0.5491259549558738	0.16544779239488192	5	32
 all	combo_seen0	biolord[seed0]	0.561251711915226	0.12721386332410584	5	32
@@ -48,6 +53,7 @@ all	combo_seen1	Additive-Regression[train+val]			0	254
 all	combo_seen1	Additive-Regression[train]			0	254
 all	combo_seen1	Additive-Single[train+val]			0	254
 all	combo_seen1	Additive-Single[train]			0	254
+all	combo_seen1	GEARS	0.39215592361781765	0.040308769251273927	5	254
 all	combo_seen1	biolord	0.3850594916076121	0.08732841827765253	5	254
 all	combo_seen1	biolord[lr0.01]	0.3850594916076121	0.08732841827765253	5	254
 all	combo_seen1	biolord[seed0]	0.3584511166788356	0.05168588102206345	5	254
@@ -57,6 +63,7 @@ all	combo_seen2	Additive-Regression[train+val]	0.06385014473864126	0.01330289011
 all	combo_seen2	Additive-Regression[train]			0	90
 all	combo_seen2	Additive-Single[train+val]	0.08936057866017048	0.01132638527563635	5	90
 all	combo_seen2	Additive-Single[train]			0	90
+all	combo_seen2	GEARS	0.25107153262002957	0.06537929376853001	5	90
 all	combo_seen2	biolord	0.15784687588976737	0.0451228763314424	5	90
 all	combo_seen2	biolord[lr0.01]	0.15784687588976737	0.0451228763314424	5	90
 all	combo_seen2	biolord[seed0]	0.1794134747202128	0.06010519153841925	5	90
@@ -66,6 +73,7 @@ all	unseen_single	Additive-Regression[train+val]			0	185
 all	unseen_single	Additive-Regression[train]			0	185
 all	unseen_single	Additive-Single[train+val]			0	185
 all	unseen_single	Additive-Single[train]			0	185
+all	unseen_single	GEARS	0.6822705731371475	0.08736617928563019	5	185
 all	unseen_single	biolord	0.7244651870610724	0.059863224235799525	5	185
 all	unseen_single	biolord[lr0.01]	0.7244651870610724	0.059863224235799525	5	185
 all	unseen_single	biolord[seed0]	0.717705092481936	0.0668724443287138	5	185

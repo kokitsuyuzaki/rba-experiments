@@ -14,12 +14,12 @@
 | 分割の再生成 | **完了**（GEARS git aa1e003 で 5 seed。figshare の split 列・Phase 1 の cell-gears 0.1.2 分割と完全一致） |
 | biolord 再現（主設定 + latent_lr 0.01 + model seed 0/1/2） | **実行済み**（CPU） |
 | GEARS no_perturb（正規化分母）再実行 | **実行済み**（CPU、epochs=0） |
-| GEARS（比較手法）学習 5 seed × 15 epoch | **未実行（GPU キュー待ち）**。tmux `13_gpu`、ログ `/data/rba/logs/13_biolord/gears_timing_ep1.log` → `gears_main_5seeds_ep15.log` |
-| biolord GPU 確認実行 | **未実行（同じ tmux チェーンの最後）** |
+| GEARS（比較手法）学習 5 seed × 15 epoch | **実行済み**（GPU、2026-12-12 04:52 終了 rc=0。1 seed 約 25 分 = 約 1.6 分/epoch（評価込み）、peak VRAM 0.92 GB。ログ `/data/rba/logs/13_biolord/gears_main_5seeds_ep15.log`） |
+| biolord GPU 確認実行 | **未実行（GPU キュー待ち、tmux `13_gpu`）** |
 | Additive-Single / Additive-Regression | **実行済み**（train / train+val） |
-| 暫定 Claim Audit（biolord vs 加法モデル） | **実行済み**。GEARS 再現値を要する部分（原著主張 C1 の再現判定、B* との比較）は**未確定** |
+| 暫定 Claim Audit | **実行済み**（GEARS 再現値を反映。2026-12-12 更新） |
 
-state は `Baseline Audit実行中`（GEARS 比較手法の再現が未了のため）。
+state は `Baseline Audit完了`（biolord の GPU 確認実行のみ未了。CPU 実行の値で判定済み）。
 
 ## 2. 環境
 
@@ -92,11 +92,27 @@ state は `Baseline Audit実行中`（GEARS 比較手法の再現が未了のた
 | biolord | seen1（1 unseen of 2） | 0.347（0.055） | 0.385（0.087） | +11.1% | ×/×/○ | ○ |
 | biolord | seen2（0 unseen of 2） | 0.201（0.065） | 0.158（0.045） | −21.6% | ×/×/× | ○ |
 | biolord | unseen_single（副） | 0.699（0.068） | 0.725（0.060） | +3.7% | ○/○/○ | ○ |
-| GEARS | seen0 / seen1 / seen2 | 0.528 / 0.394 / 0.278 | **未実行（GPU キュー待ち）** | — | — | — |
+| GEARS | seen0 | 0.528（0.157） | 0.486（0.167） | −8.0% | ×/○/○ | ○ |
+| GEARS | seen1 | 0.394（0.035） | 0.392（0.040） | −0.6% | ○/○/○ | ○ |
+| GEARS | seen2 | 0.278（0.057） | 0.251（0.065） | −9.6% | ×/○/○ | ○ |
+| GEARS | unseen_single（副） | 0.719（0.041） | 0.682（0.087） | −5.1% | ×/○/○ | ○ |
 
 - model seed の影響（lr 0.1, seed 42/0/1/2 の 5 split 平均の範囲）: seen0 0.494–0.617、seen1 0.359–0.397、seen2 0.158–0.187（報告値 0.506 / 0.347 / 0.201）。model seed 間の変動は報告値との差と同程度。
 - split 別: seen2 は split 3 で 0.2093 vs 報告 0.2100 とほぼ一致する一方、split 4 は 0.108 vs 0.302 と大きく異なる。seen2 のうち両単独が train にある条件（64/90 条件-split）は biolord の予測が観測平均の和で決定的なので、差は val に移った遺伝子を含む条件（26 条件-split、デコーダ予測を使う）から生じる。原著の条件別予測は公開されていないため、どの条件で差が生じたかは確認できない。
-- **原著結論（biolord < GEARS）の再現判定は GEARS の再現値が得られるまで保留**。参考までに、再現した biolord を原著の GEARS **報告値**と並べると seen0 は 0.549 > 0.528（逆）、seen1 0.385 < 0.394、seen2 0.158 < 0.278 だが、これは報告値との比較であり主判定に用いない。
+- GEARS の split 別再現値（seen0 / seen1 / seen2）: split1 0.372/0.380/0.283, split2 0.668/0.383/0.185, split3 0.584/0.433/0.212, split4 0.257/0.336/0.227, split5 0.547/0.430/0.349。
+
+### 5.3 原著結論 C1（biolord は 3 サブグループすべてで GEARS より良い）の再現
+split ごとの対応差（M = −nMSE、Δ = M(biolord) − M(GEARS)）の 5 split t 区間（`results/13_biolord/c1_biolord_vs_gears.tsv`）。原著自身は検定を行っていない。
+
+| サブグループ | 報告 biolord / GEARS | 再現 biolord / GEARS | Δ [95% CI] | biolord が良い split 数 | 順位（点推定） |
+|---|---|---|---|---|---|
+| seen0（2 unseen） | 0.506 / 0.528 | 0.549 / 0.486 | −0.064 [−0.119, −0.009] | 0/5 | **逆転**（GEARS が良い、有意） |
+| seen1（1 unseen） | 0.347 / 0.394 | 0.385 / 0.392 | +0.007 [−0.078, 0.092] | 3/5 | 原著どおり（非有意） |
+| seen2（0 unseen） | 0.201 / 0.278 | 0.158 / 0.251 | +0.093 [+0.017, +0.169] | 5/5 | 原著どおり（有意） |
+
+- biolord の model seed 0/1/2 でも、seen0 の点推定は全 4 run で GEARS が良い（ただし seed 0–2 では CI が 0 を含む）。seen2 は全 run で biolord が点推定で良い（seed 0, 2 では CI が 0 を含む）。
+- 判定（§6.2）: 実装の由来 = 公式実装の最小限の修正。結果 = **実行したが一部再現できなかった（seen0 で順位が逆転）**。seen1・seen2 の順位は再現。数値は全サブグループで報告平均 ±2SD 内。
+- 本研究の GEARS は 1 回学習・seed 固定・cell_graphs 再生成であり、原著 GEARS 値の出所も未確認のため、seen0 の逆転が実装差か学習乱数によるかは切り分けられていない（seen0 は split あたり 3–12 条件で、split 間のばらつきが大きい）。
 - 原著の反復: 5 split × 1 学習（model seed 42）。本研究も同じ（主）。
 
 ## 6. Baseline Audit
@@ -116,11 +132,12 @@ state は `Baseline Audit実行中`（GEARS 比較手法の再現が未了のた
 
 | 比較集合 | biolord | Additive-Single | Additive-Regression | GEARS |
 |---|---|---|---|---|
-| 全 seen2（原著分母）| 0.158 | —（全条件には適用不能） | — | 未実行 |
-| Additive 適用可能 [train]（64） | 0.0964 | 0.0906 | 0.0674 | 未実行 |
-| Additive 適用可能 [train+val]（90 = 全 seen2） | 0.1585 | 0.0899（train+val） | 0.0641（train+val） | 未実行 |
+| 全 seen2（原著分母）| 0.158 | —（全条件には適用不能） | — | 0.251 |
+| Additive 適用可能 [train]（64） | 0.0964 | 0.0906 | 0.0674 | 0.2387 |
+| Additive 適用可能 [train+val]（90 = 全 seen2） | 0.1585 | 0.0899（train+val） | 0.0641（train+val） | 0.2524 |
 
-split 別（train 適用集合）: biolord 0.074 / 0.093 / 0.131 / 0.094 / 0.092、Additive-Single 0.076 / 0.092 / 0.114 / 0.081 / 0.090、Additive-Regression 0.081 / 0.042 / 0.095 / 0.063 / 0.057。
+split 別（train 適用集合）: biolord 0.074 / 0.093 / 0.131 / 0.094 / 0.092、GEARS 0.216 / 0.178 / 0.181 / 0.246 / 0.372、Additive-Single 0.076 / 0.092 / 0.114 / 0.081 / 0.090、Additive-Regression 0.081 / 0.042 / 0.095 / 0.063 / 0.057。
+順位（点推定）: 原著手法のみ biolord < GEARS → 加法モデル追加後 Additive-Regression < Additive-Single < biolord < GEARS（train・train+val とも）。両加法モデルとも GEARS（B*）より良い。
 
 ### 6.3 biolord の組合せ予測と Additive-Single の関係（experiment_plan v0.3 §5.5）
 - seen2 の 90 条件-split の内訳: 両項とも観測（obs+obs）64、片方デコーダ予測 25、両方デコーダ予測 1。seen1/seen0 は少なくとも片方がデコーダ予測。
@@ -132,14 +149,14 @@ split 別（train 適用集合）: biolord 0.074 / 0.093 / 0.131 / 0.094 / 0.092
 
 ## 7. 暫定 Claim Audit（experiment_plan v0.3 §8）
 
-A = biolord（主設定）、B* = GEARS（**再現値未取得**）、D = 加法モデル（別々に判定）。M = −正規化 MSE、Δ = M(A) − M(D)。95% CI は split 単位の対応差の t 区間（n = 5）。同等性マージンは設定しない。
+A = biolord（主設定）、B* = GEARS（再現値: train 適用集合 0.2387、train+val 0.2524）、D = 加法モデル（別々に判定）。M = −正規化 MSE、Δ = M(A) − M(D)。95% CI は split 単位の対応差の t 区間（n = 5）。同等性マージンは設定しない。
 
 | 主張 | サブグループ | D | 情報範囲 | 適用（全体） | nMSE A / D | Δ [95% CI] | 統計的比較 | 判定 | 順位（点推定） |
 |---|---|---|---|---|---|---|---|---|---|
-| C1 | seen2 | Additive-Single | train（主） | 64/90 | 0.0964 / 0.0906 | −0.0059 [−0.0159, 0.0041] | 明確な差なし | **明確な差なし** | Additive-Single < biolord（順位逆転、非有意） |
-| C1 | seen2 | Additive-Regression | train（主） | 64/90 | 0.0964 / 0.0674 | −0.0290 [−0.0560, −0.0021] | 加法モデルが有意に優れる | **逆転** | Additive-Regression < biolord |
-| C1 | seen2 | Additive-Single | train+val（副） | 90/90 | 0.1585 / 0.0899 | −0.0686 [−0.1172, −0.0200] | 加法モデルが有意に優れる | 逆転（副） | Additive-Single < biolord |
-| C1 | seen2 | Additive-Regression | train+val（副） | 90/90 | 0.1585 / 0.0641 | −0.0944 [−0.1351, −0.0537] | 加法モデルが有意に優れる | 逆転（副） | Additive-Regression < biolord |
+| C1 | seen2 | Additive-Single | train（主） | 64/90 | 0.0964 / 0.0906 | −0.0059 [−0.0159, 0.0041] | 明確な差なし | **明確な差なし** | Additive-Single < biolord < GEARS（biolord との順位逆転、非有意） |
+| C1 | seen2 | Additive-Regression | train（主） | 64/90 | 0.0964 / 0.0674 | −0.0290 [−0.0560, −0.0021] | 加法モデルが有意に優れる | **逆転** | Additive-Regression < biolord < GEARS |
+| C1 | seen2 | Additive-Single | train+val（副） | 90/90 | 0.1585 / 0.0899 | −0.0686 [−0.1172, −0.0200] | 加法モデルが有意に優れる | 逆転（副） | Additive-Single < biolord < GEARS |
+| C1 | seen2 | Additive-Regression | train+val（副） | 90/90 | 0.1585 / 0.0641 | −0.0944 [−0.1351, −0.0537] | 加法モデルが有意に優れる | 逆転（副） | Additive-Regression < biolord < GEARS |
 | C1 | seen1 | 両方 | train / train+val | 0/254 | — | — | — | **判定不能（加法比較不能）** | — |
 | C1 | seen0 | 両方 | train / train+val | 0/32 | — | — | — | **判定不能（加法比較不能）** | — |
 
@@ -147,7 +164,8 @@ A = biolord（主設定）、B* = GEARS（**再現値未取得**）、D = 加法
 - 主解析（train）の適用集合では biolord の予測は観測平均の和で、学習の乱数に依存しない（model seed 0/1/2、latent_lr 0.01 でも 0.0964 で同一。`claims_sensitivity_biolord_runs.tsv`）。したがって比較は「片方の向きのみの観測平均の和」（biolord）vs「両方の向きの観測平均の和」（Additive-Single）vs「train の組合せも使う主効果回帰」（Additive-Regression）の比較になる。
 - train+val の副解析では、biolord は val に移った遺伝子をデコーダで予測するのに対し、加法モデルは val の観測平均を使う。加法モデルの方が情報量が多い（§5.0 の注意どおり参考値）。model seed を変えても方向は同じ。
 - Additive-Regression は train の 2 遺伝子組合せも学習に使う（GEARS と同じ情報、biolord より多い）。
-- 原著自身の 2 遺伝子予測が加法（出力空間の和）であるため、本論文の Claim Audit は「加法モデル同士の実装差」の比較という性格を持つ。原著の優位性の主張（vs GEARS）は、GEARS 再現後に順位表へ追加して判定する。
+- 原著自身の 2 遺伝子予測が加法（出力空間の和）であるため、本論文の Claim Audit は「加法モデル同士の実装差」の比較という性格を持つ。
+- 原著の主張 C1 は seen2 では再現され（§5.3）、その seen2 で biolord は加法モデルに対し優位性を示さない（Single: 明確な差なし、Regression: 逆転）。C1 の seen0 は再現されなかった（§5.3）が、加法モデル比較は適用 0 件のため判定不能（加法比較不能）のまま。
 - 不確かさ: split 数 5 の t 区間。18/71 の seen2 条件が複数 split に現れ、遺伝子の共有による依存も考慮していない。
 
 ## 8. 問題と対応、未確認事項、ユーザー判断事項
@@ -155,7 +173,7 @@ A = biolord（主設定）、B* = GEARS（**再現値未取得**）、D = 加法
 問題と対応:
 - `base_experiment_norman.py` がそのままでは動かない（4 点）→ 最小限の修正（diff 保存）。
 - jaxlib 0.4.11 が PyPI に無い、依存関係の自動更新 → conda-forge と pin で修正、yml に反映。
-- GPU キューが長い → biolord（極小）は CPU で実行。GEARS の CPU 実行は 2.1 s/step（約 55 分/epoch、15 epoch × 5 seed で 70 時間超）と見積もられたため断念し、GPU キューに投入済み。
+- GPU キューが長い → biolord（極小）は CPU で実行。GEARS の CPU 実行は 2.1 s/step（約 55 分/epoch）と見積もられたため断念し、GPU で実行（2026-12-12 完了、計 約 2 時間）。
 
 未確認事項:
 - 原著 GEARS 値（評価ノートブックの CSV）の出所（前処理ノートブック内の GEARS 実行とも一致しない）。
@@ -164,11 +182,12 @@ A = biolord（主設定）、B* = GEARS（**再現値未取得**）、D = 加法
 - 発現スケールの正確な正規化方法。
 - biolord の GPU 実行と CPU 実行の差（GPU 確認実行はキュー待ち）。
 - ハイパーパラメータ選択に test 指標を使ったか（文献監査 §9。sweep の wandb ログ非公開）。
+- seen0 で GEARS が biolord を上回った原因（GEARS 実装差・学習乱数・biolord の学習乱数のいずれか）。
 
 ユーザー判断が必要な事項:
-- なし（GPU キューの順番のみ。GEARS 比較手法は GPU 約数時間の見込みだが timing 未計測）。
+- なし。
 
 ## 9. 次の作業
-1. GPU ジョブ（tmux `13_gpu`）完了後、Notebook を再実行（`GEARS_DONE` が自動で True になり、GEARS が表・図・順位に入る）し、§5.2 の GEARS 行と原著結論（C1: biolord < GEARS）の再現判定、§7 の B* 欄を更新する。
-2. biolord GPU 確認実行の値を CPU 値と比較し、§2 の逸脱の影響を記録する。
+1. （反映済み 2026-12-12）GEARS 再現値を表・図・順位・Claim Audit に反映した。
+2. biolord GPU 確認実行（キュー待ち）の値を CPU 値と比較し、§2 の逸脱の影響を記録する（Notebook の `biolord[GPU]` 列に自動で入る）。
 3. Phase 4（未承認）: 位置情報を区別する Additive-Single（mode="positional"）や「片方の向きのみ」の加法予測を副解析として追加するか検討。

@@ -3,23 +3,39 @@ train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Reg
 train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Regression[train]	0.9699950700886736		1
 train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Single[train+val]	0.9669855182536878		3
 train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	Additive-Single[train]	0.9669855182536878		3
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	GEARS	0.7963896118264712	2.0	6
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_de_delta	scGPT	0.8764972206467857	1.0	5
 train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Regression[train+val]	0.9043141532708839		3
 train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Regression[train]	0.9013743980611457		4
 train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Single[train+val]	0.9075401719016822		1
 train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	Additive-Single[train]	0.9075401719016822		1
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	GEARS	0.6067606586557659	2.0	6
+train	combo_seen2 ∩ Regression-estimable [train]	pearson_delta	scGPT	0.7222329427822816	1.0	5
 train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Regression[train+val]	0.9696203208182802		2
 train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Regression[train]	0.9699950700886736		1
 train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Single[train+val]	0.9669855182536878		3
 train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	Additive-Single[train]	0.9669855182536878		3
+train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	GEARS	0.7963896118264712	2.0	6
+train	combo_seen2 ∩ Single-applicable [train]	pearson_de_delta	scGPT	0.8764972206467857	1.0	5
 train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Regression[train+val]	0.9043141532708839		3
 train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Regression[train]	0.9013743980611457		4
 train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Single[train+val]	0.9075401719016822		1
 train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	Additive-Single[train]	0.9075401719016822		1
+train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	GEARS	0.6067606586557659	2.0	6
+train	combo_seen2 ∩ Single-applicable [train]	pearson_delta	scGPT	0.7222329427822816	1.0	5
 train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_de_delta	Additive-Regression[train+val]	0.9697889963135372		1
 train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_de_delta	Additive-Single[train+val]	0.9655849737768677		2
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_de_delta	GEARS	0.8183363286499183	2.0	4
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_de_delta	scGPT	0.8821769774805079	1.0	3
 train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_delta	Additive-Regression[train+val]	0.9086373761089201		2
 train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_delta	Additive-Single[train+val]	0.9119332235582013		1
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_delta	GEARS	0.623571820521672	2.0	4
+train+val	combo_seen2 ∩ Regression-estimable [train+val]	pearson_delta	scGPT	0.7277113808309157	1.0	3
 train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_de_delta	Additive-Regression[train+val]	0.9697889963135372		1
 train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_de_delta	Additive-Single[train+val]	0.9655849737768677		2
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_de_delta	GEARS	0.8183363286499183	2.0	4
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_de_delta	scGPT	0.8821769774805079	1.0	3
 train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_delta	Additive-Regression[train+val]	0.9086373761089201		2
 train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_delta	Additive-Single[train+val]	0.9119332235582013		1
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_delta	GEARS	0.623571820521672	2.0	4
+train+val	combo_seen2 ∩ Single-applicable [train+val]	pearson_delta	scGPT	0.7277113808309157	1.0	3

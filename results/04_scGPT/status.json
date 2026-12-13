@@ -2,48 +2,23 @@
  "id": "04",
  "method": "scGPT",
  "cohort": "initial",
- "state": "小規模テスト中",
+ "state": "Baseline Audit完了",
  "environment": "rba-scgpt 作成済: python3.9, torch 1.13.0+cu117, torchtext 0.14.0, cell-gears 0.0.2, pyg 2.3.0, flash-attn 1.0.1 (CUDA 11.7.1 nvcc でビルド), scib 1.0.3 --no-deps; 追加 pin (aiohttp/pyarrow/sentry-sdk/einops) は envs/04_scGPT.yml に記録",
  "data": "GEARS Norman (Dataverse 6154020; md5 0b7f5cd2) symlinked to /data/rba/processed/04_scGPT/norman; whole-human ckpt (run name = paper load_model) anonymously retrieved",
  "split": "cell-gears 0.0.2 simulation seed 1 を公式 PertData で生成: train 138 / val 30 / test 116 条件; test = seen0 9 / seen1 52 / seen2 18 / unseen_single 37（期待値と一致）",
- "reproduction": "未実行（GPU キュー待ち）: smoke (1 epoch, 200 batch) → scGPT seed0/1/2 (15 epoch) と GEARS 0.0.2 seed0/1/2 を連鎖投入済み",
- "additive_single": "適用 combo_seen2 14/18 (train), 18/18 (train+val); 他サブグループ 0。部分集合値 pearson_delta 0.908 / pearson_de_delta 0.967 (train, n=14)",
- "additive_regression": "推定可能 14/18 (train), 18/18 (train+val); λ=0.1 (train CV)。pearson_delta 0.901 / pearson_de_delta 0.970 (train, n=14)",
- "claim_audit": "保留（scGPT 再現値待ち）",
- "blocker": "GPU キュー待ち（他論文ジョブ多数）",
- "running_jobs": [
-  {
-   "cmd": "scripts/gpu_run.sh 04_scGPT smoke -- run_scgpt.sh 0 /data/rba/runs/04_scGPT/smoke 1 200",
-   "log": "/data/rba/logs/04_scGPT/smoke.log",
-   "tmux": "04_smoke",
-   "pid": "",
-   "start": "2026-12-10T14:01:28",
-   "done_when": "log に '# end: ... rc=0'"
-  },
-  {
-   "cmd": "scripts/gpu_run.sh 04_scGPT gears_seed0 -- run_gears_baseline.py",
-   "log": "/data/rba/logs/04_scGPT/gears_seed0.log",
-   "tmux": "04_gears0",
-   "pid": "",
-   "start": "2026-12-10T14:01:28",
-   "done_when": "/data/rba/runs/04_scGPT/gears_seed0/test_condition_means.npz"
-  },
-  {
-   "cmd": "scripts/papers/04_scGPT/chain_main.sh (smoke rc=0 後に scgpt_seed0 → gears_seed1,2 → scgpt_seed1 → scgpt_seed2)",
-   "log": "/data/rba/logs/04_scGPT/chain_main.log, /data/rba/logs/04_scGPT/scgpt_seed{0,1,2}.log",
-   "tmux": "04_chain",
-   "pid": "",
-   "start": "2026-12-10T14:01:28",
-   "done_when": "/data/rba/runs/04_scGPT/scgpt_seed2/test_condition_means.npz"
-  }
- ],
+ "reproduction": "公式実装の最小限の修正による再現（3 学習 seed）。Norman pooled 116 条件: scGPT Pearson_delta 0.575±0.011 (報告 0.583, 相対差 -1.4%), Pearson_delta+de 0.738±0.011 (報告 0.742, -0.5%); GEARS (cell-gears 0.0.2 既定) 0.538±0.014 (報告 0.547) / 0.714±0.004 (報告 0.715)。scGPT>GEARS は全 seed で再現。LR は実行不能（定義未確認）",
+ "additive_single": "combo_seen2 ∩ 適用可能 (train, n=14): Pearson_delta 0.908 / +de 0.967（同一部分集合で scGPT 0.722 / 0.876, GEARS 0.607 / 0.796）",
+ "additive_regression": "combo_seen2 ∩ 推定可能 (train, n=14, λ=0.1): 0.901 / 0.970",
+ "claim_audit": "暫定: C1・C2 × combo_seen2 適用可能部分集合 × Single/Regression の全 4 件で『逆転』（Δ=-0.09〜-0.19、対応付き bootstrap と遺伝子クラスター bootstrap の 95%CI はいずれも 0 未満）。train+val 感度解析も同じ。pooled 116 条件の主張そのものは加法比較不能（適用 12%）",
+ "blocker": "",
+ "running_jobs": [],
  "gpu_estimate": {
-  "epoch_minutes": null,
-  "peak_vram_gb": null,
+  "epoch_minutes": 6.0,
+  "peak_vram_gb": 16.8,
   "peak_ram_gb": null,
   "ckpt_gb": 0.2,
-  "total_gpu_hours": null,
-  "note": "smoke test 未実行のため未測定"
+  "total_gpu_hours": 6.2,
+  "note": "scGPT 1 run = 15 epoch + 評価 ≈ 1.67 h × 3 seed; GEARS 0.0.2 ≈ 40 min × 3 seed (VRAM 1.0 GB); torch reserved 22.5 GB; peak RAM は未計測"
  },
- "updated": "2026-12-10T14:01:28"
+ "updated": "2026-12-13T02:32:23"
 }

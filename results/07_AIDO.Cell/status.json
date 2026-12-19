@@ -2,33 +2,23 @@
  "id": "07",
  "method": "AIDO.Cell",
  "cohort": "initial",
- "state": "原著再現実行中",
+ "state": "Baseline Audit完了",
  "environment": "rba-aido-cell: Python 3.10, torch 2.6.0+cu124, flash-attn 2.7.4.post1, PyG 2.6.1, transformers 4.46.3, scanpy 1.10.4（ModelGenerator Dockerfile 準拠）",
  "data": "scFoundation 版 Norman (figshare 24049200, md5 f9c76065... 一致) 展開済み; go.csv (Dropbox) 取得済み; GB.Cell-100M 取得済み",
  "split": "scFoundation fork load() 経路 (GO filter: IER5L 2条件除外) seed1: train 99 / val 17 / test 109 条件; test seen0 10 / seen1 60 / seen2 14 / unseen_single 25（scFoundation Plot.ipynb と一致）",
- "reproduction": "GEARS（公式実装の最小限の修正）: 実行済み。再現値 1 Unseen 0.226（報告 0.222、+1.8%）/ 0/2 0.276（0.158、+75%）/ 1/2 0.317（0.245、+29%）/ 2/2 0.332（0.24、+38%）→ 組合せ 3 列は再現できず。AIDO.Cell+GEARS（独自再実装）: heavy gate で待機中。scFoundation+GEARS: 報告値のみ",
- "additive_single": "combo_seen2: train 9/14 (64%), train+val 14/14; 他サブグループ 0 件。MSE(top20 DE) train 0.0321 (n=9), train+val 0.0303 (n=14)。同一 9 条件で GEARS 再現 0.212 vs 0.032（Δ CI [−0.259, −0.103]、9/9 で加法が良い）",
- "additive_regression": "combo_seen2: train 9/14 (λ=0.1, rank 68/68), train+val 14/14; MSE train 0.0184 (n=9), train+val 0.0172 (n=14)。同一 9 条件で GEARS 再現 0.212 vs 0.018（Δ CI [−0.279, −0.112]）",
- "claim_audit": "未実行（AIDO 再現待ち）。1/2・2/2・1 Unseen は 判定不能（加法比較不能）が確定",
- "blocker": "AIDO.Cell+GEARS 本番が heavy gate で待機中（了承済み）",
- "running_jobs": [
-  {
-   "cmd": "submit_after_smoke.sh: wait smoke_aido rc=0 and estimate<=45h, then gpu_run_heavy.sh aido_bs30_lr1e-2_seed1",
-   "log": "/data/rba/logs/07_AIDO.Cell/submit_decision.log (then aido_bs30_lr1e-2_seed1.log)",
-   "tmux": "07_aido_submit",
-   "pid": "",
-   "start": "HEAVY_WAIT 2026-12-10T17:21:01Z (submitted by submit_after_smoke.sh: smoke rc=0, est 33.2 h)",
-   "done_when": "/data/rba/runs/07_AIDO.Cell/aido_bs30_lr1e-2_seed1/rba_test_results.pkl"
-  }
- ],
+ "reproduction": "AIDO.Cell+GEARS（非公開部分の独自再実装）: 実行済み。再現値 1 Unseen 0.187（報告 0.187、−0.1%）/ 0/2 0.104（0.118、−12.2%）/ 1/2 0.183（0.201、−9.2%）/ 2/2 0.229（0.232、−1.4%）→ 4 列すべて 20% 以内、2 列は 5% 以内。GEARS（公式実装の最小限の修正）: 1 Unseen 0.226（0.222、+1.8%）のみ一致、組合せ 3 列は +29〜75% で再現できず（原因未確認）。scFoundation+GEARS: 未実行（報告値のみ）",
+ "additive_single": "combo_seen2 のみ適用可（train 9/14、train+val 14/14）。同一部分集合 MSE: train 加法 0.032 vs AIDO 0.078 vs GEARS 0.212; train+val 0.030 vs 0.104 vs 0.276",
+ "additive_regression": "同上（λ=0.1、rank 68/68）。同一部分集合 MSE: train 0.018 vs AIDO 0.078 vs GEARS 0.212; train+val 0.017 vs 0.104 vs 0.276",
+ "claim_audit": "C1 × 0/2 Unseen: Additive-Single・Additive-Regression とも「逆転」（train 主解析 n=9、Δ=−0.046 CI[−0.063,−0.027] / Δ=−0.060 CI[−0.080,−0.038]。train+val n=14 でも同方向）。1/2・2/2・1 Unseen は「判定不能（加法比較不能）」。暫定（Phase 3 時点）",
+ "blocker": "",
+ "running_jobs": [],
  "gpu_estimate": {
   "epoch_minutes": 127.6,
   "peak_vram_gb": 13.8,
   "peak_ram_gb": 32.0,
   "ckpt_gb": 0.74,
-  "total_gpu_hours": 33.2,
-  "note": "smoke_aido 実測（train step 0.918 s/batch6, eval 0.811 s/batch6, train 評価省略）; GEARS baseline 実績 2.2 h"
+  "total_gpu_hours": "実績: AIDO 本番 35.3 h（見積もり 33.2 h）、GEARS baseline 2.2 h、bench/smoke 計 0.1 h"
  },
- "updated": "2026-12-10T21:58:05",
+ "updated": "2026-12-19T15:56:52",
  "approval": "2026-12-10 統括了承: AIDO.Cell+GEARS 本番 1 設定（batch 30 = 6×5, lr 1e-2, 15 epoch, scFoundation の起点設定; 部分スイープの逸脱として記録）。条件: smoke_aido rc=0 後に gpu_run_heavy.sh で投入。GEARS 部分を含め合計 ~45 GPU h を超える見込みなら投入せず報告"
 }

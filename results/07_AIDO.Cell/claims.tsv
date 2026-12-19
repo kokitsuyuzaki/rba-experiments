@@ -1,1 +1,11 @@
-
+scope	additive_model	subgroup	column	n_total	n_applicable	claim_id	mse_A	mse_D	best_comparator	mse_Bstar	delta_M(A)-M(D)	ci_low	ci_high	ci_method	gene_cluster_ci_low	gene_cluster_ci_high	sig_direction	rank_reversal_point_estimate	rel_diff_delta/|M(D)|	verdict
+train	Additive-Single	combo_seen2	0/2 Unseen	14	9	C1	0.0779666403929392	0.0321492673569384	GEARS	0.2123777023645945	-0.0458173730360007	-0.0631953978247171	-0.0270005858747713	paired bootstrap over test conditions (10,000)	-0.0729921481909046	-0.0122194968649891	additive_better	True	-1.4251451682339036	逆転
+train	Additive-Single	combo_seen1	1/2 Unseen	60	0	C1														判定不能（加法比較不能）
+train	Additive-Single	combo_seen0	2/2 Unseen	10	0	C1														判定不能（加法比較不能）
+train	Additive-Single	unseen_single	1 Unseen	25	0	C1														判定不能（加法比較不能）
+train	Additive-Regression	combo_seen2	0/2 Unseen	14	9	C1	0.0779666403929392	0.0184056304185988	GEARS	0.2123777023645945	-0.0595610099743403	-0.0801213922692753	-0.0376085299187844	paired bootstrap over test conditions (10,000)	-0.0932521318552345	-0.0182214295942602	additive_better	True	-3.236021185895047	逆転
+train	Additive-Regression	combo_seen1	1/2 Unseen	60	0	C1														判定不能（加法比較不能）
+train	Additive-Regression	combo_seen0	2/2 Unseen	10	0	C1														判定不能（加法比較不能）
+train	Additive-Regression	unseen_single	1 Unseen	25	0	C1														判定不能（加法比較不能）
+train+val	Additive-Single	combo_seen2	0/2 Unseen	14	14	C1	0.1036608975513705	0.0302862724820586	GEARS	0.2764390524493397	-0.0733746250693118	-0.1305324826316446	-0.0333007580029131	paired bootstrap over test conditions (10,000)	-0.2045619995181377	-0.020064341868876	additive_better	True	-2.422702401319881	(感度解析) 逆転
+train+val	Additive-Regression	combo_seen2	0/2 Unseen	14	14	C1	0.1036608975513705	0.0171860573403554	GEARS	0.2764390524493397	-0.086474840211015	-0.146595058418707	-0.0451358898472428	paired bootstrap over test conditions (10,000)	-0.2275326102584874	-0.0293226262348975	additive_better	True	-5.0316857728595545	(感度解析) 逆転

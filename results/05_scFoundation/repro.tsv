@@ -1,1 +1,27 @@
-
+figure_table	metric	subgroup	split_or_seed	method	reported	reported_sd	reproduced	reproduced_sd	n_rep_reported	n_rep_reproduced	implementation	note	abs_diff	rel_diff	within_5pct	within_10pct	within_20pct
+Fig5b	mse_de	unseen_single	simulation seed1	scFoundation	0.191		0.1912397049553692		1	1	公式実装による再現		0.00023970495536920766	0.00125499976633093	True	True	True
+Fig5c	frac_in_range_45_55	unseen_single	simulation seed1	scFoundation	0.0842		0.0703387256018834		1	1	公式実装による再現		-0.013861274398116602	-0.16462321137905703	False	False	True
+Fig5b	mse_de	combo_seen2	simulation seed1	scFoundation	0.1129		0.1272756733399416		1	1	公式実装による再現		0.014375673339941608	0.12733103046892477	False	False	True
+Fig5c	frac_in_range_45_55	combo_seen2	simulation seed1	scFoundation	0.1171		0.1161893704850361		1	1	公式実装による再現		-0.000910629514963901	-0.007776511656395397	True	True	True
+Fig5b	mse_de	combo_seen1	simulation seed1	scFoundation	0.1876		0.2017697434794778		1	1	公式実装による再現		0.014169743479477803	0.07553168166032945	False	True	True
+Fig5c	frac_in_range_45_55	combo_seen1	simulation seed1	scFoundation	0.056		0.0429536282501152		1	1	公式実装による再現		-0.013046371749884801	-0.23297092410508574	False	False	False
+Fig5b	mse_de	combo_seen0	simulation seed1	scFoundation	0.2335		0.2368757648393512		1	1	公式実装による再現		0.0033757648393511752	0.014457236999362634	True	True	True
+Fig5c	frac_in_range_45_55	combo_seen0	simulation seed1	scFoundation	0.0672		0.0576923076923076		1	1	公式実装による再現		-0.009507692307692397	-0.14148351648351784	False	False	True
+Fig5b	mse_de	all_test	simulation seed1	scFoundation	0.18268527		0.1930072872275743		1	1	公式実装による再現		0.010322017227574282	0.0565016392814499	False	True	True
+NB17/21	mse_all_genes	all_test	simulation seed1	scFoundation	0.008688236		0.0092025183807682		1	1	公式実装による再現		0.0005142823807681995	0.0591929570937299	False	True	True
+Fig5e	mag_pearson	all_test_combos(84)	simulation seed1	scFoundation	0.18373826		0.2475836950706728		1	1	公式実装による再現		0.0638454350706728	0.34748035096594915	False	False	False
+Fig5f	synergy_top20_overlap	all_test_combos(84)	simulation seed1	scFoundation	7.0		8.0		1	1	公式実装による再現		1.0	0.14285714285714285	False	False	True
+Fig5f	suppressor_bottom20_overlap	all_test_combos(84)	simulation seed1	scFoundation	3.0		3.0		1	1	公式実装による再現		0.0	0.0	True	True	True
+Fig5b	mse_de	unseen_single	simulation seed1	GEARS (baseline)	0.2243		0.223425620268099		1	1	公式実装による再現		-0.0008743797319009927	-0.003898260061975001	True	True	True
+Fig5c	frac_in_range_45_55	unseen_single	simulation seed1	GEARS (baseline)	0.0629		0.0523097136781347		1	1	公式実装による再現		-0.010590286321865296	-0.16836703214412235	False	False	True
+Fig5b	mse_de	combo_seen2	simulation seed1	GEARS (baseline)	0.16		0.1581213457227152		1	1	公式実装による再現		-0.0018786542772848136	-0.011741589233030085	True	True	True
+Fig5c	frac_in_range_45_55	combo_seen2	simulation seed1	GEARS (baseline)	0.0714		0.0786597432495265		1	1	公式実装による再現		0.007259743249526496	0.1016770763239005	False	False	True
+Fig5b	mse_de	combo_seen1	simulation seed1	GEARS (baseline)	0.253		0.2503967179814935		1	1	公式実装による再現		-0.002603282018506514	-0.010289652247061321	True	True	True
+Fig5c	frac_in_range_45_55	combo_seen1	simulation seed1	GEARS (baseline)	0.0364		0.0308423426331115		1	1	公式実装による再現		-0.005557657366888503	-0.15268289469473909	False	False	True
+Fig5b	mse_de	combo_seen0	simulation seed1	GEARS (baseline)	0.2484		0.2486160107597243		1	1	公式実装による再現		0.00021601075972429995	0.0008696085335116745	True	True	True
+Fig5c	frac_in_range_45_55	combo_seen0	simulation seed1	GEARS (baseline)	0.0401		0.0467032967032967		1	1	公式実装による再現		0.0066032967032967	0.16467074073059104	False	False	True
+Fig5b	mse_de	all_test	simulation seed1	GEARS (baseline)	0.23347622		0.2321954360853884		1	1	公式実装による再現		-0.0012807839146116162	-0.005485714624862507	True	True	True
+NB17/21	mse_all_genes	all_test	simulation seed1	GEARS (baseline)	0.0031829667		0.0026003813134493		1	1	公式実装による再現		-0.0005825853865506999	-0.18303219651990074	False	False	True
+Fig5e	mag_pearson	all_test_combos(84)	simulation seed1	GEARS (baseline)	0.08810785		0.076976069166542		1	1	公式実装による再現		-0.011131780833458005	-0.12634266791730822	False	False	True
+Fig5f	synergy_top20_overlap	all_test_combos(84)	simulation seed1	GEARS (baseline)	5.0		3.0		1	1	公式実装による再現		-2.0	-0.4	False	False	False
+Fig5f	suppressor_bottom20_overlap	all_test_combos(84)	simulation seed1	GEARS (baseline)	1.0		1.0		1	1	公式実装による再現		0.0	0.0	True	True	True

@@ -1,9 +1,9 @@
 figure_table	metric	subgroup	method	stat	reported	read_precision	reproduced	implementation	abs_diff	rel_diff	within_5pct	within_10pct	within_20pct
-Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	Q1	0.841	±0.004		official (min. env update)			False	False	False
-Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	median	0.914	±0.004		official (min. env update)			False	False	False
-Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	Q3	0.955	±0.004		official (min. env update)			False	False	False
-Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	whisker_low	0.674	±0.004		official (min. env update)			False	False	False
-Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	whisker_high	1.0	±0.004		official (min. env update)			False	False	False
+Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	Q1	0.841	±0.004	0.8315431797303948	official (min. env update)	-0.009456820269605148	-0.011244732781932401	True	True	True
+Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	median	0.914	±0.004	0.9151105205992932	official (min. env update)	0.0011105205992931744	0.0012150115966008473	True	True	True
+Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	Q3	0.955	±0.004	0.956516806314985	official (min. env update)	0.0015168063149850752	0.0015882788638587177	True	True	True
+Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	whisker_low	0.674	±0.004	0.6586697241078845	official (min. env update)	-0.015330275892115552	-0.022745216457144734	True	True	True
+Fig5D	R2_mean_DE	131 OOD combos (13 splits)	CPA	whisker_high	1.0	±0.004	1.0	official (min. env update)	0.0	0.0	True	True	True
 Fig5D	R2_mean_DE	131 OOD combos (13 splits)	linear	Q1	0.821	±0.002	0.819833389827533	official	-0.0011666101724669975	-0.0014209624512387302	True	True	True
 Fig5D	R2_mean_DE	131 OOD combos (13 splits)	linear	median	0.938	±0.002	0.937855172934716	official	-0.00014482706528395894	-0.00015439985637948715	True	True	True
 Fig5D	R2_mean_DE	131 OOD combos (13 splits)	linear	Q3	0.969	±0.002	0.9699173893619354	official	0.0009173893619354168	0.0009467382476113693	True	True	True
@@ -18,7 +18,7 @@ Fig5D	R2_mean	131 OOD combos (13 splits)	linear	Q1	0.988	±0.001	0.9880701949780
 Fig5D	R2_mean	131 OOD combos (13 splits)	linear	median	0.991	±0.002	0.9939053874473656	official	0.0029053874473655705	0.0029317734080379115	True	True	True
 Fig5D	R2_mean	131 OOD combos (13 splits)	linear	Q3	0.993	±0.001	0.9957248181647591	official	0.002724818164759113	0.0027440263492035377	True	True	True
 Fig5D	R2_mean	131 OOD combos (13 splits)	linear	whisker_low	0.976	±0.001	0.9767853947786584	official	0.0007853947786584659	0.00080470776501892	True	True	True
-Fig5D	R2_mean	131 OOD combos (13 splits)	CPA	median	0.99	±0.005		official (min. env update)			False	False	False
+Fig5D	R2_mean	131 OOD combos (13 splits)	CPA	median	0.99	±0.005	0.9885827008244594	official (min. env update)	-0.001417299175540565	-0.0014316153288288537	True	True	True
 Fig5D	R2_mean	131 OOD combos (13 splits)	random	Q1	0.969	±0.004	0.967531987403503	official	-0.0014680125964969815	-0.0015149768797698467	True	True	True
 Fig5D	R2_mean	131 OOD combos (13 splits)	random	median	0.976	±0.004	0.980953221040514	official	0.004953221040513989	0.005075021557903677	True	True	True
 Fig5D	R2_mean	131 OOD combos (13 splits)	random	Q3	0.978	±0.004	0.9871012600674474	official	0.009101260067447381	0.009305991889005502	True	True	True

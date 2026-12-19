@@ -14,12 +14,12 @@
 | 前処理（fork の `new_data_process`、DE 再計算、cell graph 作成） | **完了** |
 | 分割 | **完了**。Plot.ipynb のサブグループ件数（seen0 10 / seen1 60 / seen2 14 / unseen_single 25）と**完全一致** |
 | GPU 計測（1 step の時間・VRAM） | **実測済み**。GEARS baseline: 1 epoch 6.7 分、計 1.7 GPU h。scFoundation: 1 epoch 353 分、原著設定で計 90.3 GPU h（GI 込み約 94 h）、案 1 で約 50 h |
-| GEARS baseline 本学習 | **実行中**（統括承認済み。tmux `05_gears_base`、2026-12-12T04:55Z 開始、約 2 GPU h） |
-| scFoundation 本学習 | **投入済み・実行待ち/実行中**（2026-12-12 ユーザー判断で原著設定のまま実施。`gpu_run_heavy.sh` 経由、tmux `05_scf_main`、約 94 GPU h） |
+| GEARS baseline 本学習 | **完了**（2026-12-12T06:55Z rc=0、2.0 GPU h） |
+| scFoundation 本学習 | **完了**（原著設定のまま。2026-12-17T03:03Z rc=0、91.8 GPU h。実測見積もり 90.3 h とほぼ一致） |
 | Additive-Single / Additive-Regression | **実行済み**（train 主解析、train+val 副解析） |
 | 原著評価関数での加法モデル評価 | **実行済み** |
-| 原著手法との同一条件比較・Claim 判定 | **未実行**（原著手法の学習完了待ち。判定は「判定保留」） |
-| CPA（Supp. Fig. 6c） | **未実行**（範囲外。§8） |
+| 原著手法との同一条件比較・Claim 判定 | **実行済み**（§6.2・§7） |
+| CPA（Supp. Fig. 6c） | **未実行**（2026-12-17 統括判断で実施しない。§7・§8） |
 
 ## 2. 環境
 
@@ -88,8 +88,40 @@ DE 遺伝子（評価対象 top-20）は fork の `get_DE_genes` が test を含
 
 （全行: `results/05_scFoundation/reported_values.tsv`）
 
-### 5.2 再現値
-**未実行**。GPU 計測ジョブが共有キューで待機中のため、本学習は未投入（brief §2-7: 計測前の長時間ジョブ投入はしない）。再現区分（§6.2）は現時点で付けない。
+### 5.2 再現値（公式実装による再現。GEARS baseline 2026-12-12 rc=0 / scFoundation 2026-12-17 rc=0、いずれも seed 1 の 1 run）
+| 図 | 尺度 | サブグループ | 手法 | 報告値 | 再現値 | 差 | 相対差 | 5%内 | 10%内 | 20%内 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Fig5b | mse_de | unseen_single | scFoundation | 0.1910 | 0.1912 | +0.0002 | +0.1% | ○ | ○ | ○ |
+| Fig5c | frac_in_range_45_55 | unseen_single | scFoundation | 0.0842 | 0.0703 | -0.0139 | -16.5% | × | × | ○ |
+| Fig5b | mse_de | combo_seen2 | scFoundation | 0.1129 | 0.1273 | +0.0144 | +12.7% | × | × | ○ |
+| Fig5c | frac_in_range_45_55 | combo_seen2 | scFoundation | 0.1171 | 0.1162 | -0.0009 | -0.8% | ○ | ○ | ○ |
+| Fig5b | mse_de | combo_seen1 | scFoundation | 0.1876 | 0.2018 | +0.0142 | +7.6% | × | ○ | ○ |
+| Fig5c | frac_in_range_45_55 | combo_seen1 | scFoundation | 0.0560 | 0.0430 | -0.0130 | -23.3% | × | × | × |
+| Fig5b | mse_de | combo_seen0 | scFoundation | 0.2335 | 0.2369 | +0.0034 | +1.4% | ○ | ○ | ○ |
+| Fig5c | frac_in_range_45_55 | combo_seen0 | scFoundation | 0.0672 | 0.0577 | -0.0095 | -14.1% | × | × | ○ |
+| Fig5b | mse_de | all_test | scFoundation | 0.1827 | 0.1930 | +0.0103 | +5.7% | × | ○ | ○ |
+| NB17/21 | mse_all_genes | all_test | scFoundation | 0.0087 | 0.0092 | +0.0005 | +5.9% | × | ○ | ○ |
+| Fig5e | mag_pearson | all_test_combos(84) | scFoundation | 0.1837 | 0.2476 | +0.0638 | +34.7% | × | × | × |
+| Fig5f | synergy_top20_overlap | all_test_combos(84) | scFoundation | 7.0000 | 8.0000 | +1.0000 | +14.3% | × | × | ○ |
+| Fig5f | suppressor_bottom20_overlap | all_test_combos(84) | scFoundation | 3.0000 | 3.0000 | +0.0000 | +0.0% | ○ | ○ | ○ |
+| Fig5b | mse_de | unseen_single | GEARS (baseline) | 0.2243 | 0.2234 | -0.0009 | -0.4% | ○ | ○ | ○ |
+| Fig5c | frac_in_range_45_55 | unseen_single | GEARS (baseline) | 0.0629 | 0.0523 | -0.0106 | -16.8% | × | × | ○ |
+| Fig5b | mse_de | combo_seen2 | GEARS (baseline) | 0.1600 | 0.1581 | -0.0019 | -1.2% | ○ | ○ | ○ |
+| Fig5c | frac_in_range_45_55 | combo_seen2 | GEARS (baseline) | 0.0714 | 0.0787 | +0.0073 | +10.2% | × | × | ○ |
+| Fig5b | mse_de | combo_seen1 | GEARS (baseline) | 0.2530 | 0.2504 | -0.0026 | -1.0% | ○ | ○ | ○ |
+| Fig5c | frac_in_range_45_55 | combo_seen1 | GEARS (baseline) | 0.0364 | 0.0308 | -0.0056 | -15.3% | × | × | ○ |
+| Fig5b | mse_de | combo_seen0 | GEARS (baseline) | 0.2484 | 0.2486 | +0.0002 | +0.1% | ○ | ○ | ○ |
+| Fig5c | frac_in_range_45_55 | combo_seen0 | GEARS (baseline) | 0.0401 | 0.0467 | +0.0066 | +16.5% | × | × | ○ |
+| Fig5b | mse_de | all_test | GEARS (baseline) | 0.2335 | 0.2322 | -0.0013 | -0.5% | ○ | ○ | ○ |
+| NB17/21 | mse_all_genes | all_test | GEARS (baseline) | 0.0032 | 0.0026 | -0.0006 | -18.3% | × | × | ○ |
+| Fig5e | mag_pearson | all_test_combos(84) | GEARS (baseline) | 0.0881 | 0.0770 | -0.0111 | -12.6% | × | × | ○ |
+| Fig5f | synergy_top20_overlap | all_test_combos(84) | GEARS (baseline) | 5.0000 | 3.0000 | -2.0000 | -40.0% | × | × | × |
+| Fig5f | suppressor_bottom20_overlap | all_test_combos(84) | GEARS (baseline) | 1.0000 | 1.0000 | +0.0000 | +0.0% | ○ | ○ | ○ |
+
+**順位の一致**: 13 比較のうち 13 件で報告値と再現値の優劣が一致。
+
+相対差 |Δ|≤20% は 23/26 件（88%）、≤10% は 13/26、≤5% は 10/26。
+全行: `results/05_scFoundation/repro.tsv`。
 
 ### 5.3 計算量（GPU 計測 2026-12-10T22:45–22:50Z、ログ `/data/rba/logs/05_scFoundation/profile.log`）
 **GEARS baseline（実測、`/data/rba/runs/05_scFoundation/profile_gears_baseline/profile.json`）**: batch 30、train 1,511 / val 177 / test 1,117 batch。
@@ -133,22 +165,25 @@ DE 遺伝子（評価対象 top-20）は fork の `get_DE_genes` が test を含
 - Additive-Regression の λ: train 内部 5-fold CV（多重摂動で fold）→ train / train+val とも λ=0.1（`additive_regression_fit.json`）。
 - 原著評価関数（`gears/inference.py` `compute_metrics`, `deeper_analysis`）に、各 test 摂動の全細胞へ加法の平均予測を並べた per-cell 形式で入力（これらの尺度は予測の細胞平均だけに依存するので値は変わらない）。
 
-### 6.2 結果（原著尺度、combo_seen2 の適用可能条件）
-| 情報範囲 | 尺度 | n | Additive-Single | Additive-Regression | scFoundation（同一部分集合） | GEARS（同一部分集合） |
-|---|---|---|---|---|---|---|
-| train（主） | MSE top-20 DE ↓ | 9/14 | 0.0321 | 0.0184 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
-| train（主） | frac_in_range_45_55 ↑ | 9/14 | 0.375 | 0.410 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
-| train+val（副） | MSE top-20 DE ↓ | 14/14 | 0.0303 | 0.0172 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
-| train+val（副） | frac_in_range_45_55 ↑ | 14/14 | 0.379 | 0.337 | 未実行（GPU キュー待ち） | 未実行（GPU キュー待ち） |
+### 6.2 結果（原著尺度、combo_seen2 の適用可能条件。全手法を同一条件集合で再集計）
+| 情報範囲 | 尺度 | 部分集合 | n | Additive-Single | Additive-Regression | scFoundation | GEARS baseline |
+|---|---|---|---|---|---|---|---|
+| train | mse_de ↓ | Additive-Single 適用可 | 9/14 | 0.0321 | — | 0.0784 | 0.0929 |
+| train | mse_de ↓ | Additive-Regression 適用可 | 9/14 | — | 0.0184 | 0.0784 | 0.0929 |
+| train | frac_in_range_45_55 ↑ | Additive-Single 適用可 | 9/14 | 0.3750 | — | 0.1492 | 0.0793 |
+| train | frac_in_range_45_55 ↑ | Additive-Regression 適用可 | 9/14 | — | 0.4095 | 0.1492 | 0.0793 |
+| — | mse_de ↓ | combo_seen2 全条件（原著手法のみ） | 14 | — | — | 0.1273 | 0.1581 |
+| train+val | mse_de ↓ | Additive-Single 適用可 | 14/14 | 0.0303 | — | 0.1273 | 0.1581 |
+| train+val | mse_de ↓ | Additive-Regression 適用可 | 14/14 | — | 0.0172 | 0.1273 | 0.1581 |
+| train+val | frac_in_range_45_55 ↑ | Additive-Single 適用可 | 14/14 | 0.3786 | — | 0.1162 | 0.0787 |
+| train+val | frac_in_range_45_55 ↑ | Additive-Regression 適用可 | 14/14 | — | 0.3371 | 0.1162 | 0.0787 |
 
-（frac_in_range_45_55 は top-20 DE がすべて 0 の条件（FOXA3+FOXL2）で原著コードが値を返さないため NaN を除いた平均。）
+（frac_in_range_45_55 は top-20 DE がすべて 0 の条件（FOXA3+FOXL2）で原著コードが値を返さないため、その条件を除いた平均。）
 
-**報告値参照比較（§6.4、副次）**: train+val の適用集合は combo_seen2 の全 14 条件であり、原著の報告値（Fig. 5b の combo_seen2 棒）と**同じ条件集合**である。
-報告値 MSE: scFoundation 0.113、GEARS 0.160 に対し、Additive-Single 0.030、Additive-Regression 0.017（いずれも train+val 推定）。frac_in_range: 報告 0.117 / 0.071 に対し 0.379 / 0.337。
-ただし (a) 報告値は図からの読み取り、(b) 加法モデルは val の発現値を使った感度解析スコープ（原著手法は val をモデル選択にのみ使用）であり、主判定ではない。主判定は再現値どうしの同一条件比較で行う。
+**報告値参照比較（§6.4、副次）**: `results/05_scFoundation/reported_reference_comparison.tsv`。報告値は図からの読み取りであり、主判定は上表（再現値どうしの同一部分集合比較）で行う。
 
 - combo_seen1 / combo_seen0 / unseen_single: 適用可能 0 件 → 「判定不能（加法比較不能）」。
-- 図: `results/05_scFoundation/figures/fig5b_with_additive.png`, `fig5c_with_additive.png`（左: 報告値、右: combo_seen2 の適用可能部分集合）。原著 PNG: `figures/original_plot_ipynb/`。
+- 図: `results/05_scFoundation/figures/fig5b_with_additive.png`, `fig5c_with_additive.png`（左: 報告値、右: combo_seen2 の適用可能部分集合で全手法を再集計）。原著 PNG: `figures/original_plot_ipynb/`。
 
 ### 6.3 GI magnitude（Fig. 5e/5f）
 - Additive-Single: δ_ab = δ_a + δ_b が恒等的に成立し、mag ≡ √2（数値誤差 1e-5 以内）→ PCC は**定義不能**。
@@ -156,22 +191,49 @@ DE 遺伝子（評価対象 top-20）は fork の `get_DE_genes` が test を含
 - Fig. 5f（top/bottom-20 との重なり）: 適用可能 9–14 組 < 20 で定義が成立しない。
 （`results/05_scFoundation/gi_magnitude.tsv`）
 
-### 6.4 不確かさ
-split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き bootstrap（10,000 回）を主、遺伝子クラスター bootstrap を感度解析とする（事前指定、Notebook §11.1）。学習乱数の変動は推定できない。n=9（train）と小さいため CI は広くなると予想される。 原著手法の出力がないため未計算。
+### 6.4 不確かさ（§7）
+split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き bootstrap（10,000 回）を主、遺伝子クラスター bootstrap を感度解析とする（事前指定、Notebook §11.1）。学習乱数の変動は推定できない。combo_seen2 の適用可能条件は train で 9、train+val で 14 と少なく、CI は広い。
 
-## 7. 暫定 Claim Audit
+| 情報範囲 | 尺度 | 加法モデル | n | Δ=M(A)−M(D)（大きいほど原著有利） | 95% CI（条件 bootstrap） | 95% CI（遺伝子クラスタ） |
+|---|---|---|---|---|---|---|
+| train | mse_de | Additive-Single | 9 | -0.0463 | [-0.0802, -0.0082] | [-0.1052, +0.0390] |
+| train | mse_de | Additive-Regression | 9 | -0.0600 | [-0.0898, -0.0271] | [-0.1048, +0.0110] |
+| train | frac_in_range_45_55 | Additive-Single | 8 | -0.2258 | [-0.4865, -0.0338] | [-0.7045, +0.0588] |
+| train | frac_in_range_45_55 | Additive-Regression | 8 | -0.2603 | [-0.5107, -0.0629] | [-0.7139, +0.0479] |
+| train+val | mse_de | Additive-Single | 14 | -0.0970 | [-0.1782, -0.0319] | [-0.2552, -0.0032] |
+| train+val | mse_de | Additive-Regression | 14 | -0.1101 | [-0.1913, -0.0463] | [-0.2728, -0.0207] |
+| train+val | frac_in_range_45_55 | Additive-Single | 13 | -0.2624 | [-0.4670, -0.0945] | [-0.5881, -0.0141] |
+| train+val | frac_in_range_45_55 | Additive-Regression | 13 | -0.2209 | [-0.3894, -0.0783] | [-0.5630, +0.0137] |
 
-| Claim | 尺度 | サブグループ | Additive-Single | Additive-Regression |
-|---|---|---|---|---|
-| C1（MSE、Fig. 5b） | MSE top-20 DE | combo_seen2 | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） |
-| C1 | 同 | combo_seen1 / combo_seen0 / unseen_single | 判定不能（加法比較不能） | 判定不能（加法比較不能） |
-| C2（Fig. 5c） | frac_in_range_45_55 | combo_seen2 | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） | 判定保留（原著手法の再現未実行）。点推定: 加法の値は報告値より大幅に良い（§6.2 参照、ただし部分集合/報告値参照） |
-| C2 | 同 | その他 | 判定不能（加法比較不能） | 判定不能（加法比較不能） |
-| C3（Fig. 5e） | mag PCC | test combos | 判定不能（評価尺度が加法モデルに定義不能） | 判定保留（原著手法の再現未実行）。部分集合 PCC は副解析表のみ |
-| C4（Fig. 5f） | top-20 重なり | test combos | 判定不能（評価尺度が加法モデルに定義不能） | 判定不能（加法比較不能: 適用 <20 組） |
-| C5（Supp. Fig. 6c, CPA） | MSE | — | 未実行 | 未実行 |
+全行（他サブグループ・GEARS baseline との差を含む）: `results/05_scFoundation/paired_differences.tsv`。
 
-（`results/05_scFoundation/claims.tsv`。判定は Phase 3 時点の暫定。）
+## 7. 暫定 Claim Audit（experiment_plan v0.3 §8.3 を機械的に適用）
+A = scFoundation（再現値）、B* = GEARS baseline（再現値）、D = 各加法モデル。比較は D の適用可能条件集合上で、全手法を同一条件で再集計した値による。
+
+| Claim | 尺度 | サブグループ | 情報範囲 | 加法モデル | n | 判定 | 点推定での順位逆転 |
+|---|---|---|---|---|---|---|---|
+| C1 | mse_de | combo_seen2 | train | Additive-Single | 9 | 逆転 | あり |
+| C1 | mse_de | combo_seen2 | train | Additive-Regression | 9 | 逆転 | あり |
+| C2 | frac_in_range_45_55 | combo_seen2 | train | Additive-Single | 9 | 逆転 | あり |
+| C2 | frac_in_range_45_55 | combo_seen2 | train | Additive-Regression | 9 | 逆転 | あり |
+| C3 | mag_pearson | test combos | train | Additive-Single | 9 | 判定不能（評価尺度が加法モデルに定義不能） | — |
+| C4 | top20 GI overlap | test combos | train | Additive-Single | 9 | 判定不能（評価尺度が加法モデルに定義不能） | — |
+| C3 | mag_pearson | test combos | train | Additive-Regression | 9 | 副解析表 gi_magnitude.tsv 参照（主判定は未定義: 部分集合 PCC） | — |
+| C4 | top20 GI overlap | test combos | train | Additive-Regression | 9 | 判定不能（加法比較不能） | — |
+| C1 | mse_de | combo_seen2 | train+val | Additive-Single | 14 | 逆転 | あり |
+| C1 | mse_de | combo_seen2 | train+val | Additive-Regression | 14 | 逆転 | あり |
+| C2 | frac_in_range_45_55 | combo_seen2 | train+val | Additive-Single | 14 | 逆転 | あり |
+| C2 | frac_in_range_45_55 | combo_seen2 | train+val | Additive-Regression | 14 | 逆転 | あり |
+| C3 | mag_pearson | test combos | train+val | Additive-Single | 14 | 判定不能（評価尺度が加法モデルに定義不能） | — |
+| C4 | top20 GI overlap | test combos | train+val | Additive-Single | 14 | 判定不能（評価尺度が加法モデルに定義不能） | — |
+| C3 | mag_pearson | test combos | train+val | Additive-Regression | 14 | 副解析表 gi_magnitude.tsv 参照（主判定は未定義: 部分集合 PCC） | — |
+| C4 | top20 GI overlap | test combos | train+val | Additive-Regression | 14 | 判定不能（加法比較不能） | — |
+| C1/C2 | 同 | combo_seen1 / combo_seen0 / unseen_single | train・train+val | 両方 | 0 | 判定不能（加法比較不能） | — |
+
+- C3（Fig. 5e, mag PCC）: Additive-Single は mag ≡ √2 で PCC 定義不能。Additive-Regression は部分集合でのみ計算可能（`gi_magnitude.tsv`、副解析）。
+- C4（Fig. 5f）: 適用可能条件が 20 未満で top/bottom-20 の定義が成立しない。
+- C5（Supp. Fig. 6c, CPA）: **今回は再現しない**（2026-12-17 統括判断。GPU 時間の優先順位による）。判定は「判定不能（再現不能: 未実行）」として分母に残す。
+- 判定は Phase 3 時点の暫定（Phase 4 の副解析・レビュー後に確定）。同等性は主張しない。
 
 ## 8. 問題と対応・未確認事項・ユーザー判断事項
 - **分割パスの不一致**（§4）: 原著 train.py 初回実行で作られる分割は図の件数と一致しない。図に一致する GO フィルタ後の分割を採用（逸脱ではなく、原著の数値を生んだ分割の特定。Notebook §3 に記録）。
@@ -179,10 +241,10 @@ split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き b
 - **計算量**: scFoundation 本学習は原著設定で実測 90.3 GPU h（GI 込み約 94 h、約 4 日）、案 1 で約 50 h。§5.3 の縮小案を参照。GPU 1 枚を長時間占有するため、投入順序は統括エージェントの判断が必要。
 - **RAM**: fork は 13 GB の `cell_graphs.pkl` を読み込む（計測時 RSS: baseline 32 GB、scFoundation 43.8 GB）。学習中は各 epoch に train/val 全細胞の予測を CPU に保持するため、baseline 45–50 GB、scFoundation 55–60 GB と推定（40 GB 超、100 GB 以内）。
 - **環境の不備**: `local-attention` が環境に入っておらず scFoundation の計測が失敗した。1.4.4 を追加（yml・lock 更新）。
-- CPA（Supp. Fig. 6c）は未実行（GEARS_misc CPA_reproduce を要する。必要なら別途指示を）。
+- CPA（Supp. Fig. 6c）は未実行（2026-12-17 統括判断で今回は実施しない）。Claim C5 は「判定不能（再現不能: 未実行）」として分母に残す。
 - 未確認: 原著の torch/PyG/CUDA 版、対照細胞割り当て（seed なし）、出版版 Methods（購読制）、Fig. 5b/5c の正確な数値（図読み取りのみ）、摂動数 236 vs 227 の理由。
-- **ユーザー判断事項**: (1) scFoundation 本学習: 2026-12-12 に原著設定での実施が決定済み（§5.3.1）。(2) 学習中の RAM が 40 GB を超える見込み（実測後に status.json へ記録して実行予定、上限 100 GB 以内の見込み）。(3) CPA（Supp. Fig. 6c）の再現を行うか。
+- **ユーザー判断事項**: (1) scFoundation 本学習: 2026-12-12 に原著設定での実施が決定済み（§5.3.1）。(2) 学習中の RAM が 40 GB を超える見込み（実測後に status.json へ記録して実行予定、上限 100 GB 以内の見込み）。(3) CPA（Supp. Fig. 6c）の再現: 2026-12-17 に「実施しない」と統括が判断（GPU 時間の優先順位）。
 
 ## 9. 次の作業
-1. GPU ジョブ完了後、本 Notebook を上から再実行（`build_notebook.py` → nbconvert）し、§5.2・§6.2 の同一部分集合比較、§6.4 の CI、§7 の判定を埋める。
-2. 07 AIDO.Cell へ GEARS baseline の予測を提供（`/data/rba/runs/05_scFoundation/gears_baseline_seed1/`: `config.pkl`, `model.pt`, `params.csv`, `test_res_best/`, `gi_best/`。設定は `scripts/papers/05_scFoundation/train_gears_baseline.sh`）。
+1. （完了）GPU ジョブ完了後の Notebook 再実行、§5.2・§6.2・§6.4・§7 の記入。
+2. （提供可能）07 AIDO.Cell へ GEARS baseline の予測を提供（`/data/rba/runs/05_scFoundation/gears_baseline_seed1/`: `config.pkl`, `model.pt`, `params.csv`, `test_res_best/`, `gi_best/`。設定は `scripts/papers/05_scFoundation/train_gears_baseline.sh`）。

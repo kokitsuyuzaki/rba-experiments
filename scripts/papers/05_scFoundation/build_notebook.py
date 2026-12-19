@@ -412,6 +412,58 @@ for k, v in GI.items():
 GITAB = pd.DataFrame(gi_rows); GITAB.to_csv(RES_DIR / 'gi_magnitude.tsv', sep='\t', index=False); GITAB
 """)
 
+md("### 11.2b 原著図の再現値 vs 報告値")
+code(r"""
+# reproduced values of the original figures vs the reported values (all test conditions, as in the paper)
+GIS = json.load(open(REPO / 'scripts/papers/05_scFoundation/plot_ipynb_GIs.json'))   # Plot.ipynb cell 75
+def add_repro(fig, metric, sub, method, val, impl='公式実装による再現'):
+    rep = REPORTED[(REPORTED.figure_table == fig) & (REPORTED.metric == metric) & (REPORTED.subgroup == sub) & (REPORTED.method == method)]
+    REPRO.append({'figure_table': fig, 'metric': metric, 'subgroup': sub, 'split_or_seed': 'simulation seed1',
+                  'method': method, 'reported': float(rep.reported.iloc[0]) if len(rep) else np.nan, 'reported_sd': np.nan,
+                  'reproduced': float(val), 'reproduced_sd': np.nan, 'n_rep_reported': 1, 'n_rep_reproduced': 1,
+                  'implementation': impl, 'note': ''})
+for m in METHODS_ORIG:
+    P = PERT[(m, 'model')]
+    for sg in ['unseen_single', 'combo_seen2', 'combo_seen1', 'combo_seen0']:
+        add_repro('Fig5b', 'mse_de', sg, m, P.loc[TEST_SG[sg], 'mse_de'].mean())
+        add_repro('Fig5c', 'frac_in_range_45_55', sg, m, P.loc[TEST_SG[sg], 'frac_in_range_45_55'].mean())
+    add_repro('Fig5b', 'mse_de', 'all_test', m, P['mse_de'].mean())
+    add_repro('NB17/21', 'mse_all_genes', 'all_test', m, P['mse'].mean())
+    # Fig 5e / 5f on all test combos
+    g = GI.get((m, 'model'))
+    if g:
+        cs = [c for c in combos if c in g]
+        pm = np.array([g[c]['mag'] for c in cs]); tm = np.array([GI['truth'][c]['mag'] for c in cs])
+        add_repro('Fig5e', 'mag_pearson', 'all_test_combos(84)', m, pearsonr(pm, tm)[0])
+        order = np.argsort(-pm); syn = set(GIS['SYNERGY']); sup = set(GIS['SUPPRESSOR'])
+        lab_syn = [c for c in cs if c in syn]; lab_sup = [c for c in cs if c in sup]
+        top20 = [cs[i] for i in order[:20]]; bot20 = [cs[i] for i in np.argsort(pm)[:20]]
+        add_repro('Fig5f', 'synergy_top20_overlap', 'all_test_combos(84)', m, sum(c in syn for c in top20))
+        add_repro('Fig5f', 'suppressor_bottom20_overlap', 'all_test_combos(84)', m, sum(c in sup for c in bot20))
+        print(m, 'n_test_combos', len(cs), 'labelled synergy', len(lab_syn), 'suppressor', len(lab_sup))
+print(len(REPRO), 'repro rows')
+""")
+code(r"""
+def repro_table(rows):
+    df = pd.DataFrame(rows)
+    if df.empty: return df
+    df['abs_diff'] = df['reproduced'] - df['reported']
+    df['rel_diff'] = np.where(df['reported'].abs() > 1e-12, df['abs_diff'] / df['reported'].abs(), np.nan)
+    for tol in (0.05, 0.10, 0.20):
+        df[f'within_{int(tol*100)}pct'] = df['rel_diff'].abs() <= tol
+    return df
+RT = repro_table(REPRO); RT.to_csv(RES_DIR / 'repro.tsv', sep='\t', index=False)
+display(RT[['figure_table', 'metric', 'subgroup', 'method', 'reported', 'reproduced', 'abs_diff', 'rel_diff', 'within_5pct', 'within_10pct', 'within_20pct']])
+if len(RT):
+    print('順位（再現値）の一致:')
+    for (fig, metric, sg), g in RT.groupby(['figure_table', 'metric', 'subgroup']):
+        if len(g) == 2:
+            hi = metric not in ('mse_de', 'mse_all_genes')
+            rep_win = g.sort_values('reported', ascending=not hi).method.iloc[0]
+            rba_win = g.sort_values('reproduced', ascending=not hi).method.iloc[0]
+            print(f'  {fig} {metric} {sg}: 報告={rep_win} / 再現={rba_win} -> {"一致" if rep_win == rba_win else "不一致"}')
+""")
+
 md("### 11.3 図（Fig. 5b/5c の再現図に加法モデルを追加）")
 code(r"""
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt

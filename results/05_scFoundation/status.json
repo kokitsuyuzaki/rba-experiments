@@ -2,33 +2,16 @@
  "id": "05",
  "method": "scFoundation",
  "cohort": "initial",
- "state": "原著再現実行中",
+ "state": "Baseline Audit完了",
  "environment": "rba-scfoundation: py3.10, torch 2.1.2+cu121, PyG 2.3.1, scanpy 1.9.1, numpy 1.23.5, matplotlib 3.6.3, local-attention 1.4.4（計測失敗後に追加）",
  "data": "Norman(scFoundation版, figshare 44477939, md5一致)・重み(公式SharePoint匿名, sha256=HFミラーと一致)・go.csv(Dropbox) 取得済み",
  "split": "GEARS simulation seed1 (fork DataSplitter, GO-filtered 225 conds): test seen0 10 / seen1 60 / seen2 14 / unseen_single 25 = Plot.ipynb と完全一致。初回実行パス(GO filter なし)では 10/55/15/26 で不一致→不使用",
- "reproduction": "実行中。GEARS baseline 本学習（約 2 GPU h）実行中、scFoundation 本学習（原著設定、約 94 GPU h）を heavy キューに投入済み",
- "additive_single": "combo_seen2 のみ適用可（train 9/14、train+val 14/14）。MSE top20DE: 0.0321(train)/0.0303(train+val)。他サブグループ 0 件",
- "additive_regression": "combo_seen2 のみ推定可（train 9/14, λ=0.1 train-CV）。MSE top20DE: 0.0184(train)/0.0172(train+val)",
- "claim_audit": "判定保留（原著手法の学習完了待ち）。combo_seen1/0・unseen_single は判定不能（加法比較不能）、C3/C4 の Single は判定不能（尺度定義不能）",
+ "reproduction": "公式実装による再現（§6.2 区分）。GEARS baseline 2026-12-12 rc=0 (2.0 GPU h)、scFoundation 2026-12-17 rc=0 (91.8 GPU h)。相対差 |Δ|≤20%: 23/26、≤10%: 13/26。全体 mse_de 再現 scFoundation 0.1930 / GEARS 0.2322（報告 0.1827 / 0.2335）",
+ "additive_single": "combo_seen2 のみ適用可（train 9/14, train+val 14/14）。MSE top20DE 0.0321/0.0303（同条件 scFoundation 0.0784/0.1273, GEARS 0.0929/0.1581）。GI magnitude は常に√2で定義不能",
+ "additive_regression": "combo_seen2 のみ推定可（λ=0.1, train内部CV）。MSE top20DE 0.0184/0.0172（同条件 scFoundation 0.0784/0.1273）。frac_in_range 0.410/0.337",
+ "claim_audit": "combo_seen2（加法適用可能な唯一のサブグループ）で C1(MSE)・C2(frac_in_range_45_55) とも Additive-Single / Additive-Regression 両方で【逆転】（train 9件・train+val 14件、対応bootstrap 95%CI が全て 0 未満。遺伝子クラスタCIは train で 0 をまたぐ）。combo_seen1/0・unseen_single は判定不能（加法比較不能）。C3/C4(GI) は Single 定義不能・Regression 比較不能。C5(CPA) は未実行",
  "blocker": "",
- "running_jobs": [
-  {
-   "cmd": "scripts/papers/05_scFoundation/train_gears_baseline.sh (15 epochs, batch 30, hidden 128)",
-   "log": "/data/rba/logs/05_scFoundation/gears_baseline_seed1.log",
-   "tmux": "05_gears_base",
-   "pid": "891854",
-   "start": "2026-12-12T04:55:30Z",
-   "done_when": "log に # end rc=0 と all done; 出力 /data/rba/runs/05_scFoundation/gears_baseline_seed1/{model.pt,test_res_best,gi_best}"
-  },
-  {
-   "cmd": "scripts/gpu_run_heavy.sh -> scripts/papers/05_scFoundation/train_scfoundation.sh (原著設定 15 epochs, batch 6 x accum 5, hidden 512, lr 0.01, frozen; PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True)",
-   "log": "/data/rba/logs/05_scFoundation/scfoundation_seed1.log",
-   "tmux": "05_scf_main",
-   "pid": "2539767 (HEAVY_WAIT)",
-   "start": "2026-12-12T05:44:31Z queued (HEAVY_WAIT)",
-   "done_when": "log に # end rc=0 と all done（約 94 GPU h 後）; 出力 /data/rba/runs/05_scFoundation/scfoundation_seed1/{model.pt,test_res_best,gi_best}"
-  }
- ],
+ "running_jobs": [],
  "gpu_estimate": {
   "epoch_minutes": 353.3,
   "peak_vram_gb": 28.5,
@@ -69,7 +52,7 @@
   "scfoundation_train_step_s": 1.365,
   "scfoundation_eval_step_s": 1.289
  },
- "updated": "2026-12-12T05:44:45",
+ "updated": "2026-12-19T00:16:45",
  "user_decisions": [
   {
    "date": "2026-12-12",

@@ -1,49 +1,49 @@
-metric	info_scope	subgroup	subset	n_total	n_subset	Additive-Single	Additive-Regression
-mse_de	train	unseen_single	Additive-Single applicable	25	0		
-mse_de	train	unseen_single	Additive-Regression applicable	25	0		
-mse_de	train	unseen_single	all test conditions	25	25		
-mse_de	train	combo_seen2	Additive-Single applicable	14	9	0.03214918073758276	
-mse_de	train	combo_seen2	Additive-Regression applicable	14	9		0.018405652440075453
-mse_de	train	combo_seen2	all test conditions	14	14		
-mse_de	train	combo_seen1	Additive-Single applicable	60	0		
-mse_de	train	combo_seen1	Additive-Regression applicable	60	0		
-mse_de	train	combo_seen1	all test conditions	60	60		
-mse_de	train	combo_seen0	Additive-Single applicable	10	0		
-mse_de	train	combo_seen0	Additive-Regression applicable	10	0		
-mse_de	train	combo_seen0	all test conditions	10	10		
-mse_de	train+val	unseen_single	Additive-Single applicable	25	0		
-mse_de	train+val	unseen_single	Additive-Regression applicable	25	0		
-mse_de	train+val	unseen_single	all test conditions	25	25		
-mse_de	train+val	combo_seen2	Additive-Single applicable	14	14	0.03028608695188138	
-mse_de	train+val	combo_seen2	Additive-Regression applicable	14	14		0.017186002402533113
-mse_de	train+val	combo_seen2	all test conditions	14	14		
-mse_de	train+val	combo_seen1	Additive-Single applicable	60	0		
-mse_de	train+val	combo_seen1	Additive-Regression applicable	60	0		
-mse_de	train+val	combo_seen1	all test conditions	60	60		
-mse_de	train+val	combo_seen0	Additive-Single applicable	10	0		
-mse_de	train+val	combo_seen0	Additive-Regression applicable	10	0		
-mse_de	train+val	combo_seen0	all test conditions	10	10		
-frac_in_range_45_55	train	unseen_single	Additive-Single applicable	25	0		
-frac_in_range_45_55	train	unseen_single	Additive-Regression applicable	25	0		
-frac_in_range_45_55	train	unseen_single	all test conditions	25	25		
-frac_in_range_45_55	train	combo_seen2	Additive-Single applicable	14	9	0.3749815715759988	
-frac_in_range_45_55	train	combo_seen2	Additive-Regression applicable	14	9		0.40953141124871
-frac_in_range_45_55	train	combo_seen2	all test conditions	14	14		
-frac_in_range_45_55	train	combo_seen1	Additive-Single applicable	60	0		
-frac_in_range_45_55	train	combo_seen1	Additive-Regression applicable	60	0		
-frac_in_range_45_55	train	combo_seen1	all test conditions	60	60		
-frac_in_range_45_55	train	combo_seen0	Additive-Single applicable	10	0		
-frac_in_range_45_55	train	combo_seen0	Additive-Regression applicable	10	0		
-frac_in_range_45_55	train	combo_seen0	all test conditions	10	10		
-frac_in_range_45_55	train+val	unseen_single	Additive-Single applicable	25	0		
-frac_in_range_45_55	train+val	unseen_single	Additive-Regression applicable	25	0		
-frac_in_range_45_55	train+val	unseen_single	all test conditions	25	25		
-frac_in_range_45_55	train+val	combo_seen2	Additive-Single applicable	14	14	0.3785600880028124	
-frac_in_range_45_55	train+val	combo_seen2	Additive-Regression applicable	14	14		0.33708139126095776
-frac_in_range_45_55	train+val	combo_seen2	all test conditions	14	14		
-frac_in_range_45_55	train+val	combo_seen1	Additive-Single applicable	60	0		
-frac_in_range_45_55	train+val	combo_seen1	Additive-Regression applicable	60	0		
-frac_in_range_45_55	train+val	combo_seen1	all test conditions	60	60		
-frac_in_range_45_55	train+val	combo_seen0	Additive-Single applicable	10	0		
-frac_in_range_45_55	train+val	combo_seen0	Additive-Regression applicable	10	0		
-frac_in_range_45_55	train+val	combo_seen0	all test conditions	10	10		
+metric	info_scope	subgroup	subset	n_total	n_subset	Additive-Single	scFoundation	GEARS (baseline)	Additive-Regression
+mse_de	train	unseen_single	Additive-Single applicable	25	0				
+mse_de	train	unseen_single	Additive-Regression applicable	25	0				
+mse_de	train	unseen_single	all test conditions	25	25		0.19123970495536924	0.223425620268099	
+mse_de	train	combo_seen2	Additive-Single applicable	14	9	0.03214918073758276	0.0784107544976804	0.09287259172803412	
+mse_de	train	combo_seen2	Additive-Regression applicable	14	9		0.0784107544976804	0.09287259172803412	0.018405652440075453
+mse_de	train	combo_seen2	all test conditions	14	14		0.12727567333994166	0.15812134572271525	
+mse_de	train	combo_seen1	Additive-Single applicable	60	0				
+mse_de	train	combo_seen1	Additive-Regression applicable	60	0				
+mse_de	train	combo_seen1	all test conditions	60	60		0.20176974347947788	0.25039671798149354	
+mse_de	train	combo_seen0	Additive-Single applicable	10	0				
+mse_de	train	combo_seen0	Additive-Regression applicable	10	0				
+mse_de	train	combo_seen0	all test conditions	10	10		0.2368757648393512	0.2486160107597243	
+mse_de	train+val	unseen_single	Additive-Single applicable	25	0				
+mse_de	train+val	unseen_single	Additive-Regression applicable	25	0				
+mse_de	train+val	unseen_single	all test conditions	25	25		0.19123970495536924	0.223425620268099	
+mse_de	train+val	combo_seen2	Additive-Single applicable	14	14	0.03028608695188138	0.12727567333994166	0.15812134572271525	
+mse_de	train+val	combo_seen2	Additive-Regression applicable	14	14		0.12727567333994166	0.15812134572271525	0.017186002402533113
+mse_de	train+val	combo_seen2	all test conditions	14	14		0.12727567333994166	0.15812134572271525	
+mse_de	train+val	combo_seen1	Additive-Single applicable	60	0				
+mse_de	train+val	combo_seen1	Additive-Regression applicable	60	0				
+mse_de	train+val	combo_seen1	all test conditions	60	60		0.20176974347947788	0.25039671798149354	
+mse_de	train+val	combo_seen0	Additive-Single applicable	10	0				
+mse_de	train+val	combo_seen0	Additive-Regression applicable	10	0				
+mse_de	train+val	combo_seen0	all test conditions	10	10		0.2368757648393512	0.2486160107597243	
+frac_in_range_45_55	train	unseen_single	Additive-Single applicable	25	0				
+frac_in_range_45_55	train	unseen_single	Additive-Regression applicable	25	0				
+frac_in_range_45_55	train	unseen_single	all test conditions	25	25		0.07033872560188349	0.05230971367813472	
+frac_in_range_45_55	train	combo_seen2	Additive-Single applicable	14	9	0.3749815715759988	0.14922439370485036	0.07931017801857584	
+frac_in_range_45_55	train	combo_seen2	Additive-Regression applicable	14	9		0.14922439370485036	0.07931017801857584	0.40953141124871
+frac_in_range_45_55	train	combo_seen2	all test conditions	14	14		0.11618937048503614	0.07865974324952654	
+frac_in_range_45_55	train	combo_seen1	Additive-Single applicable	60	0				
+frac_in_range_45_55	train	combo_seen1	Additive-Regression applicable	60	0				
+frac_in_range_45_55	train	combo_seen1	all test conditions	60	60		0.042953628250115256	0.030842342633111575	
+frac_in_range_45_55	train	combo_seen0	Additive-Single applicable	10	0				
+frac_in_range_45_55	train	combo_seen0	Additive-Regression applicable	10	0				
+frac_in_range_45_55	train	combo_seen0	all test conditions	10	10		0.057692307692307696	0.046703296703296704	
+frac_in_range_45_55	train+val	unseen_single	Additive-Single applicable	25	0				
+frac_in_range_45_55	train+val	unseen_single	Additive-Regression applicable	25	0				
+frac_in_range_45_55	train+val	unseen_single	all test conditions	25	25		0.07033872560188349	0.05230971367813472	
+frac_in_range_45_55	train+val	combo_seen2	Additive-Single applicable	14	14	0.3785600880028124	0.11618937048503614	0.07865974324952654	
+frac_in_range_45_55	train+val	combo_seen2	Additive-Regression applicable	14	14		0.11618937048503614	0.07865974324952654	0.33708139126095776
+frac_in_range_45_55	train+val	combo_seen2	all test conditions	14	14		0.11618937048503614	0.07865974324952654	
+frac_in_range_45_55	train+val	combo_seen1	Additive-Single applicable	60	0				
+frac_in_range_45_55	train+val	combo_seen1	Additive-Regression applicable	60	0				
+frac_in_range_45_55	train+val	combo_seen1	all test conditions	60	60		0.042953628250115256	0.030842342633111575	
+frac_in_range_45_55	train+val	combo_seen0	Additive-Single applicable	10	0				
+frac_in_range_45_55	train+val	combo_seen0	Additive-Regression applicable	10	0				
+frac_in_range_45_55	train+val	combo_seen0	all test conditions	10	10		0.057692307692307696	0.046703296703296704	

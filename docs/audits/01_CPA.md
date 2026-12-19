@@ -1,6 +1,6 @@
 # 01 CPA — Phase 2/3 監査報告（初期コホート）
 
-作成: 2026-12-10 / 担当: 論文別サブエージェント / Notebook: `notebooks/01_CPA.ipynb`（実行済み）/ 結果: `results/01_CPA/`
+作成: 2026-12-10（CPA 本番学習の完了を受けて 2026-12-19 更新）/ 担当: 論文別サブエージェント / Notebook: `notebooks/01_CPA.ipynb`（実行済み）/ 結果: `results/01_CPA/`
 文献監査: `docs/literature/01_CPA.md`。判定基準: `docs/experiment_plan.md` v0.3。主要比較の事前指定: `results/01_CPA/primary_comparison_preregistered.json`。
 
 ## 1. 概要と状態
@@ -10,10 +10,10 @@
 | 対象 | Fig. 5D（Norman 2019 K562 CRISPRa、split2–14 の 13 モデル、各 split で約 10 の二重摂動を OOD とし計 131 組合せ。R² of mean expression：全 5,000 HVG と DEG） |
 | データ・分割 | **取得済み・照合済み**。著者公開 tarball（`cpa_binaries.tar`）から図に使われた `Norman2019_prep_new.h5ad` を部分取得。split2–14 の OOD 組合せは前処理ノートブックの印字と 13/13 完全一致 |
 | 原著比較手法 linear / random | **実行済み**（公式コードの処理をそのまま再実行）。図から読み取った箱ひげの統計量と 0.002–0.004 以内で一致 |
-| CPA 本体 | **実行中（キュー投入済み）**。小規模テスト（split2, 21 epoch, GPU）は成功。本番 13 split は 6 GPU 時間超のため了承を求め、**統括エージェントが 2026-12-10 に了承**（P=2 同時実行、`max_minutes=240` を原著どおり維持、split ごとの到達 epoch を記録）。2026-12-10T14:50 に投入 |
+| CPA 本体 | **実行済み**。区分: **公式実装の最小限の修正による再現**（修正は依存関係の更新と seml ラッパーの除去のみ、§2）。本番 13 split は 6 GPU 時間超のため了承を求め、**統括エージェントが 2026-12-10 に了承**（P=2 同時実行、`max_minutes=240` を原著どおり維持）。2026-12-18T04:36 に rc=0 で完了（所要 25.6 時間）。**13 split すべて 2000 epoch に到達**（211–217 分 / split、240 分の上限に達した split は無し） |
 | Additive-Single / Additive-Regression | **実行済み**（適用率 131/131 = 100%、train のみ・train+test とも） |
-| 暫定 Claim Audit | **判定不能（CPA 未実行）**。原著比較手法（linear, random）と加法モデルの比較のみ実施（§6） |
-| 実行中ジョブ | `01_main`: `scripts/gpu_run.sh 01_CPA main -- scripts/papers/01_CPA/run_all.sh 2`（ログ `/data/rba/logs/01_CPA/main.log`, 各 split `/data/rba/logs/01_CPA/main/train_split{n}.log`。完了条件: main.log に `ALL_DONE` と `/data/rba/runs/01_CPA/eval/cpa_eval.tsv` 生成。見積もり 7 ラウンド × 約 4 時間）。ほかに（評価パイプラインの smoke `01_evalsmoke`（split2 の 21 epoch モデルの評価, 数分）はキュー待ちの可能性あり。ログ `/data/rba/logs/01_CPA/evalsmoke_split2_21ep.log`。完了条件: `/data/rba/runs/01_CPA/timing/cpa_eval_smoke.tsv` の生成） |
+| 暫定 Claim Audit | **実行済み**（§7）。主解析（原著図と同じ中央値集計）では、両加法モデルが CPA を全遺伝子・DEG の両方で有意に上回った（判定: **逆転**）。副解析（平均集計）では DEG で明確な差なし |
+| 実行中ジョブ | **なし**。完了: `01_main`（`scripts/gpu_run.sh 01_CPA main -- scripts/papers/01_CPA/run_all.sh 2`、ログ `/data/rba/logs/01_CPA/main.log` と `/data/rba/logs/01_CPA/main/train_split{n}.log`、2026-12-18T04:36 rc=0、`ALL_DONE` 出力、`/data/rba/runs/01_CPA/eval/cpa_eval.tsv` 生成済み）。評価パイプラインの smoke `01_evalsmoke` も完了済みだが、本番評価があるため結果は使用しない |
 
 ## 2. 環境
 - Conda 環境 `rba-cpa`（`envs/01_CPA.yml`, lock: `envs/01_CPA.lock.yml`）: Python 3.7.12, **torch 1.10.1+cu113**, scanpy 1.8.2, anndata 0.7.8, numpy 1.21.5, scipy 1.7.3, pandas 1.3.5, scikit-learn 1.0.2。
@@ -46,7 +46,7 @@
 ## 5. 原著再現
 ### 5.1 区分
 - linear / random: **公式実装による再現**（Fig4d.ipynb cell 3/10/14 と `cpa/api.py` `evaluate_r2` の処理を `scripts/papers/01_CPA/eval_baselines.py` に移植。計算式・データ・分割・乱数は同一。`single_perturb_ids` のみ未定義のため 105 個の単独摂動遺伝子名と仮定）。
-- CPA: **未実行**（小規模テストのみ）。区分は本番実行後に「公式実装の最小限の修正による再現」（依存関係の更新のみ）となる予定。
+- CPA: **公式実装の最小限の修正による再現**（`seml/norman_splits.py` の API 呼び出し・ハイパーパラメータをそのまま使い、seml/sacred/SLURM ラッパーとクラスタのパスのみ除去。CPA 本体 facebookresearch/CPA@50e283a は無修正。diff に相当する `scripts/papers/01_CPA/train_split.py` を保存）。
 
 ### 5.2 報告値（図からの読み取り）vs 再現値（Fig 5D, 131 組合せ）
 報告値は数値として公開されていないので、cpa-reproducibility の `Fig4d.ipynb` に保存された出力画像（cell 22 = `figures/baseline_norman.png` として保存された図、cell 13 = linear のみの高解像度版）から、グリッド線で較正した画素位置で箱ひげの統計量を読み取った（`scripts/papers/01_CPA/read_boxplot_pixels.py`、`results/01_CPA/reported_values_fig5d_read.tsv`）。**出版版 Fig 5D の画像は取得できず（PMC はキャプチャ、Europe PMC/出版社は 403）、ノートブック出力と同一かは未確認**。ひげは seaborn 既定（1.5 IQR）で、キャプションの "min/max" とは異なる。
@@ -59,19 +59,22 @@
 | R² mean (DEG) | random | ひげ下 / 上 | −0.087 / 0.977 | −0.085 / 0.975 | +0.002 / −0.002 |
 | R² mean (全遺伝子) | linear | Q1 / median / Q3 | 0.988 / 0.991* / 0.993 | 0.988 / 0.994 / 0.996 | 0.000 / +0.003 / +0.003 |
 | R² mean (全遺伝子) | random | Q1 / median / Q3 | 0.969 / 0.976 / 0.978 | 0.968 / 0.981 / 0.987 | −0.002 / +0.005 / +0.009 |
-| R² mean (DEG) | CPA | Q1 / median / Q3 | 0.841 / 0.914 / 0.955 | 未実行 | — |
-| R² mean (DEG) | CPA | ひげ下 / 上 | 0.674 / 1.00 | 未実行 | — |
-| R² mean (全遺伝子) | CPA | median | ≈0.99（目視） | 未実行 | — |
+| R² mean (DEG) | **CPA** | Q1 / median / Q3 | 0.841 / 0.914 / 0.955 | **0.832 / 0.915 / 0.957** | −0.010 / +0.001 / +0.002 |
+| R² mean (DEG) | **CPA** | ひげ下 / 上 | 0.674 / 1.00 | **0.659 / 1.000** | −0.015 / 0.000 |
+| R² mean (全遺伝子) | **CPA** | median | ≈0.99（目視） | **0.989** | −0.001 |
 
 *全遺伝子の箱は図上で数画素しかなく、読み取り精度は ±0.005 程度（中央値は目視）。DEG の値は ±0.002–0.004。
+- **CPA の DEG R²** は 5 統計量すべてで相対差 ≤2.3%（5% 水準でも一致。中央値は 0.915 vs 0.914、差 +0.001）。全遺伝子の中央値も 0.989 vs ≈0.99。原著は各 split を 1 回しか学習しておらず（seed 反復なし）、RBA も同じく 1 回なので、この一致は乱数の変動を含んだうえでのものである。**原著の結論（CPA・linear・baseline が同程度、CPA が優位ではない）も再現された**: 再現値の中央値は linear 0.938 > CPA 0.915 > random 0.782（DEG）で、原著の図の順序（linear 0.938 > CPA 0.914 > random 0.782）と一致する。
 - linear と random の DEG R² は、5 統計量すべてで差 ≤0.0024（相対差 5% 以内）。これは、(1) 公開 h5ad が図の作成に使われたものであること、(2) split2–14 の列が図のものと同一であること、(3) DEG が 20 遺伝子であること（キャプションの 100 ではなく）、(4) `single_perturb_ids` が遺伝子名であったこと、を強く支持する。
 - 原著の反復間変動: 報告なし（各 split 1 回学習、Fig 5D は 131 条件の分布）。
 
-### 5.3 CPA の小規模テストと本番の見積もり
-- split2、21 epoch（`train_split.py 2 … 21 240`、GPU）: データ準備 48 秒、学習 2.55 秒/epoch、20 epoch ごとの評価（`run_eval=True`, 原著どおり）が 1 回約 80 秒、ピーク VRAM 2.7 GB、ピーク RSS 15 GB、チェックポイント 0.93 GB（`args` に AnnData 全体が pickle されるため）。21 epoch 時点の OOD R²（>30 細胞の条件平均）: 全遺伝子 0.974, DEG 0.872。**小規模テストの成功は再現成功ではない**。
-- 2000 epoch の見積もり: 2000×2.55 s + 101×80 s ≈ 220 分/split。原著の `max_minutes=240` に近く、遅くなると 2000 epoch 前に打ち切られる（打ち切られた epoch 数は記録する）。原著の全組合せモデル（fig4_model、train 97,647 細胞）は 2000 epoch・166 分で完了している（SuppFig_11.ipynb cell 8 と loss 曲線）。
-- 13 split 逐次で約 48 GPU 時間（GPU 使用率は約 26%。1 細胞ずつ取り出す DataLoader と評価が CPU 律速）。1 つの gpu_run ジョブ内で 3 split を同時実行すれば約 5 ラウンド × 約 4 時間 ≈ 20 時間（RAM 約 45 GB）。ただし同時実行で 1 split あたりが遅くなれば 240 分で打ち切られる危険が増す。CPU のみの実行は 2 epoch に 10 分以上かかり、現実的でない。
-- 実行スクリプトは用意済み: `scripts/papers/01_CPA/run_all.sh P`（学習 → `eval_cpa.py` で Fig4d.ipynb cell 14 と同じ評価 → `/data/rba/runs/01_CPA/eval/cpa_eval.tsv`）。Notebook はこのファイルがあれば CPA を含めて再集計する。
+### 5.3 CPA の学習（実測）
+- 小規模テスト（split2, 21 epoch）: データ準備 48 秒、2.55 秒/epoch、20 epoch ごとの評価（`run_eval=True`、原著どおり）が約 80 秒、ピーク VRAM 2.7 GB、ピーク RSS 15 GB。
+- 本番（`scripts/papers/01_CPA/run_all.sh 2`、統括エージェント了承のもと 2 split 同時実行、`max_minutes=240` は原著どおり維持）: 2026-12-18T04:36 に rc=0 で完了、GPU キュー占有 25.6 時間、13 split の学習時間合計 46.7 GPU 時間相当（同時実行のため実時間はこれより短い）。
+- **到達 epoch: 13 split すべて 2000 epoch（上限）**。所要 211.3–217.3 分で、`max_minutes=240` による打ち切りは **1 件も発生しなかった**（`results/01_CPA/cpa_training_summary.tsv`）。したがって P=2 の同時実行による遅延で原著と異なる学習量になった split は無く、**この点に関する逸脱は無い**（P=1 での再実行は不要）。
+- ピーク VRAM 2.66–2.70 GB / split、ピーク RSS 14.9–15.0 GB / split、チェックポイント 0.93 GB / split（原著コードが `args` に AnnData 全体を pickle するため）。
+- 評価は `scripts/papers/01_CPA/eval_cpa.py`（Fig4d.ipynb cell 14 と同じ `cpa_api.evaluate_r2(datasets['ood'], test split の対照細胞, random 1,000 細胞)`）。出力 `/data/rba/runs/01_CPA/eval/cpa_eval.tsv`。
+- 整合性確認: `evaluate_r2` が同時に返す random baseline の値と、本 RBA が別実装で計算した random baseline の値は最大差 2.4e−5（同一処理であることの確認）。
 
 ## 6. Baseline Audit
 ### 6.1 方法
@@ -90,7 +93,7 @@
 ### 6.3 原著尺度での比較（131 条件の分布、`results/01_CPA/fig5d_box_stats.tsv`、図 `results/01_CPA/figures/fig5d_repro_with_additive.png`）
 | 手法 | 全遺伝子 R² median [Q1, Q3] | DEG R² median [Q1, Q3] |
 |---|---|---|
-| CPA | 未実行 | 未実行 |
+| **CPA** | **0.9886 [0.9826, 0.9918]** | **0.915 [0.832, 0.957]** |
 | linear（原著コード） | 0.9939 [0.9881, 0.9957] | 0.938 [0.820, 0.970] |
 | baseline (random) | 0.9810 [0.9675, 0.9871] | 0.782 [0.471, 0.875] |
 | **Additive-Single**（train） | 0.9940 [0.9895, 0.9960] | 0.974 [0.936, 0.989] |
@@ -101,34 +104,57 @@
 
 DEG R² の平均は外れ値（最小 −77 〜 −1,135）に支配されるため、原著の箱ひげ図に合わせ中央値を主な要約とした（事前指定、§2）。
 
-### 6.4 原著比較手法と加法モデルの対比較（split 単位, 中央値集計, 13 split の t 区間。CPA を含まない参考比較）
-| 尺度 | D | 比較相手 | Δ = M(D) − M(相手) | 95% CI | D が上回った split |
-|---|---|---|---|---|---|
-| 全遺伝子 | Additive-Single | linear | +0.0011 | [−0.0005, +0.0027] | 9/13 |
-| 全遺伝子 | Additive-Regression | linear | +0.0031 | [+0.0012, +0.0051] | 12/13 |
-| DEG | Additive-Single | linear | +0.050 | [+0.032, +0.068] | 12/13 |
-| DEG | Additive-Regression | linear | +0.060 | [+0.040, +0.080] | 13/13 |
-| DEG | Additive-Single / Regression | random | +0.26 / +0.27 | [+0.19, +0.33] / [+0.19, +0.35] | 13/13 |
+### 6.4 対比較（split 単位の中央値集計、13 split の対応ありの差に対する t 区間。主解析）
+各 OOD 組合せはちょうど 1 つの split にのみ現れるため、split を独立な反復単位とした（experiment_plan v0.3 §7.2-2）。全手法が同じ 131 条件で評価されており（適用率 100%）、部分集合による再集計は不要。
 
-- 加法モデル 2 種は、原著の最良比較手法（linear）を DEG R² で上回る（点推定・CI とも）。したがって CPA の比較対象として、原著の linear より強い基準になる可能性が高い（CPA の結果待ち）。
-- 不確かさ: 各 OOD 組合せは 1 つの split にのみ現れ、split 間で test 条件は重複しない。遺伝子共有（同じ遺伝子を含む組合せが別 split に現れる）による依存は CI に反映していない。
+| 尺度 | 比較 | Δ = M(CPA) − M(D) | 95% CI | CPA が上回った split | 条件単位で CPA が上回った割合 |
+|---|---|---|---|---|---|
+| 全遺伝子 | CPA − Additive-Single | **−0.0058** | [−0.0074, −0.0041] | 0/13 | 20/131 (15.3%) |
+| 全遺伝子 | CPA − Additive-Regression | **−0.0078** | [−0.0095, −0.0061] | 0/13 | 6/131 (4.6%) |
+| 全遺伝子 | CPA − linear（原著比較手法） | −0.0047 | [−0.0063, −0.0030] | 1/13 | 15/131 (11.5%) |
+| 全遺伝子 | CPA − random（原著比較手法） | +0.0086 | [+0.0052, +0.0120] | 13/13 | 114/131 (87.0%) |
+| DEG | CPA − Additive-Single | **−0.0592** | [−0.0813, −0.0370] | 1/13 | 20/131 (15.3%) |
+| DEG | CPA − Additive-Regression | **−0.0690** | [−0.0852, −0.0527] | 0/13 | 12/131 (9.2%) |
+| DEG | CPA − linear（原著比較手法） | −0.0095 | [−0.0316, +0.0127] | 4/13 | 39/131 (29.8%) |
+| DEG | CPA − random（原著比較手法） | +0.2014 | [+0.1244, +0.2784] | 13/13 | 121/131 (92.4%) |
+
+- 原著比較手法のうち再現値で最良（B*）は **linear**（全遺伝子 0.9926、DEG 0.9216。split 単位中央値の平均）。
+- 両加法モデルは、原著の最良比較手法 linear をさらに上回る（§6.3 の中央値: DEG で linear 0.938 < Additive-Single 0.974 < Additive-Regression 0.983）。
+- 副解析（平均集計）: 全遺伝子では同じ向きで有意（Δ = −0.0062 [−0.0083, −0.0040] / −0.0090 [−0.0107, −0.0074]）。DEG では条件ごとの極端な負の外れ値（最小 −56 〜 −1,135）に支配され、CI が非常に広く 0 を含む（Δ = +0.42 [−0.98, +1.82] / +0.52 [−1.20, +2.24]）。原著の図は箱ひげ（中央値・IQR）なので中央値集計を主解析とした（事前指定、§2）。
+- 感度解析（学習情報範囲を train+test に拡張）: 結論は変わらない（Additive-Single DEG 中央値 0.974、Additive-Regression 0.984）。
 
 ## 7. 暫定 Claim Audit
-| 主張 | 尺度 | 加法モデル | 判定 |
-|---|---|---|---|
-| C1 "baseline は CPA・linear と同程度"（優位性主張ではない） | R² mean 全遺伝子 / DEG | Additive-Single | **判定不能（再現不能：CPA 未実行）** |
-| 同上 | 同上 | Additive-Regression | **判定不能（再現不能：CPA 未実行）** |
-| C2 CPA は未観測組合せを高精度に予測（Fig 5D） | 同上 | 両方 | **判定不能（CPA 未実行）** |
 
-注（解釈、判定ではない）:
-- 原著は Norman で CPA の優位性を主張していない。RBA の観点では「原著の linear（平均）を Additive-Single（和）や Additive-Regression に置き換えると、比較手法側の性能がどれだけ上がるか」が要点で、§6.4 のとおり DEG R² の中央値で linear 0.938 → Additive-Single 0.974 / Additive-Regression 0.983 に上がる。図から読んだ CPA の DEG 中央値は 0.914（報告値）で、これは両加法モデルの再現値より低いが、**報告値と再現値を直接比べて順位逆転を主張しない**（§8.3）。判定は CPA の再現値が得られてから行う。
-- 原著尺度は発現の絶対値の R² なので、全遺伝子では random でも中央値 0.98 となり、差が出にくい（Metric Audit は Phase 4）。
+判定基準: `docs/experiment_plan.md` v0.3 §8.3。A = CPA、B* = 原著比較手法のうち再現値で最良（= linear）、D = 各加法モデル（別々に判定）。
+不確かさの階層: split 13（各 OOD 組合せは 1 split にのみ出現、split 間で test 条件の重複なし）/ seed は原著・RBA とも 1 回のみ（学習乱数の変動は未評価）/ split あたり test 条件 10–11 / 遺伝子共有による依存は未補正。CI は split 単位の対応ありの差に対する t 区間。適用率 100% のため、全手法を同一の 131 条件で集計している。
+
+| Claim | 尺度 | 加法モデル | Δ = M(CPA) − M(D) [95% CI] | 点推定の順位（原著手法のみ → 加法追加後） | 判定 |
+|---|---|---|---|---|---|
+| C1/C2 | R² mean 全遺伝子 | Additive-Single | −0.0058 [−0.0074, −0.0041] | CPA 2位/3 → **3位/4** | **逆転** |
+| C1/C2 | R² mean 全遺伝子 | Additive-Regression | −0.0078 [−0.0095, −0.0061] | CPA 2位/3 → **3位/4** | **逆転** |
+| C1/C2 | R² mean DEG | Additive-Single | −0.0592 [−0.0813, −0.0370] | CPA 2位/3 → **3位/4** | **逆転** |
+| C1/C2 | R² mean DEG | Additive-Regression | −0.0690 [−0.0852, −0.0527] | CPA 2位/3 → **3位/4** | **逆転** |
+
+副解析（平均集計、`results/01_CPA/claims.tsv` の `analysis=secondary/sensitivity`）:
+
+| 尺度 | 加法モデル | Δ [95% CI] | 判定 |
+|---|---|---|---|
+| R² mean 全遺伝子（平均集計） | Additive-Single / Regression | −0.0062 [−0.0083, −0.0040] / −0.0090 [−0.0107, −0.0074] | 逆転 |
+| R² mean DEG（平均集計） | Additive-Single / Regression | +0.42 [−0.98, +1.82] / +0.52 [−1.20, +2.24] | **明確な差なし**（同等ではない） |
+| 感度解析（train+test 範囲、中央値集計） | Additive-Single / Regression | −0.0592 [−0.0816, −0.0368] / −0.0691 [−0.0850, −0.0531]（DEG） | 逆転 |
+
+**解釈（判定とは別）**
+- **原著は Norman で CPA の優位性を主張しておらず**（"The baseline approach achieved accurate predictions on par with both CPA and linear models"）、その記述自体は再現された: 再現値でも CPA は原著比較手法 linear を上回らない（DEG の Δ の CI は 0 を含む、全遺伝子では linear が有意に上）。したがって「優位性の主張が加法モデルで覆る」という構図ではなく、**原著の "on par" という評価が、より適切な加法ベースライン（効果の和）を置くと「CPA はそれらより劣る」に変わる**のが本監査の結果である。
+- 判定が「逆転」なのは experiment_plan §8.3 の機械的な定義（D が A より有意に優れる）による。C1 は優位性主張ではないため、「原著の主張が否定された」とは読まない。
+- 原著の "linear"（2 つの単独摂動の pseudobulk の**平均**）は、効果の和（Additive-Single）より一貫して弱い（DEG 中央値 0.938 vs 0.974）。原著が加法ベースラインとして平均を選んだことが、"on par" という評価につながった可能性がある。
+- 全遺伝子の R² は発現の絶対値に対するもので、random baseline でも中央値 0.98 に達し、手法間の差が出にくい（Metric Audit は Phase 4）。
+- 同等性は主張しない（マージン未設定、v0.3 §8.3）。
 
 ## 8. 問題と対応、未確認事項、ユーザー判断が必要な事項
 **問題と対応**
 1. Fig 5D の split は seed なしのシャッフルで作られ再生成できない → 著者 tarball（16.3 GB）を全部は落とさず、HTTP Range で tar ヘッダーだけ読んで一覧を作り、必要な h5ad とモデルのみ取得（3.7 GB）。split 列はノートブックの印字と完全一致。
 2. torch 1.10 cu102 が L40S で動かない → cu113 版に最小更新。さらにホストの glibc が実行可能スタックを拒否 → `libtorch_cpu.so` のフラグを外した（`clear_execstack.py`）。
-3. 学習は CPU 律速で 1 split 約 220 分の見積もり（原著上限 240 分に近い）。
+3. 学習は CPU 律速で 1 split 約 215 分（原著上限 240 分に近い）。統括エージェントの了承のもと 2 split 同時実行としたが、**13 split すべて 2000 epoch に到達し打ち切りは発生しなかった**ので、この件での逸脱は無い。
 4. チェックポイントに AnnData 全体が保存される（0.93 GB/ファイル、13 split で約 12 GB, `/data` に保存）。原著コードの仕様でありそのまま。
 
 **未確認事項**
@@ -139,10 +165,14 @@ DEG R² の平均は外れ値（最小 −77 〜 −1,135）に支配される�
 - `single_perturb_ids` の正確な内容（遺伝子名と仮定。図との一致で支持される）。
 
 **判断事項と決定**
-- CPA 本番学習: 統括エージェントが 2026-12-10 に了承。方式は 1 ジョブ内で 2 split 同時実行（P=2）、`max_minutes=240` は原著どおり維持。
-- P=2 による遅延で原著の典型的な epoch 数（全組合せモデルは 2000 epoch）に届く前に 240 分で止まった split があれば、逸脱として本報告に明記し、P=1 での再実行要否を統括エージェントが判断する（完了後に確認）。
+- CPA 本番学習: 統括エージェントが 2026-12-10 に了承。方式は 1 ジョブ内で 2 split 同時実行（P=2）、`max_minutes=240` は原著どおり維持。2026-12-18 に完了。
+- 打ち切りの確認結果: **該当 split なし**（全 13 split が 2000 epoch、211.3–217.3 分）。P=1 での再実行は不要。
+- 現時点でユーザー判断が必要な事項は無い。
 
 ## 9. 次の作業
-1. 投入済み（P=2, tmux `01_main`）。完了を待つ（ログ `/data/rba/logs/01_CPA/main.log` と `/data/rba/logs/01_CPA/main/train_split{n}.log`、完了条件: main.log に `ALL_DONE`、`/data/rba/runs/01_CPA/eval/cpa_eval.tsv` 生成）。
-2. 完了後 `scripts/papers/01_CPA/build_notebook.py` → Notebook 再実行で、CPA の再現値（§5.2）、Fig 5D 再現図への CPA 追加、§14 Claim Audit（split 単位 Δ と t 区間、事前指定どおり）を自動で埋め、本報告 §5–§7 を更新する。
-3. Phase 4 候補（今回は実施しない）: delta 空間の R²、linear decoder 版 CPA（ablation、スクリプトのみ存在）。
+Phase 2/3 は完了。残る作業は統括エージェントの取りまとめ（commit、`docs/audit_registry.tsv`、`scripts/update_progress.py`）。本サブエージェントは実行しない。
+
+Phase 4 以降の候補（承認後、今回は実施しない）:
+1. Metric Audit: delta 空間（対照との差）の R²、参照モデル No-Change / Train Mean、DEG 数を 100 にした場合の感度。
+2. Ablation Audit: linear decoder 版 CPA（`seml/norman_splits_linear.py` が存在するが原著に結果の報告なし）。
+3. Fig 5F（学習に含める組合せ数と精度、split15–20/23）への加法モデルの追加。split 列と学習済み重みは取得済み。

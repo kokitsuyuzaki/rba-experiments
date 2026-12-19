@@ -7,7 +7,16 @@ Binary files src/scFoundation/GEARS/gears/__pycache__/pertdata.cpython-310.pyc a
 Binary files src/scFoundation/GEARS/gears/__pycache__/utils.cpython-310.pyc and work/GEARS/gears/__pycache__/utils.cpython-310.pyc differ
 diff -ruN src/scFoundation/GEARS/gears/gears.py work/GEARS/gears/gears.py
 --- src/scFoundation/GEARS/gears/gears.py	2026-12-10 12:42:08.943938404 +0000
-+++ work/GEARS/gears/gears.py	2026-12-10 13:16:57.597509506 +0000
++++ work/GEARS/gears/gears.py	2026-12-19 15:58:34.189169593 +0000
+@@ -20,7 +20,7 @@
+                   create_cell_graph_dataset_for_prediction, get_mean_control, \
+                   get_GI_genes_idx, get_GI_params
+ 
+-torch.manual_seed(0)
++torch.manual_seed(int(os.environ.get('RBA_TORCH_SEED', 0)))  # RBA 07: default 0 = unchanged behaviour; set to probe training-RNG variation
+ 
+ import warnings
+ warnings.filterwarnings("ignore")
 @@ -407,9 +407,18 @@
  
              scheduler.step()
@@ -59,6 +68,13 @@ diff -ruN src/scFoundation/GEARS/gears/model.py work/GEARS/gears/model.py
          elif args['model_type'] == 'API':
              def API(x):
                  return torch.rand(x.shape[0], x.shape[1]-1,hidden_size).to(x.device)
+Binary files src/scFoundation/GEARS/modules/__pycache__/__init__.cpython-310.pyc and work/GEARS/modules/__pycache__/__init__.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/modules/__pycache__/aido_cell.cpython-310.pyc and work/GEARS/modules/__pycache__/aido_cell.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/modules/__pycache__/encoders.cpython-310.pyc and work/GEARS/modules/__pycache__/encoders.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/modules/__pycache__/mae_autobin.cpython-310.pyc and work/GEARS/modules/__pycache__/mae_autobin.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/modules/__pycache__/performer_module.cpython-310.pyc and work/GEARS/modules/__pycache__/performer_module.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/modules/__pycache__/reversible.cpython-310.pyc and work/GEARS/modules/__pycache__/reversible.cpython-310.pyc differ
+Binary files src/scFoundation/GEARS/modules/__pycache__/transformer.cpython-310.pyc and work/GEARS/modules/__pycache__/transformer.cpython-310.pyc differ
 diff -ruN src/scFoundation/GEARS/modules/aido_cell.py work/GEARS/modules/aido_cell.py
 --- src/scFoundation/GEARS/modules/aido_cell.py	1970-01-01 00:00:00.000000000 +0000
 +++ work/GEARS/modules/aido_cell.py	2026-12-10 12:47:15.760411631 +0000

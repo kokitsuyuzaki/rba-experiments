@@ -248,6 +248,31 @@ if len(RT):
         print(metric, "rank reported / reproduced"); display(pd.concat({"reported": t, "reproduced": u}, axis=1))
 """)
 
+md("### 8.4 再現状況の判定（§6.2）")
+code(r"""
+if len(RT):
+    sub = RT[RT.metric == "ATE_pearsonr-test"]
+    print("ATE-Pearson: max |abs diff| =", sub.abs_diff.abs().max().round(4),
+          "| within 5% :", int(sub.within_5pct.sum()), "/", len(sub),
+          "| within reported ±2SD :", int(sub.within_reported_2sd.sum()), "/", len(sub))
+    sub2 = RT[RT.metric == "test/IWELBO_relative"]
+    print("Relative IWELBO: max |abs diff| =", sub2.abs_diff.abs().max().round(3),
+          "| within reported ±2SD :", int(sub2.within_reported_2sd.sum()), "/", len(sub2))
+    # ranks among the original methods only
+    for metric in ["ATE_pearsonr-test", "test/IWELBO_relative"]:
+        s = RT[RT.metric == metric]
+        rr = s.pivot(index="method", columns="subgroup", values="reported").rank(ascending=False)
+        ur = s.pivot(index="method", columns="subgroup", values="reproduced").rank(ascending=False)
+        print(metric, ": subgroups with identical ranking of the 4 original methods:",
+              int((rr == ur).all().sum()), "/", rr.shape[1])
+""")
+md(r"""
+**判定（§6.2）: 公式実装による再現。数値・順位ともおおむね再現された（詳細は上のセル）。**
+根拠:
+1. 著者公開 checkpoint 25 個を本環境・本データ・公式評価コードで再評価したところ、**test IWELBO が報告値と最大 0.12（|値| ≈ 1800 に対し相対 7e-5）で一致**した。IWELBO は test 細胞の集合に強く依存するので、これは**再生成した分割が著者の分割と細胞単位で一致している**こと、データ・前処理・評価パイプラインが同一であることを示す（§5.2）。
+2. 同じ再評価で ATE-Pearson は最大 0.02（SAMS-VAE / CPA-VAE）ずれた。ATE は 2,500 粒子のモンテカルロ推定であり、**同一の重みでも ±0.02 程度の揺らぎ**が生じる（Conditional VAE は差 0.0000: 確率的な摂動変数を持たないため）。再学習の差を解釈するときの基準になる。
+3. 再学習 100 run の ATE-Pearson は報告値より系統的にわずかに低い（SAMS-VAE で −0.012〜−0.024）。この大きさは上記 MC 揺らぎと同程度で、GPU・乱数の違いで説明できる範囲である。Relative IWELBO はすべての f・手法で ±0.25 以内。
+""")
 md("## 9. Additive-Single")
 md(r"""
 学習情報範囲（主: train、感度: train+val）の **細胞**から、原著の評価空間（HVG カウント和で CP10k → log2(x+1)）の摂動平均を作り、
@@ -317,7 +342,7 @@ def fig4(source, fname):
             ax.bar(x + i * w, g["mean"], w, yerr=g["std"], color=cols[i], edgecolor="k", linewidth=0.4, label=DISPLAY[m],
                    hatch="//" if m.startswith("Additive") else None)
         ax.axhline(0, color="k", lw=0.6); ax.set_xticks(x + w * (len(order) - 1) / 2); ax.set_xticklabels([str(f) for f in fr])
-        ax.set_xlabel("fraction of combinations in training (f=1.0: test combos also trained)"); ax.set_ylabel(lab)
+        ax.set_xlabel("fraction of combinations in training\n(f=1.0: test combos also in training)", fontsize=8); ax.set_ylabel(lab)
     axes[1].legend(fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0))
     fig.suptitle(f"SAMS-VAE Fig. 4 left (norman-ood) + additive baselines — original methods: {source} values (mean ± SD, 5 splits)", fontsize=9)
     fig.tight_layout()

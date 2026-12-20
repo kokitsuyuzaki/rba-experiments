@@ -1,7 +1,7 @@
 {
   "python": "3.9.16",
   "executable": "/data/conda/envs/rba-sams-vae/bin/python",
-  "git": "63b7e82a2f2dc7c17cbdf0e7dcfe10fab57e2646",
+  "git": "77a6d16f4c7fbad4a5fa50c6e0ae8cfda0e5ce33",
   "host": "ip-172-31-3-199",
   "numpy": "1.24.3",
   "pandas": "2.0.1",

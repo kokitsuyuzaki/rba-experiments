@@ -66,3 +66,32 @@ Phase 0 成果物（commit `f1b8da6`）に対するレビュー指示（2026-12-
 ## D. 運用基盤
 - `scripts/gpu_run.sh`（GPU 全体キュー）、`scripts/conda_create.sh`（環境作成の逐次化）、`scripts/update_progress.py`（進捗集約）、`docs/subagent_brief.md`（論文別サブエージェントの共通指示）。
 - README / CLAUDE.md / literature_audit / audit_registry / registry / resource_plan を 17 論文に対応。台帳に `cohort` 列（initial / added）。
+
+---
+
+# Phase 2/3 実施時の記録（2026-12-10 〜 2026-12-21）
+
+## A. 計画の変更
+実験計画は v0.3 のまま変更していない。結果を見た後の判定基準の変更は行っていない。
+
+## B. 運用上の修正（計画の判定基準には影響しない）
+| 項目 | 内容 |
+|---|---|
+| `scripts/gpu_run_heavy.sh` の追加 | `flock` が FIFO でないため、短い計測ジョブより重い学習ジョブが先に GPU を取得しうる。重いジョブは軽量ジョブの待機が無いことを確認してから投入する方式に変更 |
+| サブエージェントの待機禁止 | 自前の sleep / watch ループで GPU 完了を待たせると、パターンの誤りで抜けられなくなる事例（05 scFoundation）とトークンの浪費が生じた。GPU 完了は統括エージェントが `/data/rba/logs/gpu_queue.tsv` を監視して通知する運用に統一（`docs/subagent_brief.md` §9） |
+| 環境の修正 | `envs/05_scFoundation.yml` に `local-attention==1.4.4`、`envs/10_PertAdapt.yml` に `torchvision==0.24.1+cu130`（原著 `environment.yml` と同版）、`rba-sc-mamba2` に conda-forge `gcc=12`（mamba-ssm の Triton カーネルのビルド用。システム全体の変更はしていない）を追加。いずれも lock も更新 |
+| 計測スクリプトの修正 | `profile_both.sh` が最後のコマンドの終了コードを返していたため `set -e` を追加（05 scFoundation で `rc=0` の誤報告が発生） |
+| OOM 対応 | 15 scGenePT の評価で `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` を付与。数値を変えない allocator 設定として記録 |
+
+## C. 論文別報告書に記録した「未実施」の決定
+GPU 時間を優先して実施しなかった追加実行（いずれも判定方向を変えないことを確認のうえ、理由を各報告書に記録）:
+- 07 AIDO.Cell: scFoundation+GEARS 行（≈35 h）、残り 3 ハイパーパラメータ設定（各 ≈35 h）
+- 15 scGenePT: 残り 4 変種 20 本（≈46 h）
+- 16 SC-MAMBA2: 30 epoch 単一 GPU 再実行（≈27 h）
+- 03 AttentionPert: 自分の split での CPA / GEARS 再実行
+
+ユーザー判断により実施しなかったもの（`docs/phase3_report.md` §6 に一覧）:
+06 GeneCompass 埋め込みの再生成、11 TxPert の公開 KG 再学習、12 scLAMBDA 条件での GEARS/scGPT 再実行、09 scLong 本学習、10 PertAdapt 本学習。
+
+## D. 実施した切り分け
+- 07 AIDO.Cell の GEARS 比較手法で組合せ 3 列が報告値より +29〜75% 高い件について、学習乱数のみを変えた再実行を 1 回実施（≈2.2 GPU h）。4 列とも実行間の変動は 0.30% 以下で、乖離との差は約 2 桁。学習乱数では説明できないことを確認した。原因は未確認のまま（対照細胞割り当ての乱数、著者側の設定・コード版、列対応は未検証）。2 点比較であり変動の分布を推定したものではない。

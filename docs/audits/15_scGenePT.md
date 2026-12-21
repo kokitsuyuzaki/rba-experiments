@@ -1,6 +1,6 @@
-# 15 scGenePT — Phase 2/3 監査報告（Reproduction + Baseline Audit, 暫定）
+# 15 scGenePT — Phase 2/3 監査報告（Reproduction + Baseline Audit）
 
-> 担当: 論文別サブエージェント / 作成: 2026-12-10 / Notebook: `notebooks/15_scGenePT.ipynb`（kernel `rba-scgenept`、実行済み）
+> 担当: 論文別サブエージェント / 作成: 2026-12-10 / 更新: 2026-12-21（再学習 15 本完了、確定）/ Notebook: `notebooks/15_scGenePT.ipynb`（kernel `rba-scgenept`、実行済み）
 > 文献監査: `docs/literature/candidates/C06_scGenePT.md` / 結果: `results/15_scGenePT/` / 補助コード: `scripts/papers/15_scGenePT/`
 > 状態: `results/15_scGenePT/status.json`。**完了していない処理を完了と書かない。**
 
@@ -14,12 +14,12 @@
 | Additive-Single / Additive-Regression（train, train+val）と原著評価関数での評価 | **実行済み** |
 | 公開 seed-42 checkpoint 6 本の再評価（`evaluate-perturbation.py` 経路） | **実行済み**（scGenePT 5 本: `published_eval_bs16` 2026-12-11; scGPT: `published_eval_scgpt` 2026-12-12T12:15–12:31Z、batch 64 + expandable_segments、batch 縮小なし） |
 | 1 epoch の計測（scGPT / scGenePT_GO-all, seed 42） | **実行済み**（2026-12-10 22:00–22:45。flash-attn 1.0.4 が L40S で動作） |
-| 5 seed × 3 モデル（scGPT, GO-all, NCBI+UniProt）の再学習 15 本 | **実行中**（1/15 完了: scGPT seed 42, 2026-12-12 10:08–12:15Z, 2.1 h, 20 epoch で early stop なし・best = 最終 epoch）。（2026-12-10 統括エージェントが約 33.5 GPU h を了承。tmux `15_queue` が `published_eval_bs16` 終了後に `run_queue.sh` を開始） |
+| 5 seed × 3 モデル（scGPT, GO-all, NCBI+UniProt）の再学習 15 本 | **完了**（15/15 が rc=0。2026-12-12〜2026-12-21、実測 延べ 33.3 GPU h。2026-12-10 に統括エージェントが約 33.5 GPU h を了承） |
 | 残り 4 変種（NCBI, GO-F, GO-C, GO-P）× 5 seed の再学習 20 本 | **未実施**（統括判断、GPU 時間の優先順位、Phase 4 以降の候補。約 46 GPU h。GO-F/C/P は公開 seed-42 checkpoint の再評価のみ。NCBI は Norman の公開重みも無い） |
 | 原著比較手法 GEARS / random perturbation / non-ctrl-mean | **未実行**（コード・設定が非公開。報告値参照のみ） |
-| 暫定 Claim Audit | **暫定判定あり**（A = 公開 seed-42 checkpoint、1 seed）。5 seed 再学習と scGPT（B*）の取得後に更新する |
+| Claim Audit（主要比較） | **確定**（A = RBA 再学習 3 モデル × 5 seed、B* = RBA 再学習 scGPT 5 seed）。GEARS など未実行手法に関わる主張は判定不能のまま |
 
-再現区分（§6.2）: 公式実装による再現（公開 seed-42 checkpoint の再評価、scGenePT 5 本）。公式 train.py による再学習は実行待ち。
+再現区分（`docs/experiment_plan.md` §6.2）: **公式実装・公式スクリプトによる再学習での再現**（scGPT / scGenePT_GO-all / scGenePT_NCBI+UniProt、原著と同じ 5 seed・同一分割）。公開 seed-42 checkpoint の再評価も別経路として併記する。GO-C / GO-F / GO-P は公開 checkpoint の再評価のみ（1 seed）。
 
 ## 2. 環境
 - `envs/15_scGenePT.yml`（lock: `envs/15_scGenePT.lock.yml`）。公式 `requirements_conda.txt`（pip freeze）をそのままピン: Python 3.10.22, torch 2.1.2+cu121, torch_geometric 2.5.3, torchtext 0.16.2, torchdata 0.7.1, cell-gears 0.0.2, scgpt 0.2.1, numpy 1.26.4, scanpy 1.10.3, anndata 0.10.9 ほか。
@@ -37,7 +37,7 @@
 | checkpoint | 0.21 GB | 0.95 GB |
 | 20 epoch 1 run の見積もり（early stop なし） | 約 2.1 h | 約 2.3 h |
 
-再学習 15 本（3 モデル × 5 seed）の見積もりは**約 33.5 GPU 時間**（上限）。2026-12-10 に統括エージェントが了承し、投入済み（`published_eval_bs16` の後に開始）。残り 4 変種（約 +46 h）は統括判断により未実施。
+再学習 15 本（3 モデル × 5 seed）の見積もりは**約 33.5 GPU 時間**（上限）。2026-12-10 に統括エージェントが了承し、**実測 33.3 GPU h で 15 本すべて完了**（2026-12-12〜2026-12-21、全 rc=0）。残り 4 変種（約 +46 h）は統括判断により未実施（§8.4）。
 参考: 1 epoch 時点の scGPT（最終 epoch = best）の test Pearson ΔTop20 は single 0.493 / seen0 0.681 / seen1 0.549 / seen2 0.605（学習途中の値で再現値ではない）。
 
 ## 3. データ
@@ -86,11 +86,55 @@ Table 3/16（test 全体 116 条件の単純平均）:
 （報告値 / 再現値。再現値は seed 42 のみ）
 - サブグループ別の値は、ほとんどのセルで報告値との差が 0.03 以内（相対差 5% 以内）。例外は GO-F の seen 0/2（0.571 対 0.633、−10%）。報告の ±（0.03–0.1）と同程度で、1 seed と 5 seed 平均の差として説明できる範囲。
 - test 全体の Pearson Δall は、全モデルで報告値より 0.02–0.04 低い。全体値の集計方法が未確認であることと整合する（文献監査 §10）。
-- **公開 scGPT checkpoint は報告値を大きく下回る**（seen 2/2 0.597 vs 0.844、Δall 0.298 vs 0.534）。この値は RBA が 1 epoch だけ学習した scGPT（timing、test 全体 Pearson ΔTop20 0.550 / Δall 0.301 / MSE_Top20 0.309 / MSE_all 0.0059）とほぼ一致する。一方、RBA が公式 train.py で 20 epoch 再学習した scGPT（seed 42）は報告値に近い（seen 2/2 0.861、全体 Pearson ΔTop20 0.668）。したがって、S3 の公開 scGPT 重みは学習初期のモデルである可能性があり、論文の scGPT の数値を生んだ重みではないと考えられる（原因は未確認）。公開重みだけで比べると scGenePT > scGPT の差は報告より大きく見えるため、主張 C1 の再現判定は再学習の結果で行う。
-- 主張 C1 の順位（Pearson ΔTop20）: 公開重み同士では全サブグループで scGenePT > scGPT。ただし上記の理由で scGPT 側を比較に使うのは不適切。RBA 再学習 scGPT（1 seed）は seen 2/2 0.861 で、公開 scGenePT（0.857–0.879）と同程度。5 seed の比較は再学習完了後に行う。
+- **公開 scGPT checkpoint は報告値を大きく下回る**（seen 2/2 0.597 対 0.844、Δall 0.298 対 0.534）。この件は §8 に未確認事項として整理した。**「論文で使われた checkpoint とは別物である」とは断定しない。**
+- 主張 C1 の順位（Pearson ΔTop20）: 公開重み同士では全サブグループで scGenePT > scGPT。ただし scGPT 側の値の由来が未確認であるため、C1 の再現判定は §5.2 の再学習（5 seed）で行う。
 
-### 5.2 再学習（公式 train.py、5 seed）
-実行待ち（§1）。最終 epoch のモデル（train.py どおり）と best_model の両方で評価する。報告値に近いのがどちらかは未確認。
+### 5.2 再学習（公式 train.py、3 モデル × 5 seed）
+区分: **公式実装・公式スクリプトによる再学習での再現**。原著と同じ split（seed 1）・同じ学習 seed（42/23/89/30/12）・同じハイパーパラメータ。15 本すべて rc=0、実測 延べ 33.3 GPU h（1 本 2.0–2.4 h）。ログ `/data/rba/logs/15_scGenePT/full_*.log`、出力 `/data/rba/runs/15_scGenePT/outputs/norman/<model>/seed_<s>/`。
+
+**評価経路の選択（主解析 = 最終 epoch）**: `train.py` L262 の test 評価は `best_model` ではなく最終 epoch の `model` を用いる。これは文献監査の段階（結果を見る前）に特定した事実であり、報告値が train.py で生成されたのであれば最終 epoch 経路が対応する。本報告は**最終 epoch を主解析**、best_model を副解析として両方を記載する。結果として報告値との平均相対差は最終 epoch 1.7%、best_model 2.5% で、最終 epoch の方が報告値に近い（この一致は選択の根拠ではなく、選択後の確認）。
+
+#### Table 5/17（Pearson ΔTop20、report = 原著の 5 seed 平均 ± 表中の ±、repro = RBA 再学習 5 seed 平均 ± SD）
+
+| モデル | サブグループ | 報告値 | 再現値（最終 epoch） | 相対差 | 再現値（best_model） |
+|---|---|---|---|---|---|
+| scGPT | single | 0.509 ± 0.03 | 0.505 ± 0.007 | −0.7% | 0.518 ± 0.021 |
+| scGPT | seen 0/2 | 0.579 ± 0.08 | 0.592 ± 0.132 | +2.2% | 0.618 ± 0.060 |
+| scGPT | seen 1/2 | 0.727 ± 0.04 | 0.722 ± 0.014 | −0.7% | 0.720 ± 0.021 |
+| scGPT | seen 2/2 | 0.844 ± 0.03 | 0.837 ± 0.024 | −0.8% | 0.834 ± 0.018 |
+| scGenePT_NCBI+UniProt | single | 0.507 ± 0.03 | 0.512 ± 0.031 | +1.0% | 0.525 ± 0.020 |
+| scGenePT_NCBI+UniProt | seen 0/2 | 0.660 ± 0.03 | 0.639 ± 0.050 | −3.2% | 0.596 ± 0.090 |
+| scGenePT_NCBI+UniProt | seen 1/2 | 0.745 ± 0.03 | 0.765 ± 0.012 | +2.7% | 0.742 ± 0.020 |
+| scGenePT_NCBI+UniProt | seen 2/2 | 0.872 ± 0.03 | 0.895 ± 0.009 | +2.6% | 0.876 ± 0.011 |
+| scGenePT_GO-all | single | 0.510 ± 0.04 | 0.513 ± 0.018 | +0.5% | 0.510 ± 0.027 |
+| scGenePT_GO-all | seen 0/2 | 0.662 ± 0.04 | 0.609 ± 0.063 | −8.1% | 0.582 ± 0.069 |
+| scGenePT_GO-all | seen 1/2 | 0.745 ± 0.00 | 0.754 ± 0.018 | +1.2% | 0.732 ± 0.025 |
+| scGenePT_GO-all | seen 2/2 | 0.874 ± 0.03 | 0.886 ± 0.024 | +1.4% | 0.870 ± 0.032 |
+
+- 最終 epoch: 12 セル中 11 セルが相対差 5% 以内、12 セルすべてが 10% 以内。**報告値が再現値の mean ± 2SD に入るのは 11/12**。入らないのは GO-all の seen 1/2 のみで、報告値側の ± が 0.00 と表示されている（丸めの可能性。差は 0.009 で相対 1.2%）。
+- best_model: 12 セル中 9 セルが報告値の mean ± 2SD に入る（NCBI+UniProt と GO-all の seen 0/2、GO-all の seen 1/2 が外れる）。
+- seen 0/2 は条件数 9 と少なく、seed 間 SD が 0.05–0.13 と大きい。報告値との差（GO-all −8.1%）はこの変動の範囲内である。
+
+#### Table 3/16（test 全体 116 条件）
+
+| モデル | 指標 | 報告値 | 再現値（最終 epoch） | 相対差 | 再現値（best_model） |
+|---|---|---|---|---|---|
+| scGPT | Pearson ΔTop20 | 0.665 ± 0.01 | 0.661 ± 0.010 | −0.6% | 0.665 ± 0.006 |
+| scGPT | Pearson Δall | 0.534 ± 0.02 | 0.535 ± 0.017 | +0.2% | 0.532 ± 0.018 |
+| scGPT | MSE_Top20 | 0.223 ± 0.01 | 0.228 ± 0.012 | +2.2% | 0.233 ± 0.012 |
+| scGPT | MSE_all | 0.00421 | 0.00410 ± 0.0001 | −2.6% | 0.00416 ± 0.0001 |
+| scGenePT_NCBI+UniProt | Pearson ΔTop20 | 0.696 ± 0.01 | 0.695 ± 0.013 | −0.2% | 0.682 ± 0.010 |
+| scGenePT_NCBI+UniProt | Pearson Δall | 0.557 ± 0.02 | 0.558 ± 0.010 | +0.2% | 0.541 ± 0.022 |
+| scGenePT_NCBI+UniProt | MSE_Top20 | 0.205 ± 0.02 | 0.198 ± 0.009 | −3.3% | 0.202 ± 0.011 |
+| scGenePT_NCBI+UniProt | MSE_all | 0.00403 | 0.00389 ± 0.0001 | −3.5% | 0.00402 ± 0.0001 |
+| scGenePT_GO-all | Pearson ΔTop20 | 0.698 ± 0.02 | 0.686 ± 0.012 | −1.7% | 0.671 ± 0.021 |
+| scGenePT_GO-all | Pearson Δall | 0.554 ± 0.02 | 0.553 ± 0.010 | −0.1% | 0.539 ± 0.022 |
+| scGenePT_GO-all | MSE_Top20 | 0.209 ± 0.02 | 0.209 ± 0.017 | +0.0% | 0.210 ± 0.019 |
+| scGenePT_GO-all | MSE_all | 0.00400 | 0.00393 ± 0.0001 | −1.9% | 0.00396 ± 0.0002 |
+
+- 最終 epoch・best_model とも 12 セルすべてが相対差 5% 以内。報告値に ± があるセル（9/12）はすべて mean ± 2SD に入る。
+- **原著の主張 C1 の方向（scGenePT > scGPT）は再現された**（最終 epoch 5 seed 平均、Pearson ΔTop20）: single 0.505 → 0.512/0.513、seen 0/2 0.592 → 0.639/0.609、seen 1/2 0.722 → 0.765/0.754、seen 2/2 0.837 → 0.895/0.886。ただし single と seen 0/2 では seed 間 SD が差より大きく、この 5 seed だけでは差があるとは言えない（原著も seed 間 SD を併記している）。本監査は C1 の有意性を検定していない。
+- 再現表の全セルは `results/15_scGenePT/repro.tsv`、モデル × 経路別の集計は `results/15_scGenePT/summary_by_source.tsv`。
 
 ### 5.3 逸脱
 - flash-attn のビルド環境、GPU、`cell_graphs.pkl`（control 対応付け）を作成した RNG 状態（原著の状態は不明）。
@@ -117,71 +161,105 @@ Table 3/16（test 全体 116 条件の単純平均）:
 | Additive-Single | train+val | 18 | 0.966 | 0.912 | 0.0673 | 0.00150 |
 | Additive-Regression | train+val | 18 | 0.970 | 0.909 | 0.0412 | 0.00110 |
 
-### 6.3 報告値参照比較（§6.4。**条件集合が異なるため順位逆転の根拠にしない**）
-原著 Table 17 の seen 2/2（18 条件, 5 seed 平均）: scGenePT_GO-all 0.874、NCBI+UniProt 0.872、GEARS 0.869、scGPT 0.844、non-ctrl-mean 0.640、random 0.619。加法モデル（14 または 18 条件）は 0.966–0.970。train+val 範囲の 18 条件は原著の seen 2/2 と同じ条件集合だが、加法モデルは val の単独摂動を使うため学習情報量が原著手法と異なる（原著手法は val を best model 選択にのみ使用）。同じ条件集合での比較（公開 seed-42 checkpoint、Pearson ΔTop20）:
+### 6.3 報告値参照比較と同一条件集合での再集計
+原著 Table 17 の seen 2/2（18 条件, 5 seed 平均）: scGenePT_GO-all 0.874、NCBI+UniProt 0.872、GEARS 0.869、scGPT 0.844、non-ctrl-mean 0.640、random 0.619。加法モデル（14 または 18 条件）は 0.966–0.970。**ただし条件集合が異なるため、この対比を順位逆転の根拠にはしない。**
+
+同一条件集合での再集計（原著手法も加法モデルと同じ条件のみで集計し直した。Pearson ΔTop20、RBA 再学習 5 seed 平均 ± SD、最終 epoch 経路）:
 
 | | train 範囲 14 条件 | train+val 範囲 18 条件 |
 |---|---|---|
-| scGenePT_GO-all | 0.854 | 0.865 |
-| scGenePT_NCBI+UniProt | 0.850 | 0.857 |
-| scGenePT_GO-C / GO-F / GO-P | 0.864 / 0.872 / 0.852 | 0.875 / 0.879 / 0.865 |
+| scGPT（B*） | 0.826 ± 0.024 | 0.837 ± 0.024 |
+| scGenePT_NCBI+UniProt | 0.891 ± 0.010 | 0.895 ± 0.009 |
+| scGenePT_GO-all | 0.879 ± 0.028 | 0.886 ± 0.024 |
 | Additive-Single | **0.967** | **0.966** |
 | Additive-Regression | **0.970** | **0.970** |
 
-順位（点推定）: 加法モデル 2 種が scGenePT の全 5 変種と scGPT（公開 0.631 / 0.597、再学習 seed 42 0.858 / 0.861）を上回り、首位になる。
+- 参考（公開 seed-42 checkpoint、1 seed、同一条件集合）: GO-F 0.872 / GO-C 0.864 / GO-all 0.854 / GO-P 0.852 / NCBI+UniProt 0.850 / scGPT 0.631（14 条件）。
+- **seed 間変動を考慮しても順位は変わらない**: 14 条件での各 seed の値は GO-all 0.846–0.910、NCBI+UniProt 0.878–0.904、scGPT 0.789–0.858 であり、**最良の 1 seed でも加法モデル（0.967 / 0.970）を下回る**。seed 別の集計は `results/15_scGenePT/seed_variation_applicable_subset.tsv`。
+- train+val 範囲の 18 条件は原著の seen 2/2 と同じ条件集合だが、加法モデルは val の単独摂動を使うため学習情報量が原著手法と異なる（原著手法は val を best model 選択にのみ使用）。主解析は train 範囲の 14 条件、train+val は感度解析とする。
 
-図: `results/15_scGenePT/figures/table5_with_additive.png`（公開 checkpoint の値で作成。再学習後に更新する）。
+図: `results/15_scGenePT/figures/table5_with_additive.png`（左: 原著 Table 5 のレイアウト、右: 同一適用条件集合での再集計。エラーバーは学習 seed の SD であり、test 条件のサンプリング由来ではない）。
 
 ### 6.4 不確かさ（判定前に設定済み）
-split は 1 つ。原著手法の条件ごとの値を seed 平均し、適用可能条件単位の対応のある bootstrap（10,000 回）で Δ = M(A) − M(D) の 95% CI。感度解析として遺伝子クラスター bootstrap。seed 間変動は別記。適用可能条件は 14–18 件と少ない。
+split は 1 つ。原著手法の条件ごとの値を 5 seed で平均し、適用可能条件単位の対応のある bootstrap（10,000 回）で Δ = M(A) − M(D) の 95% CI。感度解析として遺伝子クラスター bootstrap。seed 間変動は別記。適用可能条件は 14–18 件と少ない。
 
-## 7. 暫定 Claim Audit
-主要比較（事前指定）: C1/C3 × Pearson ΔTop20 × seen 2/2（train 範囲 14 条件）。A = scGenePT_GO-all と scGenePT_NCBI+UniProt、D = Additive-Single / Additive-Regression（別々に判定）。
-**現時点の A は公開 seed-42 checkpoint の値（1 seed）**で、5 seed 再学習の結果で置き換える予定。
-B* = scGPT。値は 2 通りある。
-- 公開 checkpoint: 14 条件で 0.631、18 条件で 0.597。学習初期の重みの疑いがある（§5.1）。
-- RBA 再学習 seed 42: 14 条件で 0.858、18 条件で 0.861。
+## 7. Claim Audit（主要比較は確定、未実行手法に関わる主張は判定不能）
+主要比較（事前指定）: C1/C3 × Pearson ΔTop20 × seen 2/2 × train 範囲 14 条件。A = scGenePT_GO-all と scGenePT_NCBI+UniProt（**RBA 再学習 5 seed 平均、最終 epoch 経路**）、D = Additive-Single / Additive-Regression（別々に判定）、B* = scGPT（同じく RBA 再学習 5 seed 平均）。
 
-どちらを使っても M(D)（0.966–0.970）> M(B*) になる。今回の判定は「逆転」なので、B* の選び方で判定は変わらない。
-
-| A | D | 範囲 | n | M(A) | M(D) | M(B*) 公開 / 再学習 | Δ = M(A)−M(D) | 95% CI（条件 bootstrap） | 遺伝子クラスター CI | 判定 |
+| A | D | 範囲 | n | M(A) | M(D) | M(B*) | Δ = M(A)−M(D) | 95% CI（条件 bootstrap, 10,000） | 遺伝子クラスター CI | 判定 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| GO-all | Single | train | 14 | 0.854 | 0.967 | 0.631 / 0.858 | −0.113 | [−0.163, −0.071] | [−0.208, −0.049] | **逆転** |
-| GO-all | Regression | train | 14 | 0.854 | 0.970 | 0.631 / 0.858 | −0.116 | [−0.166, −0.073] | [−0.210, −0.046] | **逆転** |
-| NCBI+UniProt | Single | train | 14 | 0.850 | 0.967 | 0.631 / 0.858 | −0.117 | [−0.172, −0.073] | [−0.225, −0.051] | **逆転** |
-| NCBI+UniProt | Regression | train | 14 | 0.850 | 0.970 | 0.631 / 0.858 | −0.120 | [−0.180, −0.071] | [−0.238, −0.043] | **逆転** |
-| GO-all | Single / Regression | train+val | 18 | 0.865 | 0.966 / 0.970 | 0.597 / 0.861 | −0.100 / −0.105 | いずれも 0 を含まない | 同左 | 逆転（感度解析） |
-| NCBI+UniProt | Single / Regression | train+val | 18 | 0.857 | 0.966 / 0.970 | 0.597 / 0.861 | −0.109 / −0.113 | いずれも 0 を含まない | 同左 | 逆転（感度解析） |
+| GO-all | Additive-Single | train | 14 | 0.879 | 0.967 | 0.826 | −0.088 | [−0.120, −0.058] | [−0.144, −0.039] | **逆転** |
+| GO-all | Additive-Regression | train | 14 | 0.879 | 0.970 | 0.826 | −0.091 | [−0.123, −0.061] | [−0.147, −0.041] | **逆転** |
+| NCBI+UniProt | Additive-Single | train | 14 | 0.891 | 0.967 | 0.826 | −0.076 | [−0.104, −0.048] | [−0.126, −0.030] | **逆転** |
+| NCBI+UniProt | Additive-Regression | train | 14 | 0.891 | 0.970 | 0.826 | −0.079 | [−0.111, −0.048] | [−0.137, −0.028] | **逆転** |
+| GO-all | Single / Regression | train+val | 18 | 0.886 | 0.966 / 0.970 | 0.837 | −0.080 / −0.084 | [−0.107, −0.053] / [−0.110, −0.059] | [−0.131, −0.034] / [−0.134, −0.042] | 逆転（感度解析） |
+| NCBI+UniProt | Single / Regression | train+val | 18 | 0.895 | 0.966 / 0.970 | 0.837 | −0.071 / −0.075 | [−0.096, −0.045] / [−0.101, −0.049] | [−0.115, −0.025] / [−0.123, −0.030] | 逆転（感度解析） |
+
+いずれも M(D) > M(A) かつ CI が 0 を含まず、さらに M(D) > M(B*) であるため、`docs/experiment_plan.md` §8.3 の「逆転」に該当する。B* を公開 scGPT checkpoint（14 条件 0.631）に置き換えても M(D) > M(B*) は変わらず、判定は変わらない。
 
 順位（点推定, train 14 条件, Pearson ΔTop20）:
-- 原著手法のみ（公開重み）: GO-F 0.872 > GO-C 0.864 > GO-all 0.854 > GO-P 0.852 > NCBI+UniProt 0.850 > scGPT 0.631。
-- 加法モデルを追加: Additive-Regression 0.970 > Additive-Single 0.967 > 上記の原著手法。
+- 原著手法のみ（RBA 再学習 5 seed 平均）: NCBI+UniProt 0.891 > GO-all 0.879 > scGPT 0.826。
+- 加法モデルを追加: **Additive-Regression 0.970 > Additive-Single 0.967 > NCBI+UniProt 0.891 > GO-all 0.879 > scGPT 0.826**。
 
-副次的比較（Table 3 の指標を seen 2/2 の適用可能 14 条件で集計し直したもの。train 範囲。多重性は未調整）:
-- Pearson Δall: Single・Regression とも逆転。
-- MSE_Top20: Single・Regression とも逆転。
-- MSE_all: Single は「明確な差なし」（CI の上限 +0.0001 / 0.0000）、Regression は逆転。
-- train+val 範囲では 4 指標すべてで逆転。
+副次的比較（Table 3 の指標を同じ 14 条件で集計し直したもの。train 範囲、多重性は未調整。MSE は符号を反転して「大きいほど良い」に揃えて判定）:
+
+| 指標 | Additive-Single | Additive-Regression |
+|---|---|---|
+| Pearson Δall | 逆転（Δ −0.176 / −0.161、CI は 0 を含まない） | 逆転（Δ −0.170 / −0.155） |
+| MSE_Top20 | 逆転（Δ −0.062 / −0.051） | 逆転（Δ −0.091 / −0.081） |
+| MSE_all | **明確な差なし**（GO-all: Δ −0.00064, CI [−0.00126, +0.00003]；NCBI+UniProt: Δ −0.00060, CI [−0.00118, +0.00001]） | 逆転（Δ −0.00118 / −0.00114） |
+
+train+val 範囲（18 条件）では 4 指標すべてで Single・Regression とも逆転。
 
 | 主張 | 尺度 × サブグループ | Additive-Single | Additive-Regression |
 |---|---|---|---|
-| C1/C3 scGenePT > scGPT（seen 2/2, 主要比較） | Pearson ΔTop20 | **逆転**（暫定、A は 1 seed） | **逆転**（暫定、A は 1 seed） |
-| 同（副次） | Table 3 の 3 指標（14 条件） | 評価尺度によって異なる（MSE_all のみ明確な差なし） | 逆転（全指標） |
-| C1 | single / seen 0/2 / seen 1/2 | 判定不能（加法比較不能、0 件） | 判定不能（加法比較不能、0 件） |
-| C2 seen 0/2 で最大の改善 | seen 0/2 | 判定不能（加法比較不能） | 判定不能（加法比較不能） |
-| C1 Table 3 全体 | 116 条件 | 全体値では比較不能（適用は 14/116） | 同左 |
-| C4 GEARS に匹敵 | 全 | GEARS は未実行。報告値参照のみ | 同左 |
+| C1/C3 scGenePT > scGPT（seen 2/2, 主要比較） | Pearson ΔTop20 | **逆転** | **逆転** |
+| 同（副次） | Table 3 の 3 指標（14 条件） | 評価尺度によって異なる（MSE_all のみ明確な差なし、他 2 指標は逆転） | 逆転（3 指標とも） |
+| C1 | single / seen 0/2 / seen 1/2 | 判定不能（加法モデル適用 0 件） | 判定不能（加法モデル適用 0 件） |
+| C2 seen 0/2 で最大の改善 | seen 0/2 | 判定不能（加法モデル適用 0 件） | 判定不能（加法モデル適用 0 件） |
+| C1 Table 3 全体 | 116 条件 | 全体値では比較不能（適用は 14/116 = 12%） | 同左 |
+| C4 GEARS に匹敵 | 全 | 判定不能（GEARS 未実行、報告値参照のみ） | 同左 |
 
-- 注記: 判定は A の seed 間変動を含まない（1 seed）。条件数は 14–18 と少ない。seen 2/2 のうち 4 条件（ETS2・UBASH3A を含む）は train に構成遺伝子が無い。加法モデルが原著手法を上回ったのは seen 2/2 だけで、他のサブグループの主張は検証していない。単一指標の結果をもって原著の全主張を否定するものではない。
-- 図: `results/15_scGenePT/figures/table5_with_additive.png`（Notebook の SOURCES の先頭 = RBA 再学習の値で描画。現在は scGPT のみ）
+注記:
+- 「逆転」は**原著の評価条件のうち加法モデルが適用できる seen 2/2 の 14（または 18）条件**に限った判定である。原著の主張の大部分（single 37 条件、seen 0/2 9 条件、seen 1/2 52 条件、全体 116 条件）は加法モデルで検証できず、判定していない。test 条件の 88% は比較の対象外である。
+- seen 2/2 の 18 条件のうち 4 条件（ETS2・UBASH3A を含む）は、GEARS の「seen 2/2」定義にもかかわらず構成遺伝子の単独摂動が train に無い（§4）。主解析（train 範囲）ではこの 4 条件を適用不能として除外している。
+- 条件数が 14–18 と少ないため、CI は条件のサンプリング由来の不確かさを表す。学習 seed 由来の変動は §6.3 に別記した（最良 seed でも結論は変わらない）。
+- 同等性マージンは `docs/experiment_plan.md` v0.3 で未設定のため、「明確な差なし」を「同等」とは解釈しない。
+- 本監査は「原著手法が劣る」ことを一般に示すものではない。scGenePT の LLM 埋め込みが scGPT を上回るという原著の方向（C1）自体は §5.2 で再現されている。
 
 ## 8. 問題と対応、未確認事項、ユーザー判断事項
-- 問題と対応: conda の nvidia チャンネル指定で解決不能 → conda-forge の CUDA 12.1 パッケージに変更。flash-attn ビルドで `pkg_resources` 欠如・`g++` 未検出・CUDA ヘッダ未検出 → setuptools 69.5.1、conda gcc の symlink（`/data/rba/cache/15_scGenePT/bin`）、`CPATH` 指定で解決。同梱 pickle は numpy スカラーを含むため、`numpy.core.multiarray.scalar` と `numpy.dtype` のみ許可する制限 unpickler で読み込んだ。
-- 未確認: 公開 scGPT 重みが報告値と合わない原因（学習初期の重みの可能性）。論文値を生んだ評価経路（最終 epoch か best_model か）、Table 3 全体値の集計方法、表中 ± の定義、GEARS/random/non-ctrl-mean の実装、Table 2 の「69」、正規化方法、flash-attn の sm_89 上の数値動作、control 対応付けの RNG 状態。
-- 判断済み: 再学習 15 本は了承・投入済み。残り 4 変種は未実施（統括判断）。
-- ユーザー（統括）判断が必要: (3) GEARS / random / non-ctrl-mean を独自再実装するか（現状は報告値参照のみ）。
 
-## 9. 次の作業
-1. `published_eval_scgpt` と再学習の完了後、`/data/conda/envs/rba-jupyter/bin/python scripts/papers/15_scGenePT/build_notebook.py` → nbconvert で Notebook を再実行（kernel `rba-scgenept`）し、§5・§6・§7 を更新。
-2. 再学習 15 本は投入済み（tmux `15_queue`、ログ `/data/rba/logs/15_scGenePT/run_queue.log` と `full_<model>_s<seed>.log`）。完了条件: `QUEUE_DONE`。
-3. 再学習完了後に主要比較の Claim Audit を確定。
+### 8.1 公開 scGPT checkpoint が報告値と合わない件（未確認）
+確認済みの事実のみを列挙する。
+
+1. S3 `czi-scgenept-public` の Norman 用 scGPT checkpoint（`best_model_scgpt_...`, seed 42）を公式 `evaluate-perturbation.py` 相当の経路（batch 64）で評価すると、seen 2/2 の Pearson ΔTop20 は **0.597**、test 全体では ΔTop20 0.537 / Δall 0.298 / MSE_Top20 0.306 / MSE_all 0.0059（`results/15_scGenePT/summary_by_source.tsv`、source = `published ckpt seed42`）。原著 Table 17 / 16 の報告値は seen 2/2 **0.844**、全体 0.665 / 0.534 / 0.223 / 0.00421。
+2. 同じ S3 の scGenePT 5 変種の checkpoint では、このような乖離は生じていない（§5.1。最大の差は GO-F の seen 0/2 で −10%）。つまり評価経路そのものの誤りでは説明しにくい。
+3. この値は、RBA が公式 train.py で **1 epoch だけ**学習した scGPT の test 値（全体 ΔTop20 0.550 / Δall 0.301 / MSE_Top20 0.309 / MSE_all 0.0059。`timing_ep1`）とほぼ一致する。
+4. 一方、RBA が公式 train.py で **20 epoch** 学習した scGPT（5 seed）は seen 2/2 0.837 ± 0.024、全体 0.661 ± 0.010 で、報告値と相対差 1% 以内である（§5.2）。
+
+これらは「公開されている scGPT の重みが、学習初期の状態に相当する挙動を示す」ことを示すが、**論文の数値を生んだ checkpoint と別物であると断定する根拠にはならない**（アップロード経路、ファイル名と中身の対応、評価時の設定差など、確認できていない可能性が残る）。czi-ai/scGenePT のコードおよび S3 の内容からはこれ以上の特定ができない。
+
+**この件は本報告の判定を変えない**: (a) 原著再現（§5.2）は公開 checkpoint ではなく公式 train.py による再学習で行っており、scGPT も scGenePT も報告値を再現している。(b) Claim Audit（§7）の B* は再学習 scGPT（0.826）でも公開 checkpoint（0.631）でも M(D) = 0.967–0.970 を下回るため、判定「逆転」は変わらない。
+
+### 8.2 その他の問題と対応
+- conda の nvidia チャンネル指定で依存解決不能 → conda-forge の CUDA 12.1 パッケージに変更。
+- flash-attn 1.0.4 のビルドで `pkg_resources` 欠如・`g++` 未検出・CUDA ヘッダ未検出 → setuptools 69.5.1、conda gcc の symlink（`/data/rba/cache/15_scGenePT/bin`）、`CPATH` 指定で解決。sm_89 上で動作を確認。
+- 同梱 pickle は numpy スカラーを含むため、`numpy.core.multiarray.scalar` と `numpy.dtype` のみ許可する制限 unpickler で読み込んだ。
+- 公開 checkpoint の評価で scGPT が CUDA OOM → `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` で公式 batch 64 のまま成功（batch 縮小の逸脱なし）。最初の取り消しをキュー記録に `END rc=killed_by_15` として残したが、統括の指示により以後は CANCEL として記録する。
+
+### 8.3 未確認事項
+- 公開 scGPT 重みが報告値と合わない原因（§8.1）。
+- 論文値を生んだ評価経路（最終 epoch か best_model か）。本報告は train.py L262 に基づき最終 epoch を主解析としたが、原著の明記はない。
+- Table 3/16 の全体値の集計方法（条件の単純平均と仮定）、表中の「±」の定義（SD か SEM か）。
+- GEARS / random perturbation / non-ctrl-mean の実装・設定（非公開。報告値参照のみ）。
+- Table 2 の test two-gene「69」（79 の誤記の可能性）。
+- 前処理の正規化方法（log1p(CP10k) か）、flash-attn の sm_89 上の数値再現性、`cell_graphs.pkl` の control 対応付けの RNG 状態。
+
+### 8.4 統括判断により未実施
+- **残り 4 変種（scGenePT_NCBI, GO-F, GO-C, GO-P）× 5 seed = 20 本の再学習（約 46 GPU h）**: 未実施。理由は GPU 時間の優先順位（2026-12-10 統括判断）。Phase 4 以降の候補。GO-F / GO-C / GO-P は公開 seed-42 checkpoint の再評価のみ（1 seed、§5.1）、NCBI は Norman の公開重みも無いため再現値が無い。これにより、原著 Table 5/17 の 7 変種のうち 5 seed 再現があるのは 3 行（scGPT, GO-all, NCBI+UniProt）であり、主張 C2（GO-C/F/P の比較）は本監査では検証していない。
+- GEARS / random / non-ctrl-mean の独自再実装: 未実施（コード非公開）。実施するかは統括判断待ち。
+
+## 9. 次の作業（提案）
+1. 統括による commit・`scripts/update_progress.py` の実行。
+2. Phase 4（横断集約）で、本論文の主要比較が「加法モデル適用可能な test 条件が 12%（14/116）」という強い制約の下での判定であることを明示する。
+3. 任意: 残り 4 変種の再学習（約 46 GPU h）、GEARS の再実装。いずれも統括判断。

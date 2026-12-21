@@ -289,7 +289,10 @@ code("""def method_percond(source):
             out[name] = sum(pc[list(R.METRICS)] for pc in d.values()) / len(d)
             out[name]["subgroup"] = TEST_SUB.reindex(out[name].index).values
     return out
-SOURCES = [s for s in ["retrained:bestmodel", "retrained:lastepoch", "published"] if len(method_percond(s))]
+# Primary = retrained:lastepoch, because train.py L262 evaluates the LAST-epoch `model` (not best_model);
+# this code path was identified in the literature audit before any result was seen. bestmodel and the published
+# checkpoints are reported alongside it.
+SOURCES = [s for s in ["retrained:lastepoch", "retrained:bestmodel", "published"] if len(method_percond(s))]
 BA = []
 for src in SOURCES:
     MP = method_percond(src)
@@ -319,32 +322,81 @@ def rank_table(src, scope, kind, metric_key):
 for src in SOURCES:
     print("==", src, "| train scope | Additive-Single | Pearson ΔTop20"); print(rank_table(src, "train", "single", "pearson_delta_de").round(4).to_string())
     print("==", src, "| train scope | Additive-Regression | Pearson ΔTop20"); print(rank_table(src, "train", "regression", "pearson_delta_de").round(4).to_string()); print()""")
-code("""# Figure: Table 5 layout (Pearson ΔTop20 by subgroup) + additive models on seen 2/2 (applicable subsets), and seen 2/2 subset panel
+code("""# Seed-level variation of the original methods on the additive-applicable subsets (NOT test-condition sampling)
+rows = []
+for (name, path), d in FT.items():
+    for scope in ADD:
+        app = list(ADD_EVAL[(scope, "single")].index)
+        v = pd.Series({s: pc.loc[app, "pearson_delta_de"].mean() for s, pc in d.items()})
+        rows.append({"method": name, "eval_path": path, "info_scope": scope, "n_applicable": len(app),
+                     "mean": v.mean(), "sd_over_seeds": v.std(ddof=1), "n_seeds": len(v)})
+SEEDVAR = pd.DataFrame(rows).sort_values(["eval_path", "info_scope", "method"])
+SEEDVAR.to_csv(RES_DIR / "seed_variation_applicable_subset.tsv", sep="\t", index=False)
+SEEDVAR.round(4)
+""")
+code("""# Figure: original Table 5 layout + the two additive models (applicable only to seen 2/2).
+# Palette = dataviz reference categorical slots 1-5 in their validated fixed order (validator script needs node,
+# which is not installed here; the order is used unmodified). Hatch on the additive bars = secondary encoding.
+PAL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
+TXT, GRID = "#191919", "#d5d5d5"
 src = SOURCES[0] if SOURCES else None
 if src:
+    plt.rcdefaults()   # scanpy/scgpt change rcParams on import
+    plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 8, "ytick.labelsize": 7.5,
+                         "figure.dpi": 110, "savefig.facecolor": "white", "figure.facecolor": "white"})
     MP = method_percond(src)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4), gridspec_kw={"width_ratios": [3, 2]})
-    names = [n for n in ["scGPT", "scGenePT_NCBI+UniProt", "scGenePT_GO-all", "scGenePT_GO-C", "scGenePT_GO-F", "scGenePT_GO-P"] if n in MP]
-    w = 0.8 / (len(names) + 1)
+    path = src.split(":")[-1]
+    names = [n for n in ["scGPT", "scGenePT_NCBI+UniProt", "scGenePT_GO-all"] if n in MP]
+    def seed_vals(name, conds):
+        d = FT.get((name, path), {})
+        return pd.Series({s: pc.loc[conds, "pearson_delta_de"].mean() for s, pc in d.items()})
+    fig, axes = plt.subplots(1, 2, figsize=(9.4, 3.6), gridspec_kw={"width_ratios": [1.45, 1]})
+    # --- left: all test conditions, by subgroup (original layout of Table 5)
+    ax = axes[0]; w = 0.8 / (len(names) + 2)
     for i, n in enumerate(names):
-        y = [MP[n].loc[MP[n].subgroup == sg, "pearson_delta_de"].mean() for sg in R.SUBGROUP_ORDER]
-        axes[0].bar(np.arange(4) + i * w, y, w, label=f"{n} ({src}, all conditions)")
-    axes[0].bar(3 + len(names) * w, ADD_EVAL[("train", "single")]["pearson_delta_de"].mean(), w, color="k", label="Additive-Single (train; 14/18 applicable)")
-    axes[0].set_xticks(np.arange(4) + 0.35); axes[0].set_xticklabels([R.SUBGROUP_LABEL[s] for s in R.SUBGROUP_ORDER])
-    axes[0].set_ylabel("Pearson ΔTop20"); axes[0].set_ylim(0, 1.05); axes[0].legend(fontsize=6, loc="upper left")
-    axes[0].set_title("Table 5 layout (additive not applicable to single / seen 0/2 / seen 1/2)", fontsize=9)
+        y, e = [], []
+        for sg in R.SUBGROUP_ORDER:
+            cs = [c for c in MP[n].index if TEST_SUB.get(c) == sg]
+            v = seed_vals(n, cs); y.append(v.mean()); e.append(v.std(ddof=1) if len(v) > 1 else np.nan)
+        ax.bar(np.arange(4) + i * w, y, w * 0.9, color=PAL[i], label=f"{n} ({len(seed_vals(n, list(MP[n].index)))} seeds)")
+        ax.errorbar(np.arange(4) + i * w, y, yerr=e, fmt="none", ecolor=TXT, elinewidth=1, capsize=2.5)
+    for j, kind in enumerate(("single", "regression")):
+        ax.bar(3 + (len(names) + j) * w, ADD_EVAL[("train", kind)]["pearson_delta_de"].mean(), w * 0.9,
+               color=PAL[3 + j], hatch="///", edgecolor="white", linewidth=0.6,
+               label=f"Additive-{kind.capitalize()} (train scope; seen 2/2 only, 14/18 cond.)")
+    ax.set_xticks(np.arange(4) + 0.35); ax.set_xticklabels([R.SUBGROUP_LABEL[s] for s in R.SUBGROUP_ORDER])
+    ax.set_ylabel("Pearson ΔTop20"); ax.set_ylim(0, 1.18)
+    ax.set_title("All test conditions per subgroup (Table 5 layout)", fontsize=9, color=TXT)
+    ax.legend(fontsize=6.2, loc="upper left", framealpha=0.9)
+    # --- right: identical applicable subset, all methods recomputed on it
+    ax = axes[1]
+    labels = names + ["Additive-Single", "Additive-Regression"]
     for j, scope in enumerate(["train", "train+val"]):
         app = list(ADD_EVAL[(scope, "single")].index)
-        vals = {n: MP[n].loc[app, "pearson_delta_de"].mean() for n in names}
-        vals["Additive-Single"] = ADD_EVAL[(scope, "single")]["pearson_delta_de"].mean()
-        vals["Additive-Regression"] = ADD_EVAL[(scope, "regression")]["pearson_delta_de"].mean()
-        axes[1].bar(np.arange(len(vals)) + j * 0.4, list(vals.values()), 0.4, label=f"{scope} applicable (n={len(app)})")
-        labels = list(vals)
-    axes[1].set_xticks(np.arange(len(labels)) + 0.2); axes[1].set_xticklabels(labels, rotation=45, ha="right", fontsize=7)
-    axes[1].set_ylim(0.5, 1.02); axes[1].legend(fontsize=7); axes[1].set_title("seen 2/2, same applicable subset", fontsize=9)
-    plt.tight_layout(); fig.savefig(FIG_DIR / "table5_with_additive.png", dpi=110); fig.savefig(FIG_DIR / "table5_with_additive.svg")
-    plt.show()""")
-
+        y = [seed_vals(n, app).mean() for n in names] + [ADD_EVAL[(scope, k)]["pearson_delta_de"].mean() for k in ("single", "regression")]
+        e = [seed_vals(n, app).std(ddof=1) for n in names] + [np.nan, np.nan]
+        x = np.arange(len(labels)) + j * 0.4
+        cols = [PAL[i] for i in range(len(names))] + [PAL[3], PAL[4]]
+        ax.bar(x, y, 0.36, color=cols, alpha=1.0 if j == 0 else 0.55,
+               hatch=["", "", "", "///", "///"], edgecolor="white", linewidth=0.6,
+               label=f"{scope} scope (n={len(app)})")
+        ax.errorbar(x, y, yerr=e, fmt="none", ecolor=TXT, elinewidth=1, capsize=2.5)
+    ax.set_xticks(np.arange(len(labels)) + 0.2); ax.set_xticklabels(labels, rotation=30, ha="right", fontsize=7)
+    ax.set_ylim(0.5, 1.06); ax.set_ylabel("Pearson ΔTop20")
+    ax.set_title("seen 2/2, same applicable subset", fontsize=9, color=TXT)
+    ax.legend(fontsize=6.5, loc="upper center", ncol=2, framealpha=0.95)
+    for ax in axes:
+        ax.yaxis.grid(True, color=GRID, linewidth=0.6); ax.set_axisbelow(True)
+        for sp in ("top", "right"): ax.spines[sp].set_visible(False)
+    fig.suptitle("scGenePT, Norman GEARS split seed 1: Pearson ΔTop20 with additive baselines", fontsize=9.5, y=1.015, color=TXT)
+    fig.text(0.5, -0.1, f"Original methods: RBA retraining of the official code, 5 training seeds, {path} evaluation. "
+             "Error bars = SD over seeds (training randomness only, not test-condition sampling). "
+             "Additive models are deterministic and apply only to seen 2/2.", ha="center", fontsize=6.5, color="#666666", wrap=True)
+    plt.tight_layout()
+    fig.savefig(FIG_DIR / "table5_with_additive.png", dpi=150, bbox_inches="tight")
+    fig.savefig(FIG_DIR / "table5_with_additive.svg", bbox_inches="tight")
+    plt.show()
+""")
 md("## 12. Metric Audit（副解析）\nPhase 4 の範囲のため本 Notebook では実施しない（参照モデル No-Change / Train Mean は未実行）。原著自身が non-ctrl-mean（≒Train Mean）を報告しており、seen 0/2 で scGenePT を上回る（Table 17: 0.741 vs ≤0.662）ことを記録のみする。")
 md("## 13. Ablation Audit\n原著に非加法性専用の構成要素は無い。主要アブレーションは言語埋め込みの有無（scGPT vs scGenePT）と genePT_X（Table 12–15）、scGPT(−counts/−tokens)（Table 19）。追加実行はしない（Phase 4・承認後）。")
 

@@ -1,0 +1,76 @@
+{
+ "paper_id": "01",
+ "method": "CPA",
+ "dataset": "Norman2019 K562 CRISPRa, CPA preprocessing (Norman2019_prep_new.h5ad, 5,000 HVG, 108,497 cells)",
+ "expression_space": "log1p of total-count normalised counts (scanpy normalize_total default -> log1p -> 5,000 HVG; max 8.87); not re-normalised",
+ "split": "Fig. 5D splits 2-14 of the published h5ad (obs columns split2..split14); ALL 13 are exported because each of the 131 OOD combinations occurs in exactly one split and the Phase 3 main analysis used all of them",
+ "seed_used": "n/a - one model per split, one training run each (the paper reports no seed repeats); the exported CPA predictions come from /data/rba/models/01_CPA/main/model_split{2..14}.pt",
+ "n_test_conditions": 131,
+ "primary_metric": "R2 of the per-gene mean expression, all 5,000 genes and the 20 DE genes (Fig. 5D)",
+ "primary_metric_direction": "higher_is_better",
+ "pred_sources": {
+  "CPA": "regenerated on CPU with scripts/papers/01_CPA/phase4a_export.py = cpa.api.API.predict on the test-split control cells, mean over cells (exactly cpa/api.py evaluate_r2); R2 matches the Phase 2 GPU run to < 1e-7",
+  "linear": "the paper's 'linear' baseline as implemented in Fig4d.ipynb cell 3 ((mean_A + mean_B)/2 over train cells matched by str.contains)",
+  "linear_paper_wording": "the Methods wording of the same baseline (average of the two single-perturbation pseudobulks only)",
+  "random": "the paper's 'baseline' = mean of 1,000 subsampled train cells (sc.pp.subsample, scanpy default random_state=0)",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (per split, train cells only, mode='set')",
+  "AdditiveRegression": "recomputed likewise; lambda per split: [0.1]"
+ },
+ "additive_recompute_check": {
+  "linear_code": {
+   "phase3_model": "linear_code",
+   "n_conditions": 131,
+   "max_abs_diff_R2_mean": 9.316002413939373e-10,
+   "max_abs_diff_R2_mean_DE": 2.862982086071497e-06
+  },
+  "linear_paper": {
+   "phase3_model": "linear_paper",
+   "n_conditions": 131,
+   "max_abs_diff_R2_mean": 9.96269400310723e-10,
+   "max_abs_diff_R2_mean_DE": 1.618538199466002e-06
+  },
+  "random": {
+   "phase3_model": "random",
+   "n_conditions": 131,
+   "max_abs_diff_R2_mean": 1.8736507900740662e-09,
+   "max_abs_diff_R2_mean_DE": 2.707718181227392e-05
+  },
+  "AdditiveSingle": {
+   "phase3_model": "additive_single_train",
+   "n_conditions": 131,
+   "max_abs_diff_R2_mean": 9.26839938131252e-10,
+   "max_abs_diff_R2_mean_DE": 1.5341767891641211e-06
+  },
+  "AdditiveRegression": {
+   "phase3_model": "additive_regression_train",
+   "n_conditions": 131,
+   "max_abs_diff_R2_mean": 6.888284387329691e-10,
+   "max_abs_diff_R2_mean_DE": 1.743553710298329e-06
+  },
+  "CPA": {
+   "phase2_source": "/data/rba/runs/01_CPA/eval/cpa_eval.tsv (GPU run)",
+   "n_conditions": 131,
+   "max_abs_diff_R2_mean": 1.5896657989955543e-08,
+   "max_abs_diff_R2_mean_DE": 7.3057317280245115e-06
+  }
+ },
+ "ctrl_note": "The Fig. 5D metric uses NO control at all (r2_score on absolute expression). ctrl_eval = mean of all 8,907 control cells, provided only so that delta-based secondary metrics can be computed in Phase 4A. ctrl_train = mean of the train control cells of split 2; the per-split train control means differ from it by at most 2.45e-02 per gene, and the exact per-condition value used by Additive-Single is in the extra key ctrl_train_bysplit.",
+ "de20_note": "de20_idx = positions of uns['rank_genes_groups_cov']['A549_<cond>_1+1'] in `genes` (exactly the de_idx that cpa/api.py evaluate_r2 builds). The published h5ad stores 20 genes per condition although the Fig. 5D caption says 'top 100 DEGs' (unresolved; the 20-gene version reproduces the figure).",
+ "extra_keys": {
+  "split": "(C,) which of the splits 2-14 each test condition belongs to",
+  "train_split": "(T,) the split each row of train_means belongs to; train_means holds the train-scope condition means of all 13 splits stacked (the train cell sets differ per split, so the rows are NOT duplicates)",
+  "ctrl_train_bysplit": "(C,G) the train control mean of each condition's own split",
+  "pred__linear_paper_wording": "the second reading of the paper's linear baseline; pred__linear is the code version that produced Fig. 5D",
+  "train_means_warning": "train_means stacks the train-scope means of ALL 13 splits, so a condition that is an OOD test condition in one split also appears as a train row of the other 12 splits. Always filter train_means by train_split == split[i] before using it for test condition i; rba_additive.assert_disjoint was verified per split when the rows were built."
+ },
+ "deviations": [
+  "The CPA predictions were regenerated on CPU from the Phase 2 checkpoints because Phase 2 stored only R2 values, not condition means; the regenerated R2 agrees with the Phase 2 GPU values to < 1e-7 (checks['CPA']).",
+  "train_means is the primary (train-only) information scope; the Phase 3 sensitivity scope train+test is not exported.",
+  "No subgroups exist for this benchmark; `subgroup` is 'n/a' for every condition."
+ ],
+ "unconfirmed": [
+  "Whether the published Fig. 5D image matches the notebook output image the reported values were read from (the published figure could not be downloaded).",
+  "The 'top 100 DEGs' of the Fig. 5D caption vs the 20 genes in the published h5ad.",
+  "The CPA version used by cpa-reproducibility (environment cpa_2) vs facebookresearch/CPA@50e283a."
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "paper_id": "03",
+ "method": "AttentionPert",
+ "dataset": "Norman2019, GEARS preprocessing (perturb_processed.h5ad, 5,045 genes, 91,205 cells, 284 conditions; AttentionPert applies no GO filter)",
+ "expression_space": "log-normalised values distributed by the GEARS authors (max 8.90); not re-normalised",
+ "split": "AttentionPert DataSplitter simulation, Split 1 (= main Table 1); test 116 conditions = combo_seen0 9 / combo_seen1 52 / combo_seen2 18 / unseen_single 37",
+ "seed_used": "Split 1, training repeat 0 of 5",
+ "seed_choice_note": "Phase 2/3 averaged 5 training repeats per split; repeat 0 is exported. Repeat-to-repeat SD of MSE(DE) on Split 1 was 0.009-0.023 (docs/audits/03_AttentionPert.md section 5.2 / 6.2).",
+ "n_test_conditions": 116,
+ "primary_metric": "MSE(DE) = mse_top20_de_non_dropout (Table 1 / Supp Table 3); secondary rho_delta(all) = pearson_delta",
+ "primary_metric_direction": "lower_is_better",
+ "pred_sources": {
+  "AttentionPert": "/data/rba/runs/03_AttentionPert/preds/split1_rep0.npz (pred_mean)",
+  "Ctrl": "mean of all cells with condition=='ctrl' (the paper's Ctrl baseline, Table 1)",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py via scripts/papers/03_AttentionPert/baseline.py (train scope, mode='set')",
+  "AdditiveRegression": "recomputed likewise (lambda=0.1, 5-fold CV, rank 71/71)"
+ },
+ "additive_recompute_check": {
+  "Additive-Single": {
+   "n_conditions": 14,
+   "max_abs_diff_all_metrics": 4.809608461497916e-09,
+   "metrics": [
+    "mse_de",
+    "pearson_delta_all",
+    "pearson_delta_de",
+    "frac_opposite_direction_top20_non_dropout",
+    "frac_sigma_below_1_non_dropout"
+   ]
+  },
+  "Additive-Regression": {
+   "n_conditions": 14,
+   "max_abs_diff_all_metrics": 3.0731391875704617e-09,
+   "metrics": [
+    "mse_de",
+    "pearson_delta_all",
+    "pearson_delta_de",
+    "frac_opposite_direction_top20_non_dropout",
+    "frac_sigma_below_1_non_dropout"
+   ]
+  },
+  "AttentionPert_subgroup_vs_run_log": {
+   "combo_seen0": {
+    "recomputed_mse_de": 0.18634960055351257,
+    "phase2_mse_de": 0.1863496
+   },
+   "combo_seen1": {
+    "recomputed_mse_de": 0.1849258840084076,
+    "phase2_mse_de": 0.1849259
+   },
+   "combo_seen2": {
+    "recomputed_mse_de": 0.09203822910785675,
+    "phase2_mse_de": 0.09203823
+   }
+  }
+ },
+ "ctrl_note": "ctrl_train == ctrl_eval = mean of all cells with condition=='ctrl'. The 'ctrl' condition is in the train split, and the official deeper_analysis / non_dropout_analysis use the mean of all control cells.",
+ "de20_note": "de20_idx = uns['top_non_dropout_de_20'] (the genes of the primary metric mse_top20_de_non_dropout), mapped to positions in `genes`. The secondary pearson_delta_de instead uses rank_genes_groups_cov_all[:20] (not exported).",
+ "deviations": [
+  "One of 5 splits and one of 5 training repeats is exported; Phase 2/3 used all 25 runs.",
+  "train_means is the primary (train-only) information scope; the train+val sensitivity scope is not exported.",
+  "CPA / GEARS (the paper's comparison methods) were never run in Phase 2 (no runnable code / settings in the official repo), so no prediction arrays exist for them."
+ ],
+ "unconfirmed": [
+  "Identity of the authors' reduced GO graph and gene2vec.npy with the regenerated ones (SharePoint requires login).",
+  "Correct value of the Supp Table 3 Split 4 seen0/2 Ctrl rho_delta (-5.609, out of range; judged a typo)."
+ ],
+ "label_note": "`conditions` keeps the original GEARS labels, so the 10 genes CDKN1A, CDKN1B, CEBPB, COL2A1, FOXL2, ISL2, MAP7D1, PTPN12, SET, SPI1 appear TWICE, once as 'X+ctrl' and once as 'ctrl+X' (20 of the 116 rows). The original benchmark evaluates them as two separate test conditions (they hold different cells), so the rows are NOT duplicates of each other and must not be merged; rba_additive.canonical_condition maps both to the same key, which is intended for the additive fit (mode='set') but not for the evaluation unit."
+}

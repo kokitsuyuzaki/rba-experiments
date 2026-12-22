@@ -1,0 +1,86 @@
+{
+ "paper_id": "08",
+ "method": "Scouter",
+ "dataset": "GEARS Norman perturb_processed.h5ad (Dataverse 6154020, md5 0b7f5cd2...), 91,205 cells x 5,045 genes",
+ "expression_space": "GEARS-preprocessed log-normalised values (expm1 row sums are not constant; normalisation details unconfirmed). No transformation applied.",
+ "split": "Scouter subgroup() split, seed/split 1 (the paper pools splits 1-5; only split 1 is exported per EXPORT_SPEC)",
+ "seed_used": "1",
+ "n_test_conditions": 47,
+ "condition_labels": "Scouter condition_sort, i.e. '+'.join(sorted(label.split('+'))) -- 'ctrl+A' and 'A+ctrl' are the same condition.",
+ "primary_metric": "NormMSE = MSE(true,pred)/MSE(true,ctrl) and 1-PCC = 1 - pearson(true-ctrl, pred-ctrl) on the published top-20 non-dropout DEGs with the perturbed genes removed; pooled median over conditions of 5 splits (Fig. 2e,f)",
+ "primary_metric_direction": "lower_is_better",
+ "subgroup_definition": "Scouter subgroup(): single / seen0 / seen1 / seen2 (number of constituent single perturbations in train_single). NOTE: Scouter's seen1/seen0 is not the same difficulty as GEARS seen1/seen0 (docs/audits/08_Scouter.md §4).",
+ "de20_idx_definition": "published results/degs_all.pkl['norman'][condition] = top-20 non-dropout DEG indices (computed on ALL data) minus the perturbed genes -> 18-20 entries, padded with -1.",
+ "pred_names": {
+  "Scouter": "RBA re-run with the official code (scELMo embeddings, split 1), mean of 300 predicted cells",
+  "Scouter_GenePTv1": "sensitivity analysis with GenePT V1 embeddings (the Methods text names GenePT, the code uses scELMo)",
+  "GEARS": "authors-published prediction (Zenodo deposit), trained/evaluated on the GEARS simulation split -- NOT the Scouter split",
+  "biolord": "authors-published prediction (Zenodo deposit), GEARS simulation split"
+ },
+ "comparator_split_warning": "pred__GEARS and pred__biolord come from the GEARS simulation split (seed 1), whose test set differs from the Scouter split. They are therefore NaN for most conditions in this file. The boolean key in_gears_split_test marks the 15/47 conditions that also belong to the GEARS-split test set and thus carry comparator predictions. Comparing Scouter with GEARS/biolord across these two test sets is NOT like-for-like (docs/audits/08_Scouter.md §4). In addition, the published comparator predictions are stored per RAW GEARS label, so a canonical (condition_sort) label that has both \"A+ctrl\" and \"ctrl+A\" in the GEARS-split test set is ambiguous; those canonical labels were left as NaN rather than picking one. Ambiguous labels: {'GEARS': ['CDKN1A+ctrl', 'CDKN1B+ctrl', 'CEBPB+ctrl', 'COL2A1+ctrl', 'FOXL2+ctrl', 'MEIS1+ctrl', 'OSR2+ctrl', 'PRTG+ctrl', 'PTPN9+ctrl', 'SPI1+ctrl'], 'biolord': ['CDKN1A+ctrl', 'CDKN1B+ctrl', 'CEBPB+ctrl', 'COL2A1+ctrl', 'FOXL2+ctrl', 'MEIS1+ctrl', 'OSR2+ctrl', 'PRTG+ctrl', 'PTPN9+ctrl', 'SPI1+ctrl']}",
+ "pred_sources": {
+  "Scouter": "/data/rba/runs/08_Scouter/scouter_scelmo/pred_means_1.pkl",
+  "Scouter_GenePTv1": "/data/rba/runs/08_Scouter/scouter_genept_v1/pred_means_1.pkl",
+  "GEARS": "/data/rba/raw/scouter_zenodo17239635/scouter_deposit/results/GEARS/GEARS_norman_<subgroup>_1.pkl key 'Pred'",
+  "biolord": "/data/rba/raw/scouter_zenodo17239635/scouter_deposit/results/biolord/biolord_norman_<subgroup>_1.pkl key 'Pred'",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (train scope, mode=\"set\")",
+  "AdditiveRegression": "recomputed with scripts/rba_additive.py (train scope, mode=\"set\", lambda=0.1)"
+ },
+ "not_included": {
+  "Scouter (published predictions)": "deposit results/Scouter/Scouter_norman_1.pkl stores predicted cells only on the DEG columns (key DE_idx), so no full-gene mean vector can be exported.",
+  "Scouter (GEARS split, additional analysis)": "/data/rba/runs/08_Scouter/scouter_scelmo_gears_split -- additional analysis (docs/audits/08_Scouter.md §7b), not part of the main comparison.",
+  "splits 2-5": "pred_means_{2..5}.pkl exist under the same run directories; the primary analysis pools all five splits."
+ },
+ "ctrl_note": "ctrl_train == ctrl_eval == mean over all 7,353 control cells (ctrl belongs to every split in Scouter; Scouter.evaluate uses ctrl_adata).",
+ "applicability_note": "applicable_* is forced to False on single-gene test labels (the additive models are only compared on 2-gene combinations).",
+ "additive_recompute_check": {
+  "applicability_counts_scouter_split_1_train": {
+   "phase3_single": 12,
+   "now_single": 12,
+   "phase3_regression": 25,
+   "now_regression": 25
+  },
+  "NormMSE / 1-PCC vs results/08_Scouter/per_condition_metrics.tsv.gz": {
+   "Additive-Single": {
+    "n": 12,
+    "max_rel_diff_NormMSE": 4.121555178152875e-06,
+    "max_rel_diff_1-PCC": 4.951789405416293e-06
+   },
+   "Additive-Regression": {
+    "n": 25,
+    "max_rel_diff_NormMSE": 2.725220969631526e-06,
+    "max_rel_diff_1-PCC": 5.951364413529602e-06
+   },
+   "Scouter (RBA re-run)": {
+    "n": 47,
+    "max_rel_diff_NormMSE": 1.4211125506126474e-05,
+    "max_rel_diff_1-PCC": 1.8395423758038404e-05
+   },
+   "GEARS": {
+    "n": 15,
+    "max_rel_diff_NormMSE": 5.692279933197866e-06,
+    "max_rel_diff_1-PCC": 2.4065487358041616e-05
+   },
+   "biolord": {
+    "n": 15,
+    "max_rel_diff_NormMSE": 2.793094501129868e-06,
+    "max_rel_diff_1-PCC": 2.1794481008914533e-06
+   }
+  }
+ },
+ "regression_fit": {
+  "lambda": 0.1,
+  "rank": 98,
+  "n_params": 98,
+  "n_train_conditions_canonical": 172
+ },
+ "deviations": [
+  "Only split 1 and only the train-scope additive models are exported.",
+  "Additive predictions are NaN on non-applicable conditions."
+ ],
+ "unconfirmed": [
+  "GEARS preprocessing normalisation details.",
+  "Version of the scELMo embedding file used by the authors (Google Drive, unversioned).",
+  "Why deposit Scouter_norman_5.pkl disagrees with norman.csv."
+ ]
+}

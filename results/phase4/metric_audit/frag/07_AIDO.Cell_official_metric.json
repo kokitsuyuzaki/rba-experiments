@@ -1,0 +1,35 @@
+{
+ "paper_id": "07",
+ "method": "AIDO.Cell",
+ "official_impl": [
+  {"metric": "mse_top20de",
+   "metric_name_in_paper": "MSE on DEGs -- Table 4 (columns 1 Unseen / 0/2 / 1/2 / 2/2 Unseen)",
+   "python_env": "rba-aido-cell",
+   "module_path": "/data/rba/cache/07_AIDO.Cell/work/GEARS/gears/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results, gene_idx=None) -> (metrics, metrics_pert)",
+   "lines": "L63-118 (mse_de at L104-107)",
+   "input_format": "results dict with keys pert_cat, pred, truth, pred_de, truth_de (per-cell arrays). mse_de = MSE of the cell-mean prediction vs the cell-mean truth on the top-20 rank_genes_groups_cov_all genes; the Table 4 value is the unweighted mean over the perturbations of one subgroup.",
+   "importable": true,
+   "notes": "checked: /data/conda/envs/rba-aido-cell/bin/python -c \"import sys; sys.path.insert(0,'/data/rba/cache/07_AIDO.Cell/work/GEARS'); from gears.inference import compute_metrics\" -> OK. This file is byte-identical to the scFoundation fork's gears/inference.py (paper 05) and to cell-gears 0.0.3."},
+  {"metric": "mse_all_genes / pearson / pearson_de (computed but not reported in Table 4)",
+   "metric_name_in_paper": "not reported",
+   "python_env": "rba-aido-cell",
+   "module_path": "/data/rba/cache/07_AIDO.Cell/work/GEARS/gears/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results, gene_idx=None) -> (metrics, metrics_pert)",
+   "lines": "L63-118",
+   "input_format": "as above",
+   "importable": true,
+   "notes": "same import check; these keys are produced by the same call and were stored in rba_test_results.pkl['test_pert_res']."}
+ ],
+ "not_found": [
+  "No AIDO.Cell-specific evaluation code: the ModelGenerator / AIDO.Cell repository does not publish the perturbation benchmark that produced Table 4 (embedding extraction layer, injection point into GEARS, epochs, final hyperparameters are all unstated). RBA re-implemented the integration (scripts/papers/07_AIDO.Cell/, diff in scfoundation_gears_fork.diff) but the metric itself is the GEARS fork's compute_metrics above.",
+  "The mapping of the Table 4 column names to the GEARS subgroups is not stated anywhere (RBA interpretation recorded in docs/audits/07_AIDO.Cell.md §4).",
+  "scFoundation(100M)+GEARS row: reported values only, never re-run inside paper 07."
+ ],
+ "notes": [
+  "The DE genes are recomputed by the fork on ALL data (including test); applied identically to every compared method.",
+  "deeper_analysis / frac_in_range_* exist in the same file but are not used by the AIDO.Cell paper."
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "paper_id": "17",
+ "method": "SAMS-VAE",
+ "official_impl": [
+  {
+   "metric": "ATE_pearsonr (ATE-Pearson) / ATE_r2 / ATE_pearsonr_top20 / ATE_r2_top20",
+   "python_env": "rba-sams-vae",
+   "module_path": "/data/rba/raw/sams_vae_repo/sams-vae/eval.py",
+   "callable": "get_ate_metrics",
+   "signature": "get_ate_metrics(data_ate, model_ate) -> dict",
+   "input_format": "two AnnData objects with the SAME obs order (test perturbations) and var order (5,000 HVG), X = average treatment effects. The Pearson is computed on the FLATTENED matrices; the top-20 gene set is argpartition of |data_ate.X| per perturbation.",
+   "importable": true,
+   "notes": "checked: PYTHONPATH=/data/rba/raw/sams_vae_repo/sams-vae /data/conda/envs/rba-sams-vae/bin/python -c 'from eval import get_ate_metrics' -> OK, signature (data_ate, model_ate). Run from a directory without an 'inspect.py'."
+  },
+  {
+   "metric": "evaluation target: observed average treatment effects ('perturbseq')",
+   "python_env": "rba-sams-vae",
+   "module_path": "/data/rba/raw/sams_vae_repo/sams-vae/sams_vae/analysis/average_treatment_effects.py",
+   "callable": "estimate_data_average_treatment_effects",
+   "signature": "estimate_data_average_treatment_effects(adata, label_col, control_label, method: Literal['mean','perturbseq'], compute_fdr=False) -> AnnData",
+   "input_format": "adata with X = raw counts of the 5,000 HVG and obs[label_col] = treatment labels; 'perturbseq' normalises each cell to 1e4 over the HVG counts, takes log2(x+1) and subtracts the mean of the control cells. It is called with ALL cells (split=None).",
+   "importable": true,
+   "notes": "checked with the same command -> OK."
+  },
+  {
+   "metric": "test IWELBO (basis of the Relative IWELBO panel)",
+   "python_env": "rba-sams-vae",
+   "module_path": "/data/rba/raw/sams_vae_repo/sams-vae/sams_vae/models/utils/predictor.py",
+   "callable": "PerturbationPlatedPredictor.compute_predictive_iwelbo",
+   "signature": "compute_predictive_iwelbo(self, loaders, n_particles) -> pd.DataFrame with column 'IWELBO'",
+   "input_format": "a trained model + guide wrapped in the predictor and the test dataloader; K=100 particles; the relative value subtracts the SAMS-VAE correlated f=0 run of the same split",
+   "importable": true,
+   "notes": "checked: 'import sams_vae.models.utils.predictor' -> OK (the class is PerturbationPlatedPredictor, not GeneralizedPerturbationModelPredictor). NOT APPLICABLE to a deterministic additive prediction: it needs a probabilistic model and it encodes the test cells' expression."
+  }
+ ],
+ "not_found": [
+  "The 'naive linear model' of Fig. 9 (the paper's only additive-style comparison): no code or specification released - the single-perturbation source, split/seed and space are unknown.",
+  "The code that drew Fig. 4 from the per-run CSV is the authors' notebook (paper/experiments/norman_ood figures.ipynb), which is available; the W&B sweep ids are empty in the repo."
+ ]
+}

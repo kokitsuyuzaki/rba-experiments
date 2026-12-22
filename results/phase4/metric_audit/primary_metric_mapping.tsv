@@ -1,0 +1,19 @@
+pack	primary_metric_in_paper	mapped_metric	mapped_gene_set	note
+01_CPA	R2 of the per-gene mean expression, all 5,000 genes and the 20 DE genes (Fig. 5D)	r2_raw	top20DE	DEG R^2（原著 evaluate_r2 の DEG 版）
+02_GEARS	mse_top20_de_non_dropout normalised by No-Perturb (Fig. 2f)	mse	top20DE	mse_top20_de_non_dropout（Fig.2f は No-Perturb で正規化）
+03_AttentionPert	MSE(DE) = mse_top20_de_non_dropout (Table 1 / Supp Table 3); secondary rho_delta(all) = pearson_delta	mse	top20DE	mse_top20_de_non_dropout（Table 1）
+04_scGPT	Pearson_delta (and Pearson_delta+de) from scgpt.utils.compute_perturbation_metrics (Supp Table 6)	pearson_delta	top20DE	Pearson_delta +de（Fig.5）
+05_scFoundation	MSE on top-20 DE genes (fork inference.compute_metrics mse_de), simple mean within subgroup (Fig. 5b)	mse	top20DE	mse_de = top-20 DE MSE（Fig.5b）
+06_GeneCompass	Top-20 DE MSE (GEARS compute_metrics mse_de), Fig. 5b	mse	top20DE	Top20 DE MSE（Fig.5b）
+07_AIDO.Cell	MSE on top-20 DE genes (fork inference.compute_metrics mse_de), mean over conditions per Table 4 column	mse	top20DE	MSE(top20 DE)（Table 4）
+08_Scouter	NormMSE = MSE(true,pred)/MSE(true,ctrl) and 1-PCC = 1 - pearson(true-ctrl, pred-ctrl) on the published top-20 non-dropout DEGs with the perturbed genes removed; pooled median over conditions of 5 splits (Fig. 2e,f)	normalized_mse_nochange	top20DE	NormMSE（No-Change 正規化）
+09_scLong	mse_top20_de_non_dropout (SI Table 1 / Fig. 2b MSE)	mse	top20DE	mse_top20_de_non_dropout（SI Table 1）
+10_PertAdapt	MSE (top-20 DE, condition pseudobulk, absolute expression) - Table 1	mse	top20DE	MSE top-20 DE（Table 1）
+11_TxPert	Pearson delta over all 5,045 genes vs batch-matched control (Fig. 3B / Fig. 11)	pearson_delta	top20DE	Pearson delta（Fig.3B）
+12_scLAMBDA	PCC_delta on all 5,044 HVGs (Fig. 5b-f)	pearson_delta	all	PCC_delta on HVG（Fig.5b）
+13_biolord	normalized MSE on the top-20 non-zero DE genes = (subgroup mean MSE) / (GEARS no-perturbation subgroup mean MSE) - Extended Data Fig. 2b. RATIO OF MEANS, not mean of ratios. pred__NoPerturb is exported so the denominator can be recomputed on any subset.	normalized_mse_nochange	top20DE	normalized MSE（seen2）
+14_GenePert	RMSE and Pearson r of control-centred condition means over all genes (Table 3, doubles)	rmse	all	RMSE（Table 3、全遺伝子）
+14_GenePert_wessels	RMSE and Pearson r of control-centred condition means over all genes (Table 3, doubles)	rmse	all	RMSE（Table 3 の Wessels 列、全遺伝子）
+15_scGenePT	Pearson delta top-20 DE (pearson_delta_de), subgroup means	pearson_delta	top20DE	Pearson ΔTop20（Table 5/17）
+16_SC-MAMBA2	pearson_delta and pearson_delta_de (Fig. 4a), subgroup means	pearson_delta	top20DE	Pearson delta de（Fig.4a）
+17_SAMS-VAE	ATE-Pearson (test): Pearson of the flattened (33 x 5000) ATE matrices (eval.get_ate_metrics['ATE_pearsonr'])	pearson_delta	all	ATE-Pearson（Fig.4 左）※主根拠は Relative IWELBO（対応づけ不能）

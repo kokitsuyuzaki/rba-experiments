@@ -1,0 +1,71 @@
+{
+ "paper_id": "17",
+ "method": "SAMS-VAE",
+ "dataset": "Norman2019 as distributed by sc-pert/figshare 34027562 (111,255 cells x 19,018 genes; evaluation uses the 5,000 highly_variable genes and layers['counts'])",
+ "expression_space": "'perturbseq': per cell 1e4 * counts / sum(HVG counts), then log2(x+1). NOTE the library size is the sum over the 5,000 HVG only.",
+ "split": "official NormanOODCombinationDataModule._get_split_labels(frac_combinations_test=0.25), split_seed 0-4 x frac_combinations_train 0/0.25/0.5/0.75 (f = 1.0 skipped: in-distribution); 33 test combinations per cell",
+ "seed_used": "training seed 0 for every run (the paper's setting); the 5 split seeds are the uncertainty unit of Phase 3",
+ "n_test_conditions": 660,
+ "n_test_conditions_per_cell": 33,
+ "primary_metric": "ATE-Pearson (test): Pearson of the flattened (33 x 5000) ATE matrices (eval.get_ate_metrics['ATE_pearsonr'])",
+ "primary_metric_direction": "higher_is_better",
+ "ate_convention": "y_true and pred__* are condition means = ATE + ctrl_eval; subtract ctrl_eval to get the ATE matrices the official metric consumes. The generative models predict only an ATE, so their absolute level here is the observed control level by construction.",
+ "ate_identity_check_max_abs_diff": 4.3392181396484375e-05,
+ "iwelbo_note": "the paper's other primary metric (relative test IWELBO) cannot be defined for a deterministic additive prediction (no likelihood; the IWELBO also encodes the test cells' expression). Phase 3 judged it '\u5224\u5b9a\u4e0d\u80fd\uff08\u8a55\u4fa1\u5c3a\u5ea6\u304c\u52a0\u6cd5\u30e2\u30c7\u30eb\u306b\u5b9a\u7fa9\u4e0d\u80fd\uff09'. Not in this file.",
+ "pred_sources": {
+  "SAMS-VAE": "/data/rba/runs/17_SAMS-VAE/ate/sams_vae_correlated_f<frac>_s<split>.model_ate.h5ad",
+  "CPA-VAE": "/data/rba/runs/17_SAMS-VAE/ate/cpa_vae_f<frac>_s<split>.model_ate.h5ad",
+  "ConditionalVAE": "/data/rba/runs/17_SAMS-VAE/ate/conditional_vae_f<frac>_s<split>.model_ate.h5ad",
+  "SVAE+": "/data/rba/runs/17_SAMS-VAE/ate/svaeplus_f<frac>_s<split>.model_ate.h5ad",
+  "AdditiveSingle": "/data/rba/runs/17_SAMS-VAE/additive/pred_Additive-Single_train_f<frac>_s<split>.npy",
+  "AdditiveRegression": "/data/rba/runs/17_SAMS-VAE/additive/pred_Additive-Regression_train_f<frac>_s<split>.npy"
+ },
+ "additive_recompute_check": {
+  "n_compared": 120,
+  "max_abs_diff": 7.614758365526164e-09,
+  "max_abs_diff_row": {
+   "method": "SVAE+",
+   "split_seed": 4,
+   "frac": 0.5,
+   "recomputed": 0.09605716064679937,
+   "phase3": 0.096057153032041,
+   "abs_diff": 7.614758365526164e-09
+  },
+  "max_abs_diff_by_method": {
+   "AdditiveRegression": 1.2519224545926022e-09,
+   "AdditiveSingle": 5.538944858329842e-10,
+   "CPA-VAE": 1.5347534354503978e-09,
+   "ConditionalVAE": 2.012168320852936e-09,
+   "SAMS-VAE": 1.2935250648382635e-09,
+   "SVAE+": 7.614758365526164e-09
+  }
+ },
+ "additive_note": "the additive ATE files were produced in Phase 3 by scripts/papers/17_SAMS-VAE/additive_eval.py (train scope). Additive-Single ATE = sum_g (ybar_g - ybar_ctrl); Additive-Regression ATE = sum_g beta_g (model's own control). Applicability 100%.",
+ "duplicate_gene_set_labels": [],
+ "test_gene_set_also_in_train": [
+  {
+   "split_seed": 4,
+   "frac": 0.5,
+   "gene_sets_also_in_train": [
+    "IGDCC3+TGFBR2"
+   ]
+  },
+  {
+   "split_seed": 4,
+   "frac": 0.75,
+   "gene_sets_also_in_train": [
+    "IGDCC3+TGFBR2"
+   ]
+  }
+ ],
+ "train_means": "one block per (split_seed, frac): condition means of the train scope in the evaluation space, canonical set labels, 'ctrl' row included",
+ "de20_idx": "absent: the figure's metric uses all 5,000 genes. The secondary ATE_pearsonr_top20 picks the 20 genes with the largest |observed ATE| per perturbation (post-hoc from the test observation), which is reproducible from y_true - ctrl_eval and is therefore not stored.",
+ "deviations": [
+  "f = 1.0 (in-distribution) runs exist on disk but are not exported.",
+  "The published checkpoints (f = 0.75 only) were re-evaluated in Phase 2; this npz holds the RBA retraining (100 runs), which is the Phase 2/3 main analysis."
+ ],
+ "unconfirmed": [
+  "The definition of the 'naive linear model' in the paper's Fig. 9 (no code released).",
+  "Training-seed variability (one run per split, seed 0)."
+ ]
+}

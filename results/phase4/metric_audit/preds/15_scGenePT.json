@@ -1,0 +1,82 @@
+{
+ "paper_id": "15",
+ "method": "scGenePT",
+ "dataset": "Norman2019 (GEARS/cell-gears 0.0.2 preprocessing, 91,205 cells x 5,045 genes)",
+ "expression_space": "as distributed in perturb_processed.h5ad (log-normalised, max 8.90); no transform applied",
+ "split": "cell-gears 0.0.2 simulation, split seed 1 (train 138 / val 30 / test 116 conditions); byte-identical to the subgroup pickle shipped with the repo",
+ "seed_used": "training seeds 42, 23, 89, 30, 12 (all five of the paper); pred__<model> == seed 42",
+ "eval_path": "LAST EPOCH (train.py L262) = Phase 2/3 main analysis; best_model path not exported",
+ "n_test_conditions": 116,
+ "primary_metric": "Pearson delta top-20 DE (pearson_delta_de), subgroup means",
+ "primary_metric_direction": "higher_is_better",
+ "pred_sources": {
+  "scGPT": "/data/rba/runs/15_scGenePT/outputs/norman/scgpt/seed_42/rba_lastepoch_condmeans.npz",
+  "scGPT_seed23": "/data/rba/runs/15_scGenePT/outputs/norman/scgpt/seed_23/rba_lastepoch_condmeans.npz",
+  "scGPT_seed89": "/data/rba/runs/15_scGenePT/outputs/norman/scgpt/seed_89/rba_lastepoch_condmeans.npz",
+  "scGPT_seed30": "/data/rba/runs/15_scGenePT/outputs/norman/scgpt/seed_30/rba_lastepoch_condmeans.npz",
+  "scGPT_seed12": "/data/rba/runs/15_scGenePT/outputs/norman/scgpt/seed_12/rba_lastepoch_condmeans.npz",
+  "scGenePT_GO-all": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_go_all_gpt_concat/seed_42/rba_lastepoch_condmeans.npz",
+  "scGenePT_GO-all_seed23": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_go_all_gpt_concat/seed_23/rba_lastepoch_condmeans.npz",
+  "scGenePT_GO-all_seed89": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_go_all_gpt_concat/seed_89/rba_lastepoch_condmeans.npz",
+  "scGenePT_GO-all_seed30": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_go_all_gpt_concat/seed_30/rba_lastepoch_condmeans.npz",
+  "scGenePT_GO-all_seed12": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_go_all_gpt_concat/seed_12/rba_lastepoch_condmeans.npz",
+  "scGenePT_NCBI+UniProt": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_ncbi+uniprot_gpt/seed_42/rba_lastepoch_condmeans.npz",
+  "scGenePT_NCBI+UniProt_seed23": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_ncbi+uniprot_gpt/seed_23/rba_lastepoch_condmeans.npz",
+  "scGenePT_NCBI+UniProt_seed89": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_ncbi+uniprot_gpt/seed_89/rba_lastepoch_condmeans.npz",
+  "scGenePT_NCBI+UniProt_seed30": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_ncbi+uniprot_gpt/seed_30/rba_lastepoch_condmeans.npz",
+  "scGenePT_NCBI+UniProt_seed12": "/data/rba/runs/15_scGenePT/outputs/norman/scgenept_ncbi+uniprot_gpt/seed_12/rba_lastepoch_condmeans.npz",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (train scope, mode=set)",
+  "AdditiveRegression": "recomputed with scripts/rba_additive.py (train scope, mode=set, lambda=0.1 via train_cv)"
+ },
+ "pred_aliases": {
+  "scGPT": "scGPT == scGPT_seed42",
+  "scGenePT_GO-all": "scGenePT_GO-all == scGenePT_GO-all_seed42",
+  "scGenePT_NCBI+UniProt": "scGenePT_NCBI+UniProt == scGenePT_NCBI+UniProt_seed42"
+ },
+ "additive_recompute_check": {
+  "n_compared": 112,
+  "max_abs_diff": 2.531628010143949e-07,
+  "max_abs_diff_row": {
+   "method": "AdditiveSingle",
+   "condition": "TBX3+TBX2",
+   "metric": "mse_de",
+   "recomputed": 0.06353224462594428,
+   "phase3": 0.0635324977887453,
+   "abs_diff": 2.531628010143949e-07
+  }
+ },
+ "additive_regression_fit": {
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "rank": 71,
+  "n_params": 71
+ },
+ "truth_check_vs_saved_runs": {
+  "scGPT_seed42_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGPT_seed23_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGPT_seed89_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGPT_seed30_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGPT_seed12_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_GO-all_seed42_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_GO-all_seed23_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_GO-all_seed89_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_GO-all_seed30_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_GO-all_seed12_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_NCBI+UniProt_seed42_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_NCBI+UniProt_seed23_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_NCBI+UniProt_seed89_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_NCBI+UniProt_seed30_truth_max_abs_diff_vs_data": 6.52803958001158e-06,
+  "scGenePT_NCBI+UniProt_seed12_truth_max_abs_diff_vs_data": 6.52803958001158e-06
+ },
+ "ctrl_definition": "mean of all 7,353 'ctrl' cells of the h5ad; this is both the training-scope control (ctrl is a train condition) and the control used by gears.inference.deeper_analysis",
+ "de20_source": "adata.uns['rank_genes_groups_cov_all'][condition_name][:20], precomputed by the GEARS preprocessing over the whole dataset (test cells included)",
+ "train_means": "condition means of the 107 canonical train conditions (set mode; 'ctrl' row present)",
+ "deviations": [
+  "Models scGenePT_NCBI / GO-C / GO-F / GO-P were not retrained in Phase 2/3 (only published seed-42 checkpoints exist) and are NOT in this npz.",
+  "GEARS / random perturbation / non-ctrl-mean baselines of the paper were never run (code not released), so they are absent."
+ ],
+ "unconfirmed": [
+  "Whether the published numbers come from the last-epoch or the best_model path.",
+  "Aggregation used for the paper's whole-test-set values (assumed unweighted mean over the 116 conditions)."
+ ]
+}

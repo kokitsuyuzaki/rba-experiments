@@ -1,0 +1,50 @@
+{
+ "paper_id": "15",
+ "method": "scGenePT",
+ "official_impl": [
+  {
+   "metric": "mse (MSE_all) / mse_de (MSE_Top20) / pearson / pearson_de",
+   "python_env": "rba-scgenept",
+   "module_path": "/data/conda/envs/rba-scgenept/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results, gene_idx=None) -> (metrics, metrics_pert)",
+   "input_format": "results dict with keys pert_cat (n_cells,), pred, truth (n_cells x 5045), pred_de, truth_de (n_cells x 20); the function averages the cells of each condition first, so condition-mean predictions replicated over the condition's cells give identical values",
+   "importable": true,
+   "notes": "checked: /data/conda/envs/rba-scgenept/bin/python -I -c 'from gears.inference import compute_metrics, deeper_analysis' -> OK. This is cell-gears 0.0.2 (md5 8fc38f80dfce52d127973b9787031e11), identical to the copy in the SC-MAMBA2 repo and in the rba-sc-mamba2 env. scGenePT imports it unchanged (repo utils/evaluation.py L6)."
+  },
+  {
+   "metric": "pearson_delta (Pearson Dall) / pearson_delta_de (Pearson DTop20)",
+   "python_env": "rba-scgenept",
+   "module_path": "/data/conda/envs/rba-scgenept/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "deeper_analysis",
+   "signature": "deeper_analysis(adata, test_res, de_column_prefix='rank_genes_groups_cov', most_variable_genes=None) -> {condition: {metric: value}}",
+   "input_format": "adata = the GEARS PertData.adata (needs obs.condition, obs.condition_name, var.gene_name, uns['rank_genes_groups_cov_all']); test_res as above. The control vector is the mean of all adata cells with condition == 'ctrl' (L387-397).",
+   "importable": true,
+   "notes": "same import check as above; signature verified."
+  },
+  {
+   "metric": "pearson_delta_top20_de_non_dropout / pearson_top20_de_non_dropout (computed, not reported)",
+   "python_env": "rba-scgenept",
+   "module_path": "/data/conda/envs/rba-scgenept/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "non_dropout_analysis",
+   "signature": "non_dropout_analysis(adata, test_res) -> {condition: {metric: value}}",
+   "input_format": "as deeper_analysis",
+   "importable": true,
+   "notes": "checked: 'from gears.inference import non_dropout_analysis' -> OK."
+  },
+  {
+   "metric": "whole pipeline that produced the published tables (subgroup aggregation)",
+   "python_env": "rba-scgenept",
+   "module_path": "/data/rba/raw/scgenept_repo/repo/utils/evaluation.py",
+   "callable": "compute_test_metrics",
+   "signature": "compute_test_metrics(pert_data, best_model, loader_type, save_dir, device, include_zero_gene, gene_ids, epoch='best')",
+   "input_format": "needs a GEARS PertData object and a trained model; runs eval_perturb then compute_metrics / deeper_analysis / non_dropout_analysis and averages per subgroup (np.mean over the conditions of pert_data.subgroup['test_subgroup'][name])",
+   "importable": true,
+   "notes": "checked: PYTHONPATH=/data/rba/raw/scgenept_repo/repo /data/conda/envs/rba-scgenept/bin/python -c 'from utils.evaluation import compute_test_metrics' -> OK. Needs a model, so it cannot be driven by synthetic arrays alone; use compute_metrics / deeper_analysis for that."
+  }
+ ],
+ "not_found": [
+  "Aggregation of the whole-test-set values of Table 3/16 (Pearson DTop20 etc. over all 116 conditions): no released code computes it; compute_test_metrics only aggregates subgroups. An unweighted mean over conditions is assumed and recorded as unconfirmed.",
+  "GEARS / random perturbation / non-ctrl-mean baselines of Table 17: no code or configuration released."
+ ]
+}

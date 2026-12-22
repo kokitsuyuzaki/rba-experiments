@@ -1,0 +1,48 @@
+{
+ "paper_id": "04",
+ "method": "scGPT",
+ "dataset": "Norman2019, GEARS preprocessing (perturb_processed.h5ad, 5,045 genes, 91,205 cells, no GO filter in cell-gears 0.0.2)",
+ "expression_space": "log1p-normalised values distributed by the GEARS authors (max 8.90); not re-normalised",
+ "split": "GEARS simulation split, seed 1 (cell-gears 0.0.2); test 116 conditions = combo_seen0 9 / combo_seen1 52 / combo_seen2 18 / unseen_single 37",
+ "seed_used": "scGPT and GEARS training seed 0 of 0,1,2 (Phase 2/3 averaged the three)",
+ "seed_choice_note": "seed 0 is exported; for scGPT it is the most favourable of the three training seeds (pooled Pearson_delta 0.587 vs mean 0.575), so the choice does not favour the additive models.",
+ "n_test_conditions": 116,
+ "primary_metric": "Pearson_delta (and Pearson_delta+de) from scgpt.utils.compute_perturbation_metrics (Supp Table 6)",
+ "primary_metric_direction": "higher_is_better",
+ "pred_sources": {
+  "scGPT": "/data/rba/runs/04_scGPT/scgpt_seed0/test_condition_means.npz (pred_mean)",
+  "GEARS": "/data/rba/runs/04_scGPT/gears_seed0/test_condition_means.npz (pred_mean)",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py via scripts/papers/04_scGPT/rba04.py (train scope, mode='set')",
+  "AdditiveRegression": "recomputed likewise (lambda=0.1, 5-fold CV)"
+ },
+ "additive_recompute_check": {
+  "Additive-Single[train]|0": {
+   "n_conditions": 14,
+   "max_abs_diff_all_metrics": 1.450408092518174e-07
+  },
+  "Additive-Regression[train]|0": {
+   "n_conditions": 14,
+   "max_abs_diff_all_metrics": 1.3379188201767533e-07
+  },
+  "scGPT|0": {
+   "n_conditions": 116,
+   "max_abs_diff_all_metrics": 1.1583468095821559e-06
+  },
+  "GEARS|0": {
+   "n_conditions": 116,
+   "max_abs_diff_all_metrics": 1.3184431718327172e-06
+  }
+ },
+ "ctrl_note": "ctrl_train == ctrl_eval = mean of ALL cells with condition=='ctrl' (what Fig3_AB_PerturbPred.py passes to compute_perturbation_metrics, L662-664). The 'ctrl' condition belongs to the train split, so it is inside the training information scope; scGPT removes it from the train dataloader but uses control cells as model input.",
+ "de20_note": "de20_idx = uns['rank_genes_groups_cov_all'][key][:20] in rank order (scGPT calls compute_perturbation_metrics with non_zero_genes=False), mapped to positions in `genes`. This differs from the non-dropout top-20 list used by GEARS Fig. 2f.",
+ "gene_order_note": "`genes` holds var['gene_name']; the column order of every matrix is adata.var order (index = Ensembl gene_id).",
+ "deviations": [
+  "One of the three training seeds is exported (see seed_choice_note). The LR baseline of Supp Table 6 could not be reproduced (definition unconfirmed) and is absent.",
+  "train_means is the primary (train-only) information scope; the Phase 3 sensitivity scope train+val is not exported."
+ ],
+ "unconfirmed": [
+  "Definition of the paper's LR baseline; number of runs/seeds behind Supp Table 6; GEARS version and settings used by the paper.",
+  "Byte identity of the public checkpoint with the weights used in the paper."
+ ],
+ "label_note": "`conditions` keeps the original GEARS labels, so the 10 genes CDKN1A, CDKN1B, CEBPB, COL2A1, FOXL2, ISL2, MAP7D1, PTPN12, SET, SPI1 appear TWICE, once as 'X+ctrl' and once as 'ctrl+X' (20 of the 116 rows). The original benchmark evaluates them as two separate test conditions (they hold different cells), so the rows are NOT duplicates of each other and must not be merged; rba_additive.canonical_condition maps both to the same key, which is intended for the additive fit (mode='set') but not for the evaluation unit."
+}

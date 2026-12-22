@@ -1,0 +1,70 @@
+{
+ "paper_id": "13",
+ "method": "biolord",
+ "dataset": "Norman2019, figshare 22344253 norman2019_biolord.h5ad (md5 2f41a297...): 89,357 cells x 5,045 genes after the GEARS GO filter; X identical to GEARS Dataverse perturb_processed.h5ad",
+ "expression_space": "GEARS log-normalised values, used as given (the exact normalisation is unconfirmed: log1p(CP10k) from `counts` does not reproduce X)",
+ "split": "GEARS git aa1e003 simulation split, seed 1 (identical to the figshare split1/subgroup1 columns and to the cell-gears 0.1.2 split). biolord naming: train / test(=GEARS val) / ood(=GEARS test).",
+ "seed_used": "1",
+ "seed_choice_note": "Phase 3 ran all 5 splits; split 1 is exported.",
+ "n_test_conditions": 107,
+ "primary_metric": "normalized MSE on the top-20 non-zero DE genes = (subgroup mean MSE) / (GEARS no-perturbation subgroup mean MSE) - Extended Data Fig. 2b. RATIO OF MEANS, not mean of ratios. pred__NoPerturb is exported so the denominator can be recomputed on any subset.",
+ "primary_metric_direction": "lower_is_better",
+ "pred_sources": {
+  "biolord": "/data/rba/runs/13_biolord/biolord/cpu_lr0.1_seed42/pred_split1_<subgroup>.pkl - official implementation, minimally patched (scripts/papers/13_biolord/biolord_reproducibility_16bfefc.diff), CPU, lr 0.1, model seed 42 = the PRE-SPECIFIED primary run",
+  "biolord_gpu": "/data/rba/runs/13_biolord/biolord/gpu_lr0.1_seed42/... - same settings on GPU (the original authors' device); reproduces the reported split 2/3 values to ~1e-6",
+  "GEARS": "/data/rba/runs/13_biolord/gears/gears/seed1/pred_means.npz - the paper's comparison method, retrained in Phase 2 (GEARS aa1e003, 15 epochs)",
+  "NoPerturb": "/data/rba/runs/13_biolord/gears/no_perturb/seed1/pred_means.npz - GEARS no-perturbation model (epochs=0), the normalising denominator",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (mode=set, train scope)",
+  "AdditiveRegression": "same; lambda from train-internal CV = 0.1, rank 69/69"
+ },
+ "ctrl_definitions": {
+  "ctrl_train": "mean of all 'ctrl' cells (control is a train condition); biolord uses this as the `ctrl` term of its additive sum",
+  "ctrl_eval": "same value; the original metric (utils_perturbations.py compute_metrics, mse branch) does NOT use a control - MSE is on absolute expression. The pearson branch of the same function subtracts ctrl, but Pearson is not reported by the paper."
+ },
+ "de20_idx_source": "adata.uns['top_non_zero_de_20'][condition_name] (GEARS preprocessing) - the gene set biolord's own evaluation uses (base_experiment_norman.py L189-192).",
+ "de20_idx_rank_genes_cov_all_source": "adata.uns['rank_genes_groups_cov_all'][condition_name][:20] - the gene set GEARS' own compute_metrics uses (pertdata.py L557-576 writes it into cell_graph.de_idx). FINDING (Phase 4A): biolord's normalized MSE and GEARS' reported mse_de are computed on DIFFERENT top-20 DE gene sets. Phase 3 (results/13_biolord/per_condition_mse_de.tsv) inherited this: the 'biolord', 'Additive-*' and 'NoPerturb' columns that come from analysis.py use top_non_zero_de_20, while the 'GEARS' and 'NoPerturb(rerun)' columns come from GEARS' per_condition_metrics.tsv and use rank_genes_groups_cov_all[:20]. Verified: recomputing pred__GEARS / pred__NoPerturb on rank_genes_groups_cov_all matches GEARS' stored mse_de to <=7.3e-7, while on top_non_zero_de_20 the difference reaches 0.71 / 1.88. Both gene sets are exported so the parent agent can put every method on the same set.",
+ "additivity_note": "biolord's two-gene prediction is structurally additive in output space (base_experiment_norman.py L225: test_preds_add[0] + test_preds_add[1] - ctrl). It differs from Additive-Single in two ways: (a) for a gene with both guide orientations it uses only the FIRST label in adata.obs['condition'].cat.categories, whereas Additive-Single (mode=set) pools both; (b) for a single not in train it substitutes the decoder's predicted expression. See docs/audits/13_biolord.md \u00a76.3.",
+ "additive_recompute_check": {
+  "biolord": {
+   "n_compared": 107,
+   "max_abs_diff_mse_de": 1.1040609093626585e-07,
+   "de_set": "top_non_zero_de_20"
+  },
+  "biolord_gpu": {
+   "n_compared": 107,
+   "max_abs_diff_mse_de": 7.373292176815482e-08,
+   "de_set": "top_non_zero_de_20"
+  },
+  "GEARS": {
+   "n_compared": 107,
+   "max_abs_diff_mse_de": 3.508742085212013e-07,
+   "de_set": "rank_genes_groups_cov_all[:20]"
+  },
+  "NoPerturb": {
+   "n_compared": 107,
+   "max_abs_diff_mse_de": 7.268275550309511e-07,
+   "de_set": "rank_genes_groups_cov_all[:20]"
+  },
+  "AdditiveSingle": {
+   "n_compared": 15,
+   "max_abs_diff_mse_de": 8.326672684688674e-17,
+   "de_set": "top_non_zero_de_20"
+  },
+  "AdditiveRegression": {
+   "n_compared": 15,
+   "max_abs_diff_mse_de": 9.71445146547012e-17,
+   "de_set": "top_non_zero_de_20"
+  }
+ },
+ "additive_recompute_check_note": "top-20 DE MSE recomputed from the exported pseudobulks vs results/13_biolord/per_condition_mse_de.tsv (seed 1).",
+ "deviations": [
+  "GEARS cell_graphs.pkl control pairing fixed with np.random.seed(0) (the original leaves it unseeded).",
+  "biolord primary run is CPU (pre-specified because the GPU queue was long); the GPU run is exported too because the two differ for conditions that use the decoder."
+ ],
+ "unconfirmed": [
+  "Origin of the paper's GEARS numbers (they match neither the repo's own GEARS run nor ours).",
+  "Cause of the biolord seen2 split-4 gap (reported 0.302 vs CPU 0.108 / GPU 0.236).",
+  "Exact normalisation of the expression matrix.",
+  "Whether the authors' hyperparameter sweep used test metrics."
+ ]
+}

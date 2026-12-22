@@ -1,0 +1,40 @@
+{
+ "paper_id": "16",
+ "method": "SC-MAMBA2",
+ "official_impl": [
+  {
+   "metric": "pearson_delta / pearson_delta_de (Fig. 4a)",
+   "python_env": "rba-sc-mamba2",
+   "module_path": "/data/conda/envs/rba-sc-mamba2/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "deeper_analysis",
+   "signature": "deeper_analysis(adata, test_res, de_column_prefix='rank_genes_groups_cov', most_variable_genes=None) -> {condition: {metric: value}}",
+   "input_format": "adata = GEARS PertData.adata; test_res dict with pert_cat / pred / truth / pred_de / truth_de (cell level). Control = mean of all adata cells with condition == 'ctrl'.",
+   "importable": true,
+   "notes": "checked: /data/conda/envs/rba-sc-mamba2/bin/python -I -c 'from gears.inference import compute_metrics, deeper_analysis' -> OK. The repo bundles its own copy at /data/rba/runs/16_SC-MAMBA2/work/SC-MAMBA2/gears/inference.py; md5 of the repo copy, of the env copy and of the cell-gears 0.0.2 sdist are all 8fc38f80dfce52d127973b9787031e11."
+  },
+  {
+   "metric": "mse / mse_de / pearson / pearson_de (logged, not in the figure)",
+   "python_env": "rba-sc-mamba2",
+   "module_path": "/data/conda/envs/rba-sc-mamba2/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results, gene_idx=None) -> (metrics, metrics_pert)",
+   "input_format": "as above",
+   "importable": true,
+   "notes": "same import check."
+  },
+  {
+   "metric": "subgroup aggregation of Fig. 4a and the 'Average' panel",
+   "python_env": "rba-sc-mamba2",
+   "module_path": "/data/rba/runs/16_SC-MAMBA2/work/SC-MAMBA2/reproduce/Fig4_PerturbPred.py",
+   "callable": "(script, no function) L610-641 ('[PS]') and L568-579 ('[DDP]' overall_average_)",
+   "signature": "n/a (inline np.mean over the conditions of each subgroup; 'Average' = unweighted mean of the four subgroup means)",
+   "input_format": "deeper_analysis output + pert_data.subgroup['test_subgroup']",
+   "importable": false,
+   "notes": "checked: the module is a training script that imports scmamba and parses argv at import time; it is not importable as a metric library (the RBA reproduced the aggregation in scripts/papers/16_SC-MAMBA2/eval_additive.py / aggregate_seeds.py). The official repo could not be run unmodified at all (ModuleNotFoundError: scmamba); 13 minimal fixes were needed."
+  }
+ ],
+ "not_found": [
+  "A numeric table of Fig. 4a: 'All detailed metrics are provided in the supplementary materials' but no supplement is available; the reported values had to be read off the PDF vector figure.",
+  "Any official code for the comparison methods (GEARS / scGPT / scFoundation) in this repo."
+ ]
+}

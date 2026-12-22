@@ -1,0 +1,37 @@
+{
+ "paper_id": "14",
+ "method": "GenePert",
+ "official_impl": [
+  {
+   "metric": "rmse_all / pearson_delta_all / mae_all (Table 1 and Table 3)",
+   "python_env": "rba-genepert",
+   "module_path": "/data/rba/processed/14_GenePert/src/GenePert/GenePertExperiment.py",
+   "callable": "GenePertExperiment.evaluate_performance_rowwise",
+   "signature": "evaluate_performance_rowwise(self, y_true, y_pred, mean_expression=None) -> (mse_list, mae_list, corr_list)  # 'mse_list' holds sqrt(MSE), i.e. RMSE",
+   "input_format": "y_true, y_pred: (n_conditions x n_genes) arrays of CONDITION MEANS (not cells). The control vector used for centring is self.mean_expression, set by load_dataset() to the mean of all cells with condition == 'ctrl' (get_mean_control, L105-110); the mean_expression argument is accepted but ignored (the method uses self.mean_expression).",
+   "importable": true,
+   "notes": "checked: PYTHONPATH=/data/rba/processed/14_GenePert/src/GenePert /data/conda/envs/rba-genepert/bin/python -c 'from GenePertExperiment import GenePertExperiment' -> OK, signature (self, y_true, y_pred, mean_expression=None). Run it from a directory without an 'inspect.py'. Returns per-condition lists, in the row order of y_true."
+  },
+  {
+   "metric": "aggregation of Table 3 (double-perturbation subset)",
+   "python_env": "rba-genepert",
+   "module_path": "/data/rba/processed/14_GenePert/src/GenePert/utils.py",
+   "callable": "get_subset_by_perturbation_type",
+   "signature": "get_subset_by_perturbation_type(results, perturbation_type='single') -> filtered_results",
+   "input_format": "results: {embedding_name: {'ranked_genes': [(condition_name, corr, rmse), ...]}} as produced by get_ranked_genes_by_correlation; filters condition names containing '+' and averages, with '+-' = SD/sqrt(n) over conditions",
+   "importable": true,
+   "notes": "checked with the same command: 'import utils' -> OK, signature (results, perturbation_type='single')."
+  },
+  {
+   "metric": "model / lambda selection (RMSE-best and correlation-best model)",
+   "python_env": "rba-genepert",
+   "module_path": "/data/rba/processed/14_GenePert/src/GenePert/utils.py",
+   "callable": "get_best_overall_mse_corr",
+   "signature": "get_best_overall_mse_corr(average_results_with_std) -> (best_model_mse, best_model_corr)",
+   "input_format": "nested dict of fold-averaged test metrics per model family and hyper-parameter",
+   "importable": true,
+   "notes": "Selection happens ON THE TEST FOLDS (no validation split exists in GenePert); recorded as a property of the original design, not changed by the RBA."
+  }
+ ],
+ "not_found": []
+}

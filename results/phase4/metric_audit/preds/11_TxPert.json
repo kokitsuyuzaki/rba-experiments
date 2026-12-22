@@ -1,0 +1,46 @@
+{
+ "paper_id": "11",
+ "method": "TxPert",
+ "dataset": "Norman2019 (GEARS Dataverse 6154020, md5 0b7f5cd2..., 5,045 genes; TxPert-format cache built by scripts/papers/11_TxPert/build_cache.py - the authors' Norman cache is not public). 277 conditions / 89,357 cells after the GO filter.",
+ "expression_space": "GEARS log-normalised X, used as given (TxPert obsm_key='raw')",
+ "split": "cell-gears 0.1.2 simulation split, seed 1; batch = 10x GEM group (barcode suffix)",
+ "seed_used": "1",
+ "n_test_conditions": 107,
+ "primary_metric": "Pearson delta over all 5,045 genes vs batch-matched control (Fig. 3B / Fig. 11)",
+ "primary_metric_direction": "higher_is_better",
+ "proposed_method_prediction": "NOT AVAILABLE - TxPert is \u5b9f\u884c\u4e0d\u80fd: the public repo has no training loop and the paper's best double-perturbation model uses Recursion's proprietary PxMap/TxMap graphs. No pred__TxPert key. scLAMBDA / GEARS bars of Fig. 11 were also not run (reported values only).",
+ "pred_sources": {
+  "General": "official gspp MeanBaseline (gspp/models/baselines.py L282-329) = the paper's 'Additive Baseline'; for a test double whose constituent single is not in train it substitutes the GLOBAL mean delta (see general_mode: 'k/n_local')",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (mode=set, train scope) as in Phase 3: batch-matched control mean + (additive pseudobulk - ctrl_train)",
+  "AdditiveRegression": "same; lambda from train-internal CV = 0.1, rank 69/69"
+ },
+ "extra_keys": {
+  "ctrl_eval_matched": "(C,G) per-condition mean of the per-cell batch-matched control that gspp.metrics uses when match_cntr=True. Needed to reproduce Pearson delta exactly; ctrl_eval (G,) is the single global control mean (match_cntr=False path).",
+  "general_mode": "(C,) how many constituent singles the General baseline had locally, e.g. '2/2_local' (pure additive) vs '1/2_local' (one global-delta substitution)."
+ },
+ "de20_idx": "not exported - the paper's double-perturbation metric uses ALL genes, no DE subset (gspp registers pearson_delta_de* breakdowns but they are not in the EXTENDED list used here).",
+ "additive_recompute_check": {
+  "General": {
+   "n_compared": 107,
+   "max_abs_diff_pearson_delta": 3.688901666076827e-07
+  },
+  "AdditiveSingle": {
+   "n_compared": 15,
+   "max_abs_diff_pearson_delta": 1.6214172171569174e-07
+  },
+  "AdditiveRegression": {
+   "n_compared": 15,
+   "max_abs_diff_pearson_delta": 3.1444646320100134e-07
+  }
+ },
+ "additive_recompute_check_note": "Pearson delta recomputed from the exported pseudobulks vs results/11_TxPert/eval/<task>/per_condition.tsv (official gspp.metrics.compute_metrics, match_cntr=True).",
+ "deviations": [
+  "Experimental reproducibility (split-half) is NOT exported: it is a reference ceiling computed from test cells, not a prediction method.",
+  "Norman batch definition is unstated by the paper; GEM group used (main), single batch as sensitivity (differences <=0.007 in Phase 3)."
+ ],
+ "unconfirmed": [
+  "GEARS split version and seed used by the paper (seed 1 inferred from the General baseline matching Fig. 11 to <=0.007).",
+  "Norman normalisation used by the authors; the origin of their '94 single / 110 double' counts.",
+  "Whether Fig. 3B and Fig. 11 'Both' come from different runs (values differ in the figures)."
+ ]
+}

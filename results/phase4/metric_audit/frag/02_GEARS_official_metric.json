@@ -1,0 +1,51 @@
+{
+ "paper_id": "02",
+ "method": "GEARS",
+ "official_impl": [
+  {
+   "metric": "mse_top20_de_non_dropout (Fig. 2f numerator), pearson_delta_top20_de_non_dropout, frac_opposite_direction_top20_non_dropout, frac_sigma_below_1_non_dropout",
+   "python_env": "rba-gears (python 3.10, cell-gears 0.1.1)",
+   "module_path": "/data/conda/envs/rba-gears/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "non_dropout_analysis",
+   "signature": "non_dropout_analysis(adata, test_res) -> (metrics, metrics_pert)",
+   "input_format": "adata = the GEARS-loaded AnnData (uses uns['top_non_dropout_de_20'], uns['rank_genes_groups_cov_all'], obs['condition'/'condition_name'], and the control cells); test_res = dict with keys pert_cat (n_cells,), pred (n_cells x n_genes), truth (n_cells x n_genes), pred_de, truth_de. Returns per-condition values in metrics_pert.",
+   "importable": true,
+   "notes": "/data/conda/envs/rba-gears/bin/python -c 'import gears.inference as g; print(g.__file__, callable(g.non_dropout_analysis))' -> .../gears/inference.py True"
+  },
+  {
+   "metric": "pearson_delta (all genes), pearson_delta_de, and the rest of the 'deeper' keys",
+   "python_env": "rba-gears",
+   "module_path": "/data/conda/envs/rba-gears/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "deeper_analysis",
+   "signature": "deeper_analysis(adata, test_res, de_column_prefix='rank_genes_groups_cov', most_variable_genes=None) -> (metrics, metrics_pert)",
+   "input_format": "same as non_dropout_analysis",
+   "importable": true,
+   "notes": "same command as above with deeper_analysis -> True"
+  },
+  {
+   "metric": "mse, pearson, mse_de, pearson_de (the keys used for validation / model selection)",
+   "python_env": "rba-gears",
+   "module_path": "/data/conda/envs/rba-gears/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results) -> (metrics, metrics_pert)   [NOTE: cell-gears 0.1.1 takes no gene_idx argument]",
+   "input_format": "results dict with keys pert_cat, pred, truth, pred_de, truth_de (cells x genes arrays); the DE genes must already be selected by the caller into pred_de/truth_de",
+   "importable": true,
+   "notes": "same command with compute_metrics -> True. The DE genes of mse_de come from uns['rank_genes_groups_cov_all'][:20] via pertdata.create_cell_graph_dataset, NOT the non-dropout list."
+  },
+  {
+   "metric": "GI scores (magnitude, model fit, dcor similarity, equality of contribution)",
+   "python_env": "rba-gears",
+   "module_path": "/data/conda/envs/rba-gears/lib/python3.10/site-packages/gears/utils.py",
+   "callable": "get_coeffs / get_GI_params (called from gears.GEARS.GI_predict)",
+   "signature": "get_coeffs(singles_expr, first_expr, second_expr, double_expr, ...) -> coefficients; GI_predict(self, combo, GI_genes_file=...)",
+   "input_format": "per-condition delta vectors restricted to the high-mean gene set",
+   "importable": true,
+   "notes": "/data/conda/envs/rba-gears/bin/python -c 'import gears.utils as u; print(callable(u.get_coeffs))' -> True. However gears/inference.py GI_subgroup/get_all_vectors reference undefined names (GIs, pd) and raise on use; the published GI analysis depends on the GEARS_misc notebooks."
+  }
+ ],
+ "not_found": [
+  "normalised MSE of Fig. 2f: the division by the No-Perturb MSE is not in the package; it is done in GEARS_misc/paper/Fig2f.ipynb (`normalize`), which reads private wandb runs. Reimplemented in scripts/papers/02_GEARS/gears_eval.py (normalized_by_noperturb) and validated against the GEARS 0.1.1 outputs to <3e-7.",
+  "MSE on non-additive genes (ED Fig. 6a): only in GEARS_misc/paper/Ext_Fig_6a.ipynb, which depends on Stanford-internal paths; no importable function.",
+  "Jaccard of DE gene sets (Fig. 2h): no script found in either public repository (diffxpy settings given only in SI Note 11)."
+ ]
+}

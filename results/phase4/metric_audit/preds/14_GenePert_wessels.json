@@ -1,0 +1,97 @@
+{
+ "paper_id": "14",
+ "method": "GenePert",
+ "dataset": "Wessels/CaRPool-seq THP-1, RBA reconstruction from scPerturb v1.4 (the authors' processed data is not public; the reproduction FAILED, RMSE ~1.5x the reported value)",
+ "expression_space": "condition means of adata.X as distributed (log-normalised); no transform applied",
+ "split": "5-fold CV over conditions, KFold(n_splits=5, shuffle=True, random_state=2024) on adata.obs['condition'].unique(); every condition is test in exactly one fold",
+ "seed_used": "no training seed (ridge/kNN are deterministic); np.random.seed(2024) only for the random vectors given to conditions without an embedding",
+ "n_test_conditions": 158,
+ "primary_metric": "RMSE and Pearson r of control-centred condition means over all genes (Table 3, doubles)",
+ "primary_metric_direction": "RMSE lower_is_better / Pearson higher_is_better",
+ "pred_sources": {
+  "GenePert_GPT-4": "/data/rba/runs/14_GenePert/wessels/_pred_GPT-4_fold<fold>_ridge_alpha_0.1_.npy",
+  "GenePert_GPT-3.5": "/data/rba/runs/14_GenePert/wessels/_pred_GPT-3.5_fold<fold>_ridge_alpha_0.1_.npy",
+  "TrainMean": "/data/rba/runs/14_GenePert/wessels/_pred_GPT-4_fold<fold>_train_condition_mean.npy",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (per-fold train scope, mode=set, training means built with the official populate_dicts)",
+  "AdditiveRegression": "recomputed with scripts/rba_additive.py (per-fold train scope, mode=set)"
+ },
+ "model_selection_note": "ridge alpha=0.1 and 'mean' are the families/hyper-parameters the official utils.get_best_overall_mse_corr selected ON THE TEST FOLDS (the original design); the additive models used train-internal CV only",
+ "label_shift_note": "the official code mislabels rows after a condition without an embedding (audit 5.2). This npz uses the CORRECT labels (run_genepert.py replay); the published-procedure numbers with the shifted labels are in results/14_GenePert/<ds>/table3_published_procedure.tsv",
+ "additive_recompute_check": {
+  "n_compared": 456,
+  "max_abs_diff": 1.5205354753078382e-08,
+  "max_abs_diff_row": {
+   "method": "AdditiveRegression",
+   "condition": "INTS1+SMARCD1",
+   "metric": "corr",
+   "recomputed": 0.6635006644573591,
+   "phase3": 0.6635006492520044,
+   "abs_diff": 1.5205354753078382e-08
+  }
+ },
+ "genepert_recompute_check": {
+  "GenePert_GPT-4": {
+   "n": 158,
+   "max_abs_diff_rmse": 1.9535750100940774e-09,
+   "max_abs_diff_corr": 8.440872445447667e-09
+  },
+  "GenePert_GPT-3.5": {
+   "n": 158,
+   "max_abs_diff_rmse": 1.3704621881771573e-09,
+   "max_abs_diff_corr": 9.46314004934834e-09
+  },
+  "TrainMean": {
+   "n": 158,
+   "max_abs_diff_rmse": 7.567521304041591e-09,
+   "max_abs_diff_corr": 9.943571710469001e-08
+  }
+ },
+ "additive_regression_fit": {
+  "fold0": {
+   "lambda": 1.0,
+   "lambda_selection": "train_cv",
+   "rank": 28,
+   "n_params": 28,
+   "ctrl_in_train_scope": false
+  },
+  "fold1": {
+   "lambda": 1.0,
+   "lambda_selection": "train_cv",
+   "rank": 28,
+   "n_params": 28,
+   "ctrl_in_train_scope": true
+  },
+  "fold2": {
+   "lambda": 1.0,
+   "lambda_selection": "train_cv",
+   "rank": 29,
+   "n_params": 29,
+   "ctrl_in_train_scope": true
+  },
+  "fold3": {
+   "lambda": 1.0,
+   "lambda_selection": "train_cv",
+   "rank": 29,
+   "n_params": 29,
+   "ctrl_in_train_scope": true
+  },
+  "fold4": {
+   "lambda": 1.0,
+   "lambda_selection": "train_cv",
+   "rank": 28,
+   "n_params": 28,
+   "ctrl_in_train_scope": true
+  }
+ },
+ "ctrl_definition": "mean of ALL 'ctrl' cells of the h5ad, computed once in load_dataset and used by evaluate_performance_rowwise for centring in every fold (control_source = all_ctrl_cells). ctrl_train is the same vector, but note that 'ctrl' is a TEST condition of fold 0, so for fold-0 conditions there is no control inside the training scope and applicable_single is False.",
+ "train_means_semantics": "five per-fold training scopes stacked; row block train_fold == k is the training scope for the test conditions with fold == k",
+ "de20_idx": "absent: GenePert does not use a DE gene subset (all genes are evaluated)",
+ "deviations": [
+  "Comparison embeddings ESM2 / Geneformer / scGPT / GenePT+ESM2 could not be run (embeddings not released) and are absent; only reported values exist for them.",
+  "Single-perturbation test conditions are excluded (Table 3 is the double subset); they are present in train_means of the folds where they are training conditions."
+ ],
+ "unconfirmed": [
+  "Which Norman h5ad version the authors used (the reproduction matches norman.zip).",
+  "Whether the published Table 3 includes the label shift (inferred from the agreement)."
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "paper_id": "16",
+ "method": "SC-MAMBA2",
+ "dataset": "Norman2019 (GEARS/cell-gears 0.0.2 preprocessing, 91,205 cells x 5,045 genes) - the same h5ad and the same split as 15 scGenePT / 04 scGPT / 09 scLong",
+ "expression_space": "as distributed in perturb_processed.h5ad (log-normalised); no transform applied",
+ "split": "cell-gears 0.0.2 simulation, split seed 1 (test 116 conditions: Seen0 9 / Seen1 52 / Seen2 18 / Single Unseen 37)",
+ "seed_used": "training seeds 0, 1, 2 ('[PS]' setting, epochs=1); pred__SC-MAMBA2 == seed 0 (the setting's own default); Phase 3 averaged per-condition values over the 3 seeds",
+ "n_test_conditions": 116,
+ "primary_metric": "pearson_delta and pearson_delta_de (Fig. 4a), subgroup means",
+ "primary_metric_direction": "higher_is_better",
+ "reproduction_status": "NOT reproduced: the 3-seed means are 18-68% below the values read off Fig. 4a and the reported values lie outside the 3-seed range for Seen0/Seen1/Seen2/Average. Comparison methods (GEARS / scGPT / scFoundation) were never run, so no B* exists. See docs/audits/16_SC-MAMBA2.md 5.4.",
+ "pred_sources": {
+  "SC-MAMBA2": "/data/rba/runs/16_SC-MAMBA2/full_ps_seed0/test_res.npz (cell-level pred averaged per condition)",
+  "SC-MAMBA2_seed1": "/data/rba/runs/16_SC-MAMBA2/full_ps_seed1/test_res.npz (cell-level pred averaged per condition)",
+  "SC-MAMBA2_seed2": "/data/rba/runs/16_SC-MAMBA2/full_ps_seed2/test_res.npz (cell-level pred averaged per condition)",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (train scope, mode=set)",
+  "AdditiveRegression": "recomputed with scripts/rba_additive.py (train scope, mode=set, lambda=0.1 via train_cv)"
+ },
+ "additive_recompute_check": {
+  "n_compared": 56,
+  "max_abs_diff": 2.623103293686313e-06,
+  "max_abs_diff_row": {
+   "method": "AdditiveRegression",
+   "condition": "ZC3HAV1+HOXC13",
+   "metric": "pearson_delta_de",
+   "recomputed": 0.9734385231032937,
+   "phase3": 0.9734359,
+   "abs_diff": 2.623103293686313e-06
+  }
+ },
+ "additive_regression_fit": {
+  "lambda": 0.1,
+  "lambda_selection": "train_cv",
+  "rank": 71,
+  "n_params": 71
+ },
+ "truth_check_vs_saved_runs": {
+  "seed0_truth_max_abs_diff_vs_data": 8.106231689453125e-06,
+  "seed1_truth_max_abs_diff_vs_data": 8.106231689453125e-06,
+  "seed2_truth_max_abs_diff_vs_data": 8.106231689453125e-06
+ },
+ "ctrl_definition": "mean of all 'ctrl' cells of the h5ad = the ctrl used by gears.inference.deeper_analysis; 'ctrl' is a train condition, so training scope and evaluation control coincide",
+ "de20_source": "adata.uns['rank_genes_groups_cov_all'][condition_name][:20] (precomputed by the GEARS preprocessing over the whole dataset, test cells included)",
+ "subgroup_naming": "Fig. 4a panel names; subgroup_gears_key holds the cell-gears keys (combo_seen0 etc.)",
+ "deviations": [
+  "Reported values of the comparison methods were read off the PDF vector figure (results/16_SC-MAMBA2/fig4a_reported_values.tsv) and are not in this npz.",
+  "4 of the 18 Seen2 conditions (ETS2/UBASH3A containing) have no single perturbation inside the train scope, hence applicable_single is False for them (main analysis)."
+ ],
+ "unconfirmed": [
+  "Why the reproduction is far below the reported values (candidates: the '[DDP]' 30-epoch setting with unreleased 36-layer weights, the layer count, or an error in the figure).",
+  "Whether the reported figure used the same split seed."
+ ]
+}

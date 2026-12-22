@@ -1,0 +1,52 @@
+{
+ "paper_id": "10",
+ "method": "PertAdapt",
+ "dataset": "Norman2019 (scFoundation preprocessing, 84,986 cells x 19,264 genes, 227 conditions; after the official GO filter 225 conditions / 84,143 cells; h5ad md5 c41783c1...)",
+ "expression_space": "scanpy normalize_total (median total count) + log1p, used as given",
+ "split": "official gears/data_utils.py DataSplitter simulation split, seed 1, train_gene_set_size=0.75",
+ "seed_used": "1",
+ "n_test_conditions": 109,
+ "primary_metric": "MSE (top-20 DE, condition pseudobulk, absolute expression) - Table 1",
+ "primary_metric_direction": "lower_is_better",
+ "secondary_metric": "Pearson (top-20 DE, absolute expression, NaN->0) - Table 1",
+ "proposed_method_prediction": "NOT AVAILABLE - scFoundation+PertAdapt was never trained (user decision 2026-12-12; 97 GPU h / seed, 485 GPU h for 5 seeds). No pred__PertAdapt key. AIDO.Cell+PertAdapt, Linear, GEARS, scGPT, GeneCompass and the native FMs were also not run (reported values only).",
+ "pred_sources": {
+  "NoChange": "/data/rba/cache/10_PertAdapt/paired_ctrl_means.pkl x_mean = mean of the control cells paired in the official data_pyg/cell_graphs.pkl (= the paper's No-Change baseline, \u00a72.4.2)",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (mode=set, train scope) as in Phase 3: paired control mean + (additive pseudobulk - ctrl_train)",
+  "AdditiveRegression": "same; lambda from train-internal CV = 0.1, rank 68/68"
+ },
+ "y_true_note": "y_mean of the same cell_graphs.pkl entries, i.e. the mean over the condition's cells that the official evaluation sees (identical to the plain condition mean).",
+ "ctrl_definitions": {
+  "ctrl_train": "mean of all 'ctrl' cells in the train scope (control is a train condition)",
+  "ctrl_eval": "the official compute_metrics (gears/inference.py L63-118) uses NO control at all - the metrics are on absolute expression. ctrl_eval is set equal to ctrl_train only so the key exists; it is not used by the original metric."
+ },
+ "de20_idx_source": "cell_graphs.pkl de_idx = adata.uns['rank_genes_groups_cov_all'][condition_name][:20] (scanpy rank_genes_groups t-test over ALL data, test conditions included)",
+ "additive_recompute_check": {
+  "AdditiveSingle": {
+   "n_compared": 9,
+   "max_abs_diff_mse_de": 6.938893903907228e-17,
+   "max_abs_diff_pearson_de": 5.551115123125783e-16
+  },
+  "AdditiveRegression": {
+   "n_compared": 9,
+   "max_abs_diff_mse_de": 9.367506770274758e-17,
+   "max_abs_diff_pearson_de": 8.881784197001252e-16
+  },
+  "NoChange": {
+   "n_compared": 109,
+   "max_abs_diff_mse_de": 1.337942114876256e-07,
+   "max_abs_diff_pearson_de": 2.0135786749087003e-07
+  }
+ },
+ "additive_recompute_check_note": "max |diff| vs results/10_PertAdapt/seed1/per_condition_metrics.tsv (official compute_metrics, mse_de / pearson_de).",
+ "deviations": [
+  "pred__AdditiveSingle/Regression keep the Phase 3 construction (paired control cells + shift); subtract pred__NoChange to obtain the pure additive shift.",
+  "Control-cell pairing in cell_graphs.pkl is unseeded in the original code, so it differs from the authors'.",
+  "5-split seeds assumed to be 1-5 (not stated by the paper); seed 1 exported."
+ ],
+ "unconfirmed": [
+  "The seeds of the paper's five splits.",
+  "Whether Table 1 was produced with lr 0.01 (shell script) or 1e-3 (paper text).",
+  "How the paper's Linear Model handles double perturbations."
+ ]
+}

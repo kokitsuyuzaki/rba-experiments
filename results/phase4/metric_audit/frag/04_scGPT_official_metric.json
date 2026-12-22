@@ -1,0 +1,21 @@
+{
+ "paper_id": "04",
+ "method": "scGPT",
+ "official_impl": [
+  {
+   "metric": "Pearson, Pearson_de, Pearson_delta, Pearson_delta+de (code key 'pearson_de_delta') - Supp Tables 6 and 9",
+   "python_env": "rba-scgpt (python 3.9; needs PYTHONPATH=/data/rba/runs/04_scGPT/code, the Zenodo 10466117 snapshot)",
+   "module_path": "/data/rba/runs/04_scGPT/code/scgpt/utils/util.py",
+   "callable": "scgpt.utils.compute_perturbation_metrics",
+   "signature": "compute_perturbation_metrics(results: Dict, ctrl_adata: AnnData, non_zero_genes: bool = False, return_raw: bool = False) -> Dict",
+   "input_format": "results dict with keys pert_cat (n_cells,), pred (n_cells x n_genes), truth (n_cells x n_genes); ctrl_adata = the control cells of the GEARS AnnData (its .X gives mean_ctrl and its .uns gives the DE lists, its .var.index gives the gene order). Asserts 'ctrl' is absent from the conditions and that max(X) <= 1000 (log scale). With return_raw=True it returns per-condition lists.",
+   "importable": true,
+   "notes": "PYTHONPATH=/data/rba/runs/04_scGPT/code /data/conda/envs/rba-scgpt/bin/python -c 'from scgpt.utils import compute_perturbation_metrics as f; print(callable(f))' -> True (prints 'Global seed set to 0' on import). Without the PYTHONPATH the package is not installed in the env: 'ModuleNotFoundError: No module named scgpt'."
+  }
+ ],
+ "not_found": [
+  "LR baseline of Supp Table 6: no implementation and no definition could be located, so the baseline could not be reproduced at all (docs/audits/04_scGPT.md section 8).",
+  "Spearman_delta / Spearman_delta+de (KnockTF, Supp Table 8): the comparison script is not part of the Zenodo snapshot.",
+  "Reverse-perturbation Top-K hit rate: tutorials/Fig3_FG_ReversePerturb.py exists in the snapshot but was not run or imported in Phase 2/3, so its importability is UNVERIFIED."
+ ]
+}

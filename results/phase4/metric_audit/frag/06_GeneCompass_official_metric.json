@@ -1,0 +1,47 @@
+{
+ "paper_id": "06",
+ "method": "GeneCompass",
+ "official_impl": [
+  {"metric": "mse_top20de",
+   "metric_name_in_paper": "Top 20 DE MSE -- Fig. 5b",
+   "python_env": "rba-genecompass",
+   "module_path": "/data/rba/raw/genecompass_repo/GeneCompass/downstream_tasks/gears/gears_code/geares/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results, gene_idx=None) -> (metrics, metrics_pert)",
+   "lines": "L63-118 (mse_de at L104-107)",
+   "input_format": "results dict with keys pert_cat, pred, truth, pred_de, truth_de (per-cell arrays). mse_de = MSE of the cell-mean prediction vs the cell-mean truth on the top-20 rank_genes_groups_cov_all genes, averaged over perturbations.",
+   "importable": true,
+   "notes": "checked: /data/conda/envs/rba-genecompass/bin/python -c \"import sys; sys.path.insert(0,'/data/rba/raw/genecompass_repo/GeneCompass/downstream_tasks/gears/gears_code'); from geares.inference import compute_metrics\" -> OK. geares/inference.py is byte-identical to cell-gears 0.0.3 gears/inference.py."},
+  {"metric": "mse_top20de (comparator package)",
+   "metric_name_in_paper": "Top 20 DE MSE -- Fig. 5b (RBA's GEARS comparator run)",
+   "python_env": "rba-genecompass",
+   "module_path": "/data/conda/envs/rba-genecompass/lib/python3.10/site-packages/gears/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results, gene_idx=None) -> (metrics, metrics_pert)",
+   "lines": "L63-118",
+   "input_format": "as above",
+   "importable": true,
+   "notes": "checked: from gears.inference import compute_metrics -> OK, gears.version.__version__ == '0.0.3'."},
+  {"metric": "evaluation gene set for the deviation / wrong-direction / Spearman metrics",
+   "metric_name_in_paper": "top-20 non-dropout DEGs (Fig. 5c-f, S9)",
+   "python_env": "rba-genecompass",
+   "module_path": "/data/rba/raw/genecompass_repo/GeneCompass/downstream_tasks/gears/gears_code/geares/gears.py",
+   "callable": "GEARS.plot_perturbation",
+   "signature": "plot_perturbation(self, query, model_diaoyong, save_file=None) -> None (the authors' version returns after dumping pickles; the plotting code below the return is dead)",
+   "lines": "L329-440 (de_idx at L352-353, truth at L399, ctrl_means at L405, predict loop L407-410)",
+   "input_format": "a trained GEARS object and a condition label; uses adata.uns['top_non_dropout_de_20'] and the control mean over all control cells.",
+   "importable": false,
+   "notes": "checked: the module imports (geares package imports fine), but the function is a method of GEARS that needs a trained model and writes to a hard-coded path /data/home/ict00/GEARS-master/mouse_pred_data/, so it cannot be called as a metric function. It also does NOT compute any scalar metric: it only dumps the 100 predictions and the DE indices."}
+ ],
+ "not_found": [
+  "deviation (Fig. 5e): no implementation in the public code. The authors' plot_perturbation only stores pred-ctrl and the DE indices; the quantity 'sum over the 20 non-dropout DEGs of |predicted change - true change|' and whether the true change is a median (code-like) or a mean (bioRxiv text) was reconstructed by RBA in scripts/papers/06_GeneCompass/evaluate.py (per_pert, keys dev_median / dev_mean). Aggregation over perturbations (mean vs sum) is not stated.",
+  "wrong-direction count (Fig. 5d, S9f): no implementation in the public code; reconstructed in scripts/papers/06_GeneCompass/evaluate.py (key wrong_dir).",
+  "Spearman rho (Fig. 5c, S9b,e): no implementation in the public code; the point set (perturbation x gene) is not stated. Reconstructed in scripts/papers/06_GeneCompass/evaluate.py (key spearman_pooled).",
+  "Fig. 5f 'GEARS better / GeneCompass better / equal' fractions: requires per-perturbation predictions of the original method, which do not exist (the original method is not runnable).",
+  "The original method itself (GEARS + GeneCompass embedding): embeddings, the 768->64 transformation and the id_only checkpoint are not public, so none of the published numbers can be recomputed from official code."
+ ],
+ "notes": [
+  "grep for 'median' and 'spearman' over gears_work.py and hexincode.ipynb returned nothing: the non-MSE metrics are genuinely absent from the released code.",
+  "The RBA re-implementations of these metrics live in scripts/papers/06_GeneCompass/evaluate.py (functions per_pert / summarize) and their docstring records each assumption."
+ ]
+}

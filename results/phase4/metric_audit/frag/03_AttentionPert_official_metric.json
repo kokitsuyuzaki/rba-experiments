@@ -1,0 +1,41 @@
+{
+ "paper_id": "03",
+ "method": "AttentionPert",
+ "official_impl": [
+  {
+   "metric": "MSE(DE) = mse_top20_de_non_dropout, P_opposite direction (DE), P_beyond one std (DE)",
+   "python_env": "rba-attentionpert (python 3.7.12)",
+   "module_path": "/data/rba/models/03_AttentionPert/src/AttentionPert/attnpert/inference.py (official repo commit 8746d1a; loaded by file path, the file has no package-relative imports)",
+   "callable": "non_dropout_analysis",
+   "signature": "non_dropout_analysis(adata, test_res) -> (metrics, metrics_pert)",
+   "input_format": "adata = the AttentionPert PertData AnnData (no GO filter); test_res = dict with pert_cat, pred, truth, pred_de, truth_de over the TEST CELLS (the per-condition mean of pred is the only thing the reported keys depend on)",
+   "importable": true,
+   "notes": "/data/conda/envs/rba-attentionpert/bin/python -c \"import importlib.util as i; s=i.spec_from_file_location('m','/data/rba/models/03_AttentionPert/src/AttentionPert/attnpert/inference.py'); m=i.module_from_spec(s); s.loader.exec_module(m); print(callable(m.non_dropout_analysis))\" -> True. Used unmodified in Phase 2/3 through scripts/papers/03_AttentionPert/ap_eval.py."
+  },
+  {
+   "metric": "rho_Delta(all) = pearson_delta, rho_Delta(DE) = pearson_delta_de",
+   "python_env": "rba-attentionpert",
+   "module_path": "/data/rba/models/03_AttentionPert/src/AttentionPert/attnpert/inference.py",
+   "callable": "deeper_analysis",
+   "signature": "deeper_analysis(adata, test_res, de_column_prefix='rank_genes_groups_cov', most_variable_genes=None) -> (metrics, metrics_pert)",
+   "input_format": "same as above",
+   "importable": true,
+   "notes": "same command with deeper_analysis -> True"
+  },
+  {
+   "metric": "mse_de / pearson (training-time logging; NOT the reported MSE(DE))",
+   "python_env": "rba-attentionpert",
+   "module_path": "/data/rba/models/03_AttentionPert/src/AttentionPert/attnpert/inference.py",
+   "callable": "compute_metrics",
+   "signature": "compute_metrics(results, gene_idx=None) -> (metrics, metrics_pert)",
+   "input_format": "results dict with pert_cat, pred, truth, pred_de, truth_de",
+   "importable": true,
+   "notes": "same command with compute_metrics -> True. This is the key used for best-epoch selection (attnpert/attnpert.py train()), and it uses the dropout-inclusive top-20 DE list."
+  }
+ ],
+ "not_found": [
+  "rel-MSE(DE): the ratio to the Ctrl baseline is formed in the paper's tables, not in the released code; Supp eq. (18) (per-condition ratio) and eq. (19) (subgroup-pooled ratio) differ and which one produced Table 1 is unconfirmed.",
+  "MSE(NAG): result_process/NA_analysis.py exists in the AttentionPert repository but was not executed or imported in Phase 2/3 (it is listed as Phase 4 work), so its importability is UNVERIFIED.",
+  "CPA / GEARS baselines: no runnable script or hyperparameters in the official repository (docs/audits/03_AttentionPert.md section 5.3)."
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "paper_id": "01",
+ "method": "CPA",
+ "official_impl": [
+  {
+   "metric": "r2_mean_allgenes / r2_mean_deg / r2_var_allgenes / r2_var_deg (Fig. 5D)",
+   "python_env": "rba-cpa (python 3.7.12; needs PYTHONPATH=/data/rba/raw/cpa/code/fbCPA)",
+   "module_path": "/data/rba/raw/cpa/code/fbCPA/cpa/api.py",
+   "callable": "cpa.api.API.evaluate_r2",
+   "signature": "evaluate_r2(self, dataset, genes_control, adata_random=None) -> pandas.DataFrame with columns [cell_type, condition, dose_val, R2_mean, R2_mean_DE, R2_var, R2_var_DE, model, num_cells]",
+   "input_format": "bound method of a trained cpa.api.API; `dataset` is a cpa Dataset (its .pert_categories, .genes, .de_genes, .var_names are used), `genes_control` a torch.Tensor of control cells (cells x genes), `adata_random` an optional (cells x genes) array used as the random baseline. Needs a trained model, so it cannot be called on synthetic arrays alone.",
+   "importable": true,
+   "notes": "PYTHONPATH=/data/rba/raw/cpa/code/fbCPA /data/conda/envs/rba-cpa/bin/python -c 'import cpa.api,inspect; print(cpa.api.__file__, callable(cpa.api.API.evaluate_r2))' -> /data/rba/raw/cpa/code/fbCPA/cpa/api.py True"
+  },
+  {
+   "metric": "the scalar actually compared (any of the four R2 columns)",
+   "python_env": "rba-cpa",
+   "module_path": "sklearn.metrics (scikit-learn 1.0.2)",
+   "callable": "sklearn.metrics.r2_score",
+   "signature": "r2_score(y_true, y_pred, *, sample_weight=None, multioutput='uniform_average')",
+   "input_format": "two 1-D arrays over the evaluated genes: the per-gene mean (or variance) of the measured OOD cells and of the prediction. This IS callable on synthetic data and is the function an independent implementation must match.",
+   "importable": true,
+   "notes": "/data/conda/envs/rba-cpa/bin/python -c 'from sklearn.metrics import r2_score; print(callable(r2_score))' -> True. Identical call in cpa/api.py L1395-1399 and in cpa-reproducibility Fig4d.ipynb cell 10 (baselines)."
+  }
+ ],
+ "not_found": [
+  "No official implementation of the 'linear' baseline of Fig. 5D exists as a library function: it is inline notebook code (cpa-reproducibility Fig4d.ipynb cell 3 + cell 10) and was ported to scripts/papers/01_CPA/eval_baselines.py in Phase 2 (results matched the figure to <=0.0024).",
+  "The disentanglement scores used during training are in cpa/train.py (evaluate() L199-241) but were never reported for Norman and are not part of Fig. 5D."
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "paper_id": "05",
+ "method": "scFoundation",
+ "dataset": "Norman2019, scFoundation re-processed h5ad (figshare 24049200 file 44477939), 19,264 genes, GO-filtered 84,143 cells / 225 conditions",
+ "expression_space": "log1p-normalised values as stored in the fork perturb_processed.h5ad (expm1 row sums ~9,300; normalisation constant unconfirmed). No transformation applied.",
+ "split": "scFoundation GEARS fork DataSplitter 'simulation', seed=1, train_gene_set_size=0.75, combo_seen2_train_frac=0.75, created through the load() (GO-filtered) path",
+ "seed_used": "1",
+ "n_test_conditions": 109,
+ "primary_metric": "MSE on top-20 DE genes (fork inference.compute_metrics mse_de), simple mean within subgroup (Fig. 5b)",
+ "primary_metric_direction": "lower_is_better",
+ "subgroup_definition": "fork DataSplitter subgroup['test_subgroup'] (combo_seen0/1/2, unseen_single)",
+ "de20_idx_definition": "np.where(var_names.isin(uns['rank_genes_groups_cov_all'][condition_name][:20]))[0] -- positional (var order), NOT DE rank order; identical to PertData.create_cell_graph_dataset (gears/pertdata.py L341). DE genes were recomputed by the fork on ALL data incl. test.",
+ "pred_sources": {
+  "scFoundation": "/data/rba/runs/05_scFoundation/scfoundation_seed1/test_res_best/pred_mean_by_pert.npy (per-condition mean over test cells of the best-epoch model prediction)",
+  "GEARS": "/data/rba/runs/05_scFoundation/gears_baseline_seed1/test_res_best/pred_mean_by_pert.npy",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (train scope, mode=\"set\")",
+  "AdditiveRegression": "recomputed with scripts/rba_additive.py (train scope, mode=\"set\", lambda=0.1 by 5-fold CV inside train)"
+ },
+ "ctrl_note": "ctrl_train == ctrl_eval: all control cells belong to train (DataSplitter maps ctrl to train); fork deeper_analysis also uses the adata-wide control mean.",
+ "additive_recompute_check": {
+  "applicability_matches_phase3_train": {
+   "single": true,
+   "regression": true
+  },
+  "mse_de_vs_results/05_scFoundation/per_condition_metrics.tsv": {
+   "AdditiveSingle": {
+    "n": 9,
+    "max_rel_diff_mse_de": 3.2822618610641185e-05
+   },
+   "AdditiveRegression": {
+    "n": 9,
+    "max_rel_diff_mse_de": 2.1715751559446863e-05
+   }
+  }
+ },
+ "model_prediction_check": {
+  "mse_de_vs_per_condition_metrics.tsv": {
+   "scFoundation": {
+    "n": 109,
+    "max_rel_diff_mse_de": 2.8321760604225023e-06
+   },
+   "GEARS": {
+    "n": 109,
+    "max_rel_diff_mse_de": 2.8663861650564377e-06
+   }
+  }
+ },
+ "regression_fit": {
+  "lambda": 0.1,
+  "rank": 68,
+  "n_params": 68,
+  "n_train_conditions_canonical": 99
+ },
+ "deviations": [
+  "Only the train-scope additive models are exported (Phase 3 primary analysis). The train+val sensitivity analysis is not in this npz.",
+  "pred__* for the additive models are NaN on conditions where the model is not applicable."
+ ],
+ "unconfirmed": [
+  "Normalisation constant of the fork expression values (expm1 row sums ~9,300, not exactly 1e4).",
+  "The original control-cell assignment (the fork calls np.random.randint without a seed); RBA used np.random.seed(0)."
+ ]
+}

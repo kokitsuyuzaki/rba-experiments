@@ -1,0 +1,45 @@
+{
+ "paper_id": "08",
+ "method": "Scouter",
+ "official_impl": [
+  {"metric": "normalized_mse (NormMSE) and pearson_delta (reported as 1-PCC)",
+   "metric_name_in_paper": "Normalized MSE (Fig. 2e) and 1 - PCC (Fig. 2f)",
+   "python_env": "rba-scouter",
+   "module_path": "/data/conda/envs/rba-scouter/lib/python3.11/site-packages/scouter/Scouter.py",
+   "callable": "Scouter.evaluate",
+   "signature": "Scouter.evaluate(self, degs_key='top20_degs_non_dropout') -> pandas.DataFrame with columns NormMSE, Pearson, Spearman (index = test condition)",
+   "lines": "L324-361 (metric formulas at L357-359; degs selection L351-352; pred via self.pred() L354; ctrl L355; truth L356)",
+   "input_format": "a bound method of a trained Scouter object (needs network, ctrl_adata, all_adata, test_adata). For a condition: degs = all_adata.uns[degs_key][condition] minus the indices of the perturbed genes; pred = mean over 300 predicted cells on those columns; ctrl = mean of ctrl_adata on those columns; true = mean of all cells of that condition on those columns. NormMSE = sklearn mse(true,pred)/mse(true,ctrl); Pearson = pearsonr(true-ctrl, pred-ctrl)[0]; the figures report 1-Pearson.",
+   "importable": true,
+   "notes": "checked: /data/conda/envs/rba-scouter/bin/python -c \"import scouter; from scouter import Scouter; print(scouter.__version__)\" -> OK, 0.1.10, signature (self, degs_key='top20_degs_non_dropout'). It is a method, not a free function: it cannot be applied to an arbitrary prediction vector. RBA therefore reimplemented the identical formula for mean vectors as eval_mean() in scripts/papers/08_Scouter/nb_source.py and verified it reproduces Scouter.evaluate() of the same run to <1e-6 NormMSE (docs/audits/08_Scouter.md §5)."},
+  {"metric": "normalized_mse / pearson_delta for the comparators GEARS and biolord",
+   "metric_name_in_paper": "Fig. 2e,f rows for GEARS and biolord",
+   "python_env": "rba-scouter",
+   "module_path": "/data/rba/raw/scouter_zenodo17239635/scouter_deposit/code/plot_main/Combine_Results.ipynb (and the identical file in PancakeZoy/scouter_misc @6f2c83e)",
+   "callable": "read_metric (cell 0 of the notebook)",
+   "signature": "read_metric(path, method) -> DataFrame[NormMSE, Pearson] (not a module-level function; defined inside a notebook cell)",
+   "lines": "Combine_Results.ipynb cell 0",
+   "input_format": "a per-subgroup pickle {condition: {Truth, Pred, Ctrl, DE_idx}} of full-length (5,045) mean vectors; the DEG set is taken from results/degs_all.pkl (NOT from DE_idx), after '+'.join(sorted(label.split('+'))) and after dropping 9 excluded gene names.",
+   "importable": false,
+   "notes": "checked: not importable because it lives in a .ipynb cell, so there is no module to import. RBA copied it verbatim into scripts/papers/08_Scouter/nb_source.py (function read_metric) and reproduced the published results/norman.csv from the deposited prediction pickles to within 4.4e-16 (docs/audits/08_Scouter.md §5)."},
+  {"metric": "evaluation gene set (top-20 non-dropout DEGs)",
+   "metric_name_in_paper": "top 20 non-dropout DEGs, perturbed genes removed",
+   "python_env": "rba-scouter",
+   "module_path": "/data/rba/raw/scouter_zenodo17239635/scouter_deposit/code/get_degs.py (output: results/degs_all.pkl)",
+   "callable": "script (no function)",
+   "signature": "n/a",
+   "lines": "whole file",
+   "input_format": "the full AnnData; writes degs_all.pkl = {dataset: {condition: array of 18-20 gene indices}}.",
+   "importable": false,
+   "notes": "checked: it is a top-level script, not a module with a callable metric. RBA used the published degs_all.pkl directly and confirmed that the DEGs recomputed inside its own Scouter re-run match it for all conditions (docs/audits/08_Scouter.md §5)."}
+ ],
+ "not_found": [
+  "Pooled-median aggregation over the five splits (the actual Fig. 2e,f bar heights and their 50% bootstrap intervals): done inside Combine_Results.ipynb / Fig2 notebooks, no importable function.",
+  "Spearman is computed by Scouter.evaluate but is not reported in Fig. 2e,f."
+ ],
+ "notes": [
+  "Scouter.evaluate uses spearmanr(true, pred) (levels), while NormMSE and Pearson use the delta against the control mean -- recorded for the metric audit.",
+  "Scouter.pred draws 300 control cells with np.random.seed(24); the prediction mean therefore depends on that draw.",
+  "The deposit's Scouter_norman_5.pkl disagrees with the figure source table norman.csv on all 46 conditions of split 5 (docs/audits/08_Scouter.md §5)."
+ ]
+}

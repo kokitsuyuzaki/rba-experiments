@@ -1,0 +1,70 @@
+{
+ "paper_id": "12",
+ "method": "scLAMBDA",
+ "dataset": "Norman2019, authors' preprocessed h5ad (Google Drive, md5 e4a5a42e443f0f3c61d78a16e17d18bb): 111,122 cells x 5,044 genes, 235 conditions (ctrl 11,855 cells, 104 single, 130 double)",
+ "expression_space": "float32 log1p of per-cell size-factor normalised counts (target sum not constant; exact preprocessing script not public). Used as given.",
+ "split": "sclambda.utils.data_split(adata, seed=0) (official code @1916031), simulation 0.75/0.75, train re-split 0.9/0.9 for val",
+ "seed_used": "0",
+ "seed_choice_note": "Phase 3 ran 10 splits (seed 0-9, seeds assumed). Seed 0 is exported; it is the split whose val/test subgroups match the authors' tutorial output exactly.",
+ "n_test_conditions": 99,
+ "primary_metric": "PCC_delta on all 5,044 HVGs (Fig. 5b-f)",
+ "primary_metric_direction": "higher_is_better",
+ "secondary_metric": "W2 (2-Wasserstein, 100 vs 100 cells, squared euclidean cost) on HVG and top-20 DEG; PCC_delta on top-20 DEG (Supp. Fig. 5); GI score RMSE (Fig. 6a, not exported)",
+ "pred_sources": {
+  "scLAMBDA": "/data/rba/runs/12_scLAMBDA/main/seed0/pred_generate_mean.npy (official model, generate(n_cells=1000) mean) - the paper's evaluation path",
+  "scLAMBDA_predict": "/data/rba/runs/12_scLAMBDA/main/seed0/pred_predict_mean.npy (predict(): control cells through the encoder)",
+  "GenePert_reimpl": "RBA re-implementation of the paper's GenePert comparison (Ridge on L2-normalised summed GenePT embeddings, alpha from val PCC_delta); the authors' GenePert run is not public. GEARS and scGPT (also compared in Fig. 5) were NOT run.",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (mode=set, train scope)",
+  "AdditiveRegression": "same; lambda from train-internal CV"
+ },
+ "ctrl_definitions": {
+  "ctrl_train": "mean of all 'ctrl' cells (control is a train condition) - identical to ctrl_eval here",
+  "ctrl_eval": "mean of ALL control cells, i.e. Model.ctrl_mean, which the paper's PCC_delta subtracts from both prediction and truth"
+ },
+ "de20_idx_source": "first 20 entries of adata.uns['rank_genes_groups_cov'][cov_cond] shipped in the authors' h5ad (scanpy rank_genes_groups; computed on all data, test included)",
+ "cell_level_keys": {
+  "cells__scLAMBDA": "(C,100,G) first 100 of the 1000 generated cells per condition",
+  "cells__y_true": "(C,100,G) the 100 observed cells Phase 3 drew (rng = default_rng(1000+seed), drawn in the order of `conditions`, after cells__ctrl)",
+  "cells__ctrl": "(100,G) the 100 control cells drawn first from the same rng; mean-only methods' cell distribution = cells__ctrl + (pred - ctrl_eval), the paper's protocol (L130-132)",
+  "note": "no HVG subsetting was applied - all 5,044 genes are kept"
+ },
+ "additive_recompute_check": {
+  "scLAMBDA": {
+   "n_compared": 99,
+   "max_abs_diff_pcc_hvg": 4.8228711024833615e-09,
+   "max_abs_diff_pcc_deg": 1.067350452466087e-08
+  },
+  "scLAMBDA_predict": {
+   "n_compared": 99,
+   "max_abs_diff_pcc_hvg": 4.606067749435283e-09,
+   "max_abs_diff_pcc_deg": 1.0750690893068793e-08
+  },
+  "GenePert_reimpl": {
+   "n_compared": 99,
+   "max_abs_diff_pcc_hvg": 5.7975137579546754e-08,
+   "max_abs_diff_pcc_deg": 2.4198168679934184e-07
+  },
+  "AdditiveSingle": {
+   "n_compared": 17,
+   "max_abs_diff_pcc_hvg": 1.513224279214853e-08,
+   "max_abs_diff_pcc_deg": 8.747627844307715e-09
+  },
+  "AdditiveRegression": {
+   "n_compared": 17,
+   "max_abs_diff_pcc_hvg": 2.4460854564090084e-08,
+   "max_abs_diff_pcc_deg": 3.0142954354772655e-08
+  },
+  "scLAMBDA_w2_hvg_first15": "verified separately in env rba-sclambda (POT 0.9.3): W2_HVG recomputed from cells__scLAMBDA vs cells__y_true, and for Additive-Single from cells__ctrl+(pred-ctrl_eval), matches Phase 3 metrics_seed0.tsv to 3.6e-15 (n=15 and n=4 applicable)"
+ },
+ "additive_recompute_check_note": "PCC_delta (HVG and top-20 DEG) recomputed from the exported pseudobulks vs /data/rba/runs/12_scLAMBDA/eval_main/metrics_seed0.tsv (Phase 3, RBA re-implementation of the paper's metrics; the authors' evaluation code is not public).",
+ "deviations": [
+  "The paper's evaluation code is not public; Phase 3 metrics are an RBA re-implementation.",
+  "GEARS / scGPT bars of Fig. 5 were not run (user decision 2026-12-11), so no pred keys for them."
+ ],
+ "unconfirmed": [
+  "The seeds of the paper's 10 splits (0-9 assumed; reproduced means agree to +-0.3%).",
+  "5,044 vs the paper's '5,000 HVG'; the exact normalisation target sum.",
+  "Whether the reported numbers use generate() or predict() (differences <=0.01 in Phase 3).",
+  "The GI regression method (Theil-Sen assumed) and gene set."
+ ]
+}

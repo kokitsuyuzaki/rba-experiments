@@ -1,0 +1,64 @@
+{
+ "paper_id": "06",
+ "method": "GeneCompass",
+ "ORIGINAL_METHOD_PREDICTIONS_ABSENT": "This npz contains NO prediction of the original method (GEARS + GeneCompass embedding). The GEARS embeddings, the 768->64 transformation, the checkpoint (id_only) and the re-processed Norman data are not public (docs/audits/06_GeneCompass.md §3.1); the user decided on 2026-12-11 not to re-implement them. Only the reproduced comparator GEARS (cell-gears 0.0.3) and the two additive models are present.",
+ "dataset": "GEARS Norman (Dataverse 6154020) restricted to the GeneCompass token vocabulary = 3,040 genes (author config gene_list, order identical); RBA-reconstructed, cell selection unconfirmed",
+ "expression_space": "GEARS-preprocessed log-normalised values, column subset to 3,040 genes, NOT re-normalised (assumption, docs/audits/06_GeneCompass.md §3.3)",
+ "split": "geares (GEARS 0.0.3) PertData.prepare_split('simulation', seed=1, train_gene_set_size=0.75)",
+ "seed_used": "1",
+ "n_test_conditions": 107,
+ "eval_set": "E1 = simulation seed-1 test labels (107: 36 single labels + 71 combos). The paper evaluation set is unconfirmed (hypothesis E2 = all 128 combos, docs/audits/06_GeneCompass.md §4).",
+ "primary_metric": "Top-20 DE MSE (GEARS compute_metrics mse_de), Fig. 5b",
+ "primary_metric_direction": "lower_is_better",
+ "subgroup_definition": "GEARS simulation test_subgroup (combo_seen0/1/2, unseen_single); \"n/a\" for train/val labels (none here)",
+ "de20_idx_definition": "np.where(var_names.isin(uns['rank_genes_groups_cov_all'][condition_name][:20]))[0] (positional). Extra key de20_nondropout_idx = [v2i[g] for g in uns['top_non_dropout_de_20'][...]] in DE-list order -- used by the deviation / wrong-direction / Spearman metrics.",
+ "pred_names": {
+  "GEARS": "reproduced comparator, cell-gears 0.0.3, hidden 64, 10 epochs, best epoch 2, via model.predict() (as used for the E1 row of docs/audits/06_GeneCompass.md §5.3)",
+  "GEARS_test_loader": "same model, predictions through the GEARS test loader (random control-cell pairing); secondary"
+ },
+ "pred_sources": {
+  "GEARS": "/data/rba/runs/06_GeneCompass/gears003_seed1/pred_all_perts.pkl",
+  "GEARS_test_loader": "/data/rba/runs/06_GeneCompass/gears003_seed1/pred_test_loader.pkl",
+  "AdditiveSingle": "recomputed with scripts/rba_additive.py (train scope, mode=\"set\")",
+  "AdditiveRegression": "recomputed with scripts/rba_additive.py (train scope, mode=\"set\", lambda=0.1)"
+ },
+ "ctrl_note": "ctrl_train == ctrl_eval: all control cells belong to train.",
+ "applicability_note": "applicable_* is forced to False on single-gene test labels (the additive models are only compared on 2-gene combinations in this audit).",
+ "additive_recompute_check": {
+  "applicability_counts_test_combos_train_scope": {
+   "phase3_single": 15,
+   "now_single": 15,
+   "phase3_regression": 15,
+   "now_regression": 15
+  },
+  "mse_de_vs_results/06_GeneCompass/metrics_per_perturbation.tsv": {
+   "Additive-Single": {
+    "n": 15,
+    "max_rel_diff_mse_de": 5.309676685205192e-06
+   },
+   "Additive-Regression": {
+    "n": 15,
+    "max_rel_diff_mse_de": 3.4484546354800445e-06
+   },
+   "GEARS(reproduced)": {
+    "n": 71,
+    "max_rel_diff_mse_de": 2.906259507669792e-06
+   }
+  }
+ },
+ "regression_fit": {
+  "lambda": 0.1,
+  "rank": 69,
+  "n_params": 69,
+  "n_train_conditions_canonical": 108
+ },
+ "deviations": [
+  "Only the train-scope additive models (Phase 3 primary) are exported.",
+  "Only eval set E1 (seed-1 test) is exported; E2 (all 128 combos) is not."
+ ],
+ "unconfirmed": [
+  "Which evaluation set produced the published figures (E1 / E2 / per-perturbation leave-out).",
+  "GeneCompass cell selection and whether the 3,040-gene matrix was re-normalised.",
+  "GEARS comparator settings used by the authors (version, gene set, epochs, hidden size)."
+ ]
+}

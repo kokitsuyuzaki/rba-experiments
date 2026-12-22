@@ -1,0 +1,625 @@
+model	n_train_combos	gene_set	metric	n_rep	delta_mean	ci_lo	ci_hi	n_better
+additive_regression	0	all	mse	1	-3.46945e-18			1
+additive_regression	0	all	pearson_delta	1	-1.11022e-16			0
+additive_regression	0	all	eps_mse	1	-5.20417e-18			1
+additive_regression	0	all	eps_r2_vs_zero	1	4.85723e-16			1
+additive_regression	0	de20	mse	1	-5.55112e-17			1
+additive_regression	0	de20	pearson_delta	1	0			0
+additive_regression	0	de20	eps_mse	1	-4.16334e-17			1
+additive_regression	0	de20	eps_r2_vs_zero	1	6.93889e-16			1
+additive_regression	5	all	mse	10	-0.0039755	-0.00426796	-0.00368303	10
+additive_regression	5	all	pearson_delta	10	0.0233177	0.0189713	0.0276642	10
+additive_regression	5	all	eps_mse	10	-0.0039755	-0.00426796	-0.00368303	10
+additive_regression	5	all	eps_r2_vs_zero	10	0.446373	0.413458	0.479287	10
+additive_regression	5	de20	mse	10	0.0614385	0.0114456	0.111431	0
+additive_regression	5	de20	pearson_delta	10	-0.00502086	-0.0203389	0.0102971	7
+additive_regression	5	de20	eps_mse	10	0.0614385	0.0114456	0.111431	0
+additive_regression	5	de20	eps_r2_vs_zero	10	-1.95112	-2.73882	-1.16342	0
+additive_regression	10	all	mse	10	-0.00445038	-0.00455358	-0.00434719	10
+additive_regression	10	all	pearson_delta	10	0.0470813	0.0403646	0.053798	10
+additive_regression	10	all	eps_mse	10	-0.00445038	-0.00455358	-0.00434719	10
+additive_regression	10	all	eps_r2_vs_zero	10	0.496839	0.484612	0.509066	10
+additive_regression	10	de20	mse	10	0.0208696	0.013016	0.0287232	0
+additive_regression	10	de20	pearson_delta	10	0.000924263	-0.00233057	0.0041791	6
+additive_regression	10	de20	eps_mse	10	0.0208696	0.013016	0.0287232	0
+additive_regression	10	de20	eps_r2_vs_zero	10	-1.20712	-1.38176	-1.03248	0
+additive_regression	20	all	mse	10	-0.00482441	-0.00490284	-0.00474599	10
+additive_regression	20	all	pearson_delta	10	0.0736734	0.0698179	0.0775288	10
+additive_regression	20	all	eps_mse	10	-0.00482441	-0.00490284	-0.00474599	10
+additive_regression	20	all	eps_r2_vs_zero	10	0.542109	0.533998	0.55022	10
+additive_regression	20	de20	mse	10	-0.00206615	-0.00907954	0.00494724	5
+additive_regression	20	de20	pearson_delta	10	0.00412169	0.00131826	0.00692513	7
+additive_regression	20	de20	eps_mse	10	-0.00206615	-0.00907954	0.00494724	5
+additive_regression	20	de20	eps_r2_vs_zero	10	-0.656809	-0.767407	-0.546211	0
+additive_regression	40	all	mse	10	-0.00527826	-0.00533173	-0.00522479	10
+additive_regression	40	all	pearson_delta	10	0.101428	0.0972183	0.105638	10
+additive_regression	40	all	eps_mse	10	-0.00527826	-0.00533173	-0.00522479	10
+additive_regression	40	all	eps_r2_vs_zero	10	0.595022	0.588096	0.601948	10
+additive_regression	40	de20	mse	10	-0.0268349	-0.0306634	-0.0230064	10
+additive_regression	40	de20	pearson_delta	10	0.00906755	0.00802152	0.0101136	10
+additive_regression	40	de20	eps_mse	10	-0.0268349	-0.0306634	-0.0230064	10
+additive_regression	40	de20	eps_r2_vs_zero	10	-0.168916	-0.246938	-0.0908947	1
+additive_regression	60	all	mse	10	-0.00554733	-0.00558666	-0.00550799	10
+additive_regression	60	all	pearson_delta	10	0.118131	0.115024	0.121238	10
+additive_regression	60	all	eps_mse	10	-0.00554733	-0.00558666	-0.00550799	10
+additive_regression	60	all	eps_r2_vs_zero	10	0.626271	0.621582	0.63096	10
+additive_regression	60	de20	mse	10	-0.0356104	-0.0380852	-0.0331356	10
+additive_regression	60	de20	pearson_delta	10	0.0124777	0.0113085	0.0136468	10
+additive_regression	60	de20	eps_mse	10	-0.0356104	-0.0380852	-0.0331356	10
+additive_regression	60	de20	eps_r2_vs_zero	10	-0.00863856	-0.0615699	0.0442928	4
+additive_regression	80	all	mse	10	-0.00570115	-0.00572309	-0.0056792	10
+additive_regression	80	all	pearson_delta	10	0.13034	0.12924	0.13144	10
+additive_regression	80	all	eps_mse	10	-0.00570115	-0.00572309	-0.0056792	10
+additive_regression	80	all	eps_r2_vs_zero	10	0.645852	0.643198	0.648506	10
+additive_regression	80	de20	mse	10	-0.0404791	-0.0424367	-0.0385215	10
+additive_regression	80	de20	pearson_delta	10	0.0145084	0.0133372	0.0156796	10
+additive_regression	80	de20	eps_mse	10	-0.0404791	-0.0424367	-0.0385215	10
+additive_regression	80	de20	eps_r2_vs_zero	10	0.116414	0.080498	0.152329	10
+additive_regression	118	all	mse	1	-0.00585019			1
+additive_regression	118	all	pearson_delta	1	0.140517			1
+additive_regression	118	all	eps_mse	1	-0.00585019			1
+additive_regression	118	all	eps_r2_vs_zero	1	0.663729			1
+additive_regression	118	de20	mse	1	-0.0437398			1
+additive_regression	118	de20	pearson_delta	1	0.0150135			1
+additive_regression	118	de20	eps_mse	1	-0.0437398			1
+additive_regression	118	de20	eps_r2_vs_zero	1	0.193739			1
+genepert_gpt4	0	all	mse	1	-0.00386526			1
+genepert_gpt4	0	all	pearson_delta	1	0.016231			1
+genepert_gpt4	0	all	eps_mse	1	-0.00386526			1
+genepert_gpt4	0	all	eps_r2_vs_zero	1	0.434468			1
+genepert_gpt4	0	de20	mse	1	0.0717138			0
+genepert_gpt4	0	de20	pearson_delta	1	-0.000639389			0
+genepert_gpt4	0	de20	eps_mse	1	0.0717138			0
+genepert_gpt4	0	de20	eps_r2_vs_zero	1	-2.17888			0
+genepert_gpt4	5	all	mse	10	-0.00419013	-0.00437639	-0.00400387	10
+genepert_gpt4	5	all	pearson_delta	10	0.0416035	0.0379673	0.0452398	10
+genepert_gpt4	5	all	eps_mse	10	-0.00419013	-0.00437639	-0.00400387	10
+genepert_gpt4	5	all	eps_r2_vs_zero	10	0.471286	0.450093	0.49248	10
+genepert_gpt4	5	de20	mse	10	0.054193	0.0195242	0.0888619	0
+genepert_gpt4	5	de20	pearson_delta	10	-0.00307423	-0.0102909	0.00414246	7
+genepert_gpt4	5	de20	eps_mse	10	0.054193	0.0195242	0.0888619	0
+genepert_gpt4	5	de20	eps_r2_vs_zero	10	-1.74229	-2.30461	-1.17997	0
+genepert_gpt4	10	all	mse	10	-0.00457291	-0.0046605	-0.00448533	10
+genepert_gpt4	10	all	pearson_delta	10	0.0607832	0.0558405	0.0657259	10
+genepert_gpt4	10	all	eps_mse	10	-0.00457291	-0.0046605	-0.00448533	10
+genepert_gpt4	10	all	eps_r2_vs_zero	10	0.511798	0.502428	0.521168	10
+genepert_gpt4	10	de20	mse	10	0.0216952	0.0142004	0.02919	0
+genepert_gpt4	10	de20	pearson_delta	10	-0.000400894	-0.00261237	0.00181058	6
+genepert_gpt4	10	de20	eps_mse	10	0.0216952	0.0142004	0.02919	0
+genepert_gpt4	10	de20	eps_r2_vs_zero	10	-1.14554	-1.29673	-0.994355	0
+genepert_gpt4	20	all	mse	10	-0.00490113	-0.00497277	-0.00482949	10
+genepert_gpt4	20	all	pearson_delta	10	0.0827955	0.0795545	0.0860366	10
+genepert_gpt4	20	all	eps_mse	10	-0.00490113	-0.00497277	-0.00482949	10
+genepert_gpt4	20	all	eps_r2_vs_zero	10	0.550649	0.543559	0.55774	10
+genepert_gpt4	20	de20	mse	10	0.00219043	-0.00451835	0.00889922	4
+genepert_gpt4	20	de20	pearson_delta	10	0.00263109	0.000153322	0.00510885	7
+genepert_gpt4	20	de20	eps_mse	10	0.00219043	-0.00451835	0.00889922	4
+genepert_gpt4	20	de20	eps_r2_vs_zero	10	-0.721289	-0.836465	-0.606113	0
+genepert_gpt4	40	all	mse	10	-0.00529673	-0.00534359	-0.00524987	10
+genepert_gpt4	40	all	pearson_delta	10	0.105922	0.102385	0.10946	10
+genepert_gpt4	40	all	eps_mse	10	-0.00529673	-0.00534359	-0.00524987	10
+genepert_gpt4	40	all	eps_r2_vs_zero	10	0.596631	0.590698	0.602564	10
+genepert_gpt4	40	de20	mse	10	-0.0195245	-0.02293	-0.0161191	10
+genepert_gpt4	40	de20	pearson_delta	10	0.00718731	0.00661211	0.00776251	10
+genepert_gpt4	40	de20	eps_mse	10	-0.0195245	-0.02293	-0.0161191	10
+genepert_gpt4	40	de20	eps_r2_vs_zero	10	-0.316439	-0.379553	-0.253325	0
+genepert_gpt4	60	all	mse	10	-0.00555854	-0.00559298	-0.0055241	10
+genepert_gpt4	60	all	pearson_delta	10	0.121131	0.118863	0.1234	10
+genepert_gpt4	60	all	eps_mse	10	-0.00555854	-0.00559298	-0.0055241	10
+genepert_gpt4	60	all	eps_r2_vs_zero	10	0.62639	0.622259	0.630521	10
+genepert_gpt4	60	de20	mse	10	-0.02868	-0.0316843	-0.0256757	10
+genepert_gpt4	60	de20	pearson_delta	10	0.0107149	0.00964126	0.0117886	10
+genepert_gpt4	60	de20	eps_mse	10	-0.02868	-0.0316843	-0.0256757	10
+genepert_gpt4	60	de20	eps_r2_vs_zero	10	-0.164633	-0.22128	-0.107986	0
+genepert_gpt4	80	all	mse	10	-0.00570708	-0.00572701	-0.00568716	10
+genepert_gpt4	80	all	pearson_delta	10	0.132277	0.131449	0.133105	10
+genepert_gpt4	80	all	eps_mse	10	-0.00570708	-0.00572701	-0.00568716	10
+genepert_gpt4	80	all	eps_r2_vs_zero	10	0.645267	0.642912	0.647622	10
+genepert_gpt4	80	de20	mse	10	-0.0348424	-0.0372253	-0.0324595	10
+genepert_gpt4	80	de20	pearson_delta	10	0.0128603	0.0116565	0.0140641	10
+genepert_gpt4	80	de20	eps_mse	10	-0.0348424	-0.0372253	-0.0324595	10
+genepert_gpt4	80	de20	eps_r2_vs_zero	10	-0.0250125	-0.0666659	0.0166409	5
+genepert_gpt4	118	all	mse	1	-0.00586254			1
+genepert_gpt4	118	all	pearson_delta	1	0.142169			1
+genepert_gpt4	118	all	eps_mse	1	-0.00586254			1
+genepert_gpt4	118	all	eps_r2_vs_zero	1	0.663928			1
+genepert_gpt4	118	de20	mse	1	-0.0400028			1
+genepert_gpt4	118	de20	pearson_delta	1	0.0141471			1
+genepert_gpt4	118	de20	eps_mse	1	-0.0400028			1
+genepert_gpt4	118	de20	eps_r2_vs_zero	1	0.0918628			1
+interaction_knn	0	all	mse	1	0			0
+interaction_knn	0	all	pearson_delta	1	0			0
+interaction_knn	0	all	eps_mse	1	0			0
+interaction_knn	0	all	eps_r2_vs_zero	1	0			0
+interaction_knn	0	de20	mse	1	0			0
+interaction_knn	0	de20	pearson_delta	1	0			0
+interaction_knn	0	de20	eps_mse	1	0			0
+interaction_knn	0	de20	eps_r2_vs_zero	1	0			0
+interaction_knn	5	all	mse	10	0.000962804	0.000615277	0.00131033	0
+interaction_knn	5	all	pearson_delta	10	-0.0975287	-0.118826	-0.0762317	0
+interaction_knn	5	all	eps_mse	10	0.000962804	0.000615277	0.00131033	0
+interaction_knn	5	all	eps_r2_vs_zero	10	-0.147668	-0.201186	-0.0941497	0
+interaction_knn	5	de20	mse	10	-0.00760936	-0.0157016	0.0004829	9
+interaction_knn	5	de20	pearson_delta	10	-0.0294514	-0.045771	-0.0131318	0
+interaction_knn	5	de20	eps_mse	10	-0.00760936	-0.0157016	0.0004829	9
+interaction_knn	5	de20	eps_r2_vs_zero	10	-0.539283	-0.893175	-0.185391	0
+interaction_knn	10	all	mse	10	-0.000703089	-0.00108748	-0.000318695	9
+interaction_knn	10	all	pearson_delta	10	-0.0372318	-0.0553947	-0.0190689	1
+interaction_knn	10	all	eps_mse	10	-0.000703089	-0.00108748	-0.000318695	9
+interaction_knn	10	all	eps_r2_vs_zero	10	0.0546386	0.00258493	0.106692	7
+interaction_knn	10	de20	mse	10	-0.0113217	-0.0193522	-0.00329115	9
+interaction_knn	10	de20	pearson_delta	10	-0.0125202	-0.0206894	-0.00435088	2
+interaction_knn	10	de20	eps_mse	10	-0.0113217	-0.0193522	-0.00329115	9
+interaction_knn	10	de20	eps_r2_vs_zero	10	-0.228347	-0.503992	0.0472979	2
+interaction_knn	20	all	mse	10	-0.00243161	-0.00263881	-0.0022244	10
+interaction_knn	20	all	pearson_delta	10	0.00512061	-0.00415776	0.014399	7
+interaction_knn	20	all	eps_mse	10	-0.00243161	-0.00263881	-0.0022244	10
+interaction_knn	20	all	eps_r2_vs_zero	10	0.266438	0.240304	0.292572	10
+interaction_knn	20	de20	mse	10	-0.0261925	-0.0286951	-0.0236899	10
+interaction_knn	20	de20	pearson_delta	10	0.000319405	-0.0013241	0.00196291	6
+interaction_knn	20	de20	eps_mse	10	-0.0261925	-0.0286951	-0.0236899	10
+interaction_knn	20	de20	eps_r2_vs_zero	10	0.0925406	0.0182717	0.166809	8
+interaction_knn	40	all	mse	10	-0.0036815	-0.00377823	-0.00358477	10
+interaction_knn	40	all	pearson_delta	10	0.042984	0.0369278	0.0490401	10
+interaction_knn	40	all	eps_mse	10	-0.0036815	-0.00377823	-0.00358477	10
+interaction_knn	40	all	eps_r2_vs_zero	10	0.414294	0.400684	0.427904	10
+interaction_knn	40	de20	mse	10	-0.0361036	-0.0382873	-0.03392	10
+interaction_knn	40	de20	pearson_delta	10	0.0060266	0.00488653	0.00716666	10
+interaction_knn	40	de20	eps_mse	10	-0.0361036	-0.0382873	-0.03392	10
+interaction_knn	40	de20	eps_r2_vs_zero	10	0.258624	0.21123	0.306019	10
+interaction_knn	60	all	mse	10	-0.00407685	-0.00418195	-0.00397175	10
+interaction_knn	60	all	pearson_delta	10	0.0557163	0.0507881	0.0606444	10
+interaction_knn	60	all	eps_mse	10	-0.00407685	-0.00418195	-0.00397175	10
+interaction_knn	60	all	eps_r2_vs_zero	10	0.461932	0.449401	0.474463	10
+interaction_knn	60	de20	mse	10	-0.0401433	-0.041656	-0.0386307	10
+interaction_knn	60	de20	pearson_delta	10	0.00844074	0.00738193	0.00949955	10
+interaction_knn	60	de20	eps_mse	10	-0.0401433	-0.041656	-0.0386307	10
+interaction_knn	60	de20	eps_r2_vs_zero	10	0.297083	0.2649	0.329267	10
+interaction_knn	80	all	mse	10	-0.00428772	-0.0043178	-0.00425764	10
+interaction_knn	80	all	pearson_delta	10	0.0646869	0.0631236	0.0662502	10
+interaction_knn	80	all	eps_mse	10	-0.00428772	-0.0043178	-0.00425764	10
+interaction_knn	80	all	eps_r2_vs_zero	10	0.487793	0.484658	0.490928	10
+interaction_knn	80	de20	mse	10	-0.040309	-0.0413339	-0.039284	10
+interaction_knn	80	de20	pearson_delta	10	0.0100384	0.00941219	0.0106645	10
+interaction_knn	80	de20	eps_mse	10	-0.040309	-0.0413339	-0.039284	10
+interaction_knn	80	de20	eps_r2_vs_zero	10	0.323344	0.302687	0.344	10
+interaction_knn	118	all	mse	1	-0.00442856			1
+interaction_knn	118	all	pearson_delta	1	0.0699022			1
+interaction_knn	118	all	eps_mse	1	-0.00442856			1
+interaction_knn	118	all	eps_r2_vs_zero	1	0.504264			1
+interaction_knn	118	de20	mse	1	-0.0409288			1
+interaction_knn	118	de20	pearson_delta	1	0.0101837			1
+interaction_knn	118	de20	eps_mse	1	-0.0409288			1
+interaction_knn	118	de20	eps_r2_vs_zero	1	0.332522			1
+interaction_ridge	0	all	mse	1	-0.00054337			1
+interaction_ridge	0	all	pearson_delta	1	-0.0167521			0
+interaction_ridge	0	all	eps_mse	1	-0.00054337			1
+interaction_ridge	0	all	eps_r2_vs_zero	1	0.0596309			1
+interaction_ridge	0	de20	mse	1	-0.0130963			1
+interaction_ridge	0	de20	pearson_delta	1	-0.00206779			0
+interaction_ridge	0	de20	eps_mse	1	-0.0130963			1
+interaction_ridge	0	de20	eps_r2_vs_zero	1	0.102519			1
+interaction_ridge	5	all	mse	10	-0.00397346	-0.00408361	-0.0038633	10
+interaction_ridge	5	all	pearson_delta	10	0.0179686	0.0110645	0.0248727	10
+interaction_ridge	5	all	eps_mse	10	-0.00397346	-0.00408361	-0.0038633	10
+interaction_ridge	5	all	eps_r2_vs_zero	10	0.445849	0.433026	0.458672	10
+interaction_ridge	5	de20	mse	10	0.0494099	0.0417619	0.0570578	0
+interaction_ridge	5	de20	pearson_delta	10	0.00122228	-0.000572444	0.00301701	7
+interaction_ridge	5	de20	eps_mse	10	0.0494099	0.0417619	0.0570578	0
+interaction_ridge	5	de20	eps_r2_vs_zero	10	-1.76985	-1.94439	-1.59531	0
+interaction_ridge	10	all	mse	10	-0.00442476	-0.00453026	-0.00431927	10
+interaction_ridge	10	all	pearson_delta	10	0.0461925	0.0397009	0.0526842	10
+interaction_ridge	10	all	eps_mse	10	-0.00442476	-0.00453026	-0.00431927	10
+interaction_ridge	10	all	eps_r2_vs_zero	10	0.494493	0.482252	0.506734	10
+interaction_ridge	10	de20	mse	10	0.0235821	0.0161647	0.0309996	0
+interaction_ridge	10	de20	pearson_delta	10	0.00130103	-0.00194937	0.00455143	6
+interaction_ridge	10	de20	eps_mse	10	0.0235821	0.0161647	0.0309996	0
+interaction_ridge	10	de20	eps_r2_vs_zero	10	-1.25615	-1.42809	-1.08421	0
+interaction_ridge	20	all	mse	10	-0.00482448	-0.00490295	-0.004746	10
+interaction_ridge	20	all	pearson_delta	10	0.0736986	0.0698429	0.0775544	10
+interaction_ridge	20	all	eps_mse	10	-0.00482448	-0.00490295	-0.004746	10
+interaction_ridge	20	all	eps_r2_vs_zero	10	0.542144	0.53403	0.550259	10
+interaction_ridge	20	de20	mse	10	-0.00191056	-0.00891228	0.00509117	5
+interaction_ridge	20	de20	pearson_delta	10	0.00415121	0.00136117	0.00694125	7
+interaction_ridge	20	de20	eps_mse	10	-0.00191056	-0.00891228	0.00509117	5
+interaction_ridge	20	de20	eps_r2_vs_zero	10	-0.659818	-0.770363	-0.549274	0
+interaction_ridge	40	all	mse	10	-0.00527857	-0.00533195	-0.00522519	10
+interaction_ridge	40	all	pearson_delta	10	0.101477	0.0972775	0.105676	10
+interaction_ridge	40	all	eps_mse	10	-0.00527857	-0.00533195	-0.00522519	10
+interaction_ridge	40	all	eps_r2_vs_zero	10	0.595076	0.588166	0.601987	10
+interaction_ridge	40	de20	mse	10	-0.0266846	-0.0305126	-0.0228567	10
+interaction_ridge	40	de20	pearson_delta	10	0.00907709	0.00803168	0.0101225	10
+interaction_ridge	40	de20	eps_mse	10	-0.0266846	-0.0305126	-0.0228567	10
+interaction_ridge	40	de20	eps_r2_vs_zero	10	-0.171855	-0.24987	-0.0938404	1
+interaction_ridge	60	all	mse	10	-0.00554776	-0.005587	-0.00550852	10
+interaction_ridge	60	all	pearson_delta	10	0.118178	0.115083	0.121273	10
+interaction_ridge	60	all	eps_mse	10	-0.00554776	-0.005587	-0.00550852	10
+interaction_ridge	60	all	eps_r2_vs_zero	10	0.626327	0.62165	0.631004	10
+interaction_ridge	60	de20	mse	10	-0.03551	-0.0379909	-0.0330291	10
+interaction_ridge	60	de20	pearson_delta	10	0.0124834	0.0113193	0.0136474	10
+interaction_ridge	60	de20	eps_mse	10	-0.03551	-0.0379909	-0.0330291	10
+interaction_ridge	60	de20	eps_r2_vs_zero	10	-0.0107877	-0.063778	0.0422025	4
+interaction_ridge	80	all	mse	10	-0.0057015	-0.00572342	-0.00567958	10
+interaction_ridge	80	all	pearson_delta	10	0.130378	0.129282	0.131473	10
+interaction_ridge	80	all	eps_mse	10	-0.0057015	-0.00572342	-0.00567958	10
+interaction_ridge	80	all	eps_r2_vs_zero	10	0.645893	0.643242	0.648544	10
+interaction_ridge	80	de20	mse	10	-0.0404062	-0.0423669	-0.0384455	10
+interaction_ridge	80	de20	pearson_delta	10	0.0145096	0.013339	0.0156802	10
+interaction_ridge	80	de20	eps_mse	10	-0.0404062	-0.0423669	-0.0384455	10
+interaction_ridge	80	de20	eps_r2_vs_zero	10	0.114792	0.0788319	0.150753	10
+interaction_ridge	118	all	mse	1	-0.00585059			1
+interaction_ridge	118	all	pearson_delta	1	0.140551			1
+interaction_ridge	118	all	eps_mse	1	-0.00585059			1
+interaction_ridge	118	all	eps_r2_vs_zero	1	0.663772			1
+interaction_ridge	118	de20	mse	1	-0.0437001			1
+interaction_ridge	118	de20	pearson_delta	1	0.015017			1
+interaction_ridge	118	de20	eps_mse	1	-0.0437001			1
+interaction_ridge	118	de20	eps_r2_vs_zero	1	0.192814			1
+lowrank_r1	0	all	mse	1	0			0
+lowrank_r1	0	all	pearson_delta	1	0			0
+lowrank_r1	0	all	eps_mse	1	0			0
+lowrank_r1	0	all	eps_r2_vs_zero	1	0			0
+lowrank_r1	0	de20	mse	1	0			0
+lowrank_r1	0	de20	pearson_delta	1	0			0
+lowrank_r1	0	de20	eps_mse	1	0			0
+lowrank_r1	0	de20	eps_r2_vs_zero	1	0			0
+lowrank_r1	5	all	mse	10	0.259022	-0.00858406	0.526627	1
+lowrank_r1	5	all	pearson_delta	10	-0.023941	-0.0399226	-0.00795946	2
+lowrank_r1	5	all	eps_mse	10	0.259022	-0.00858406	0.526627	1
+lowrank_r1	5	all	eps_r2_vs_zero	10	-27.7118	-55.3936	-0.0299644	1
+lowrank_r1	5	de20	mse	10	2.91087	-0.323323	6.14506	2
+lowrank_r1	5	de20	pearson_delta	10	-0.0271533	-0.050374	-0.00393252	2
+lowrank_r1	5	de20	eps_mse	10	2.91087	-0.323323	6.14506	2
+lowrank_r1	5	de20	eps_r2_vs_zero	10	-68.9879	-168.349	30.3737	1
+lowrank_r1	10	all	mse	10	0.00829218	-0.00225819	0.0188425	3
+lowrank_r1	10	all	pearson_delta	10	-0.0123518	-0.0247175	1.39038e-05	5
+lowrank_r1	10	all	eps_mse	10	0.00829218	-0.00225819	0.0188425	3
+lowrank_r1	10	all	eps_r2_vs_zero	10	-1.03138	-2.37886	0.316104	3
+lowrank_r1	10	de20	mse	10	0.0975632	-0.0301169	0.225243	3
+lowrank_r1	10	de20	pearson_delta	10	-0.0128972	-0.031443	0.0056486	3
+lowrank_r1	10	de20	eps_mse	10	0.0975632	-0.0301169	0.225243	3
+lowrank_r1	10	de20	eps_r2_vs_zero	10	-2.21087	-5.24927	0.827536	5
+lowrank_r1	20	all	mse	10	1.29193e-05	-2.12662e-05	4.71048e-05	6
+lowrank_r1	20	all	pearson_delta	10	-0.000143455	-0.000441236	0.000154325	7
+lowrank_r1	20	all	eps_mse	10	1.29193e-05	-2.12662e-05	4.71048e-05	6
+lowrank_r1	20	all	eps_r2_vs_zero	10	-0.00198904	-0.00698313	0.00300506	6
+lowrank_r1	20	de20	mse	10	1.74124e-05	-0.000133492	0.000168317	5
+lowrank_r1	20	de20	pearson_delta	10	6.13831e-06	-2.89048e-05	4.11814e-05	4
+lowrank_r1	20	de20	eps_mse	10	1.74124e-05	-0.000133492	0.000168317	5
+lowrank_r1	20	de20	eps_r2_vs_zero	10	-0.00273638	-0.0100255	0.00455279	5
+lowrank_r1	40	all	mse	10	-2.14464e-05	-5.51132e-05	1.22203e-05	4
+lowrank_r1	40	all	pearson_delta	10	3.42725e-05	-0.000428814	0.000497359	4
+lowrank_r1	40	all	eps_mse	10	-2.14464e-05	-5.51132e-05	1.22203e-05	4
+lowrank_r1	40	all	eps_r2_vs_zero	10	0.00250913	-0.00137686	0.00639512	4
+lowrank_r1	40	de20	mse	10	-8.65845e-05	-0.000304674	0.000131505	3
+lowrank_r1	40	de20	pearson_delta	10	1.65728e-05	-8.24728e-05	0.000115618	4
+lowrank_r1	40	de20	eps_mse	10	-8.65845e-05	-0.000304674	0.000131505	3
+lowrank_r1	40	de20	eps_r2_vs_zero	10	0.00356406	-0.00516446	0.0122926	5
+lowrank_r1	60	all	mse	10	-6.79185e-05	-0.000129876	-5.96145e-06	8
+lowrank_r1	60	all	pearson_delta	10	0.000312811	-0.000481345	0.00110697	6
+lowrank_r1	60	all	eps_mse	10	-6.79185e-05	-0.000129876	-5.96145e-06	8
+lowrank_r1	60	all	eps_r2_vs_zero	10	0.00704926	0.000442357	0.0136562	8
+lowrank_r1	60	de20	mse	10	-0.000684465	-0.00137704	8.10962e-06	9
+lowrank_r1	60	de20	pearson_delta	10	-1.27389e-05	-0.00017667	0.000151192	7
+lowrank_r1	60	de20	eps_mse	10	-0.000684465	-0.00137704	8.10962e-06	9
+lowrank_r1	60	de20	eps_r2_vs_zero	10	0.00877401	-0.00120045	0.0187485	8
+lowrank_r1	80	all	mse	10	-0.000173049	-0.000333991	-1.21074e-05	9
+lowrank_r1	80	all	pearson_delta	10	-0.00230644	-0.00643821	0.00182534	6
+lowrank_r1	80	all	eps_mse	10	-0.000173049	-0.000333991	-1.21074e-05	9
+lowrank_r1	80	all	eps_r2_vs_zero	10	0.0203161	0.000610981	0.0400212	8
+lowrank_r1	80	de20	mse	10	-0.0029236	-0.00605973	0.000212535	8
+lowrank_r1	80	de20	pearson_delta	10	-1.07395e-05	-0.000551224	0.000529745	5
+lowrank_r1	80	de20	eps_mse	10	-0.0029236	-0.00605973	0.000212535	8
+lowrank_r1	80	de20	eps_r2_vs_zero	10	0.024413	0.000183666	0.0486423	6
+lowrank_r1	118	all	mse	1	-0.000104656			1
+lowrank_r1	118	all	pearson_delta	1	-0.000917812			0
+lowrank_r1	118	all	eps_mse	1	-0.000104656			1
+lowrank_r1	118	all	eps_r2_vs_zero	1	0.0110709			1
+lowrank_r1	118	de20	mse	1	-0.00350488			1
+lowrank_r1	118	de20	pearson_delta	1	0.000520823			1
+lowrank_r1	118	de20	eps_mse	1	-0.00350488			1
+lowrank_r1	118	de20	eps_r2_vs_zero	1	0.0425954			1
+lowrank_r2	0	all	mse	1	0			0
+lowrank_r2	0	all	pearson_delta	1	0			0
+lowrank_r2	0	all	eps_mse	1	0			0
+lowrank_r2	0	all	eps_r2_vs_zero	1	0			0
+lowrank_r2	0	de20	mse	1	0			0
+lowrank_r2	0	de20	pearson_delta	1	0			0
+lowrank_r2	0	de20	eps_mse	1	0			0
+lowrank_r2	0	de20	eps_r2_vs_zero	1	0			0
+lowrank_r2	5	all	mse	10	1.50862	-0.203915	3.22116	2
+lowrank_r2	5	all	pearson_delta	10	-0.0327147	-0.0558011	-0.00962834	1
+lowrank_r2	5	all	eps_mse	10	1.50862	-0.203915	3.22116	2
+lowrank_r2	5	all	eps_r2_vs_zero	10	-175.773	-373.263	21.7164	2
+lowrank_r2	5	de20	mse	10	11.6419	2.08666	21.1972	2
+lowrank_r2	5	de20	pearson_delta	10	-0.0394789	-0.0716134	-0.00734433	1
+lowrank_r2	5	de20	eps_mse	10	11.6419	2.08666	21.1972	2
+lowrank_r2	5	de20	eps_r2_vs_zero	10	-236.798	-416.174	-57.4223	2
+lowrank_r2	10	all	mse	10	0.0770808	-0.0358665	0.190028	2
+lowrank_r2	10	all	pearson_delta	10	-0.0255235	-0.0519929	0.00094593	2
+lowrank_r2	10	all	eps_mse	10	0.0770808	-0.0358665	0.190028	2
+lowrank_r2	10	all	eps_r2_vs_zero	10	-7.54137	-18.1742	3.09147	2
+lowrank_r2	10	de20	mse	10	1.0276	-0.662473	2.71767	1
+lowrank_r2	10	de20	pearson_delta	10	-0.0225237	-0.0536967	0.00864922	5
+lowrank_r2	10	de20	eps_mse	10	1.0276	-0.662473	2.71767	1
+lowrank_r2	10	de20	eps_r2_vs_zero	10	-12.0778	-32.8489	8.6932	3
+lowrank_r2	20	all	mse	10	-8.74263e-06	-3.11304e-05	1.36452e-05	7
+lowrank_r2	20	all	pearson_delta	10	-4.81341e-05	-0.000296284	0.000200016	5
+lowrank_r2	20	all	eps_mse	10	-8.74263e-06	-3.11304e-05	1.36452e-05	7
+lowrank_r2	20	all	eps_r2_vs_zero	10	0.00112827	-0.00186264	0.00411918	7
+lowrank_r2	20	de20	mse	10	-0.00011168	-0.000305709	8.23492e-05	8
+lowrank_r2	20	de20	pearson_delta	10	-1.5015e-05	-3.84126e-05	8.38264e-06	5
+lowrank_r2	20	de20	eps_mse	10	-0.00011168	-0.000305709	8.23492e-05	8
+lowrank_r2	20	de20	eps_r2_vs_zero	10	0.00138824	-0.00134346	0.00411994	7
+lowrank_r2	40	all	mse	10	1.24575e-05	-5.41125e-05	7.90275e-05	5
+lowrank_r2	40	all	pearson_delta	10	-0.000774186	-0.00158044	3.20658e-05	5
+lowrank_r2	40	all	eps_mse	10	1.24575e-05	-5.41125e-05	7.90275e-05	5
+lowrank_r2	40	all	eps_r2_vs_zero	10	-8.40267e-05	-0.00696712	0.00679907	5
+lowrank_r2	40	de20	mse	10	-0.000235037	-0.00112927	0.000659198	5
+lowrank_r2	40	de20	pearson_delta	10	-0.000194585	-0.00054026	0.000151091	5
+lowrank_r2	40	de20	eps_mse	10	-0.000235037	-0.00112927	0.000659198	5
+lowrank_r2	40	de20	eps_r2_vs_zero	10	0.00503475	-0.00692226	0.0169918	5
+lowrank_r2	60	all	mse	10	1.84195e-05	-0.000204167	0.000241006	9
+lowrank_r2	60	all	pearson_delta	10	-0.00158965	-0.00346602	0.000286719	4
+lowrank_r2	60	all	eps_mse	10	1.84195e-05	-0.000204167	0.000241006	9
+lowrank_r2	60	all	eps_r2_vs_zero	10	-0.00211121	-0.0252371	0.0210147	8
+lowrank_r2	60	de20	mse	10	0.000725333	-0.00351239	0.00496306	7
+lowrank_r2	60	de20	pearson_delta	10	-0.000284169	-0.00085115	0.000282813	4
+lowrank_r2	60	de20	eps_mse	10	0.000725333	-0.00351239	0.00496306	7
+lowrank_r2	60	de20	eps_r2_vs_zero	10	-0.00417334	-0.0359393	0.0275926	4
+lowrank_r2	80	all	mse	10	-0.000120494	-0.000247595	6.60692e-06	8
+lowrank_r2	80	all	pearson_delta	10	-0.00235905	-0.00572039	0.0010023	5
+lowrank_r2	80	all	eps_mse	10	-0.000120494	-0.000247595	6.60692e-06	8
+lowrank_r2	80	all	eps_r2_vs_zero	10	0.0139551	-0.000478281	0.0283884	8
+lowrank_r2	80	de20	mse	10	-0.00128202	-0.00292158	0.000357535	6
+lowrank_r2	80	de20	pearson_delta	10	2.09246e-05	-0.000129533	0.000171382	5
+lowrank_r2	80	de20	eps_mse	10	-0.00128202	-0.00292158	0.000357535	6
+lowrank_r2	80	de20	eps_r2_vs_zero	10	0.0155388	-0.00220028	0.0332778	6
+lowrank_r2	118	all	mse	1	-4.36359e-05			1
+lowrank_r2	118	all	pearson_delta	1	-0.00717466			0
+lowrank_r2	118	all	eps_mse	1	-4.36359e-05			1
+lowrank_r2	118	all	eps_r2_vs_zero	1	0.00415863			1
+lowrank_r2	118	de20	mse	1	-0.00132129			1
+lowrank_r2	118	de20	pearson_delta	1	-0.000151746			0
+lowrank_r2	118	de20	eps_mse	1	-0.00132129			1
+lowrank_r2	118	de20	eps_r2_vs_zero	1	0.0190642			1
+lowrank_r3	0	all	mse	1	0			0
+lowrank_r3	0	all	pearson_delta	1	0			0
+lowrank_r3	0	all	eps_mse	1	0			0
+lowrank_r3	0	all	eps_r2_vs_zero	1	0			0
+lowrank_r3	0	de20	mse	1	0			0
+lowrank_r3	0	de20	pearson_delta	1	0			0
+lowrank_r3	0	de20	eps_mse	1	0			0
+lowrank_r3	0	de20	eps_r2_vs_zero	1	0			0
+lowrank_r3	5	all	mse	10	2.2734	-2.00327	6.55007	1
+lowrank_r3	5	all	pearson_delta	10	-0.0276259	-0.0476423	-0.00760946	0
+lowrank_r3	5	all	eps_mse	10	2.2734	-2.00327	6.55007	1
+lowrank_r3	5	all	eps_r2_vs_zero	10	-250.592	-706.653	205.469	1
+lowrank_r3	5	de20	mse	10	23.6556	-18.0571	65.3684	1
+lowrank_r3	5	de20	pearson_delta	10	-0.0304676	-0.0565167	-0.00441848	0
+lowrank_r3	5	de20	eps_mse	10	23.6556	-18.0571	65.3684	1
+lowrank_r3	5	de20	eps_r2_vs_zero	10	-307.787	-714.888	99.315	1
+lowrank_r3	10	all	mse	10	1.1209	-0.712903	2.95471	3
+lowrank_r3	10	all	pearson_delta	10	-0.0413198	-0.085664	0.00302435	2
+lowrank_r3	10	all	eps_mse	10	1.1209	-0.712903	2.95471	3
+lowrank_r3	10	all	eps_r2_vs_zero	10	-104.93	-269.372	59.5125	3
+lowrank_r3	10	de20	mse	10	10.2745	-5.3001	25.8491	3
+lowrank_r3	10	de20	pearson_delta	10	-0.0467421	-0.0971946	0.00371054	2
+lowrank_r3	10	de20	eps_mse	10	10.2745	-5.3001	25.8491	3
+lowrank_r3	10	de20	eps_r2_vs_zero	10	-143.515	-347.522	60.4929	2
+lowrank_r3	20	all	mse	10	-3.20803e-06	-1.01027e-05	3.68663e-06	5
+lowrank_r3	20	all	pearson_delta	10	2.26238e-05	-8.5302e-05	0.00013055	4
+lowrank_r3	20	all	eps_mse	10	-3.20803e-06	-1.01027e-05	3.68663e-06	5
+lowrank_r3	20	all	eps_r2_vs_zero	10	0.000311013	-0.000347885	0.000969911	5
+lowrank_r3	20	de20	mse	10	-5.08883e-05	-0.000197917	9.61409e-05	4
+lowrank_r3	20	de20	pearson_delta	10	3.64657e-05	-5.11155e-05	0.000124047	5
+lowrank_r3	20	de20	eps_mse	10	-5.08883e-05	-0.000197917	9.61409e-05	4
+lowrank_r3	20	de20	eps_r2_vs_zero	10	0.000638323	-0.00116692	0.00244357	6
+lowrank_r3	40	all	mse	10	-0.000120438	-0.000221862	-1.90129e-05	8
+lowrank_r3	40	all	pearson_delta	10	-0.000123595	-0.00157391	0.00132672	6
+lowrank_r3	40	all	eps_mse	10	-0.000120438	-0.000221862	-1.90129e-05	8
+lowrank_r3	40	all	eps_r2_vs_zero	10	0.0127015	0.001944	0.0234589	7
+lowrank_r3	40	de20	mse	10	-0.00117341	-0.00226142	-8.54058e-05	8
+lowrank_r3	40	de20	pearson_delta	10	0.000137881	-0.000272804	0.000548566	6
+lowrank_r3	40	de20	eps_mse	10	-0.00117341	-0.00226142	-8.54058e-05	8
+lowrank_r3	40	de20	eps_r2_vs_zero	10	0.0162559	0.00208632	0.0304254	8
+lowrank_r3	60	all	mse	10	-3.574e-05	-0.000173532	0.000102052	8
+lowrank_r3	60	all	pearson_delta	10	-0.000555678	-0.00216826	0.00105691	4
+lowrank_r3	60	all	eps_mse	10	-3.574e-05	-0.000173532	0.000102052	8
+lowrank_r3	60	all	eps_r2_vs_zero	10	0.00322697	-0.0115511	0.0180051	7
+lowrank_r3	60	de20	mse	10	-0.000676452	-0.00230834	0.000955434	7
+lowrank_r3	60	de20	pearson_delta	10	-0.000136304	-0.000743145	0.000470537	4
+lowrank_r3	60	de20	eps_mse	10	-0.000676452	-0.00230834	0.000955434	7
+lowrank_r3	60	de20	eps_r2_vs_zero	10	-0.000241514	-0.025349	0.024866	6
+lowrank_r3	80	all	mse	10	-0.000109418	-0.000206263	-1.25727e-05	6
+lowrank_r3	80	all	pearson_delta	10	0.000117419	-0.000531491	0.000766329	4
+lowrank_r3	80	all	eps_mse	10	-0.000109418	-0.000206263	-1.25727e-05	6
+lowrank_r3	80	all	eps_r2_vs_zero	10	0.0120725	0.00105238	0.0230926	6
+lowrank_r3	80	de20	mse	10	-0.00198832	-0.00456556	0.000588915	6
+lowrank_r3	80	de20	pearson_delta	10	0.000278041	-0.000194978	0.000751061	6
+lowrank_r3	80	de20	eps_mse	10	-0.00198832	-0.00456556	0.000588915	6
+lowrank_r3	80	de20	eps_r2_vs_zero	10	0.015438	-0.00633581	0.0372118	6
+lowrank_r3	118	all	mse	1	-0.000399799			1
+lowrank_r3	118	all	pearson_delta	1	-0.000463747			0
+lowrank_r3	118	all	eps_mse	1	-0.000399799			1
+lowrank_r3	118	all	eps_r2_vs_zero	1	0.0449541			1
+lowrank_r3	118	de20	mse	1	-0.00549974			1
+lowrank_r3	118	de20	pearson_delta	1	0.000288145			1
+lowrank_r3	118	de20	eps_mse	1	-0.00549974			1
+lowrank_r3	118	de20	eps_r2_vs_zero	1	0.0540463			1
+lowrank_r5	0	all	mse	1	0			0
+lowrank_r5	0	all	pearson_delta	1	0			0
+lowrank_r5	0	all	eps_mse	1	0			0
+lowrank_r5	0	all	eps_r2_vs_zero	1	0			0
+lowrank_r5	0	de20	mse	1	0			0
+lowrank_r5	0	de20	pearson_delta	1	0			0
+lowrank_r5	0	de20	eps_mse	1	0			0
+lowrank_r5	0	de20	eps_r2_vs_zero	1	0			0
+lowrank_r5	5	all	mse	10	2.36569	0.00719492	4.72418	1
+lowrank_r5	5	all	pearson_delta	10	-0.0412375	-0.0667423	-0.0157328	1
+lowrank_r5	5	all	eps_mse	10	2.36569	0.00719492	4.72418	1
+lowrank_r5	5	all	eps_r2_vs_zero	10	-296.852	-612.108	18.4034	1
+lowrank_r5	5	de20	mse	10	22.1156	-3.09696	47.3281	1
+lowrank_r5	5	de20	pearson_delta	10	-0.0461368	-0.0752431	-0.0170304	1
+lowrank_r5	5	de20	eps_mse	10	22.1156	-3.09696	47.3281	1
+lowrank_r5	5	de20	eps_r2_vs_zero	10	-434.035	-1029.92	161.851	1
+lowrank_r5	10	all	mse	10	1.49259	-0.94778	3.93295	3
+lowrank_r5	10	all	pearson_delta	10	-0.0451281	-0.0936477	0.00339138	1
+lowrank_r5	10	all	eps_mse	10	1.49259	-0.94778	3.93295	3
+lowrank_r5	10	all	eps_r2_vs_zero	10	-194.769	-522.731	133.194	3
+lowrank_r5	10	de20	mse	10	17.1582	-14.7374	49.0539	4
+lowrank_r5	10	de20	pearson_delta	10	-0.058487	-0.133766	0.0167923	4
+lowrank_r5	10	de20	eps_mse	10	17.1582	-14.7374	49.0539	4
+lowrank_r5	10	de20	eps_r2_vs_zero	10	-465.924	-1372.45	440.6	4
+lowrank_r5	20	all	mse	10	3.10263e-06	-4.7127e-05	5.33323e-05	7
+lowrank_r5	20	all	pearson_delta	10	-0.000180292	-0.00086031	0.000499727	5
+lowrank_r5	20	all	eps_mse	10	3.10263e-06	-4.7127e-05	5.33323e-05	7
+lowrank_r5	20	all	eps_r2_vs_zero	10	-0.000690652	-0.00639864	0.00501734	7
+lowrank_r5	20	de20	mse	10	-1.48972e-05	-0.000372416	0.000342622	7
+lowrank_r5	20	de20	pearson_delta	10	-3.34211e-05	-0.000107752	4.09094e-05	4
+lowrank_r5	20	de20	eps_mse	10	-1.48972e-05	-0.000372416	0.000342622	7
+lowrank_r5	20	de20	eps_r2_vs_zero	10	-0.000552158	-0.00630277	0.00519845	8
+lowrank_r5	40	all	mse	10	-1.39566e-05	-0.000149553	0.00012164	6
+lowrank_r5	40	all	pearson_delta	10	-0.000411445	-0.00171155	0.000888659	4
+lowrank_r5	40	all	eps_mse	10	-1.39566e-05	-0.000149553	0.00012164	6
+lowrank_r5	40	all	eps_r2_vs_zero	10	0.00035409	-0.0134277	0.0141359	6
+lowrank_r5	40	de20	mse	10	6.60776e-05	-0.00205735	0.00218951	5
+lowrank_r5	40	de20	pearson_delta	10	-2.24187e-05	-0.000375092	0.000330254	4
+lowrank_r5	40	de20	eps_mse	10	6.60776e-05	-0.00205735	0.00218951	5
+lowrank_r5	40	de20	eps_r2_vs_zero	10	0.00208579	-0.0182774	0.022449	6
+lowrank_r5	60	all	mse	10	-0.000100207	-0.00020564	5.22491e-06	9
+lowrank_r5	60	all	pearson_delta	10	-9.22089e-05	-0.0015014	0.00131698	5
+lowrank_r5	60	all	eps_mse	10	-0.000100207	-0.00020564	5.22491e-06	9
+lowrank_r5	60	all	eps_r2_vs_zero	10	0.00962868	-0.000443864	0.0197012	9
+lowrank_r5	60	de20	mse	10	-0.0025091	-0.00574396	0.000725768	9
+lowrank_r5	60	de20	pearson_delta	10	-8.11446e-07	-0.000285916	0.000284293	6
+lowrank_r5	60	de20	eps_mse	10	-0.0025091	-0.00574396	0.000725768	9
+lowrank_r5	60	de20	eps_r2_vs_zero	10	0.0157175	-0.00326745	0.0347025	9
+lowrank_r5	80	all	mse	10	-0.000204359	-0.000381564	-2.71553e-05	10
+lowrank_r5	80	all	pearson_delta	10	-0.00268915	-0.00781232	0.00243401	7
+lowrank_r5	80	all	eps_mse	10	-0.000204359	-0.000381564	-2.71553e-05	10
+lowrank_r5	80	all	eps_r2_vs_zero	10	0.022283	0.0032668	0.0412991	10
+lowrank_r5	80	de20	mse	10	-0.00512397	-0.00917809	-0.00106985	10
+lowrank_r5	80	de20	pearson_delta	10	-0.000313226	-0.00142005	0.000793598	7
+lowrank_r5	80	de20	eps_mse	10	-0.00512397	-0.00917809	-0.00106985	10
+lowrank_r5	80	de20	eps_r2_vs_zero	10	0.0223668	-0.0180687	0.0628022	8
+lowrank_r5	118	all	mse	1	-0.000423198			1
+lowrank_r5	118	all	pearson_delta	1	-0.016521			0
+lowrank_r5	118	all	eps_mse	1	-0.000423198			1
+lowrank_r5	118	all	eps_r2_vs_zero	1	0.0489199			1
+lowrank_r5	118	de20	mse	1	-0.0102873			1
+lowrank_r5	118	de20	pearson_delta	1	-0.00284392			0
+lowrank_r5	118	de20	eps_mse	1	-0.0102873			1
+lowrank_r5	118	de20	eps_r2_vs_zero	1	0.0492311			1
+no_change	0	all	mse	1	0.0017022			0
+no_change	0	all	eps_mse	1	0.0017022			0
+no_change	0	all	eps_r2_vs_zero	1	-0.188258			0
+no_change	0	de20	mse	1	0.606863			0
+no_change	0	de20	eps_mse	1	0.606863			0
+no_change	0	de20	eps_r2_vs_zero	1	-11.9614			0
+no_change	5	all	mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	5	all	eps_mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	5	all	eps_r2_vs_zero	10	-0.188258	-0.188258	-0.188258	0
+no_change	5	de20	mse	10	0.606863	0.606863	0.606863	0
+no_change	5	de20	eps_mse	10	0.606863	0.606863	0.606863	0
+no_change	5	de20	eps_r2_vs_zero	10	-11.9614	-11.9614	-11.9614	0
+no_change	10	all	mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	10	all	eps_mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	10	all	eps_r2_vs_zero	10	-0.188258	-0.188258	-0.188258	0
+no_change	10	de20	mse	10	0.606863	0.606863	0.606863	0
+no_change	10	de20	eps_mse	10	0.606863	0.606863	0.606863	0
+no_change	10	de20	eps_r2_vs_zero	10	-11.9614	-11.9614	-11.9614	0
+no_change	20	all	mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	20	all	eps_mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	20	all	eps_r2_vs_zero	10	-0.188258	-0.188258	-0.188258	0
+no_change	20	de20	mse	10	0.606863	0.606863	0.606863	0
+no_change	20	de20	eps_mse	10	0.606863	0.606863	0.606863	0
+no_change	20	de20	eps_r2_vs_zero	10	-11.9614	-11.9614	-11.9614	0
+no_change	40	all	mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	40	all	eps_mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	40	all	eps_r2_vs_zero	10	-0.188258	-0.188258	-0.188258	0
+no_change	40	de20	mse	10	0.606863	0.606863	0.606863	0
+no_change	40	de20	eps_mse	10	0.606863	0.606863	0.606863	0
+no_change	40	de20	eps_r2_vs_zero	10	-11.9614	-11.9614	-11.9614	0
+no_change	60	all	mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	60	all	eps_mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	60	all	eps_r2_vs_zero	10	-0.188258	-0.188258	-0.188258	0
+no_change	60	de20	mse	10	0.606863	0.606863	0.606863	0
+no_change	60	de20	eps_mse	10	0.606863	0.606863	0.606863	0
+no_change	60	de20	eps_r2_vs_zero	10	-11.9614	-11.9614	-11.9614	0
+no_change	80	all	mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	80	all	eps_mse	10	0.0017022	0.0017022	0.0017022	0
+no_change	80	all	eps_r2_vs_zero	10	-0.188258	-0.188258	-0.188258	0
+no_change	80	de20	mse	10	0.606863	0.606863	0.606863	0
+no_change	80	de20	eps_mse	10	0.606863	0.606863	0.606863	0
+no_change	80	de20	eps_r2_vs_zero	10	-11.9614	-11.9614	-11.9614	0
+no_change	118	all	mse	1	0.0017022			0
+no_change	118	all	eps_mse	1	0.0017022			0
+no_change	118	all	eps_r2_vs_zero	1	-0.188258			0
+no_change	118	de20	mse	1	0.606863			0
+no_change	118	de20	eps_mse	1	0.606863			0
+no_change	118	de20	eps_r2_vs_zero	1	-11.9614			0
+train_mean	0	all	mse	1	-0.00202948			1
+train_mean	0	all	pearson_delta	1	-0.0439027			0
+train_mean	0	all	eps_mse	1	-0.00202948			1
+train_mean	0	all	eps_r2_vs_zero	1	0.228843			1
+train_mean	0	de20	mse	1	0.334811			0
+train_mean	0	de20	pearson_delta	1	-0.135857			0
+train_mean	0	de20	eps_mse	1	0.334811			0
+train_mean	0	de20	eps_r2_vs_zero	1	-6.2501			0
+train_mean	5	all	mse	10	-0.00226366	-0.00229462	-0.00223269	10
+train_mean	5	all	pearson_delta	10	-0.0356821	-0.0380871	-0.033277	0
+train_mean	5	all	eps_mse	10	-0.00226366	-0.00229462	-0.00223269	10
+train_mean	5	all	eps_r2_vs_zero	10	0.252735	0.249557	0.255914	10
+train_mean	5	de20	mse	10	0.307676	0.300636	0.314716	0
+train_mean	5	de20	pearson_delta	10	-0.131861	-0.142457	-0.121266	0
+train_mean	5	de20	eps_mse	10	0.307676	0.300636	0.314716	0
+train_mean	5	de20	eps_r2_vs_zero	10	-5.74189	-5.87413	-5.60966	0
+train_mean	10	all	mse	10	-0.00237138	-0.00242969	-0.00231307	10
+train_mean	10	all	pearson_delta	10	-0.0305471	-0.0335074	-0.0275869	0
+train_mean	10	all	eps_mse	10	-0.00237138	-0.00242969	-0.00231307	10
+train_mean	10	all	eps_r2_vs_zero	10	0.263689	0.258589	0.268789	10
+train_mean	10	de20	mse	10	0.294662	0.287693	0.30163	0
+train_mean	10	de20	pearson_delta	10	-0.130015	-0.14169	-0.11834	0
+train_mean	10	de20	eps_mse	10	0.294662	0.287693	0.30163	0
+train_mean	10	de20	eps_r2_vs_zero	10	-5.50448	-5.6315	-5.37746	0
+train_mean	20	all	mse	10	-0.00254881	-0.00261154	-0.00248607	10
+train_mean	20	all	pearson_delta	10	-0.0249311	-0.027767	-0.0220952	0
+train_mean	20	all	eps_mse	10	-0.00254881	-0.00261154	-0.00248607	10
+train_mean	20	all	eps_r2_vs_zero	10	0.281294	0.275751	0.286838	10
+train_mean	20	de20	mse	10	0.265323	0.253793	0.276854	0
+train_mean	20	de20	pearson_delta	10	-0.121661	-0.132637	-0.110685	0
+train_mean	20	de20	eps_mse	10	0.265323	0.253793	0.276854	0
+train_mean	20	de20	eps_r2_vs_zero	10	-4.9761	-5.16706	-4.78515	0
+train_mean	40	all	mse	10	-0.00270845	-0.0027271	-0.0026898	10
+train_mean	40	all	pearson_delta	10	-0.0213752	-0.0223928	-0.0203575	0
+train_mean	40	all	eps_mse	10	-0.00270845	-0.0027271	-0.0026898	10
+train_mean	40	all	eps_r2_vs_zero	10	0.29472	0.293302	0.296138	10
+train_mean	40	de20	mse	10	0.242031	0.236484	0.247579	0
+train_mean	40	de20	pearson_delta	10	-0.11929	-0.123598	-0.114983	0
+train_mean	40	de20	eps_mse	10	0.242031	0.236484	0.247579	0
+train_mean	40	de20	eps_r2_vs_zero	10	-4.58299	-4.67349	-4.49248	0
+train_mean	60	all	mse	10	-0.00275884	-0.00278476	-0.00273293	10
+train_mean	60	all	pearson_delta	10	-0.0192723	-0.0205293	-0.0180154	0
+train_mean	60	all	eps_mse	10	-0.00275884	-0.00278476	-0.00273293	10
+train_mean	60	all	eps_r2_vs_zero	10	0.298413	0.296278	0.300548	10
+train_mean	60	de20	mse	10	0.235868	0.227967	0.243769	0
+train_mean	60	de20	pearson_delta	10	-0.12166	-0.126341	-0.116979	0
+train_mean	60	de20	eps_mse	10	0.235868	0.227967	0.243769	0
+train_mean	60	de20	eps_r2_vs_zero	10	-4.49667	-4.61754	-4.3758	0
+train_mean	80	all	mse	10	-0.00278465	-0.00279997	-0.00276932	10
+train_mean	80	all	pearson_delta	10	-0.0175407	-0.0183904	-0.0166909	0
+train_mean	80	all	eps_mse	10	-0.00278465	-0.00279997	-0.00276932	10
+train_mean	80	all	eps_r2_vs_zero	10	0.301794	0.300239	0.30335	10
+train_mean	80	de20	mse	10	0.229056	0.225071	0.233041	0
+train_mean	80	de20	pearson_delta	10	-0.115636	-0.118229	-0.113044	0
+train_mean	80	de20	eps_mse	10	0.229056	0.225071	0.233041	0
+train_mean	80	de20	eps_r2_vs_zero	10	-4.37846	-4.43835	-4.31857	0
+train_mean	118	all	mse	1	-0.00283094			1
+train_mean	118	all	pearson_delta	1	-0.0166746			0
+train_mean	118	all	eps_mse	1	-0.00283094			1
+train_mean	118	all	eps_r2_vs_zero	1	0.304218			1
+train_mean	118	de20	mse	1	0.217956			0
+train_mean	118	de20	pearson_delta	1	-0.116316			0
+train_mean	118	de20	eps_mse	1	0.217956			0
+train_mean	118	de20	eps_r2_vs_zero	1	-4.2123			0

@@ -1,0 +1,4 @@
+dataset	cell_line	modality	n_genes_eval	n_single_genes	n_combo	theoretical_pairs	observed_pair_fraction	pairs_per_gene_median	pairs_per_gene_min	pairs_per_gene_max	n_ctrl_cells	cells_per_combo_median
+Norman2019 (GEARS 版)	K562	CRISPRa	5045	105	131	5460	0.0239927	2	0	12	7353	257
+Wessels2023 (CaRPool-seq)	THP-1	CRISPR-Cas13d knockdown	5000	28	158	378	0.417989	16	0	21	424	149.5
+Replogle2020 (2-gene, exp6)	K562	CRISPRi	33748	43	40	903	0.0442968	1	0	27	4563	348.5

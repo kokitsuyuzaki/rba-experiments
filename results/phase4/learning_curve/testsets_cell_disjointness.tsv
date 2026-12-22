@@ -1,0 +1,6 @@
+n_cells_train	n_cells_test	n_cells_shared	n_conditions_train	n_conditions_test	test_seed	n_test_combos	n_pool_combos	overlap_with_main_test
+80574	10631	0	197	40	20261222	40	91	40
+79850	11355	0	197	40	20261223	40	91	9
+80795	10410	0	197	40	20261224	40	91	12
+80826	10379	0	197	40	20261225	40	91	13
+79908	11297	0	197	40	20261226	40	91	15

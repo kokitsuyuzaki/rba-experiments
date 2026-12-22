@@ -9,7 +9,7 @@
  "reproduction": "公式実装による再現（§6.2 区分）。GEARS baseline 2026-12-12 rc=0 (2.0 GPU h)、scFoundation 2026-12-17 rc=0 (91.8 GPU h)。相対差 |Δ|≤20%: 23/26、≤10%: 13/26。全体 mse_de 再現 scFoundation 0.1930 / GEARS 0.2322（報告 0.1827 / 0.2335）",
  "additive_single": "combo_seen2 のみ適用可（train 9/14, train+val 14/14）。MSE top20DE 0.0321/0.0303（同条件 scFoundation 0.0784/0.1273, GEARS 0.0929/0.1581）。GI magnitude は常に√2で定義不能",
  "additive_regression": "combo_seen2 のみ推定可（λ=0.1, train内部CV）。MSE top20DE 0.0184/0.0172（同条件 scFoundation 0.0784/0.1273）。frac_in_range 0.410/0.337",
- "claim_audit": "combo_seen2（加法適用可能な唯一のサブグループ）で C1(MSE)・C2(frac_in_range_45_55) とも Additive-Single / Additive-Regression 両方で【逆転】（train 9件・train+val 14件、対応bootstrap 95%CI が全て 0 未満。遺伝子クラスタCIは train で 0 をまたぐ）。combo_seen1/0・unseen_single は判定不能（加法比較不能）。C3/C4(GI) は Single 定義不能・Regression 比較不能。C5(CPA) は未実行",
+ "claim_audit": "combo_seen2（加法適用可能な唯一のサブグループ）で C1(MSE)・C2(frac_in_range_45_55) とも Additive-Single / Additive-Regression 両方で【逆転】（train 9件・train+val 14件、対応bootstrap 95%CI が全て 0 未満。遺伝子クラスタCIは train で 0 をまたぐ）。combo_seen1/0・unseen_single は判定不能（加法比較不能）。C3/C4(GI) は Single 定義不能・Regression 比較不能。C5(CPA) は未実行｜退化条件検証(2026-12-22): test 109 中 15 条件で top-20 DE が全ゼロ（原著コードが pearson_de の NaN を 0 に置換: inference.py L103-106、frac_in_range は未記録: L441-445。原著も同様: Plot.ipynb cell68）。combo_seen2 の該当は FOXA3+FOXL2 の 1 件で、除外しても C1 は全組合せで「逆転」のまま（判定変更なし）",
  "blocker": "",
  "running_jobs": [],
  "gpu_estimate": {
@@ -52,7 +52,7 @@
   "scfoundation_train_step_s": 1.365,
   "scfoundation_eval_step_s": 1.289
  },
- "updated": "2026-12-19T00:16:45",
+ "updated": "2026-12-22T01:48:41",
  "user_decisions": [
   {
    "date": "2026-12-12",

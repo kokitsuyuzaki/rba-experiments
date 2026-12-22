@@ -207,6 +207,33 @@ split 1・学習 1 run（原著と同じ）。test 条件単位の対応付き b
 
 全行（他サブグループ・GEARS baseline との差を含む）: `results/05_scFoundation/paired_differences.tsv`。
 
+### 6.5 退化条件（top-20 DE がすべてゼロ）の扱い — Phase 4 疑義への回答（2026-12-22）
+
+**事実**: test 109 条件のうち **15 条件**で、`rank_genes_groups_cov_all` の上位 20 DE 遺伝子が**その条件の全細胞で厳密に 0**（`degenerate_de_check.tsv`: `n_de_nonzero=0`、`truth_de_mean_std=0`、`n_de_idx=20` なので遺伝子名の不一致ではない）。内訳: combo_seen1 10、combo_seen0 3、combo_seen2 1（FOXA3+FOXL2）、unseen_single 0。該当 15 条件は細胞数 49–97 と少なく、対照での発現も低い（上位 DE 遺伝子の ctrl 平均 0.02–0.23）。`rank_genes_groups`（rankby_abs）が「対照で低発現 → その条件で完全にゼロ」の遺伝子を上位に選ぶために生じる。データセット全体でゼロの遺伝子は選ばれていない（0/20）。
+
+**0.0 は原著コードの挙動**（当方の集計によるものではない）:
+- `pearson_de`: `gears/inference.py` `compute_metrics` L103–106 — `val = pearsonr(...)[0]; if np.isnan(val): val = 0`。真値側が定数 0 なので `pearsonr` が NaN を返し、**0 に置換されて平均に含まれる**。
+- `frac_in_range_45_55`: `gears/inference.py` `deeper_analysis` L441–445 — `nonzero_des` が空のとき `pass` で**キーが書かれない**。本 Notebook はこれを NaN として扱い、平均から除外している（§6.2 の注記）。
+- 原著自身も同じ状態で集計していた: [NB] cell 68 の保存出力に `JUN+CEBPB`・`CEBPB+CEBPA`・`JUN+CEBPA` が `pearson_de = 0.000000`（baseline・scFoundation とも）、`mse_de` 0.0259 / 0.0052 / 0.0141 と表示されている。
+
+**疑義 2（FOXA3+FOXL2 の mse_de が 1–2 桁小さい）**: 同じ原因。真値が全遺伝子 0 なので、0 に近い予測ほど MSE が小さくなる（Additive-Single 0.00048 / Additive-Regression 0.00047 / GEARS 0.00137 / scFoundation 0.00964）。**手法の良否ではなく、評価対象遺伝子が退化していることの反映**である。15 条件すべてで同様に MSE は小さくなり、原著尺度の平均を下げる方向に働く。
+
+**除外した場合の影響**（`degenerate_de_impact.tsv`。原著条件は「0 として含める」なので主解析は変更しない）:
+
+| 手法 | サブグループ | mse_de（15 条件を含む=原著条件） | 同（除外） | pearson_de（含む） | 同（除外） |
+|---|---|---|---|---|---|
+| scFoundation | all_test (109→94) | 0.1930 | 0.2199 | 0.7859 | 0.9113 |
+| GEARS baseline | all_test (109→94) | 0.2322 | 0.2681 | 0.7711 | 0.8941 |
+| scFoundation | combo_seen2 (14→13) | 0.1273 | 0.1363 | 0.8593 | 0.9254 |
+| GEARS baseline | combo_seen2 (14→13) | 0.1581 | 0.1702 | 0.8518 | 0.9173 |
+
+除外すると両手法とも MSE は増え pearson_de は上がるが、**scFoundation < GEARS の大小関係は全サブグループで不変**。`repro.tsv` の報告値照合は原著条件（0 を含む）で行っており、報告値（図・[NB] の印字値）も同じ扱いなので、照合には除外版を使わない。
+
+**主解析（MSE top-20 DE, combo_seen2）の判定への影響**: 退化条件は combo_seen2 に 1 件（FOXA3+FOXL2）のみ。除外しても 4 組合せ（Additive-Single / Additive-Regression × train / train+val）すべてで対応 bootstrap 95% CI は 0 未満のままで、**判定は「逆転」で変わらない**（`degenerate_de_claim_sensitivity.tsv`。例: train・Additive-Single vs scFoundation Δ −0.0463 [−0.0802, −0.0082] → 除外後 −0.0509 [−0.0871, −0.0076]）。したがって §7 の暫定 Claim Audit は変更しない。
+
+**記録**: 追加ファイル `degenerate_de_check.tsv`（条件別診断）、`degenerate_de_impact.tsv`（0 扱い vs 除外の平均）、`degenerate_de_claim_sensitivity.tsv`（判定の感度）。スクリプト `scripts/papers/05_scFoundation/degenerate_de_check.py`。既存ファイルは上書きしていない。
+**限界**: この 15 条件では top-20 DE 上の MSE・pearson が手法の予測性能をほとんど反映しない。原著尺度の設計上の問題として Phase 4（Metric Audit）で扱うべき事項であり、本 Phase 3 では原著条件のまま集計している。
+
 ## 7. 暫定 Claim Audit（experiment_plan v0.3 §8.3 を機械的に適用）
 A = scFoundation（再現値）、B* = GEARS baseline（再現値）、D = 各加法モデル。比較は D の適用可能条件集合上で、全手法を同一条件で再集計した値による。
 
@@ -234,6 +261,7 @@ A = scFoundation（再現値）、B* = GEARS baseline（再現値）、D = 各�
 - C4（Fig. 5f）: 適用可能条件が 20 未満で top/bottom-20 の定義が成立しない。
 - C5（Supp. Fig. 6c, CPA）: **今回は再現しない**（2026-12-17 統括判断。GPU 時間の優先順位による）。判定は「判定不能（再現不能: 未実行）」として分母に残す。
 - 判定は Phase 3 時点の暫定（Phase 4 の副解析・レビュー後に確定）。同等性は主張しない。
+- 退化条件（top-20 DE が全ゼロ、combo_seen2 に 1 件）を除外しても C1 の判定は「逆転」のまま（§6.5）。
 
 ## 8. 問題と対応・未確認事項・ユーザー判断事項
 - **分割パスの不一致**（§4）: 原著 train.py 初回実行で作られる分割は図の件数と一致しない。図に一致する GO フィルタ後の分割を採用（逸脱ではなく、原著の数値を生んだ分割の特定。Notebook §3 に記録）。
@@ -242,6 +270,7 @@ A = scFoundation（再現値）、B* = GEARS baseline（再現値）、D = 各�
 - **RAM**: fork は 13 GB の `cell_graphs.pkl` を読み込む（計測時 RSS: baseline 32 GB、scFoundation 43.8 GB）。学習中は各 epoch に train/val 全細胞の予測を CPU に保持するため、baseline 45–50 GB、scFoundation 55–60 GB と推定（40 GB 超、100 GB 以内）。
 - **環境の不備**: `local-attention` が環境に入っておらず scFoundation の計測が失敗した。1.4.4 を追加（yml・lock 更新）。
 - CPA（Supp. Fig. 6c）は未実行（2026-12-17 統括判断で今回は実施しない）。Claim C5 は「判定不能（再現不能: 未実行）」として分母に残す。
+- **退化条件**: test 109 条件中 15 条件で top-20 DE がすべてゼロ（§6.5）。原著コードは pearson_de を 0 に置換し、frac_in_range は値を書かない。原著も同じ状態で集計していた（[NB] cell 68）。主解析の判定は不変。
 - 未確認: 原著の torch/PyG/CUDA 版、対照細胞割り当て（seed なし）、出版版 Methods（購読制）、Fig. 5b/5c の正確な数値（図読み取りのみ）、摂動数 236 vs 227 の理由。
 - **ユーザー判断事項**: (1) scFoundation 本学習: 2026-12-12 に原著設定での実施が決定済み（§5.3.1）。(2) 学習中の RAM が 40 GB を超える見込み（実測後に status.json へ記録して実行予定、上限 100 GB 以内の見込み）。(3) CPA（Supp. Fig. 6c）の再現: 2026-12-17 に「実施しない」と統括が判断（GPU 時間の優先順位）。
 

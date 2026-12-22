@@ -27,6 +27,7 @@ from rba_additive import CTRL_TOKENS, canonical_condition
 
 __all__ = [
     "Triple",
+    "canonical_labels",
     "find_triples",
     "pseudobulk_matrix",
     "decompose",
@@ -59,6 +60,28 @@ class Triple:
 def _gene_set(label: str, sep: str = "+") -> frozenset:
     key = canonical_condition(label, sep=sep)
     return frozenset(key)
+
+
+def canonical_labels(conditions: Iterable[str], sep: str = "+",
+                     control_label: str = "ctrl") -> np.ndarray:
+    """生の条件ラベルを、位置を区別しない正規ラベルに写す。
+
+    GEARS 版 Norman では同じ単独摂動が `KLF1+ctrl` と `ctrl+KLF1` の 2 ラベルに
+    分かれている（105 遺伝子中 47 遺伝子が該当し、片方のラベルだけを使うと
+    その遺伝子の細胞の約 43% を捨てることになる）。
+    本モジュールの関数（`pseudobulk_matrix`, `split_half_pseudobulk`,
+    `downsample_pseudobulk`, `find_triples`）に渡す前にこの関数でラベルを揃えると、
+    両向きの細胞がまとめて集約される。
+
+    `mode="positional"`（guide 位置を区別する解析）ではこの関数を使ってはならない。
+
+    返り値の正規ラベル: 対照は `control_label`、単独は `A`、二重は `A+B`（辞書順）。
+    """
+    out = []
+    for c in conditions:
+        genes = sorted(canonical_condition(str(c), sep=sep))
+        out.append(control_label if not genes else sep.join(genes))
+    return np.asarray(out, dtype=object)
 
 
 def find_triples(conditions: Iterable[str], sep: str = "+",

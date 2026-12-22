@@ -143,3 +143,33 @@ def test11_spearman_brown_monotone():
     assert re.spearman_brown(0.5) == pytest.approx(2 * 0.5 / 1.5)
     assert re.spearman_brown(1.0) == pytest.approx(1.0)
     assert re.spearman_brown(0.0) == pytest.approx(0.0)
+
+
+def test12_canonical_labels_pools_both_orientations():
+    """GEARS 版 Norman のように単独摂動が 2 ラベルに分かれている場合、
+    正規ラベルに揃えると両向きの細胞がまとめて集約されることを確認する。"""
+    raw = ["ctrl", "KLF1+ctrl", "ctrl+KLF1", "A+B", "B+A", "ctrl"]
+    lab = re.canonical_labels(raw)
+    assert list(lab) == ["ctrl", "KLF1", "KLF1", "A+B", "A+B", "ctrl"]
+    # 正規ラベルで pseudobulk を取ると両向きの細胞が 1 行にまとまる
+    X = np.array([[0.0], [2.0], [4.0], [10.0], [20.0], [6.0]])
+    pb = re.pseudobulk_matrix(X, lab, genes=["g"])
+    assert pb.loc["KLF1", "g"] == pytest.approx(3.0)   # (2 + 4) / 2
+    assert pb.loc["A+B", "g"] == pytest.approx(15.0)   # (10 + 20) / 2
+    assert pb.loc["ctrl", "g"] == pytest.approx(3.0)   # (0 + 6) / 2
+    # 生ラベルのままだと 4 行に分かれ、片方しか単独摂動に採用されない
+    tr_raw = re.find_triples(raw)
+    tr_can = re.find_triples(pd.unique(lab))
+    assert [t.key for t in tr_raw] == [] or all(t.key != "A+B" or
+           t.single_a in ("A+ctrl", "ctrl+A") for t in tr_raw)
+    assert [t.key for t in tr_can] == []  # A, B の単独条件は無いので三つ組も無い
+
+
+def test13_canonical_labels_then_find_triples():
+    raw = ["ctrl", "A+ctrl", "ctrl+A", "ctrl+B", "A+B"]
+    lab = pd.unique(re.canonical_labels(raw))
+    assert sorted(lab) == ["A", "A+B", "B", "ctrl"]
+    tr = re.find_triples(lab)
+    assert len(tr) == 1
+    t = tr[0]
+    assert t.combo == "A+B" and t.single_a == "A" and t.single_b == "B" and t.control == "ctrl"

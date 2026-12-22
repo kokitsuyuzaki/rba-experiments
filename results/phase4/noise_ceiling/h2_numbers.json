@@ -5,8 +5,8 @@
  "total_combo_r_all_genes": 0.9368885986998166,
  "eps_reliability_full_SB_all": 0.7042960840311376,
  "eps_pearson_ceiling_all": 0.8392235006427892,
- "median_noise_frac_of_eps_all": 0.30212702302297656,
- "median_noise_frac_of_eps_de20": 0.1001258013776317,
- "n_combos_eps_above_noise_all": 131,
- "n_combos_total": 131
+ "median_noise_frac_of_eps_all": 0.5512914174762956,
+ "median_noise_frac_of_eps_de20": 0.0935069418378031,
+ "n_combos_eps_above_noise_all": 124,
+ "n_combos_total": 125
 }

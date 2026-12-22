@@ -1,0 +1,16 @@
+pack	method	n_nan	n_conditions	mean_excluding_nan	mean_with_nan_as_zero
+01_CPA	NoChange	131	131		0.0
+02_GEARS	NoChange	107	107		0.0
+03_AttentionPert	Ctrl	116	116		0.0
+03_AttentionPert	NoChange	116	116		0.0
+04_scGPT	NoChange	116	116		0.0
+05_scFoundation	NoChange	109	109		0.0
+06_GeneCompass	NoChange	107	107		0.0
+07_AIDO.Cell	NoChange	109	109		0.0
+08_Scouter	NoChange	47	47		0.0
+09_scLong	NoChange	116	116		0.0
+10_PertAdapt	NoChange	109	109		0.0
+12_scLAMBDA	NoChange	99	99		0.0
+13_biolord	NoChange	107	107		0.0
+15_scGenePT	NoChange	116	116		0.0
+16_SC-MAMBA2	NoChange	116	116		0.0

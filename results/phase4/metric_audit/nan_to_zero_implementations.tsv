@@ -1,0 +1,32 @@
+paper_id	method	module_path	n_nan_to_zero	lines
+01	CPA	/data/rba/raw/cpa/code/fbCPA/cpa/api.py	0	
+02	GEARS	/data/conda/envs/rba-gears/lib/python3.10/site-packages/gears/inference.py	18	88;102;214;220;343;349;468;474;539;545;557;563;574;580;591;597;608;614
+02	GEARS	/data/conda/envs/rba-gears/lib/python3.10/site-packages/gears/utils.py	0	
+03	AttentionPert	/data/rba/models/03_AttentionPert/src/AttentionPert/attnpert/inference.py	18	199;213;339;345;468;474;593;599;664;670;682;688;699;705;716;722;733;739
+04	scGPT	/data/rba/runs/04_scGPT/code/scgpt/utils/util.py	0	
+05	scFoundation	/data/rba/raw/scfoundation/repo/GEARS/gears/inference.py	18	88;102;228;234;357;363;482;488;553;559;571;577;588;594;605;611;622;628
+05	scFoundation	/data/rba/raw/scfoundation/repo/GEARS/gears/utils.py	0	
+06	GeneCompass	/data/conda/envs/rba-genecompass/lib/python3.10/site-packages/gears/inference.py	18	88;102;228;234;357;363;482;488;553;559;571;577;588;594;605;611;622;628
+06	GeneCompass	/data/rba/raw/genecompass_repo/GeneCompass/downstream_tasks/gears/gears_code/geares/gears.py	0	
+06	GeneCompass	/data/rba/raw/genecompass_repo/GeneCompass/downstream_tasks/gears/gears_code/geares/inference.py	18	88;102;228;234;357;363;482;488;553;559;571;577;588;594;605;611;622;628
+07	AIDO.Cell	/data/rba/cache/07_AIDO.Cell/work/GEARS/gears/inference.py	18	88;102;228;234;357;363;482;488;553;559;571;577;588;594;605;611;622;628
+08	Scouter	/data/conda/envs/rba-scouter/lib/python3.11/site-packages/scouter/Scouter.py	0	
+09	scLong	/data/rba/runs/09_scLong/src/scLong/GEARS/gears_reduce/inference.py	18	199;213;339;345;468;474;593;599;664;670;682;688;699;705;716;722;733;739
+10	PertAdapt	/data/rba/runs/10_PertAdapt/code/scFoundation/PertAdapter/gears/inference.py	18	88;102;228;234;357;363;482;488;553;559;571;577;588;594;605;611;622;628
+10	PertAdapt	/data/rba/runs/10_PertAdapt/code/scFoundation/PertAdapter/gears/pertdata.py	0	
+11	TxPert	/data/rba/raw/txpert_repo/TxPert/gspp/metrics.py	5	234;250;271;287;308
+11	TxPert	/data/rba/raw/txpert_repo/TxPert/gspp/models/baselines.py	0	
+12	scLAMBDA	/data/conda/envs/rba-sclambda/lib/python3.8/site-packages/ot/lp/__init__.py	0	
+12	scLAMBDA	/data/rba/raw/sclambda/repo/sclambda/model.py	0	
+13	biolord	/data/rba/cache/13_biolord/src/GEARS/gears/inference.py	18	88;102;214;220;343;349;468;474;539;545;557;563;574;580;591;597;608;614
+13	biolord	/data/rba/cache/13_biolord/src/biolord_reproducibility/scripts/biolord/norman/base_experiment_norman.py	0	
+13	biolord	/data/rba/cache/13_biolord/src/biolord_reproducibility/utils/utils_perturbations.py	4	50;66;111;127
+14	GenePert	/data/rba/processed/14_GenePert/src/GenePert/GenePertExperiment.py	0	
+14	GenePert	/data/rba/processed/14_GenePert/src/GenePert/utils.py	0	
+15	scGenePT	/data/conda/envs/rba-scgenept/lib/python3.10/site-packages/gears/inference.py	18	88;102;228;234;357;363;482;488;553;559;571;577;588;594;605;611;622;628
+15	scGenePT	/data/rba/raw/scgenept_repo/repo/utils/evaluation.py	0	
+16	SC-MAMBA2	/data/conda/envs/rba-sc-mamba2/lib/python3.10/site-packages/gears/inference.py	18	88;102;228;234;357;363;482;488;553;559;571;577;588;594;605;611;622;628
+16	SC-MAMBA2	/data/rba/runs/16_SC-MAMBA2/work/SC-MAMBA2/reproduce/Fig4_PerturbPred.py	0	
+17	SAMS-VAE	/data/rba/raw/sams_vae_repo/sams-vae/eval.py	0	
+17	SAMS-VAE	/data/rba/raw/sams_vae_repo/sams-vae/sams_vae/analysis/average_treatment_effects.py	0	
+17	SAMS-VAE	/data/rba/raw/sams_vae_repo/sams-vae/sams_vae/models/utils/predictor.py	0	

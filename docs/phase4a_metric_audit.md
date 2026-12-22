@@ -3,7 +3,7 @@
 最終更新: 2026-12-22
 事前登録: `docs/experiment_plan.md` v0.4 **§9.1（Phase 4 全体方針）・§9.2（Phase 4A）**。判定基準は実験前に固定されており、本報告書では変更していない。
 Notebook: `notebooks/18_MetricAudit.ipynb`（kernel `rba-additive`、GPU 不使用、上から順に実行可能）
-出力: `results/phase4/metric_audit/`（TSV・図・共通形式の予測値）
+出力: `results/phase4/metric_audit/`（TSV・図・共通形式の予測値）。容量の大きい 7 ファイルは Notebook から直接 `.tsv.gz` で書き出す（統括の指示、2026-12-22）。
 関連: `docs/phase2_report.md`（RQ1）, `docs/phase3_report.md`（RQ2/RQ3）, `docs/audits/NN_*.md`（17 本）
 
 本報告書は計画 §9.1 の仮説 **H5（評価尺度・ベンチマーク設計が実際の予測性能を反映していない）** を検証する。
@@ -19,10 +19,14 @@ Metric Audit は**副解析**である。原著尺度による Phase 2/3 の結�
 | 1 | 17 論文 × 尺度 × 評価遺伝子 × 評価単位 × 集計方法 × 選定根拠の棚卸し | 完了 | `metric_inventory.tsv`（104 行） |
 | 2 | 人工データによる 10 種類の予測の診断 + 手計算照合 | 完了 | `synthetic_diagnostics.tsv`, `synthetic_handchecks.tsv` |
 | 2 | **公式評価関数と独自実装の数値照合** | 11 論文で実施（6 論文は実施不能、理由を §4 に記載） | `official_vs_own_crosscheck.tsv`, `official_metric_impls.tsv` |
-| 3 | 実データの再評価（原著尺度 / 別尺度 / delta 限定 / 非加法的効果限定 / 摂動遺伝子の除外あり・なし） | 完了（18 pack） | `real_reevaluation.tsv`, `nonadditive_only_*.tsv`, `perturbed_gene_exclusion.tsv` |
-| 4 | §9.2.4 の 3 判定の機械的適用（加法モデルが不利になる尺度の探索を含む） | 完了 | `rank_changes.tsv`, `nochange_discrimination.tsv`, `additive_advantage_by_metric.tsv` |
+| 3 | 実データの再評価（原著尺度 / 別尺度 / delta 限定 / 非加法的効果限定 / 摂動遺伝子の除外あり・なし） | 完了（18 pack） | `real_reevaluation.tsv.gz`, `nonadditive_only_*.tsv`, `perturbed_gene_exclusion.tsv` |
+| 4 | §9.2.4 の 3 判定の機械的適用（加法モデルが不利になる尺度の探索を含む） | 完了 | `rank_changes.tsv.gz`, `nochange_discrimination.tsv.gz`, `additive_advantage_by_metric.tsv.gz` |
 | 5 | test DEG による事後評価とリークの区別 | 完了 | 本報告書 §8 + `metric_inventory.tsv` の `de_source` 列 |
 | 6 | 分布予測の扱い・分布予測ベースライン（副次解析） | 完了 | `synthetic_distribution_diagnostics.tsv`, `distribution_baseline_*.tsv` |
+| 追加 | 退化した評価遺伝子（真値が全細胞ゼロ）の全 18 pack スキャン（統括所見 1） | 完了 | `degenerate_de_scan.tsv`, `degenerate_de_conditions.tsv`, `degenerate_de_nochange_evidence.tsv` |
+| 追加 | 公式評価コードの NaN → 0 置換の棚卸し（統括所見 2） | 完了 | `nan_to_zero_implementations.tsv`, `nan_to_zero_affected_methods.tsv`, `metric_inventory.tsv` の `nan_to_zero_in_official_eval` 列 |
+| 追加 | 非加法的効果の R² の帰無水準の併記（統括所見 3） | 完了 | `nonadditive_null_level.tsv` |
+| 追加 | 02 ED Fig. 6a / 03 MSE(NAG) の評価遺伝子選択の再計算（統括判断 (1)） | 完了 | `nonadditive_gene_selection.tsv`, `nonadditive_gene_selection_per_condition.tsv` |
 
 ### 1.1 共通形式への予測値の書き出し
 
@@ -238,8 +242,8 @@ test 条件 A+B（真値 `[13, 9, 4, 2, 3, 1]`）での値:
 2 つの集計（mean / median）+ 平坦化プール。
 
 - 条件別の値: `real_reevaluation_per_condition.tsv.gz`（494,520 行）
-- 集計値: `real_reevaluation.tsv`（53,384 行。うち平坦化プールが 18,420 行）
-- 順位: `metric_ranks.tsv`（104,892 行）
+- 集計値: `real_reevaluation.tsv.gz`（53,384 行。うち平坦化プールが 18,420 行）
+- 順位: `metric_ranks.tsv.gz`（104,892 行）
 
 参照モデル No-Change / Train Mean（計画 §5.3）を全 pack に追加した。
 **原著尺度の値は Phase 2/3 と一致する**ことを確認済み（§1.1）。別尺度はすべて感度解析である。
@@ -277,6 +281,9 @@ top-20 DE 遺伝子上の正規化 MSE（1 を下回れば「非加法的効果�
 2. 非加法的効果に対する Pearson は、原著手法で 0.09–0.71、**No-Change でも 0.07–0.47 と正の値になる**。
    No-Change の残差は −(δA + δB) なので、非加法的効果が加法和と逆向き（部分加法性・飽和）であれば自動的に正の相関が出る。
    **「非加法的効果に対する相関が正」であることを「相互作用を捉えた」と読んではならない。**
+3. **帰無水準（§7A.3）**: Phase 4E のシミュレーションでは、真の非加法的効果が**ちょうど 0** でも
+   Additive-Regression の ε の R² が平均 0.415・最大 **0.583** に達する。この水準以下の正の相関・正の R² は、
+   非加法的効果を学習した証拠にならない。本節で正規化 MSE を主指標にしたのはこのためである。
 
 ### 5.2 摂動対象遺伝子を含む場合と除外した場合
 
@@ -299,7 +306,7 @@ top-20 DE 遺伝子上の正規化 MSE（1 を下回れば「非加法的効果�
 
 原著の主要尺度（`primary_metric_mapping.tsv` の対応づけ）での順位を基準に、
 別尺度 × 別の評価遺伝子集合での順位と比べ、**手法の対ごとに**順序が入れ替わるかを機械的に判定した。
-`rank_changes.tsv`（231,678 対）。
+`rank_changes.tsv.gz`（231,678 対）。
 
 **全体で 28,136 対（12.1%）が入れ替わった。** 論文別（mean 集計・プールしたサブグループ・加法モデル適用可能な部分集合）:
 
@@ -316,7 +323,7 @@ top-20 DE 遺伝子上の正規化 MSE（1 を下回れば「非加法的効果�
 
 **判定: 17 論文すべてで「尺度に依存して順位が変わる」に該当する**（逆転率 > 0）。
 ただし逆転の大半は参照モデル（No-Change / Train Mean）や比較手法が絡む対であり、
-原著手法と加法モデルの対に限った逆転は §6.2 に分けて示す（`rank_changes_additive_pairs.tsv`、6,594 対）。
+原著手法と加法モデルの対に限った逆転は §6.2 に分けて示す（`rank_changes_additive_pairs.tsv.gz`、6,594 対）。
 
 **逆転を最も多く引き起こす別尺度**は `magnitude_ratio`（効果の大きさ比）、`spearman_delta`、`pearson_raw`、
 および平坦化プール版（`*__pooled_flat`）である。`magnitude_ratio` による逆転は解釈が明確で、
@@ -328,7 +335,7 @@ MSE では加法モデルが勝つが「1 への近さ」では原著手法が�
 > 加法モデルと原著手法の順位が、尺度の選択によって入れ替わる。**この項目は加法モデルが不利になる尺度の探索を含む。**
 
 加法モデルの適用可能条件集合の上で（原著手法も同じ部分集合で再集計）、
-**論文 × 加法モデル × 尺度 × 評価遺伝子集合の 1,512 通りを網羅的に探索した**（`additive_advantage_by_metric.tsv`）。
+**論文 × 加法モデル × 尺度 × 評価遺伝子集合の 1,512 通りを網羅的に探索した**（`additive_advantage_by_metric.tsv.gz`）。
 **加法モデルが負けたのは 189 通り（12.5%）**である。論文別（点推定、mean 集計）:
 
 | 論文 | 加法モデル | 負けた尺度（抜粋） |
@@ -353,14 +360,20 @@ MSE では加法モデルが勝つが「1 への近さ」では原著手法が�
    複雑なモデルが 1 を下回ればそこで必ず勝てる（本コホートでは下回った手法は無かった。§5.1）。
 5. **評価遺伝子を「加法予測が外す遺伝子」で選ぶ尺度** — 02 GEARS の ED Fig. 6a（非加法遺伝子上の MSE）と
    03 AttentionPert の MSE(NAG) は、**素朴な加法予測からの乖離が大きい遺伝子を評価対象として選ぶ**。
-   構造的に加法モデルに不利な設計であり、原著の尺度としてすでに存在する
-   （`metric_inventory.tsv` の `notes`）。本監査ではこの 2 尺度を再計算していない（§9.2 の未実施事項）。
+   **§7A.4 で再計算した（統括判断 (1)）。** 同じ手法・同じ条件集合でも、評価遺伝子の選び方だけで
+   Additive-Single の勝敗が逆転する（02: 0.0464 対 GEARS 0.1516 → 0.1205 対 0.0958）。
+   Additive-Regression はどの選び方でも原著手法に勝つ。
 6. **01 CPA における順位・向き系の尺度** — R²、Spearman-delta、向き一致率で CPA が加法モデルを上回る。
    CPA の評価は全 131 OOD 組合せ（適用率 100%）なので、部分集合による偏りはない。
 
 **判定: 「尺度の選択によって加法モデルと原著手法の順位が入れ替わる」は 8 論文で成立する**
-（01, 03, 04, 07, 08, 12, 13, 16）。残る 5 論文（02, 05, 14, 15, 17）では、探索した全尺度で加法モデルが勝った。
-**加法モデルが有利になる尺度だけを選んだわけではないことを示すため、負けた 189 通りを `additive_advantage_by_metric.tsv` に
+（01, 03, 04, 07, 08, 12, 13, 16）。残る 5 論文（02, 05, 14, 15, 17）では、
+`additive_advantage_by_metric.tsv.gz` が探索した 12 尺度 × 4 遺伝子集合の範囲では加法モデルが勝った。
+**ただし §7A.4 で原著の非加法遺伝子選択を再計算した結果、02 GEARS も Additive-Single に限れば逆転する**
+（原著の主要尺度では Additive-Single が GEARS の 3.3 倍良いが、ED Fig. 6a の遺伝子選択では GEARS が勝つ）。
+したがって**評価遺伝子の選び方まで含めると 9 論文**（01, 02, 03, 04, 07, 08, 12, 13, 16）で順位が入れ替わる。
+**加法モデルが有利になる尺度だけを選んだわけではないことを示すため、負けた 189 通りを
+`additive_advantage_by_metric.tsv.gz` に、§7A.4 の全遺伝子集合を `nonadditive_gene_selection.tsv` に
 すべて残している。**
 
 ### 6.3 判定 2 — 「尺度が性能を区別できない」
@@ -370,7 +383,7 @@ MSE では加法モデルが勝つが「1 への近さ」では原著手法が�
 **操作化**（事前登録の基準を数値化したもの。基準自体は変更していない）: 大きいほど良い尺度は `NoChange / A`、
 小さいほど良い尺度は `A / NoChange` を比とし、`>= 0.90` を該当とする。`magnitude_ratio` は向きが定義できないので対象外。
 符号が異なり比が解釈できない場合は `ratio_interpretable = False` として判定から除く。
-出力は `nochange_discrimination.tsv`、図は `figures/fig2_nochange_ratio_by_metric.{png,svg}`。
+出力は `nochange_discrimination.tsv.gz`、図は `figures/fig2_nochange_ratio_by_metric.{png,svg}`。
 
 **(a) 生の Pearson と生の R² は、全 11 論文で No-Change と原著手法を区別できない（該当率 100%）。**
 
@@ -402,6 +415,15 @@ No-Change より悪い（該当）。同じ条件集合で MSE の平均を比�
 原著手法のほうが良い（非該当）。少数の条件で No-Change の MSE が極端に小さいと比が発散するためである。
 13 biolord の原著定義は**平均の比**であり、この発散を避けている（§2.4(b)）。
 **どちらが「正しい」かは事前に決められないが、論文間で定義が違うまま数値を並べてはならない。**
+
+**(d) 退化した評価遺伝子による区別不能（§7A.1b）。** 上位 20 DE の真値がその条件で全細胞ゼロになる条件
+（6 論文で 4–15 条件）に限ると、**8 pack 中 7 pack で No-Change が原著手法より良い MSE を得る**
+（例: 06 GeneCompass で GEARS 0.0643 対 No-Change 0.0019 = 34 倍、07 AIDO.Cell で 11.3 倍）。
+これは判定 2 のもっとも明確な事例である。原著もこの状態で集計していた（§7A.1c）。
+
+**(e) NaN → 0 置換（§7A.2）。** 11 論文の公式評価コードは、計算不能な Pearson を 0 として平均に混ぜる。
+本監査の 15 pack では、この置換の対象になるのは **No-Change / No-Perturb / Ctrl の参照モデルのみ（全条件）**
+であり、学習済み手法では 1 件も起きない。比較の床だけが「相関 0」に固定される。
 
 全体では 2,688 の（論文 × サブグループ × 遺伝子集合 × 尺度 × 比較対象）の組合せのうち 783（29%）が該当した。
 
@@ -480,6 +502,248 @@ W2 の順位は、多変量で測るか遺伝子ごとに測るかで入れ替�
 
 ---
 
+## 7A. 追加監査（統括からの所見 1–3 と判断 (1) への対応）
+
+Notebook §7A。他フェーズの調査から回ってきた 3 件の所見と、統括判断 (1) の再計算を実施した。
+
+### 7A.1 退化した評価遺伝子 — 上位 20 DE の真値が「その条件で全細胞ゼロ」になる条件
+
+18 pack すべてを走査した（`degenerate_de_scan.tsv`、条件単位は `degenerate_de_conditions.tsv`）。
+**これは DE 遺伝子リストの選び方そのものに起因し、同じデータでもリストを変えると消える。**
+
+| pack | 評価遺伝子リスト | 遺伝子数 | 退化条件 / 評価条件 | 退化遺伝子上の対照平均 |
+|---|---|---|---|---|
+| 02 GEARS | `top_non_dropout_de_20` | 5,045 | **0 / 107** | — |
+| 03 AttentionPert | `top_non_dropout_de_20` | 5,045 | **0 / 116** | — |
+| 09 scLong | `top_non_dropout_de_20` | 5,045 | **0 / 116** | — |
+| 13 biolord（自分の尺度） | `top_non_zero_de_20` | 5,045 | **0 / 107** | — |
+| 08 Scouter | `degs_all`（摂動対象遺伝子を除外） | 5,045 | **0 / 47** | — |
+| 12 scLAMBDA | 著者の 20 遺伝子リスト | 5,044 | **0 / 99** | — |
+| 06 GeneCompass（本監査の評価に使った `de20_idx`） | `rank_genes_groups_cov_all[:20]` | 3,040 | 4 / 107 | 0.036–0.041 |
+| 06 GeneCompass（原著の主要尺度 `mse_de` 側） | `top_non_dropout_de_20` | 3,040 | **0 / 107** | — |
+| 13 biolord（比較手法 GEARS 側） | `rank_genes_groups_cov_all[:20]` | 5,045 | 6 / 107 | 0.010–0.045 |
+| 04 scGPT | `rank_genes_groups_cov_all[:20]` | 5,045 | 8 / 116 | 0.010–0.045 |
+| 15 scGenePT | 同上 | 5,045 | 8 / 116 | 0.010–0.045 |
+| 16 SC-MAMBA2 | 同上 | 5,045 | 8 / 116 | 0.010–0.045 |
+| 01 CPA | `rank_genes_groups_cov`（CPA 独自 20 遺伝子） | 5,000 | 11 / 131 | 0.014–0.036 |
+| **05 scFoundation** | `rank_genes_groups_cov_all[:20]` | 19,264 | **15 / 109** | 0.015–0.103 |
+| **07 AIDO.Cell** | 同上 | 19,264 | **15 / 109** | 0.015–0.103 |
+| **10 PertAdapt** | 同上 | 19,264 | **15 / 109** | 0.015–0.103 |
+
+**確認できた事実**:
+
+**DE インデックスを持たない 4 pack**（11 TxPert / 14 GenePert × 2 / 17 SAMS-VAE）は、主要尺度が全遺伝子上の
+Pearson-delta・RMSE・ATE-Pearson であり、上位 20 DE による評価を行わないため**本項の対象外**である（退化の有無は未確認）。
+
+1. **統括の所見 1 を独立に再現した。** 05 scFoundation / 07 AIDO.Cell に加え、**10 PertAdapt でも同一の 15 条件**が退化する
+   （3 論文とも scFoundation 版 19,264 遺伝子の h5ad を使い、同じ DE リストを参照するため）。
+2. **退化を決めているのは遺伝子空間ではなく「どの DE リストを使うか」である（統括への訂正事項）。**
+   統括からは Phase 4D の結果（`results/phase4/noise_ceiling/degenerate_de_check_gears.tsv`、全 236 条件で 0 件）に基づき
+   「GEARS 空間で評価する論文（03, 04, 16 など）はこの問題の影響を受けない」との整理を受けた。
+   しかし**同一 pack・同一の 5,045 遺伝子空間で 2 つの DE キーを直接比較すると結果が分かれる**:
+
+   | DE キー（GEARS 版 Norman、5,045 遺伝子。04 scGPT の pack と配布 h5ad で照合） | 退化条件 |
+   |---|---|
+   | `uns['top_non_dropout_de_20']` | **0 / 116** |
+   | `uns['rank_genes_groups_cov_all'][:20]` | **8 / 116** |
+
+   同じ条件 `JUN+CEBPB` で、`rank_genes_groups_cov_all[:20]` の 20 遺伝子は真値（条件平均）の和が厳密に 0、
+   `top_non_dropout_de_20` の 20 遺伝子は和が 25.6 である。
+   **したがって、GEARS 空間でも `rank_genes_groups_cov_all[:20]` を使う 04 scGPT・15 scGenePT・16 SC-MAMBA2 は
+   退化条件 8 件の影響を受ける。** Phase 4D の確認は `top_non_dropout_de_20` を見たものと解され、
+   本監査の結果と矛盾しない（見ている DE リストが違う）。
+   03 AttentionPert は `top_non_dropout_de_20` を使うため、統括の整理どおり影響を受けない。
+3. **HVG 選択は退化を防がない。** 統括からの残課題（01 CPA 版・12 scLAMBDA 版・13 biolord 版・17 SAMS-VAE 版・
+   10 PertAdapt 版）への回答:
+   **01 CPA（5,000 HVG + 独自 20 遺伝子リスト）= 11 / 131 条件が退化**、12 scLAMBDA（5,044 遺伝子、著者リスト）= 0 件、
+   13 biolord（`top_non_zero_de_20`）= 0 件（ただし比較手法 GEARS 側のリストでは 6 件）、
+   10 PertAdapt（19,264 遺伝子）= 15 件、17 SAMS-VAE = 上位 20 DE を使わないため対象外。
+   **HVG に絞っても、DE リストの作り方次第で退化は起きる**（01 CPA がその例）。
+4. **退化を回避している評価遺伝子リストが存在する。** `top_non_dropout_de_20`（02/03/06/09。
+   06 GeneCompass は原著の主要尺度 `mse_de` がこのリストを使うため退化 0 件だが、
+   本監査が §4–§6 の再評価に用いた `de20_idx` は `rank_genes_groups_cov_all[:20]` であり 4 件退化する。
+   pack には両方のインデックスが収録されている）、
+   `top_non_zero_de_20`（13 自身）、`degs_all`（08）、12 scLAMBDA の著者リストは**退化条件 0 件**である。
+   したがってこれは「データの問題」ではなく「`rank_genes_groups_cov_all` をそのまま上位 20 で切ったこと」の問題である。
+   `top_non_dropout_de_20` は dropout 遺伝子を除くことで、`top_non_zero_de_20` は非ゼロ条件を課すことで、
+   `degs_all` は摂動対象遺伝子を除くことで、それぞれ退化を回避している。
+5. **13 biolord では退化が比較の非対称性を悪化させる。** §2.4(a) で記録した「手法ごとに異なる DE 集合」の帰結として、
+   biolord 自身は退化 0 件の `top_non_zero_de_20`、比較手法 GEARS は退化 6 件の `rank_genes_groups_cov_all[:20]`
+   で採点されている。
+6. **遺伝子数が多いほど退化条件が増える。** 同じ `rank_genes_groups_cov_all[:20]` でも、
+   19,264 遺伝子版（05/07/10）で 15 件、5,045 遺伝子版（04/15/16）で 8 件、
+   3,040 遺伝子版（06 GeneCompass）で 4 件である。
+   K562 で発現しない遺伝子を含む空間ほど、低発現遺伝子が上位 DE に入りやすい。
+7. **退化は二値ではなく連続量である（Phase 4D の所見を引用）。** Phase 4D は 05/07 の 109 条件について
+   上位 20 DE のうち全細胞ゼロの遺伝子数を数え、**半数以上がゼロの条件が 37 件**あることを示した
+   （`results/phase4/noise_ceiling/degenerate_de_exclusion.tsv`, `docs/phase4d_noise_ceiling.md` §5.5。
+   combo_seen2 でも `FOXA3+FOXL2` 20/20、`FOSB+CEBPE` 19/20、`FOXA1+FOXL2` 18/20、`DUSP9+SNAI1` 13/20）。
+   本監査が数えたのは「20 遺伝子すべてが退化した条件」のみであり、**上表の退化条件数は下限である**。
+8. **Phase 4D の除外前後の数値（引用）**: 退化条件を除くと、加法モデルの残差 MSE のうち測定ノイズで
+   説明できる割合は **2.4–9.5% → 2.4–7.5%**（半数以上ゼロの条件も除くと 2.4–5.1%）に下がる
+   （出典: `docs/phase4d_noise_ceiling.md` §5.5、`results/phase4/noise_ceiling/ceiling_summary_scfoundation_nondegenerate.tsv`）。
+   **退化条件を含めた値が最も楽観的な上側の見積もりだった。** 本監査では再計算していない（4D の値をそのまま引用）。
+
+### 7A.1b 判定 2 の決定的事例 — 退化条件で No-Change がほぼ満点を取る
+
+真値が厳密に 0 なので、**ゼロに近い予測ほど MSE が小さくなる**。退化条件のみで上位 20 DE 上の MSE を計算した
+（`degenerate_de_nochange_evidence.tsv`）:
+
+| pack（評価遺伝子リスト） | 原著手法 | No-Change | 加法モデル | 退化条件で No-Change が原著手法を上回るか |
+|---|---|---|---|---|
+| 05 scFoundation | scFoundation **0.02477** | **0.00281** | Add-Single 0.00049 / Add-Reg 0.00047 | **はい（8.8 倍）** |
+| 07 AIDO.Cell | AIDO.Cell **0.03183** | **0.00281** | Add-Single 0.00049 / Add-Reg 0.00047 | **はい（11.3 倍）** |
+| 06 GeneCompass（GEARS のみ、`cov_all[:20]` 上） | GEARS **0.06427** | **0.00189** | — | **はい（34 倍）** |
+| 13 biolord（GEARS 側リスト） | biolord 0.00272 | **0.00154** | — | **はい** |
+| 16 SC-MAMBA2 | SC-MAMBA2 0.00167 | **0.00126** | — | **はい** |
+| 04 scGPT | scGPT 0.00190 | **0.00126** | — | **はい** |
+| 15 scGenePT | scGenePT_GO-all 0.00212 | **0.00126** | — | **はい** |
+| 01 CPA | CPA **0.00001** | 0.00077 | Add-Single 0.00085 | いいえ（CPA が 76 倍良い） |
+
+**8 pack 中 7 pack で、退化条件では No-Change が原著手法より良い。** 残る 01 CPA は逆方向の極端な例で、
+CPA は退化条件でほぼ厳密にゼロを予測するため MSE 1.0e-5 という、他のどの条件でもありえない値を得る。
+いずれの向きでも、**これらの条件で測られているのは予測性能ではなく「ゼロをどれだけゼロと出すか」である。**
+
+集計値への寄与（全評価条件の上位 20 DE 上の平均 MSE、退化条件を除いたときの変化）:
+
+| pack | 手法 | 全条件 | 退化除外 | 変化 |
+|---|---|---|---|---|
+| 05 scFoundation | scFoundation | 0.19301 | 0.21985 | **+13.9%** |
+| 05 scFoundation | No-Change | 0.38048 | 0.44075 | +15.8% |
+| 07 AIDO.Cell | AIDO.Cell | 0.17761 | 0.20087 | **+13.1%** |
+| 01 CPA | CPA | 0.13292 | 0.14510 | +9.2% |
+| 04 scGPT | scGPT | 0.18315 | 0.19658 | +7.3% |
+| 15 scGenePT | scGenePT_GO-all | 0.18381 | 0.19726 | +7.3% |
+| 16 SC-MAMBA2 | SC-MAMBA2 | 0.29613 | 0.31794 | +7.4% |
+| 13 biolord | biolord（GEARS 側リスト） | 0.15009 | 0.15885 | +5.8% |
+| 06 GeneCompass | GEARS | 0.18014 | 0.18464 | +2.5% |
+
+05 scFoundation の値（0.19301 → 0.21985）は統括から提示された数値（0.1930 → 0.2199）と一致する。
+**全手法が同じ方向に悪化するため、順位は変わらない**（統括の報告と同じ結論）。
+影響するのは「報告値の絶対水準」と「原著の報告値との一致判定」である。
+
+### 7A.1c 原著もこの状態で集計していた（記録）
+
+統括から提示された根拠を記録する: 05 scFoundation の `Plot.ipynb` cell 68 の保存出力に、
+**JUN+CEBPB・CEBPB+CEBPA・JUN+CEBPA の `pearson_de` が `0.000000`** と表示されている。
+これは §7A.2 の NaN → 0 置換の結果であり、**原著の報告値自体がこれらの退化条件を含んでいる**ことを意味する。
+本監査が「退化条件を除外した値」を主解析にしないのはこのためである（原著の集計を変えてしまう）。
+除外した値は上表のとおり感度解析として併記する。
+
+### 7A.2 NaN → 0 置換の棚卸し（所見 2）
+
+GEARS 系の `compute_metrics` は、定数ベクトル同士の Pearson が NaN になったとき **0 として平均に混ぜる**
+（`if np.isnan(val): val = 0`）。相関値 0 は「無相関」であり「計算不能」ではない。両者を同じ 0 で表すと、
+計算不能だった条件が「無相関だった」ものとして平均を押し下げる。
+
+`official_metric_impls.tsv` が特定した公式実装ファイル 31 本を走査した（`nan_to_zero_implementations.tsv`）。
+**置換を持つ論文は 11 本**:
+
+| 論文 | ファイル | 置換の箇所数 |
+|---|---|---|
+| 02 GEARS | `site-packages/gears/inference.py` | 18 |
+| 03 AttentionPert | `attnpert/inference.py` | 18 |
+| 05 scFoundation | fork `GEARS/gears/inference.py` | 18 |
+| 06 GeneCompass | `gears/inference.py` と fork `geares/inference.py` | 各 18 |
+| 07 AIDO.Cell | fork `GEARS/gears/inference.py` | 18 |
+| 09 scLong | `gears_reduce/inference.py` | 18 |
+| 10 PertAdapt | fork `gears/inference.py` | 18 |
+| 11 TxPert | `gspp/metrics.py` | 5 |
+| 13 biolord | `gears/inference.py` + `utils_perturbations.py` | 18 + 4 |
+| 15 scGenePT | `gears/inference.py` | 18 |
+| 16 SC-MAMBA2 | `gears/inference.py` | 18 |
+
+**置換を持たない論文**: 01 CPA（`sklearn.metrics.r2_score`）、04 scGPT（独自の `compute_perturbation_metrics`）、
+08 Scouter、12 scLAMBDA（評価コード非公開）、14 GenePert、17 SAMS-VAE。
+`metric_inventory.tsv` に派生列 `nan_to_zero_in_official_eval` を追加した（断片 `frag/*_inventory.tsv` は書き換えていない）。
+
+**誰に効くのかを数値で確認した**（`nan_to_zero_affected_methods.tsv`）。本監査の 15 pack で
+上位 20 DE 上の Pearson-delta が NaN になるのは、**No-Change / No-Perturb / Ctrl の参照モデルのみで、
+しかも全条件**（例: 02 GEARS で 107/107、04 scGPT で 116/116）である。学習済み手法では 1 件も出ない。
+
+- すなわちこの置換は、**比較の床（baseline）だけを「相関 0」に固定する**。
+- とくに **02 GEARS の Fig. 2f は No-Perturb モデルの値で正規化する**ため、
+  正規化の分母を与えるモデルがこの置換の唯一の対象になっている。
+- 03 AttentionPert が報告する "Ctrl" ベースラインの Pearson-delta も同じ理由で 0 である。
+- 本監査の独自実装は NaN を NaN のまま残し（`rba_metrics`）、集計時に除外している。
+  §3 の人工データ表で No-Change の Pearson-delta を「定義不能」と書いているのはこのためである。
+
+### 7A.3 非加法的効果の R² / 相関の帰無水準（所見 3）
+
+Phase 4E は、真の非加法的効果が**ちょうど 0**（ノイズのみ、`structure = "none"`）の人工データを作っている
+（`results/phase4/learning_curve/simulation_runs.tsv`、各モデル 21 run）。そこで到達した ε の R²:
+
+| モデル | ε の R²（平均） | 同（最大） |
+|---|---|---|
+| Additive-Regression | **0.415** | **0.583** |
+| interaction_knn | 0.331 | 0.543 |
+| interaction_ridge | −0.406 | 0.446 |
+| Additive-Single | −0.000 | 0.000 |
+| lowrank_r1 / r3 / r10 | −0.021 / −0.010 / −0.010 | 0.011 / 0.047 / 0.057 |
+
+**真の非加法的効果が存在しなくても ε の R² は 0.58 まで到達する。**
+したがって §5.1 の「非加法的効果限定の評価」で正の相関・正の R² が出ても、
+それだけでは非加法的効果を学習した証拠にならない。§5.1 の留保 1・2 はこの帰無水準によって裏づけられる。
+本監査が §5.1 の主指標に **正規化 MSE**（Additive-Single を基準にした比）を使い、相関を副指標に留めたのは
+この理由による。原著手法の正規化 MSE はいずれも 1 を下回っていない。
+
+### 7A.4 「非加法的遺伝子」で評価する尺度の再計算（統括判断 (1)）
+
+§6.2 の項目 5 で「構造的に加法モデルに不利」と分類した 2 尺度を、保存済み予測の上で再計算した
+（`nonadditive_gene_selection.tsv`、条件単位は `nonadditive_gene_selection_per_condition.tsv`）。
+
+**原著との逸脱（記録）**: 原著の ED Fig. 6a は leave-one-combo-out 学習の設定であり、
+03 の MSE(NAG) は学習に無い単独摂動の実測も使う。本監査は保存済み予測がある simulation split 上で、
+**両方の単独摂動が学習範囲にある条件（= Additive-Single 適用可能、02 は 15 条件 / 03 は 14 条件）に限って**計算した。
+**原著の報告値とは直接比較できない。** 原著の主要尺度（上位 20 DE 上の MSE）を同じ条件集合で併記する。
+δ_A・δ_B は実測の単独摂動平均であり、`rank_genes_groups_cov_all` の上位 200 遺伝子は配布 h5ad から読んでいる。
+
+**02 GEARS（15 条件、上位 20 DE 上の MSE。小さいほど良い）**
+
+| 評価遺伝子の選び方 | GEARS | Additive-Single | Additive-Regression | No-Change | 勝者 |
+|---|---|---|---|---|---|
+| 原著の主要尺度 `top_non_dropout_de_20` | 0.1516 | **0.0464** | 0.0497 | 0.6586 | Additive-Single |
+| ED6a 式: 上位 200 DE 内で加法予測からの乖離 上位 20 | 0.1115 | **0.0977** | 0.0753 | 0.5232 | Additive-Single |
+| **ED6a 式: 全 5,045 遺伝子で乖離 上位 20（原著の定義）** | **0.0958** | 0.1205 | 0.0872 | 0.4190 | **GEARS**（Add-Single に勝つ） |
+| MSE(NAG) η = 0.25 | 0.0333 | **0.0239** | 0.0193 | 0.1100 | Additive-Single |
+| **MSE(NAG) η = 0.50** | **0.0221** | 0.0296 | 0.0157 | 0.0637 | **GEARS** |
+| **MSE(NAG) η = 0.75** | **0.0172** | 0.0259 | 0.0106 | 0.0253 | **GEARS** |
+
+**03 AttentionPert（14 条件）**
+
+| 評価遺伝子の選び方 | AttentionPert | Additive-Single | Additive-Regression | No-Change | 勝者 |
+|---|---|---|---|---|---|
+| 原著の主要尺度 `top_non_dropout_de_20` | 0.0680 | **0.0564** | 0.0264 | 0.4787 | Additive-Single |
+| ED6a 式: 上位 200 DE 内で乖離 上位 20 | **0.0963** | 0.1061 | 0.0481 | 0.3257 | **AttentionPert** |
+| **ED6a 式: 全遺伝子で乖離 上位 20** | **0.1095** | 0.1313 | 0.0608 | 0.2867 | **AttentionPert** |
+| MSE(NAG) η = 0.25 | 0.0298 | **0.0229** | 0.0119 | 0.0615 | Additive-Single |
+| MSE(NAG) η = 0.50 | 0.0306 | **0.0281** | 0.0138 | 0.0411 | Additive-Single |
+| **MSE(NAG) η = 0.75** | 0.0301 | 0.0280 | 0.0129 | **0.0216** | Add-Reg（No-Change が原著手法・Add-Single の両方に勝つ） |
+
+**確認できた事実**:
+
+1. **評価遺伝子の選び方だけで、同じ手法・同じ条件集合の勝敗が逆転する。**
+   02 GEARS では、原著の主要尺度で Additive-Single が GEARS の 3.3 倍良い（0.0464 対 0.1516）のに対し、
+   ED Fig. 6a の遺伝子選択（全遺伝子から乖離上位 20）では GEARS が勝つ（0.0958 対 0.1205）。
+   03 AttentionPert でも同様に逆転する（0.0564 対 0.0680 → 0.1313 対 0.1095）。
+   **これは手法の性能差ではなく、評価遺伝子を「加法予測が最も外す遺伝子」で選んだことの帰結である。**
+2. **選択の範囲（全遺伝子か、上位 200 DE 内か）でも結果が変わる。**
+   02 では上位 200 DE 内に限ると Additive-Single が再び勝つ（0.0977 対 0.1115）。
+   原著の ED Fig. 6a が全遺伝子から選んでいることが、逆転を生む直接の要因である。
+3. **Additive-Regression はどの遺伝子選択でも原著手法に勝った**（02: 0.0497–0.0872、03: 0.0264–0.0608）。
+   構造的な不利を受けるのは Additive-Single であり、加法モデル一般ではない。
+   CLAUDE.md §2 のとおり、Additive-Single と Additive-Regression は個別に報告する。
+4. **MSE(NAG) は η を上げるほど「効果が小さい遺伝子」を選び、判定が壊れる。**
+   03 の η = 0.75 では **No-Change（0.0216）が AttentionPert（0.0301）と Additive-Single（0.0280）の両方に勝つ**。
+   同じ条件で Train Mean（学習条件の平均）も 0.0129 で Additive-Regression（0.0129）と並ぶ。
+   02 でも η = 0.75 で No-Perturb（0.0253）が Additive-Single（0.0259）に勝つ。
+   **参照モデルが原著手法や加法モデルに勝つのだから、この尺度は性能を区別していない。**
+   §9.2.4 の判定 2（尺度が性能を区別できない）に該当する。
+5. したがって、**「加法モデルが不利になる尺度」は実在し、定量もできた**。
+   ただしそれは Additive-Single に対してであり、その不利は「非加法的効果に限定した評価」の必然的な帰結
+   （§5.1 の定義上 Additive-Single は ε を 0 と予測する）であって、不正な尺度というより
+   **「何を測っているかの明示が無いまま総合性能の根拠として提示されている」**点が問題である。
+
 ## 8. test DEG による事後的評価とリークの区別（計画 §9.2.5）
 
 計画の要求どおり、**「評価時にのみ test の実測を使う」（原著の設計、リークではない）**と
@@ -516,13 +780,18 @@ W2 の順位は、多変量で測るか遺伝子ごとに測るかで入れ替�
   Phase 3 では原著どおりに再現したうえで、加法モデルには train 内部 CV のみを使った。
   それでも Additive-Regression が RMSE で上回っている（3.46 対 3.73）。
 
-**疑いがあるが確認できないもの（1 論文、未確認）**:
+**疑い（未確認。断定しない）— 1 論文**:
 
 - **16 SC-MAMBA2** の `[DDP]` 設定: validation による選択を行わず、**5 epoch ごとに test を評価する**
-  （`docs/audits/16_SC-MAMBA2.md` §4、L500–579）。原著の報告値がこの経路由来かどうかは、
-  重み・ログが非公開のため確認できない。本監査が再現したのは `[PS]` 設定（val の生発現 Pearson で best model を選ぶ、
-  epochs = 1）であり、報告値を再現できなかった（`docs/phase2_report.md` §5）。
+  （`docs/audits/16_SC-MAMBA2.md` §4、L500–579。30 epoch、val による選択の記述なし）。
+  **原著の報告値がこの経路由来かどうかは確認できない。確認できない理由は、学習済み重みと学習ログが
+  いずれも非公開であり、著者の報告値をどの checkpoint から得たかを外部から特定する手段が無いためである。**
   **「報告値が test による選択に由来する」とは断定していない。**
+- **これは Phase 2 の「実行したが報告値を再現できなかった」判定とは別の事象である**（統括指示、2026-12-22）。
+  Phase 2 で再現したのは `[PS]` 設定（val の生発現 Pearson で best model を選ぶ、epochs = 1）であり、
+  報告値を再現できなかった（`docs/phase2_report.md` §5）。再現失敗の原因が `[DDP]` 経路にあるのか、
+  前処理・ハイパーパラメータの不一致にあるのかは切り分けられていない。
+  したがって「再現失敗」と「リークの疑い」は独立の未確認事項として分けて記録する。
 
 **それ以外の 15 論文では、学習・モデル選択への test 情報の流入を探索したが見つからなかった。**
 いずれも validation によるモデル選択（early stopping / best epoch / checkpoint 選択）である
@@ -549,11 +818,10 @@ W2 の順位は、多変量で測るか遺伝子ごとに測るかで入れ替�
 
 ### 9.2 未実施（実施しなかった理由を明記）
 
-1. **02 GEARS の ED Fig. 6a（非加法遺伝子上の MSE）と 03 AttentionPert の MSE(NAG) の再計算。**
-   §6.2 の 5 で「構造的に加法モデルに不利な尺度」として同定したが、評価遺伝子の選び方（条件ごとに
-   素朴加法予測からの乖離が大きい上位 20 遺伝子）を原著コードから完全に特定できておらず、
-   `result_process/NA_analysis.py` も未実行である。**この 2 尺度での加法モデルの不利は定量化していない。**
-   Phase 4C（主効果と非加法的効果の定量化）で扱うのが適切と考える。
+1. ~~02 GEARS の ED Fig. 6a / 03 AttentionPert の MSE(NAG) の再計算~~ → **§7A.4 で実施済み（統括判断 (1)）。**
+   ただし原著の `GEARS_misc/paper/Ext_Fig_6a.ipynb` と `result_process/NA_analysis.py` は実行していない
+   （前者は leave-one-combo-out 学習を必要とし、GPU なしでは再学習できない）。
+   本監査の値は simulation split 上の再実装であり、**原著の報告値とは直接比較できない**。
 2. **GI スコア系尺度の再評価**（05, 08, 12 の 6 論文分）。定義が論文ごとに大きく異なり、
    05 の定義では加法モデルに定義不能である（§2.4(e)）。Phase 3 で「判定不能」と記録済みのため再掲にとどめた。
 3. **17 SAMS-VAE の Relative IWELBO**。決定論的な加法予測に定義できない（尤度を持たない）。
@@ -570,61 +838,90 @@ W2 の順位は、多変量で測るか遺伝子ごとに測るかで入れ替�
 
 ---
 
-## 10. ユーザー／統括の判断が必要な事項
+## 10. 統括の判断事項（2026-12-22 回答済み）と残る確認事項
 
-1. **§9.2.1 の 2 尺度（02 ED Fig. 6a、03 MSE(NAG)）を Phase 4C で再計算するか。**
-   「加法モデルが構造的に不利になる尺度」の最有力候補であり、計画 §9.2.4 が明示的に探索を求めている項目である。
-   原著コードの実行（CPU のみ、GPU 不要）が必要。
-2. **出力パスの差異**: 計画 §9.2.1 は `results/phase4/metric_inventory.tsv` と書いているが、
-   統括の指示に従い `results/phase4/metric_audit/metric_inventory.tsv` に置いた。Phase 5 の集計時に参照先を統一されたい。
-3. **判定 2 の操作化**（§6.3 の比の定義）は、事前登録の文言「No-Change が原著手法の値の 90% 以上のスコア」を
-   数値化したものである。基準そのものは変更していないが、Phase 5 でこの操作化を採用してよいか確認されたい。
-4. **14 GenePert のモデル選択リーク（§8.2）** を Phase 5 の集計項目（RQ5: 原著の比較手法・分割・
-   アブレーションが十分だったか）に明示的な行として立てるかどうか。
-5. **16 SC-MAMBA2 の `[DDP]` 経路での test 評価（§8.2）** を「リークの疑い（未確認）」として
-   Phase 5 で報告するかどうか。断定できる材料は無い。
-6. **出力の容量**: `results/phase4/metric_audit/` の TSV 合計は 80 MB、うち `rank_changes.tsv` が 48 MB、
-   `metric_ranks.tsv` が 11 MB である（共通形式の予測値 `preds/` 541 MB は `.gitignore` の `*.npz` により除外済み）。
-   commit 前にこの 2 ファイルを gzip するか、`rank_changes_additive_pairs.tsv`（1.5 MB）のみを残すかを判断されたい。
-   本サブエージェントは commit を行っていないため、現状はそのまま置いてある。
+Phase 4A から挙げた 6 件は 2026-12-22 に統括から回答を得た（commit 42f6264）。対応状況:
 
----
+| # | 内容 | 統括の回答 | 本報告書での対応 |
+|---|---|---|---|
+| (1) | 02 ED Fig. 6a・03 MSE(NAG) の再計算 | **4A で実施**（4C ではない） | **§7A.4 で実施。** 評価遺伝子の選び方だけで Additive-Single の勝敗が逆転することを定量した |
+| (2) | 出力パスの不一致 | 実配置を正とし、統括側で計画 §9.2.1 の記述を訂正 | 本報告書側の対応は不要（記載のみ） |
+| (3) | 判定 2 の比の操作化 | 採用。ただし「平均の比 / 比の平均」で 05・07 の判定が反転する点を併記 | §6.3(c) に記載済み。Phase 5 への引き継ぎ事項として §11 に再掲 |
+| (4) | 14 GenePert のリーク | Phase 5 の独立項目にする | §8.2 に**確認済み 1 件**として根拠つきで記載済み |
+| (5) | 16 SC-MAMBA2 の疑い | 報告する。ただし「疑い・未確認」と明記し、Phase 2 の再現失敗とは別事象として分ける | §8.2 を改訂（下記） |
+| (6) | 大きい TSV の扱い | 統括側で gzip 済み。Notebook も `.tsv.gz` に直接書くこと | Notebook の 7 ファイルの書き出しを `compression="gzip"` に変更済み |
+
+### 残る確認事項（統括の判断が必要）
+
+1. **§7A.1 の退化条件を Phase 5 でどう扱うか。** 原著の報告値はこれを含んでいる（§7A.1c）ため、
+   主解析では除外しない方針を採った。Phase 5 の論文横断比較で「退化条件を除いた感度解析」を
+   併記するかどうかは統括の判断を仰ぎたい。少なくとも **05・07・10 の報告値との一致判定**には影響する
+   （07 AIDO.Cell の 2/2 Unseen で −1.4% → +31.4%）。
+2. **`top_non_dropout_de_20` と `rank_genes_groups_cov_all[:20]` のどちらを論文横断の共通軸にするか。**
+   前者は退化条件 0 件、後者は 4–15 件である（§7A.1）。本監査は「各原著の設定のまま」を主解析としたが、
+   Phase 5 で横断比較の図を作る際には軸の選択が必要になる。
+3. **統括への訂正（§7A.1 の 2）**: 「GEARS 空間で評価する論文（03, 04, 16 など）は退化の影響を受けない」という整理は、
+   **04 scGPT・15 scGenePT・16 SC-MAMBA2 については成り立たない**（これらは GEARS 空間でも
+   `rank_genes_groups_cov_all[:20]` を使い、8 / 116 条件が退化する）。
+   Phase 4D の報告書（§5.5）と `docs/audits/0{4,15,16}_*.md` の記述に反映が必要かどうか判断されたい。
+   なお Phase 4D のノイズ床の推定自体は scFoundation 空間が対象なので、この訂正の影響を受けない。
+4. **§7A.4 の再計算を原著コードで再実行するか。** `GEARS_misc/paper/Ext_Fig_6a.ipynb` は
+   leave-one-combo-out の再学習を必要とし、GPU なしでは実行できない。現状は simulation split 上の
+   再実装にとどまる（原著値との直接比較は不可と明記済み）。
 
 ## 11. 次の作業の提案
 
-1. Phase 4C（主効果と非加法的効果の定量化）に、本監査の `nonadditive_only_*.tsv` と
+1. **Phase 5 への引き継ぎ（統括回答 (3) に対応）**: 判定 2 を使う際は、
+   **正規化 MSE の分母が「平均の比（ratio of means）」か「条件ごとの比の平均（mean of ratios）」かで
+   05 scFoundation・07 AIDO.Cell の判定が反転する**ことを必ず併記する（§6.3(c)）。
+   mean of ratios では両者とも No-Change より悪い（1.68 / 1.82）が、ratio of means では原著手法が良い。
+   13 biolord は原著の定義が ratio of means であり、他の GEARS 系は mean of ratios である。
+2. **Phase 5 の「データリーケージやコード上の問題」の独立項目（統括回答 (4)）**:
+   14 GenePert（確認済み、§8.2）と 16 SC-MAMBA2（疑い・未確認、§8.2）を分けて記載する。
+   加えて、11 論文の **NaN → 0 置換**（§7A.2）と **退化した評価遺伝子**（§7A.1）を
+   「コード上の問題」として独立に立てることを提案する。いずれも特定の手法に有利ではなく、
+   **参照モデル（床）の値を人為的に動かす**という共通の性質を持つ。
+3. Phase 4C（主効果と非加法的効果の定量化）に、本監査の `nonadditive_only_*.tsv` と
    共通形式の予測値 `results/phase4/metric_audit/preds/` をそのまま引き渡す（18 pack、原著の発現空間のまま）。
    §5.1 の「どの原著手法も非加法的効果に対して正規化 MSE < 1 を達成していない」という所見は H4 の中心的な証拠であり、
-   Phase 4C で split・seed をまたいで確認されたい。
-2. Phase 4D（Noise Ceiling）では、11 TxPert の split-half を生物学的再現性と混同しないこと（§9.2 の 4）。
-3. Phase 5 では、§2.4 の「同名尺度の定義差」の表を、論文横断の比較表に付す注記として使うことを提案する。
-   とくに 13 biolord の「手法ごとに異なる DE 遺伝子集合で比較している」点は、原著のベンチマーク設計上の
-   問題として独立に記録する価値がある。
-
----
+   Phase 4C で split・seed をまたいで確認されたい。**その際 §7A.3 の帰無水準（ε の R² は真値 0 でも 0.58 に達する）を
+   必ず併記すること。**
+4. Phase 4D（Noise Ceiling）では、11 TxPert の split-half を生物学的再現性と混同しないこと（§9.2 の 4）。
+   また §7A.1 の退化条件は「ノイズ上限の推定」にも影響する（真値が 0 の条件では split-half の一致が自明になる）。
+5. Phase 5 では、§2.4 の「同名尺度の定義差」の表と §7A.1 の「評価遺伝子リスト別の退化条件数」の表を、
+   論文横断の比較表に付す注記として使うことを提案する。
+   とくに 13 biolord の「手法ごとに異なる DE 遺伝子集合で比較している」点（しかも片方だけが退化条件を含む）は、
+   原著のベンチマーク設計上の問題として独立に記録する価値がある。
 
 ## 付録: 出力ファイル一覧
 
-`results/phase4/metric_audit/` 以下:
+`results/phase4/metric_audit/` 以下（容量の大きい 7 ファイルは `.tsv.gz`）:
 
 | ファイル | 内容 |
 |---|---|
-| `metric_inventory.tsv` | 棚卸し（17 列 × 104 行）。計画 §9.2.1 |
+| `metric_inventory.tsv` | 棚卸し（17 列 + 派生列 `nan_to_zero_in_official_eval` × 104 行）。計画 §9.2.1・§7A.2 |
 | `official_metric_impls.tsv` | 公式評価関数の所在と import 可否（54 実装 + 47 件の not_found） |
 | `official_vs_own_crosscheck.tsv` | 公式関数と独自実装の数値照合（11 論文 42 件、全件一致） |
 | `official_crosscheck.py` | 上記の照合を各論文環境で実行するヘルパー（Notebook が書き出す） |
 | `synthetic_diagnostics.tsv` | 人工データ × 13 予測 × 全尺度。計画 §9.2.2 |
 | `synthetic_handchecks.tsv` | 手計算との照合 21 項目 |
 | `synthetic_distribution_diagnostics.tsv` | 分布予測の人工データ診断（W2） |
-| `real_reevaluation.tsv` | 実データの集計値（53,384 行。平坦化プール含む）。計画 §9.2.3 |
+| `real_reevaluation.tsv.gz` | 実データの集計値（53,384 行。平坦化プール含む）。計画 §9.2.3 |
 | `real_reevaluation_per_condition.tsv.gz` | 同、条件別（494,520 行） |
-| `metric_ranks.tsv` | 尺度ごとの手法順位（104,892 行） |
-| `rank_changes.tsv` | 判定 1（231,678 対、うち 28,136 対が逆転） |
-| `rank_changes_additive_pairs.tsv` | 加法モデルが関わる順位逆転（6,594 対） |
-| `nochange_discrimination.tsv` | 判定 2（No-Change 比） |
-| `additive_advantage_by_metric.tsv` | 判定 3（加法モデルが負ける尺度の網羅的探索） |
+| `metric_ranks.tsv.gz` | 尺度ごとの手法順位（104,892 行） |
+| `rank_changes.tsv.gz` | 判定 1（231,678 対、うち 28,136 対が逆転） |
+| `rank_changes_additive_pairs.tsv.gz` | 加法モデルが関わる順位逆転（6,594 対） |
+| `nochange_discrimination.tsv.gz` | 判定 2（No-Change 比） |
+| `additive_advantage_by_metric.tsv.gz` | 判定 3（加法モデルが負ける尺度の網羅的探索） |
 | `perturbed_gene_exclusion.tsv` | 摂動対象遺伝子の除外あり/なしの比較 |
-| `nonadditive_only_per_condition.tsv` / `nonadditive_only_summary.tsv` | 非加法的効果限定の評価 |
+| `nonadditive_only_per_condition.tsv.gz` / `nonadditive_only_summary.tsv` | 非加法的効果限定の評価 |
+| `nonadditive_null_level.tsv` | ε の R² の帰無水準（Phase 4E の `structure="none"` から引用）。§7A.3 |
+| `degenerate_de_scan.tsv` | 退化した評価遺伝子の全 18 pack スキャン。§7A.1 |
+| `degenerate_de_conditions.tsv` | 同、退化条件の明細（条件名・細胞数・対照平均） |
+| `degenerate_de_nochange_evidence.tsv` | 退化条件での No-Change と原著手法の比較。§7A.1b |
+| `nan_to_zero_implementations.tsv` | 公式評価コードの NaN → 0 置換の所在（31 ファイル走査、11 論文で検出）。§7A.2 |
+| `nan_to_zero_affected_methods.tsv` | 置換が実際に効く手法と条件数（参照モデルのみ）。§7A.2 |
+| `nonadditive_gene_selection.tsv` / `nonadditive_gene_selection_per_condition.tsv` | 02 ED Fig. 6a / 03 MSE(NAG) の評価遺伝子選択の再計算。§7A.4 |
 | `distribution_baseline_per_condition.tsv` / `distribution_baseline_summary.tsv` | 分布予測ベースライン（12 scLAMBDA） |
 | `seed_sensitivity.tsv` | 代表 seed と他 seed の比較（15, 16, 06） |
 | `primary_metric_mapping.tsv` | 原著の主要尺度と共通実装の対応づけ |

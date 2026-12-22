@@ -1,0 +1,10 @@
+id	method	i01_remove_dl	i02_remove_pretrain	i03_remove_gene_emb	i04_remove_graph	i05_remove_attention	i06_remove_interaction	i07_remove_nonlinearity	i08_random_embedding	i09_compute_aware	i10_additive_comparison	i11_hp_retune_per_ablation	access_limitation
+01	CPA	実施あり(結果付き)	該当しない	該当しない	該当しない	該当しない	該当しない	実施あり(結果が本文にない)	実施なし	実施なし	実施あり(結果付き)	該当しない	なし（本文・Appendix・Peer Review File・2 リポジトリを参照）
+02	GEARS	実施あり(結果付き)	該当しない	実施なし	実施あり(結果付き)	該当しない	実施あり(結果付き)	実施なし	実施なし	実施なし	実施あり(結果付き)	実施なし	なし（本文・SI・Extended Data・2 リポジトリを参照）
+03	AttentionPert	実施なし	該当しない	実施あり(結果付き)	実施あり(結果付き)	実施あり(結果付き)	実施あり(結果付き)	実施なし	実施あり(結果付き)	実施なし	実施なし	実施なし	アブレーション実装コードが非公開（著者 issue #2）
+04	scGPT	実施あり(結果付き)	実施あり(結果付き)	実施なし	該当しない	未確認	該当しない	実施なし	実施なし	未確認	実施なし	実施なし	掲載版本文（Results/Online Methods）がペイウォール。PMC に全文なし（2026-12-22 確認）
+05	scFoundation	実施なし	実施なし	実施あり(結果付き)	実施なし	実施なし	該当しない	実施なし	実施なし	実施なし	実施なし	実施なし	掲載版 Methods 未閲覧（bioRxiv v2 と SI・コード・Peer Review File で代替）
+06	GeneCompass	実施なし	実施なし	実施あり(結果付き)	実施なし	実施なし	該当しない	実施なし	実施なし	実施なし	実施なし	該当しない	Supplementary Methods が掲載ファイル一覧に存在しない
+07	AIDO.Cell	実施なし	実施なし	実施あり(結果付き)	実施なし	実施なし	該当しない	実施なし	実施なし	実施なし	実施なし	該当しない	AIDO.Cell+GEARS 統合コードが非公開
+08	Scouter	実施なし	該当しない	実施あり(結果付き)	実施あり(結果付き)	該当しない	実施なし	実施なし	実施あり(結果付き)	実施あり(結果付き)	実施あり(結果付き)	実施なし	Zenodo deposit 未取得、foundation model 用スクリプト本体が repo に不在
+09	scLong	実施あり(結果付き)	実施なし	実施あり(結果付き)	実施あり(結果付き)	実施なし	実施なし	実施なし	実施あり(結果付き)	実施なし	実施あり(結果付き)	実施なし	ALM の実装・定義が本文・SI・コードのいずれにも無い

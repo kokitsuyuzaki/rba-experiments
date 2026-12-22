@@ -1,0 +1,73 @@
+condition	n_runs_better	methods	median_eps_l2
+CEBPE+RUNX1T1	25	15 scgenept_go_all_gpt_concat,15 scgenept_go_c_gpt_concat,15 scgenept_go_f_gpt_concat,15 scgenept_go_p_gpt_concat,15 scgenept_ncbi+uniprot_gpt,GEARS,REF_Additive-Scaled (diagnostic),SC-MAMBA2,biolord,scGPT	3.5661937922172835
+IGDCC3+MAPK1	16	15 scgenept_go_all_gpt_concat,15 scgenept_go_c_gpt_concat,15 scgenept_go_f_gpt_concat,15 scgenept_go_p_gpt_concat,AttentionPert,REF_Additive-Scaled (diagnostic),SC-MAMBA2,scGPT	3.1767707104373195
+CEBPE+ZC3HAV1	15	15 scgenept_go_all_gpt_concat,15 scgenept_go_c_gpt_concat,15 scgenept_go_f_gpt_concat,15 scgenept_go_p_gpt_concat,15 scgenept_ncbi+uniprot_gpt,15 scgpt,REF_Additive-Scaled (diagnostic),SC-MAMBA2,scGPT	4.696195062599704
+MAPK1+PRTG	15	15 scgenept_go_all_gpt_concat,15 scgenept_go_c_gpt_concat,AttentionPert,REF_Additive-Scaled (diagnostic),biolord,scGPT	3.286349670781335
+OSR2+UBASH3B	14	AttentionPert,REF_Additive-Scaled (diagnostic),biolord	2.400091419285463
+CDKN1A+CDKN1C	11	REF_Additive-Scaled (diagnostic),biolord	3.273806789913708
+HOXC13+ZC3HAV1	11	REF_Additive-Scaled (diagnostic)	2.0866618715502736
+CNN1+MAPK1	10	AttentionPert,REF_Additive-Scaled (diagnostic),biolord	2.442478877968871
+CEBPE+CNN1	10	AttentionPert,GEARS,REF_Additive-Scaled (diagnostic),biolord	4.187695889246064
+FOSB+IKZF3	9	15 scgenept_ncbi+uniprot_gpt,REF_Additive-Scaled (diagnostic),SC-MAMBA2,scGPT	3.246571316456912
+DUSP9+MAPK1	9	AttentionPert,GEARS,REF_Additive-Scaled (diagnostic)	3.988101455596661
+CEBPB+PTPN12	8	REF_Additive-Scaled (diagnostic),Scouter (genept_v1),Scouter (scelmo),biolord	3.671981268293467
+DUSP9+IGDCC3	8	REF_Additive-Scaled (diagnostic)	2.4607670946185034
+IRF1+SET	8	REF_Additive-Scaled (diagnostic),biolord	3.0302615362455416
+CEBPE+SET	8	REF_Additive-Scaled (diagnostic),Scouter (genept_v1),Scouter (scelmo),biolord	5.842384467898645
+CEBPE+ETS2	7	REF_Additive-Scaled (diagnostic),biolord	3.3967988219397585
+COL2A1+KLF1	7	REF_Additive-Scaled (diagnostic),biolord	3.077306409850262
+SAMD1+ZBTB1	6	REF_Additive-Scaled (diagnostic)	2.007378060330022
+CEBPB+OSR2	5	REF_Additive-Scaled (diagnostic),biolord	3.002639602688018
+CEBPE+PTPN12	5	AttentionPert,REF_Additive-Scaled (diagnostic)	4.483238014401766
+CDKN1A+CDKN1B	5	REF_Additive-Scaled (diagnostic)	2.4920690112405466
+AHR+KLF1	5	REF_Additive-Scaled (diagnostic),SC-MAMBA2	2.494583567002329
+DUSP9+KLF1	4	REF_Additive-Scaled (diagnostic)	2.3352332310041213
+FOSB+UBASH3B	4	REF_Additive-Scaled (diagnostic)	1.864491502518456
+IKZF3+MAPK1	4	REF_Additive-Scaled (diagnostic)	3.483793868362346
+RHOXF2BB+SET	4	REF_Additive-Scaled (diagnostic)	3.368102458330449
+TBX2+TBX3	4	REF_Additive-Scaled (diagnostic)	1.917911551598674
+CEBPE+SPI1	4	REF_Additive-Scaled (diagnostic),biolord	3.816080895899024
+BPGM+ZBTB1	3	REF_Additive-Scaled (diagnostic)	2.2615982384243605
+DUSP9+SNAI1	3	biolord	4.562452325091415
+DLX2+SNAI1	3	biolord	3.3717980135903547
+CEBPA+KLF1	3	REF_Additive-Scaled (diagnostic)	5.075349335512235
+KLF1+TGFBR2	3	REF_Additive-Scaled (diagnostic)	1.3769209736014238
+FOXA3+HOXB9	3	biolord	2.627807095184552
+PTPN12+SNAI1	2	REF_Additive-Scaled (diagnostic)	2.0946417983746315
+BPGM+SAMD1	2	REF_Additive-Scaled (diagnostic)	2.0365743574920034
+CEBPA+CEBPB	2	REF_Additive-Scaled (diagnostic)	7.489500865429195
+PTPN12+ZBTB10	2	REF_Additive-Scaled (diagnostic)	2.694884888988652
+KLF1+MAP2K6	2	REF_Additive-Scaled (diagnostic)	1.534245633515658
+KIF18B+KIF2C	2	REF_Additive-Scaled (diagnostic)	2.2183497524551163
+IKZF3+MAP2K6	2	REF_Additive-Scaled (diagnostic)	1.9046268745208224
+RHOXF2BB+ZBTB25	2	REF_Additive-Scaled (diagnostic)	2.177012817111972
+IKZF3+MAP2K3	2	REF_Additive-Scaled (diagnostic)	2.347424507807017
+IGDCC3+TGFBR2	2	REF_Additive-Scaled (diagnostic)	1.5527286722215188
+SGK1+TBX2	2	REF_Additive-Scaled (diagnostic)	1.8022296171203436
+CNN1+ETS2	2	REF_Additive-Scaled (diagnostic)	1.6546191991048678
+ELMSAN1+MAP2K6	2	REF_Additive-Scaled (diagnostic)	1.2723652080144074
+CEBPA+ZC3HAV1	2	REF_Additive-Scaled (diagnostic)	3.0961617608140357
+CEBPA+JUN	2	REF_Additive-Scaled (diagnostic)	4.538374307900796
+DUSP9+ETS2	2	REF_Additive-Scaled (diagnostic)	2.645231700193679
+ETS2+TGFBR2	2	REF_Additive-Scaled (diagnostic)	1.3153775901524134
+ETS2+PRTG	2	REF_Additive-Scaled (diagnostic)	2.1463677714782
+ETS2+MAPK1	2	REF_Additive-Scaled (diagnostic)	2.4838781816767628
+ETS2+IGDCC3	2	REF_Additive-Scaled (diagnostic)	2.3063239122696677
+FOXL2+ZNF318	2	REF_Additive-Scaled (diagnostic)	1.7825980829171404
+BAK1+BCL2L11	2	REF_Additive-Scaled (diagnostic)	1.474889517990151
+ELMSAN1+MAP2K3	2	REF_Additive-Scaled (diagnostic)	1.5506758208530695
+CEBPA+CEBPE	1	REF_Additive-Scaled (diagnostic)	7.17632470236653
+SGK1+TBX3	1	REF_Additive-Scaled (diagnostic)	1.9071657835610711
+BAK1+KLF1	1	REF_Additive-Scaled (diagnostic)	1.032487647805833
+S1PR2+SGK1	1	REF_Additive-Scaled (diagnostic)	2.814083927467318
+CEBPB+CEBPE	1	REF_Additive-Scaled (diagnostic)	4.627831666724659
+BCL2L11+TGFBR2	1	REF_Additive-Scaled (diagnostic)	1.0814161414345045
+MAP2K6+SPI1	1	REF_Additive-Scaled (diagnostic)	3.591137185935465
+DUSP9+PRTG	1	REF_Additive-Scaled (diagnostic)	2.644541218679664
+MAPK1+TGFBR2	1	REF_Additive-Scaled (diagnostic)	1.3761260390179817
+KLF1+SET	1	REF_Additive-Scaled (diagnostic)	2.8480420171200187
+CBFA2T3+FEV	1	Scouter (genept_v1)	5.26868873107628
+CDKN1B+CDKN1C	1	REF_Additive-Scaled (diagnostic)	2.995850415642038
+FOSB+PTPN12	1	REF_Additive-Scaled (diagnostic)	2.4884104263292457
+FOXA1+KLF1	1	REF_Additive-Scaled (diagnostic)	2.463940446056911
+IGDCC3+PRTG	1	REF_Additive-Scaled (diagnostic)	3.4666476169611142

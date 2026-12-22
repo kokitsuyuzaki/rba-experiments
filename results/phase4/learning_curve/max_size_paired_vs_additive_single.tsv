@@ -1,0 +1,121 @@
+gene_set	model	metric	n_cond	delta_mean	ci_lo	ci_hi	n_better
+all	no_change	mse	40	0.00551717	0.0035488	0.00748553	2
+all	no_change	pearson_delta	0				
+all	no_change	r2_delta	40	-0.705375	-0.781264	-0.629485	2
+all	no_change	eps_mse	40	0.00551717	0.0035488	0.00748553	2
+all	no_change	eps_r2_vs_zero	40	-3.78542	-4.58354	-2.9873	2
+all	no_change	eps_pearson	0				
+all	train_mean	mse	40	0.00327361	0.0017414	0.00480581	2
+all	train_mean	pearson_delta	40	-0.292647	-0.359208	-0.226086	0
+all	train_mean	r2_delta	40	-0.528675	-0.728915	-0.328436	2
+all	train_mean	eps_mse	40	0.00327361	0.0017414	0.00480581	2
+all	train_mean	eps_r2_vs_zero	40	-2.41991	-3.08511	-1.75471	2
+all	train_mean	eps_pearson	0				
+all	additive_regression	mse	40	-0.000413178	-0.000785177	-4.11792e-05	29
+all	additive_regression	pearson_delta	40	-0.000771852	-0.0120007	0.010457	23
+all	additive_regression	r2_delta	40	0.0212514	-0.0265472	0.06905	29
+all	additive_regression	eps_mse	40	-0.000413178	-0.000785177	-4.11792e-05	29
+all	additive_regression	eps_r2_vs_zero	40	0.0873663	-0.0575609	0.232293	29
+all	additive_regression	eps_pearson	0				
+all	interaction_ridge	mse	40	-0.000449709	-0.000756256	-0.000143163	32
+all	interaction_ridge	pearson_delta	40	0.0105678	0.00271741	0.0184182	27
+all	interaction_ridge	r2_delta	40	0.0389899	0.00426747	0.0737123	32
+all	interaction_ridge	eps_mse	40	-0.000449709	-0.000756256	-0.000143163	32
+all	interaction_ridge	eps_r2_vs_zero	40	0.173792	0.073066	0.274519	32
+all	interaction_ridge	eps_pearson	0				
+all	lowrank_r1	mse	40	2.37397e-12	-3.86514e-12	8.61308e-12	20
+all	lowrank_r1	pearson_delta	40	9.26113e-11	-2.46745e-11	2.09897e-10	20
+all	lowrank_r1	r2_delta	40	2.10169e-10	-4.65473e-10	8.85811e-10	19
+all	lowrank_r1	eps_mse	40	2.37397e-12	-3.86514e-12	8.61308e-12	19
+all	lowrank_r1	eps_r2_vs_zero	40	1.20591e-09	-1.37267e-09	3.78448e-09	19
+all	lowrank_r1	eps_pearson	0				
+all	lowrank_r2	mse	40	-3.41154e-13	-1.53728e-12	8.54969e-13	14
+all	lowrank_r2	pearson_delta	40	5.52524e-12	-1.46062e-11	2.56566e-11	10
+all	lowrank_r2	r2_delta	40	4.06733e-11	-1.03506e-10	1.84853e-10	13
+all	lowrank_r2	eps_mse	40	-3.41154e-13	-1.53728e-12	8.54969e-13	13
+all	lowrank_r2	eps_r2_vs_zero	40	1.07727e-10	-3.01844e-10	5.17299e-10	13
+all	lowrank_r2	eps_pearson	0				
+all	lowrank_r3	mse	40	5.21105e-12	-3.04779e-12	1.34699e-11	12
+all	lowrank_r3	pearson_delta	40	-2.63164e-11	-6.05481e-11	7.91525e-12	14
+all	lowrank_r3	r2_delta	40	-2.86331e-10	-6.26338e-10	5.36758e-11	11
+all	lowrank_r3	eps_mse	40	5.21105e-12	-3.04779e-12	1.34699e-11	12
+all	lowrank_r3	eps_r2_vs_zero	40	-9.76186e-10	-2.04968e-09	9.73064e-11	12
+all	lowrank_r3	eps_pearson	0				
+all	lowrank_r5	mse	40	1.7151e-06	-4.21181e-07	3.85138e-06	9
+all	lowrank_r5	pearson_delta	40	-1.89543e-06	-2.9428e-05	2.56372e-05	11
+all	lowrank_r5	r2_delta	40	-0.000140632	-0.000323077	4.18129e-05	9
+all	lowrank_r5	eps_mse	40	1.7151e-06	-4.21181e-07	3.85138e-06	9
+all	lowrank_r5	eps_r2_vs_zero	40	-0.000551128	-0.00122874	0.000126486	9
+all	lowrank_r5	eps_pearson	0				
+all	interaction_knn	mse	40	-0.000372284	-0.000743846	-7.22888e-07	28
+all	interaction_knn	pearson_delta	40	-0.00270207	-0.0201446	0.0147405	24
+all	interaction_knn	r2_delta	40	0.0206431	-0.0243245	0.0656108	28
+all	interaction_knn	eps_mse	40	-0.000372284	-0.000743846	-7.22888e-07	28
+all	interaction_knn	eps_r2_vs_zero	40	0.0590698	-0.162492	0.280632	28
+all	interaction_knn	eps_pearson	0				
+all	genepert_gpt4	mse	40	-0.000515086	-0.00100638	-2.37903e-05	29
+all	genepert_gpt4	pearson_delta	40	0.00495502	-0.00906227	0.0189723	28
+all	genepert_gpt4	r2_delta	40	0.060533	0.0208543	0.100212	29
+all	genepert_gpt4	eps_mse	40	-0.000515086	-0.00100638	-2.37903e-05	29
+all	genepert_gpt4	eps_r2_vs_zero	40	0.139192	0.0219099	0.256474	29
+all	genepert_gpt4	eps_pearson	0				
+de20	no_change	mse	40	0.516117	0.377122	0.655112	0
+de20	no_change	pearson_delta	0				
+de20	no_change	r2_delta	40	-1.02532	-1.09524	-0.9554	0
+de20	no_change	eps_mse	40	0.516117	0.377122	0.655112	0
+de20	no_change	eps_r2_vs_zero	40	-15.1022	-18.6803	-11.5242	0
+de20	no_change	eps_pearson	0				
+de20	train_mean	mse	40	0.32914	0.213587	0.444692	0
+de20	train_mean	pearson_delta	40	-0.226537	-0.312295	-0.140778	1
+de20	train_mean	r2_delta	40	-0.611203	-0.704463	-0.517943	0
+de20	train_mean	eps_mse	40	0.32914	0.213587	0.444692	0
+de20	train_mean	eps_r2_vs_zero	40	-9.21923	-12.0763	-6.36212	0
+de20	train_mean	eps_pearson	0				
+de20	additive_regression	mse	40	-0.019732	-0.0389325	-0.000531465	26
+de20	additive_regression	pearson_delta	40	0.00316478	-0.00175588	0.00808544	27
+de20	additive_regression	r2_delta	40	0.0218006	-0.00480853	0.0484098	26
+de20	additive_regression	eps_mse	40	-0.019732	-0.0389325	-0.000531465	26
+de20	additive_regression	eps_r2_vs_zero	40	0.0704475	-0.124676	0.265571	26
+de20	additive_regression	eps_pearson	0				
+de20	interaction_ridge	mse	40	-0.0220698	-0.0378835	-0.00625598	32
+de20	interaction_ridge	pearson_delta	40	0.00665668	0.00261816	0.0106952	30
+de20	interaction_ridge	r2_delta	40	0.0345355	0.0150229	0.054048	32
+de20	interaction_ridge	eps_mse	40	-0.0220698	-0.0378835	-0.00625598	32
+de20	interaction_ridge	eps_r2_vs_zero	40	0.251163	0.117302	0.385024	32
+de20	interaction_ridge	eps_pearson	0				
+de20	lowrank_r1	mse	40	8.37822e-11	-2.06858e-10	3.74422e-10	18
+de20	lowrank_r1	pearson_delta	40	4.75026e-11	9.25289e-13	9.40798e-11	19
+de20	lowrank_r1	r2_delta	40	8.71474e-11	-2.07461e-10	3.81755e-10	18
+de20	lowrank_r1	eps_mse	40	8.37822e-11	-2.06858e-10	3.74422e-10	18
+de20	lowrank_r1	eps_r2_vs_zero	40	2.79921e-09	-8.27863e-10	6.42628e-09	18
+de20	lowrank_r1	eps_pearson	0				
+de20	lowrank_r2	mse	40	6.854e-11	-1.3094e-10	2.6802e-10	12
+de20	lowrank_r2	pearson_delta	40	-2.49278e-13	-5.89711e-12	5.39855e-12	11
+de20	lowrank_r2	r2_delta	40	-9.88547e-12	-1.83918e-10	1.64147e-10	11
+de20	lowrank_r2	eps_mse	40	6.854e-11	-1.3094e-10	2.6802e-10	12
+de20	lowrank_r2	eps_r2_vs_zero	40	-6.62207e-11	-7.08074e-10	5.75633e-10	12
+de20	lowrank_r2	eps_pearson	0				
+de20	lowrank_r3	mse	40	2.21392e-10	-1.21149e-10	5.63934e-10	11
+de20	lowrank_r3	pearson_delta	40	-1.24197e-11	-3.60411e-11	1.12016e-11	15
+de20	lowrank_r3	r2_delta	40	-1.88192e-10	-4.23799e-10	4.7416e-11	10
+de20	lowrank_r3	eps_mse	40	2.21392e-10	-1.21149e-10	5.63934e-10	11
+de20	lowrank_r3	eps_r2_vs_zero	40	-1.13082e-09	-2.27941e-09	1.77638e-11	11
+de20	lowrank_r3	eps_pearson	0				
+de20	lowrank_r5	mse	40	9.6702e-05	-2.78766e-05	0.000221281	14
+de20	lowrank_r5	pearson_delta	40	-1.08907e-06	-9.1877e-06	7.00956e-06	13
+de20	lowrank_r5	r2_delta	40	-9.1007e-05	-0.000210492	2.84784e-05	14
+de20	lowrank_r5	eps_mse	40	9.6702e-05	-2.78766e-05	0.000221281	14
+de20	lowrank_r5	eps_r2_vs_zero	40	-0.000632928	-0.0017682	0.000502347	14
+de20	lowrank_r5	eps_pearson	0				
+de20	interaction_knn	mse	40	-0.0211009	-0.0393685	-0.00283319	29
+de20	interaction_knn	pearson_delta	40	0.00408674	-0.00135874	0.00953222	26
+de20	interaction_knn	r2_delta	40	0.0316502	0.00885649	0.0544439	29
+de20	interaction_knn	eps_mse	40	-0.0211009	-0.0393685	-0.00283319	29
+de20	interaction_knn	eps_r2_vs_zero	40	0.156329	-0.0894981	0.402157	29
+de20	interaction_knn	eps_pearson	0				
+de20	genepert_gpt4	mse	40	-0.00669066	-0.0338236	0.0204423	15
+de20	genepert_gpt4	pearson_delta	40	0.00423309	-0.000857255	0.00932343	26
+de20	genepert_gpt4	r2_delta	40	0.00877642	-0.0233716	0.0409244	15
+de20	genepert_gpt4	eps_mse	40	-0.00669066	-0.0338236	0.0204423	15
+de20	genepert_gpt4	eps_r2_vs_zero	40	-0.328359	-0.619782	-0.036937	15
+de20	genepert_gpt4	eps_pearson	0				

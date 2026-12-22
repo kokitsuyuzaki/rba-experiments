@@ -1,0 +1,13 @@
+method	scope	column	subgroup	n_all	mse_de_all	n_excl_degenerate	mse_de_excl_degenerate	reported
+AIDO.Cell(100M)+GEARS	original	2/2 Unseen	combo_seen0	10	0.22865889770910144	7	0.3048872356968267	0.232
+AIDO.Cell(100M)+GEARS	original	1/2 Unseen	combo_seen1	60	0.18253720098097498	49	0.21701687454645122	0.201
+AIDO.Cell(100M)+GEARS	original	0/2 Unseen	combo_seen2	14	0.10366089755137045	13	0.11112154196374686	0.118
+AIDO.Cell(100M)+GEARS	original	1 Unseen	unseen_single	25	0.18677785005420444	25	0.18677785005420444	0.187
+Additive-Regression	train	0/2 Unseen	combo_seen2	9	0.018405630418598898	8	0.020648112690464862	
+Additive-Regression	train+val	0/2 Unseen	combo_seen2	14	0.017186057340355453	13	0.018473150993700383	
+Additive-Single	train	0/2 Unseen	combo_seen2	9	0.03214926735693845	8	0.036107308958682964	
+Additive-Single	train+val	0/2 Unseen	combo_seen2	14	0.03028627248205869	13	0.03257868309275687	
+GEARS	original	2/2 Unseen	combo_seen0	10	0.33195091466768645	7	0.47150920970099314	0.24
+GEARS	original	1/2 Unseen	combo_seen1	60	0.31706930937652944	49	0.38735248105201336	0.245
+GEARS	original	0/2 Unseen	combo_seen2	14	0.27643905244933975	13	0.29759281357893574	0.158
+GEARS	original	1 Unseen	unseen_single	25	0.22606151904445135	25	0.22606151904445135	0.222

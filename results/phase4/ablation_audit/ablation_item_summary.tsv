@@ -1,0 +1,12 @@
+	実施あり（結果が本文にない）	実施あり（結果付き）	実施なし	未確認	該当しない	applicable	done	rate
+i01_remove_dl	0	5	11	0	1	16	5	0.312
+i02_remove_pretrain	0	4	6	0	7	10	4	0.4
+i03_remove_gene_emb	0	8	5	0	4	13	8	0.615
+i04_remove_graph	0	7	4	0	6	11	7	0.636
+i05_remove_attention	0	2	6	1	8	8	2	0.25
+i06_remove_interaction	0	2	8	0	7	10	2	0.2
+i07_remove_nonlinearity	1	0	15	0	1	16	0	0.0
+i08_random_embedding	0	4	11	0	2	15	4	0.267
+i09_compute_aware	0	4	12	1	0	16	4	0.25
+i10_additive_comparison	0	6	11	0	0	17	6	0.353
+i11_hp_retune_per_ablation	2	1	11	0	3	14	1	0.071

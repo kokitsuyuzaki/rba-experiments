@@ -1,0 +1,8 @@
+n_cells	n_cond_total	n_cond_indep_half	n_cond_vs_full	n_excluded_indep_half	n_excluded_vs_full
+5	237	237	237	0	0
+10	237	237	237	0	0
+20	237	237	237	0	0
+50	237	220	236	17	1
+100	237	185	220	52	17
+200	237	73	185	164	52
+500	237	6	52	231	185

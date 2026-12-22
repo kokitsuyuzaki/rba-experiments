@@ -1,0 +1,27 @@
+assumption_check	quantity	gene_set	cond_class	partition_size	delta_pearson
+gemgroup_batch	epsilon	all	combo	1.0	-0.006125947700157702
+gemgroup_batch	epsilon	all	combo	4.0	-0.009738681824057904
+gemgroup_batch	epsilon	de20	combo	1.0	-0.011364089897486607
+gemgroup_batch	epsilon	de20	combo	4.0	-0.0029492697001477497
+gemgroup_batch	main_effect	all	single	1.0	0.002604302515522683
+gemgroup_batch	main_effect	all	single	4.0	-0.0011045302160768156
+gemgroup_batch	main_effect	de20	single	1.0	0.0005107208661002671
+gemgroup_batch	main_effect	de20	single	4.0	-0.00017902676804903983
+gemgroup_batch	mean_expr	all	combo	1.0	-0.0008350419126471609
+gemgroup_batch	mean_expr	all	combo	4.0	-0.00024032173768384624
+gemgroup_batch	mean_expr	all	ctrl	1.0	-0.0005462643512161858
+gemgroup_batch	mean_expr	all	ctrl	4.0	-0.0001534720067878359
+gemgroup_batch	mean_expr	all	single	1.0	-0.0007476430467419082
+gemgroup_batch	mean_expr	all	single	4.0	-0.00015788738721655982
+gemgroup_batch	mean_expr	de20	combo	1.0	-0.0013157055964623243
+gemgroup_batch	mean_expr	de20	combo	4.0	-0.00025887894397735867
+gemgroup_batch	mean_expr	de20	single	1.0	-0.000807720944644208
+gemgroup_batch	mean_expr	de20	single	4.0	-0.00021382723795182468
+gemgroup_batch	total_combo	all	combo	1.0	-0.0038318369615053527
+gemgroup_batch	total_combo	all	combo	4.0	-0.0012456166629601917
+gemgroup_batch	total_combo	de20	combo	1.0	-0.0009531300298767365
+gemgroup_batch	total_combo	de20	combo	4.0	-0.00022326109309112052
+guide_construct	main_effect	all	single		-0.0020141412315843876
+guide_construct	main_effect	de20	single		-0.002413669044654454
+guide_construct	mean_expr	all	single		-0.00011885049358906219
+guide_construct	mean_expr	de20	single		-0.0005021768664098536

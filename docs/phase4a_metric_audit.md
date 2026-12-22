@@ -219,7 +219,15 @@ test 条件 A+B（真値 `[13, 9, 4, 2, 3, 1]`）での値:
 | 16 SC-MAMBA2 | rba-sc-mamba2 | `gears.inference.compute_metrics` | 同上 |
 
 最大絶対差は 1.5e-15〜1.8e-7 で、差の大半は npz の float32 保存に由来する。
-**独自実装 `scripts/rba_metrics.py` の修正は不要だった**（`tests/` 51 件も合格。`python -m pytest -q tests/`）。
+**独自実装 `scripts/rba_metrics.py` の修正は不要だった**（`tests/` 53 件も合格。
+`/data/conda/envs/rba-additive/bin/python -m pytest -q tests/`）。
+
+**実行上の注意（記録）**: 04 scGPT の環境（`rba-scgpt`）では、照合用の子プロセスが
+**TSV と完了 JSON を正しく書き出した後、インタプリタ終了時に segfault する**（返り値 139）。
+再現性がある（`CUDA_VISIBLE_DEVICES=""` でも発生）ため、Notebook は成否を返り値ではなく
+「完了 JSON が出力され、かつ TSV が存在するか」で判定するようにしてある
+（返り値が非ゼロでも出力が完成した組合せは §4.4 のセルで別表として表示する）。
+これを返り値だけで判定すると 04 scGPT の 2 行（pearson, pearson_delta）が照合表から欠落する。
 
 **数値照合を実施しなかった 6 論文と理由**（推測で「一致」と書いていない）:
 
@@ -656,7 +664,14 @@ CPA は退化条件でほぼ厳密にゼロを予測するため MSE 1.0e-5 と�
 **combo_seen2 には 1 件も入らない**。したがって退化条件を除外しても 04・15 の「逆転」判定、
 16 の「判定不能（再現不能）」判定はいずれも変化しない。再集計は行っていない（除外対象が 0 件のため不要）。
 
-付記 2 点:
+付記 3 点:
+- **統括エージェントが独立に同じ突合を行っており（§12）、結果は一致する。**
+  本節の `degenerate_de_subgroup_breakdown.tsv`（Notebook 生成、全 18 pack × 全 DE リスト）と
+  統括の `degenerate_de_by_subgroup.tsv`（統括が `degenerate_de_conditions.tsv` から直接集計）を突合したところ、
+  **両表で件数が食い違う行は 0 件**である（01 CPA のみ、サブグループ区分を持たないため
+  統括の表では「区分なし 11 件」、本節の表では `subgroup` が `n/a` の 1 行として現れる形式差がある）。
+  全 pack を対象とする広い表は §12 を参照されたい（05・07・10 は combo_seen2 に 1 件
+  （`FOXA3+FOXL2`）が入るが、各論文担当の除外版計算により「逆転」判定は不変であることが §12.1 に記録されている）。
 - 統括の依頼文では 3 本とも「逆転」判定とされていたが、`docs/phase3_report.md` の claim audit 表では
   **16 SC-MAMBA2 は「判定不能（再現不能）」**である（04・15 が「逆転」）。いずれにせよ結論は変わらない。
 - 退化は combo_seen0 / combo_seen1 / unseen_single の集計値には影響する（§7A.1b の全条件平均 +7.3–7.4%）。
@@ -940,7 +955,15 @@ Phase 4A から挙げた 6 件は 2026-12-22 に統括から回答を得た（co
 | (1) | 退化条件を Phase 5 でどう扱うか | **Phase 5 で感度解析として併記する**（原著の条件が主解析、除外版が副次）。07 AIDO.Cell の 2/2 Unseen −1.4% → +31.4% を Phase 5 の表に明記 | §7A.1b の除外前後の値がそのまま引き継がれる。本報告書側の追加作業は不要 |
 | (2) | 論文横断の共通軸をどちらにするか | **`top_non_dropout_de_20` を主軸、`rank_genes_groups_cov_all[:20]` を感度解析** | **§7A.1f を新設。** 主軸選択の根拠（「各原著の主要尺度が実際に使うリストだから」であって「退化が少ないから」ではない）、感度解析の併記義務、§4–§6 が `cov_all[:20]` を使っている旨の明示的な注記を記載した |
 | (3) | §7A.1 の訂正の反映範囲 | **分担**: 本報告書の訂正本文は 4A が書く。`docs/phase4d_noise_ceiling.md` §5.5 は 4D 担当へ、`docs/audits/0{4,15,16}_*.md` は各論文担当へ統括から依頼する | §7A.1 の 2 に訂正本文を記載済み。**4D の報告書と各論文の監査票には本エージェントは一切手を加えていない**（統括の分担指示に従う） |
-| (4) | 退化条件除外が Phase 3 Claim Audit の判定を変えるか（統括からの追加依頼） | — | **§7A.1d で確認。combo_seen2 / Seen2 に退化条件は 0 件のため「判定に影響なし」。** 基準の変更も再集計も行っていない |
+| (4) | 退化条件除外が Phase 3 Claim Audit の判定を変えるか（統括からの追加依頼） | — | **§7A.1d で確認。04/15/16 の combo_seen2 (Seen2) に退化条件は 0 件のため「判定に影響なし」。** 基準の変更も再集計も行っていない。統括の独立集計（§12）と件数が完全に一致することも確認済み |
+
+なお §12 は統括エージェントが独立に追記した節であり、本エージェントは内容を変更していない
+（重複していた見出し番号「## 10」を「## 12」に改め、付録を末尾に移した編集のみ行った）。
+§12 の冒頭に記録されている「担当エージェントの最終報告には §9.3–§9.5 と 2 本の TSV が作成済みと
+書かれていたが実際には作成されていなかった」という指摘は事実である。
+現在は Notebook（`18_MetricAudit.ipynb` の §7A.1d / §7A.1e セル）から
+`degenerate_de_subgroup_breakdown.tsv` と `degenerate_de_nondropout_19264.tsv` を実際に生成し、
+本報告書の節番号も §7A.1d / §7A.1e に修正した（§9.3–§9.5 という節は存在しない）。
 
 ### 残る確認事項（統括の判断が必要）
 
@@ -977,6 +1000,58 @@ Phase 4A から挙げた 6 件は 2026-12-22 に統括から回答を得た（co
    とくに 13 biolord の「手法ごとに異なる DE 遺伝子集合で比較している」点（しかも片方だけが退化条件を含む）は、
    原著のベンチマーク設計上の問題として独立に記録する価値がある。
 
+## 12. 退化条件 × サブグループの突合（統括エージェントによる独立確認、2026-12-22）
+
+本節は統括エージェントが `degenerate_de_conditions.tsv` から直接集計したものである
+（担当エージェントの最終報告には §9.3–§9.5 と 2 本の TSV が作成済みと書かれていたが、
+実際には作成されていなかった。報告と成果物の不一致として記録する。本節の数値は統括が再計算した）。
+
+出力: `results/phase4/metric_audit/degenerate_de_by_subgroup.tsv`
+
+| pack | DE リスト | combo_seen0 | combo_seen1 | combo_seen2 | unseen_single | 計 |
+|---|---|---|---|---|---|---|
+| 01 CPA | de20_idx | — | — | — | — | **11（サブグループ区分なし）** |
+| 04 scGPT | de20_idx | 1 | 5 | **0** | 2 | 8 |
+| 05 scFoundation | de20_idx | 3 | 11 | **1** | 0 | 15 |
+| 06 GeneCompass | de20_idx | 2 | 2 | **0** | 0 | 4 |
+| 07 AIDO.Cell | de20_idx | 3 | 11 | **1** | 0 | 15 |
+| 10 PertAdapt | de20_idx | 3 | 11 | **1** | 0 | 15 |
+| 13 biolord | cov_all[:20]（比較手法側） | 2 | 3 | **0** | 1 | 6 |
+| 15 scGenePT | de20_idx | 1 | 5 | **0** | 2 | 8 |
+| 16 SC-MAMBA2 | de20_idx | 1 (Seen0) | 5 (Seen1) | **0 (Seen2)** | 2 | 8 |
+
+### 12.1 Claim Audit への影響（確認済み）
+- **04 scGPT・15 scGenePT・16 SC-MAMBA2**: 退化条件は combo_seen2 に **0 件**。
+  3 本の Claim Audit はいずれも combo_seen2（14–18 条件）に対する判定なので、
+  除外しても n・Δ・CI は変わらない。**判定に影響なし。**
+- **05 scFoundation・07 AIDO.Cell**: combo_seen2 に 1 件（`FOXA3+FOXL2`）。両論文の担当が
+  除外版を計算済みで、**「逆転」判定は不変**（`results/0{5,7}_*/degenerate_de_*.tsv`）。
+- **06 GeneCompass・10 PertAdapt**: Claim Audit はもともと「判定不能」であり、影響しない。
+- **13 biolord**: 退化は比較手法（GEARS）側の DE リストのみ。seen2 に 0 件のため判定に影響なし。
+
+### 12.2 01 CPA（解決済み、2026-12-22）
+**01 CPA の 11 条件はサブグループ区分を持たず、Claim Audit の分析集合（OOD 組合せ 131 件）に
+含まれている。** 17 論文で唯一、退化条件が判定対象の内側にある。01 CPA 担当が除外版を計算した
+（`results/01_CPA/degenerate_excluded_*.tsv`、`docs/audits/01_CPA.md` §10）。
+
+- **判定は変わらない**: 131 → 120 件に絞り全手法を同一部分集合で再集計しても、
+  主解析（中央値集計）の Δ は Additive-Single −0.059 [−0.081, −0.037] → −0.061 [−0.080, −0.043]、
+  Additive-Regression −0.069 → −0.071 で、いずれも「逆転」のまま。副解析も不変。
+- **退化の向きが他論文と逆である**: 真値が定数 0 のとき `r2_score` は 0 か 1 しか返さない。
+  CPA は 4 条件（FOSB+CEBPB, FOXL2+HOXB9, PLK4+STIL, ZBTB10+SNAI1）で R²=1.0 を得ており、
+  linear・random・加法 2 種は 11 件すべて 0.0 である。**この退化は CPA に有利に働いていた**
+  （05・07 では全手法のスコアを一様に良く見せる方向だった）。CPA が厳密な 0 を出せるのは
+  ReLU デコーダによると推測されるが、デコーダ出力は未確認。
+- **副次的な所見**: 退化条件を除くと、原著自身の比較手法 `linear` が CPA を有意に上回るようになる
+  （Δ −0.019 [−0.034, −0.004]）。131 件では有意差がなかった。
+
+### 12.3 再現値と報告値の一致判定への影響
+Claim Audit の判定と異なり、**報告値との一致判定には影響がある**。確認済みの例:
+- 07 AIDO.Cell の 2/2 Unseen: 報告値との差 −1.4% → **+31.4%**（退化条件を除外した場合）
+- 05 scFoundation の all_test `mse_de`: scFoundation 0.1930 → 0.2199、GEARS 0.2322 → 0.2681
+
+Phase 5 では原著条件（退化条件を含む）を主、除外版を感度解析として併記する。
+
 ## 付録: 出力ファイル一覧
 
 `results/phase4/metric_audit/` 以下（容量の大きい 7 ファイルは `.tsv.gz`）:
@@ -1005,6 +1080,7 @@ Phase 4A から挙げた 6 件は 2026-12-22 に統括から回答を得た（co
 | `degenerate_de_nochange_evidence.tsv` | 退化条件での No-Change と原著手法の比較。§7A.1b |
 | `degenerate_de_subgroup_breakdown.tsv` | 退化条件のサブグループ内訳（combo_seen2 に何件入るか）。§7A.1d |
 | `degenerate_de_nondropout_19264.tsv` | 19,264 遺伝子空間で `top_non_dropout_de_20` を使った場合の退化条件数。§7A.1e |
+| `degenerate_de_by_subgroup.tsv` | 同じ突合を統括エージェントが独立に集計したもの（本 Notebook の出力ではない）。§12。`degenerate_de_subgroup_breakdown.tsv` と件数は一致 |
 | `nan_to_zero_implementations.tsv` | 公式評価コードの NaN → 0 置換の所在（31 ファイル走査、11 論文で検出）。§7A.2 |
 | `nan_to_zero_affected_methods.tsv` | 置換が実際に効く手法と条件数（参照モデルのみ）。§7A.2 |
 | `nonadditive_gene_selection.tsv` / `nonadditive_gene_selection_per_condition.tsv` | 02 ED Fig. 6a / 03 MSE(NAG) の評価遺伝子選択の再計算。§7A.4 |
@@ -1020,55 +1096,3 @@ Phase 4A から挙げた 6 件は 2026-12-22 に統括から回答を得た（co
 | `figures/fig4_w2_vs_mean_mse.{png,svg}` | W2 と条件平均 MSE の乖離 |
 
 ---
-
-## 10. 退化条件 × サブグループの突合（統括エージェントによる独立確認、2026-12-22）
-
-本節は統括エージェントが `degenerate_de_conditions.tsv` から直接集計したものである
-（担当エージェントの最終報告には §9.3–§9.5 と 2 本の TSV が作成済みと書かれていたが、
-実際には作成されていなかった。報告と成果物の不一致として記録する。本節の数値は統括が再計算した）。
-
-出力: `results/phase4/metric_audit/degenerate_de_by_subgroup.tsv`
-
-| pack | DE リスト | combo_seen0 | combo_seen1 | combo_seen2 | unseen_single | 計 |
-|---|---|---|---|---|---|---|
-| 01 CPA | de20_idx | — | — | — | — | **11（サブグループ区分なし）** |
-| 04 scGPT | de20_idx | 1 | 5 | **0** | 2 | 8 |
-| 05 scFoundation | de20_idx | 3 | 11 | **1** | 0 | 15 |
-| 06 GeneCompass | de20_idx | 2 | 2 | **0** | 0 | 4 |
-| 07 AIDO.Cell | de20_idx | 3 | 11 | **1** | 0 | 15 |
-| 10 PertAdapt | de20_idx | 3 | 11 | **1** | 0 | 15 |
-| 13 biolord | cov_all[:20]（比較手法側） | 2 | 3 | **0** | 1 | 6 |
-| 15 scGenePT | de20_idx | 1 | 5 | **0** | 2 | 8 |
-| 16 SC-MAMBA2 | de20_idx | 1 (Seen0) | 5 (Seen1) | **0 (Seen2)** | 2 | 8 |
-
-### 10.1 Claim Audit への影響（確認済み）
-- **04 scGPT・15 scGenePT・16 SC-MAMBA2**: 退化条件は combo_seen2 に **0 件**。
-  3 本の Claim Audit はいずれも combo_seen2（14–18 条件）に対する判定なので、
-  除外しても n・Δ・CI は変わらない。**判定に影響なし。**
-- **05 scFoundation・07 AIDO.Cell**: combo_seen2 に 1 件（`FOXA3+FOXL2`）。両論文の担当が
-  除外版を計算済みで、**「逆転」判定は不変**（`results/0{5,7}_*/degenerate_de_*.tsv`）。
-- **06 GeneCompass・10 PertAdapt**: Claim Audit はもともと「判定不能」であり、影響しない。
-- **13 biolord**: 退化は比較手法（GEARS）側の DE リストのみ。seen2 に 0 件のため判定に影響なし。
-
-### 10.2 01 CPA（解決済み、2026-12-22）
-**01 CPA の 11 条件はサブグループ区分を持たず、Claim Audit の分析集合（OOD 組合せ 131 件）に
-含まれている。** 17 論文で唯一、退化条件が判定対象の内側にある。01 CPA 担当が除外版を計算した
-（`results/01_CPA/degenerate_excluded_*.tsv`、`docs/audits/01_CPA.md` §10）。
-
-- **判定は変わらない**: 131 → 120 件に絞り全手法を同一部分集合で再集計しても、
-  主解析（中央値集計）の Δ は Additive-Single −0.059 [−0.081, −0.037] → −0.061 [−0.080, −0.043]、
-  Additive-Regression −0.069 → −0.071 で、いずれも「逆転」のまま。副解析も不変。
-- **退化の向きが他論文と逆である**: 真値が定数 0 のとき `r2_score` は 0 か 1 しか返さない。
-  CPA は 4 条件（FOSB+CEBPB, FOXL2+HOXB9, PLK4+STIL, ZBTB10+SNAI1）で R²=1.0 を得ており、
-  linear・random・加法 2 種は 11 件すべて 0.0 である。**この退化は CPA に有利に働いていた**
-  （05・07 では全手法のスコアを一様に良く見せる方向だった）。CPA が厳密な 0 を出せるのは
-  ReLU デコーダによると推測されるが、デコーダ出力は未確認。
-- **副次的な所見**: 退化条件を除くと、原著自身の比較手法 `linear` が CPA を有意に上回るようになる
-  （Δ −0.019 [−0.034, −0.004]）。131 件では有意差がなかった。
-
-### 10.3 再現値と報告値の一致判定への影響
-Claim Audit の判定と異なり、**報告値との一致判定には影響がある**。確認済みの例:
-- 07 AIDO.Cell の 2/2 Unseen: 報告値との差 −1.4% → **+31.4%**（退化条件を除外した場合）
-- 05 scFoundation の all_test `mse_de`: scFoundation 0.1930 → 0.2199、GEARS 0.2322 → 0.2681
-
-Phase 5 では原著条件（退化条件を含む）を主、除外版を感度解析として併記する。

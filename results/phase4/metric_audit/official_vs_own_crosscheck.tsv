@@ -11,7 +11,7 @@ pack	env	impl	method	official_key	own_metric	own_gene_set	n_conditions	max_abs_d
 04_scGPT	rba-scgpt	scgpt_compute_perturbation_metrics	scGPT	pearson_delta	pearson_delta	all	116	5.5929799680498604e-09	2.0433278318394428e-08	True
 05_scFoundation	rba-scfoundation	gears_compute_metrics	scFoundation	mse	mse	all	109	1.3188659921115065e-09	1.5016417228398874e-07	True
 05_scFoundation	rba-scfoundation	gears_compute_metrics	scFoundation	mse_de	mse	top20DE	109	8.249562366557939e-08	2.0040658045462883e-07	True
-05_scFoundation	rba-scfoundation	gears_compute_metrics	scFoundation	pearson	pearson_raw	all	109	3.774758283725532e-15	3.862942564189937e-15	True
+05_scFoundation	rba-scfoundation	gears_compute_metrics	scFoundation	pearson	pearson_raw	all	109	2.3314683517128287e-15	2.370093411675867e-15	True
 05_scFoundation	rba-scfoundation	gears_compute_metrics	scFoundation	pearson_de	pearson_raw	top20DE	94	7.771561172376096e-16	8.051121373479785e-16	True
 06_GeneCompass	rba-genecompass	gears_compute_metrics	GEARS	mse	mse	all	107	1.4871925149706477e-09	1.1491645961978885e-07	True
 06_GeneCompass	rba-genecompass	gears_compute_metrics	GEARS	mse_de	mse	top20DE	107	8.850461019616063e-08	2.0831377642901737e-07	True

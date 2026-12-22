@@ -1,0 +1,7 @@
+pack	status	n_matched	n_conditions	n_degenerate	id_type	out_file
+04_scGPT	ok	116	116	0	var/gene_id (Ensembl ID)	results/phase4/metric_audit/de_axis/04_scGPT__top_non_dropout_de_20.npz
+15_scGenePT	ok	116	116	0	var/gene_id (Ensembl ID)	results/phase4/metric_audit/de_axis/15_scGenePT__top_non_dropout_de_20.npz
+16_SC-MAMBA2	ok	116	116	0	var/gene_id (Ensembl ID)	results/phase4/metric_audit/de_axis/16_SC-MAMBA2__top_non_dropout_de_20.npz
+05_scFoundation	ok	109	109	0	var/_index (遺伝子記号)	results/phase4/metric_audit/de_axis/05_scFoundation__top_non_dropout_de_20.npz
+07_AIDO.Cell	ok	109	109	0	var/_index (遺伝子記号)	results/phase4/metric_audit/de_axis/07_AIDO.Cell__top_non_dropout_de_20.npz
+10_PertAdapt	ok	109	109	0	var/_index (遺伝子記号)	results/phase4/metric_audit/de_axis/10_PertAdapt__top_non_dropout_de_20.npz

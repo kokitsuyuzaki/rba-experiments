@@ -1,0 +1,17 @@
+additive_model	label	unit	n_initial	denominator_initial	n_added	denominator_added	n_all	denominator_all
+single	優位性維持	論文	0	11	0	6	0	17
+single	優位性縮小	論文	0	11	0	6	0	17
+single	明確な差なし	論文	1	11	1	6	2	17
+single	逆転	論文	5	11	2	6	7	17
+single	評価尺度によって異なる	論文	1	11	2	6	3	17
+single	判定不能（再現不能）	論文	4	11	1	6	5	17
+single	判定不能（加法比較不能）	論文	0	11	0	6	0	17
+single	判定不能（評価尺度が加法モデルに定義不能）	論文	0	11	0	6	0	17
+regression	優位性維持	論文	0	11	0	6	0	17
+regression	優位性縮小	論文	0	11	0	6	0	17
+regression	明確な差なし	論文	1	11	0	6	1	17
+regression	逆転	論文	6	11	4	6	10	17
+regression	評価尺度によって異なる	論文	0	11	1	6	1	17
+regression	判定不能（再現不能）	論文	4	11	1	6	5	17
+regression	判定不能（加法比較不能）	論文	0	11	0	6	0	17
+regression	判定不能（評価尺度が加法モデルに定義不能）	論文	0	11	0	6	0	17

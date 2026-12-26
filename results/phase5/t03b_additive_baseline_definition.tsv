@@ -1,0 +1,4 @@
+label	n	denominator	rate	unit	members	note
+(b) 何らかの『加法的』基準を持つ論文	10	17	0.5882352941176471	論文	01 CPA;02 GEARS;04 scGPT;08 Scouter;09 scLong;11 TxPert;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE	
+うち定義が加法でない（取り違え）	5	17	0.29411764705882354	論文	01 CPA;09 scLong;11 TxPert;13 biolord;14 GenePert	
+うち定義を特定できない（未確認）	2	17	0.11764705882352941	論文	04 scGPT;17 SAMS-VAE	

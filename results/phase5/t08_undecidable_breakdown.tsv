@@ -1,0 +1,5 @@
+label	n	denominator	rate	unit	members	note
+判定不能（Additive-Single）	5	17	0.29411764705882354	論文	06 GeneCompass;09 scLong;10 PertAdapt;11 TxPert;16 SC-MAMBA2	
+  理由: 非公開（コード・埋め込み・KG）	2	17	0.11764705882352941	論文	06 GeneCompass;11 TxPert	
+  理由: 計算資源（ユーザー判断で未実行）	2	17	0.11764705882352941	論文	09 scLong;10 PertAdapt	
+  理由: 実行したが報告値を再現できず	1	17	0.058823529411764705	論文	16 SC-MAMBA2	

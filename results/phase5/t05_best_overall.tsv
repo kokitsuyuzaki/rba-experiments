@@ -1,0 +1,7 @@
+additive_model	label	n	denominator	rate	members
+single	yes	9	17	0.5294117647058824	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;13 biolord;15 scGenePT;17 SAMS-VAE
+single	no	3	17	0.17647058823529413	08 Scouter;12 scLAMBDA;14 GenePert
+single	undecidable	5	17	0.29411764705882354	06 GeneCompass;09 scLong;10 PertAdapt;11 TxPert;16 SC-MAMBA2
+regression	yes	10	17	0.5882352941176471	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE
+regression	no	2	17	0.11764705882352941	08 Scouter;12 scLAMBDA
+regression	undecidable	5	17	0.29411764705882354	06 GeneCompass;09 scLong;10 PertAdapt;11 TxPert;16 SC-MAMBA2

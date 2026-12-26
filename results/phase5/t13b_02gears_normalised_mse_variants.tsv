@@ -1,0 +1,13 @@
+metric	convention	method	documented	recomputed	rel_diff
+mse_top20_de_non_dropout	mean-of-ratios	GEARS	0.22	0.2312	0.051
+mse_top20_de_non_dropout	mean-of-ratios	Additive-Single	0.078	0.0747	0.043
+mse_top20_de_non_dropout	mean-of-ratios	Additive-Regression	0.059	0.0543	0.08
+mse_top20_de_non_dropout	ratio-of-means	GEARS	0.22	0.2283	0.038
+mse_top20_de_non_dropout	ratio-of-means	Additive-Single	0.078	0.0742	0.048
+mse_top20_de_non_dropout	ratio-of-means	Additive-Regression	0.059	0.0549	0.07
+mse_de	mean-of-ratios	GEARS	0.22	0.2296	0.044
+mse_de	mean-of-ratios	Additive-Single	0.078	0.0753	0.034
+mse_de	mean-of-ratios	Additive-Regression	0.059	0.0509	0.137
+mse_de	ratio-of-means	GEARS	0.22	0.2296	0.044
+mse_de	ratio-of-means	Additive-Single	0.078	0.0755	0.032
+mse_de	ratio-of-means	Additive-Regression	0.059	0.0515	0.127

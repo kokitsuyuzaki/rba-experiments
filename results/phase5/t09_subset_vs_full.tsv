@@ -1,0 +1,18 @@
+paper_id	label	applicable_unit	n_applicable_single	applicable_fraction_single	claim_reservation	judgement_covers_full_claim
+1	01 CPA	OOD 組合せ全体	131/131	1.0	n/a（原著が優位性を主張していない）	n/a（原著が優位性を主張していない）
+2	02 GEARS	combo_seen2 のみ	9–15/split		yes（判定は combo_seen2 のみ。原著の主張は 0/2・1/2 を含む）	no（評価単位・尺度が限定される）
+3	03 AttentionPert	seen 2/2 のみ	72/96	0.75	yes（判定は seen 2/2 のみ。本文 seen0/2 の主値は再現されず）	no（評価単位・尺度が限定される）
+4	04 scGPT	combo_seen2 のみ	14/116	0.1206896551724138	yes（判定できたのは全 test 条件の 12%）	no（評価単位・尺度が限定される）
+5	05 scFoundation	combo_seen2 のみ	9/14	0.6428571428571429	yes（判定は combo_seen2 のみ）	no（評価単位・尺度が限定される）
+6	06 GeneCompass	seen2 のみ	15/71	0.2112676056338028	判定不能	判定不能
+7	07 AIDO.Cell	Table 4 の 0/2 Unseen 列のみ	9/14	0.6428571428571429	yes（判定は Table 4 の 4 列中 1 列・109 条件中 9 条件。原著の主張自体は 4 列すべてで再現）	no（評価単位・尺度が限定される）
+8	08 Scouter	seen2（Single）、seen2/1/0（Regression）	71/71・0/48・0/6	0.568	no（判定は明確な差なし）	yes（原著の主張の範囲を覆う）
+9	09 scLong	Seen2/2 のみ	14/18	0.7777777777777778	判定不能	判定不能
+10	10 PertAdapt	seen2 のみ	9/14	0.6428571428571429	判定不能	判定不能
+11	11 TxPert	combo_seen2 のみ	64/90	0.7111111111111111	判定不能	判定不能
+12	12 scLAMBDA	2/2 seen のみ	157/193	0.8134715025906736	no（判定は尺度によって異なる。W2 では原著手法が明確に良い）	yes（原著の主張の範囲を覆う）
+13	13 biolord	seen2 のみ	64/90	0.7111111111111111	yes（判定は seen2 のみ 64/90。seen0 は原著順位が逆転）	no（評価単位・尺度が限定される）
+14	14 GenePert	Norman 全体	91/131	0.6946564885496184	no（Regression は Norman 全体 129/131 を覆う）	yes（原著の主張の範囲を覆う）
+15	15 scGenePT	seen 2/2 のみ	14/18	0.7777777777777778	yes（判定は seen 2/2 のみ。single と seen 0/2 では seed SD が原著の差を上回る）	no（評価単位・尺度が限定される）
+16	16 SC-MAMBA2	Seen2 のみ	14/18	0.7777777777777778	判定不能	判定不能
+17	17 SAMS-VAE	全評価単位	33/33	1.0	yes（原著の主根拠 Relative IWELBO は決定論的な加法予測に定義できない）	no（評価単位・尺度が限定される）

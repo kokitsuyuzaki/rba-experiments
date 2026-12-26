@@ -1,0 +1,9 @@
+additive_model	label	n	denominator	rate	unit	members	note
+single	E1 原著手法より加法モデルが良い（判定=逆転）	7	17	0.4117647058823529	論文	01 CPA;02 GEARS;04 scGPT;05 scFoundation;07 AIDO.Cell;15 scGenePT;17 SAMS-VAE	分母は監査コホート 17 本。判定不能も分母に残す
+single	E2 加法モデルが全比較手法中で最良（点推定）	9	17	0.5294117647058824	論文	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;13 biolord;15 scGenePT;17 SAMS-VAE	原著手法と原著の比較手法すべてを点推定で上回る。有意性は問わない
+single	E3 原著の優位性の主張が覆った	0	16	0.0	論文		分母は原著が優位性を主張した論文数。01 CPA は Norman で優位性を主張していないため分母外（Phase 3 §3.2）。評価単位が限定される論文・尺度が定義不能な論文は §8.3 の但し書きにより yes としない
+single	E3 広義（評価単位の限定を問わない）	6	16	0.375	論文	02 GEARS;04 scGPT;05 scFoundation;07 AIDO.Cell;15 scGenePT;17 SAMS-VAE	評価単位が限定される論文も含む。厳格版との差は留保の件数
+regression	E1 原著手法より加法モデルが良い（判定=逆転）	10	17	0.5882352941176471	論文	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE	分母は監査コホート 17 本。判定不能も分母に残す
+regression	E2 加法モデルが全比較手法中で最良（点推定）	10	17	0.5882352941176471	論文	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE	原著手法と原著の比較手法すべてを点推定で上回る。有意性は問わない
+regression	E3 原著の優位性の主張が覆った	1	16	0.0625	論文	14 GenePert	分母は原著が優位性を主張した論文数。01 CPA は Norman で優位性を主張していないため分母外（Phase 3 §3.2）。評価単位が限定される論文・尺度が定義不能な論文は §8.3 の但し書きにより yes としない
+regression	E3 広義（評価単位の限定を問わない）	9	16	0.5625	論文	02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE	評価単位が限定される論文も含む。厳格版との差は留保の件数

@@ -1,0 +1,5 @@
+label	n	denominator	rate	unit	members	note
+Additive-Single を 1 条件以上追加できた論文	17	17	1.0	論文	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;06 GeneCompass;07 AIDO.Cell;08 Scouter;09 scLong;10 PertAdapt;11 TxPert;12 scLAMBDA;13 biolord;14 GenePert;15 scGenePT;16 SC-MAMBA2;17 SAMS-VAE	
+全テスト条件で Additive-Single を追加できた論文	2	17	0.11764705882352941	論文	01 CPA;17 SAMS-VAE	01 CPA と 17 SAMS-VAE のみ（Phase 3 §2）
+Additive-Single で判定を下せた論文	12	17	0.7058823529411765	論文	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;08 Scouter;12 scLAMBDA;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE	
+Additive-Regression で判定を下せた論文	12	17	0.7058823529411765	論文	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;08 Scouter;12 scLAMBDA;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE	

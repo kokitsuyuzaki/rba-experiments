@@ -1,0 +1,8 @@
+paper	splits	seeds	note
+01 CPA	13	split ごと 1	2000 epoch 到達を確認
+02 GEARS	5	5 split	claim audit は 5 split の平均差で t 検定
+08 Scouter	複数	split ごと	6 評価単位
+15 scGenePT	1	複数 seed	seed SD が原著の差を上回る単位あり
+16 SC-MAMBA2	1	3	seed SD 0.05–0.13
+17 SAMS-VAE	1	5 条件	Holm 補正後 p ≤ 0.0009
+04/05/07	1	1 または少数	CI は split・学習乱数の変動を含まない

@@ -1,0 +1,6 @@
+label	repro_impl_category	undecidable_reason
+06 GeneCompass	実行不能	事前学習済み埋め込みが非公開（2026-12-11 ユーザー判断で独自再生成せず）
+09 scLong	実行不能	本学習 1 run ≈173 GPU h・5 run ≈860 GPU h（2026-12-16 ユーザー判断で実施せず）
+10 PertAdapt	実行不能	1 epoch ≈4.7 h・seed1 ≈97 GPU h・5 seed ≈485 GPU h（2026-12-16 ユーザー判断で実施せず）
+11 TxPert	実行不能	学習ループ・Norman 用 config/checkpoint が非公開、最良モデルは非公開 KG 依存（2026-12-11 ユーザー判断）
+16 SC-MAMBA2	実行したが再現できなかった	3 seed 平均が報告値と大きく乖離（10 セル中 8 セルが 3 seed の範囲外、seed SD 0.05–0.13）

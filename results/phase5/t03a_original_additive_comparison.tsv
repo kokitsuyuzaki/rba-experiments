@@ -1,0 +1,4 @@
+label	n	denominator	rate	unit	members	note
+実施あり（結果付き）	6	17	0.35294117647058826	論文	01 CPA;02 GEARS;08 Scouter;09 scLong;11 TxPert;17 SAMS-VAE	
+実施あり（結果が本文にない）	0	17	0.0	論文		
+実施なし	11	17	0.6470588235294118	論文	03 AttentionPert;04 scGPT;05 scFoundation;06 GeneCompass;07 AIDO.Cell;10 PertAdapt;12 scLAMBDA;13 biolord;14 GenePert;15 scGenePT;16 SC-MAMBA2	

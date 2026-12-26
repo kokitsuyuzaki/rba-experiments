@@ -1,0 +1,8 @@
+label	n	denominator	rate	unit	members	note
+公式実装による再現	7	17	0.4117647058823529	論文	02 GEARS;03 AttentionPert;05 scFoundation;08 Scouter;12 scLAMBDA;15 scGenePT;17 SAMS-VAE	
+公式実装の最小限の修正による再現	3	17	0.17647058823529413	論文	01 CPA;04 scGPT;13 biolord	
+非公開部分の独自再実装	2	17	0.11764705882352941	論文	07 AIDO.Cell;14 GenePert	
+原著の公開済み予測値による再評価	0	17	0.0	論文		
+原著の報告値を参照した比較	0	17	0.0	論文		
+実行したが再現できなかった	1	17	0.058823529411764705	論文	16 SC-MAMBA2	
+実行不能	4	17	0.23529411764705882	論文	06 GeneCompass;09 scLong;10 PertAdapt;11 TxPert	

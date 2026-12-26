@@ -1,0 +1,7 @@
+label	n	denominator	rate	unit	members	note
+維持	9	17	0.5294117647058824	論文	01 CPA;02 GEARS;04 scGPT;05 scFoundation;07 AIDO.Cell;08 Scouter;12 scLAMBDA;15 scGenePT;17 SAMS-VAE	
+維持（Norman）／再現できなかった（Wessels）	1	17	0.058823529411764705	論文	14 GenePert	
+一部維持	2	17	0.11764705882352941	論文	03 AttentionPert;13 biolord	
+再現できなかった	1	17	0.058823529411764705	論文	16 SC-MAMBA2	
+判定不能（実行不能）	2	17	0.11764705882352941	論文	06 GeneCompass;11 TxPert	
+判定不能（未実行）	2	17	0.11764705882352941	論文	09 scLong;10 PertAdapt	

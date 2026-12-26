@@ -1,0 +1,4 @@
+item	value	caution	source
+6 ε は低ランクだが約 8 割は遺伝子加法的	ノイズ補正後 PR 5.24 / n90 18。低ランク成分の約 80% が遺伝子加法空間	『ε に構造がある』ことと『ペア固有の交互作用が予測できる』ことを混同しない	docs/phase4e_learning_curve.md §12, §14.1; results/phase4/learning_curve/eps_structure_vs_simulation.tsv
+7 被覆は量だけでなく形も効く	組合せ数を固定して形だけ変えると MSE が 7–17% 動く（組合せ数 1.5 倍と同程度）	効くのは test 条件の摂動遺伝子が学習ペアに現れるかであり、1 遺伝子あたりのペア数ではない。ベンチマークの難易度は分割の仕方に依存する	docs/phase4e_learning_curve.md §11; results/phase4/learning_curve/coverage_shape_summary.tsv
+8 学習曲線は 3 実験すべてで飽和しない	Norman2019 (K562 CRISPRa), Replogle2020 (K562 CRISPRi), Wessels2023 (THP-1 Cas13d)	Replogle と Wessels は追加解析であり原著条件の再現ではない。3 データセットの de20 の数値を互いに比較しない	docs/phase4e_learning_curve.md §8, §13, §14.1

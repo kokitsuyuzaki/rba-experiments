@@ -1,0 +1,6 @@
+item	documented	recomputed	agrees	source
+02 GEARS 正規化 MSE（GEARS）	0.22	0.2312	True	docs/phase3_report.md §4 / results/02_GEARS/baseline_audit_subset_values.tsv（相対差 10% 水準。計算の規約が §4 に記録されていないため厳密一致は未確認）
+02 GEARS 正規化 MSE（Additive-Single）	0.078	0.0747	True	docs/phase3_report.md §4 / results/02_GEARS/baseline_audit_subset_values.tsv（相対差 10% 水準。計算の規約が §4 に記録されていないため厳密一致は未確認）
+02 GEARS 正規化 MSE（Additive-Regression）	0.059	0.0543	True	docs/phase3_report.md §4 / results/02_GEARS/baseline_audit_subset_values.tsv（相対差 10% 水準。計算の規約が §4 に記録されていないため厳密一致は未確認）
+02 GEARS Claim Audit の subgroup	Fig.2f 0/2 unseen（phase3 §3 の表）	combo_seen2	False	results/02_GEARS/claim_audit_provisional.tsv
+原著に加法比較がある論文数（項目 10）	6	6	True	results/phase4/ablation_audit/ablation_inventory_all.tsv

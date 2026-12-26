@@ -1,0 +1,4 @@
+dataset	cell_line	modality	n_single_genes	n_combos	n_genes_in_combos	frac_single_genes_in_combos	pairs_per_gene_median_all	pairs_per_gene_median_in_combos	pairs_per_gene_max	hub_gene	hub_share_of_combos	gini_pairs_per_gene
+Norman2019 (GEARS)	K562	CRISPRa	105	131	73	0.695238	2	3	12	PTPN12	0.0916031	0.585896
+Replogle2020 (exp6)	K562	CRISPRi	43	40	29	0.674419	1	1	27	FDPS	0.675	0.676744
+Wessels2023	THP-1	Cas13d KD	28	158	26	0.928571	16	16	21	MED24	0.132911	0.311483

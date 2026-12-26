@@ -1,0 +1,2 @@
+eps_frob	gene_additive_frac_var	gene_additive_n_params	gene_additive_PR	gene_additive_n90	residual_frob	residual_PR	residual_n90	rank_equal_params	lowrank_equal_params_frac_var	lowrank_rank1_frac_var	lowrank_rank5_frac_var	noise_frac_var_4c
+34.3477	0.7662	368285	7.41006	31	16.6081	7.72923	29	71	0.953183	0.314262	0.577539	0.24748

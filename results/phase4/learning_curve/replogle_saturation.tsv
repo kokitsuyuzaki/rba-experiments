@@ -1,0 +1,17 @@
+model	gene_set	mse_20	mse_25	rel_change_pct
+additive_regression	all	0.0041758	0.00398955	-4.46018
+additive_regression	de20	0.385872	0.335175	-13.1382
+additive_single	all	0.00641016	0.00641016	-1.3531e-14
+additive_single	de20	0.752449	0.752449	1.47548e-14
+interaction_knn	all	0.00483116	0.00448533	-7.15838
+interaction_knn	de20	0.410671	0.368791	-10.1979
+interaction_ridge	all	0.00417446	0.00399612	-4.27217
+interaction_ridge	de20	0.386614	0.350159	-9.42929
+lowrank_r1	all	0.179499	0.00639483	-96.4374
+lowrank_r1	de20	26.263	0.736787	-97.1946
+lowrank_r3	all	0.00753821	0.0056677	-24.8137
+lowrank_r3	de20	0.93788	0.558968	-40.4009
+lowrank_r5	all	0.327813	0.00701096	-97.8613
+lowrank_r5	de20	48.7279	0.877915	-98.1983
+no_change	all	0.0212031	0.0212031	1.63629e-14
+no_change	de20	3.93757	3.93757	0

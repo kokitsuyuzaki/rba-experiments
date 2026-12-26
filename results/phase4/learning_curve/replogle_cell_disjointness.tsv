@@ -1,0 +1,4 @@
+n_cells_train	n_cells_test	n_cells_shared	n_conditions_train	n_conditions_test	test_seed	n_test	n_pool
+32252	4986	0	69	15	20261222	15	25
+30659	6579	0	69	15	20261223	15	25
+28489	8749	0	69	15	20261224	15	25

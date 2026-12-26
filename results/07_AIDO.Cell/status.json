@@ -9,7 +9,7 @@
  "reproduction": "AIDO.Cell+GEARS（非公開部分の独自再実装）: 実行済み。再現値 1 Unseen 0.187（報告 0.187、−0.1%）/ 0/2 0.104（0.118、−12.2%）/ 1/2 0.183（0.201、−9.2%）/ 2/2 0.229（0.232、−1.4%）→ 4 列すべて 20% 以内、2 列は 5% 以内。GEARS（公式実装の最小限の修正）: 1 Unseen 0.226（0.222、+1.8%）のみ一致、組合せ 3 列は +29〜75% で再現できず（原因未確認）。scFoundation+GEARS: 未実行（報告値のみ）。切り分け（§9.3、2026-12-20）: 学習乱数のみ変更した再実行では 4 列とも変動 0.3% 以下 → 学習乱数では組合せ 3 列の乖離を説明できない。原因は未特定（対照細胞割り当て乱数・著者側の設定/版・列対応は未確認）",
  "additive_single": "combo_seen2 のみ適用可（train 9/14、train+val 14/14）。同一部分集合 MSE: train 加法 0.032 vs AIDO 0.078 vs GEARS 0.212; train+val 0.030 vs 0.104 vs 0.276",
  "additive_regression": "同上（λ=0.1、rank 68/68）。同一部分集合 MSE: train 0.018 vs AIDO 0.078 vs GEARS 0.212; train+val 0.017 vs 0.104 vs 0.276",
- "claim_audit": "C1 × 0/2 Unseen: Additive-Single・Additive-Regression とも「逆転」（train 主解析 n=9、Δ=−0.046 CI[−0.063,−0.027] / Δ=−0.060 CI[−0.080,−0.038]。train+val n=14 でも同方向）。1/2・2/2・1 Unseen は「判定不能（加法比較不能）」。暫定（Phase 3 時点）。統括判断 2026-12-19: scFoundation+GEARS 行と AIDO 残り 3 HP 設定は未実施（GPU 時間優先）",
+ "claim_audit": "C1 × 0/2 Unseen: Additive-Single・Additive-Regression とも「逆転」（train 主解析 n=9、Δ=−0.046 CI[−0.063,−0.027] / Δ=−0.060 CI[−0.080,−0.038]。train+val n=14 でも同方向）。1/2・2/2・1 Unseen は「判定不能（加法比較不能）」。暫定（Phase 3 時点）。統括判断 2026-12-19: scFoundation+GEARS 行と AIDO 残り 3 HP 設定は未実施（GPU 時間優先）。退化 DE 条件 15 件（§9.4）を除外しても C1 × 0/2 Unseen の「逆転」判定・順位は不変（n=9→8）",
  "blocker": "",
  "running_jobs": [],
  "gpu_estimate": {
@@ -19,6 +19,6 @@
   "ckpt_gb": 0.74,
   "total_gpu_hours": "実績: AIDO 本番 35.3 h（見積もり 33.2 h）、GEARS baseline 2.2 h、bench/smoke 計 0.1 h"
  },
- "updated": "2026-12-20T12:20:25",
+ "updated": "2026-12-22T01:48:19",
  "approval": "2026-12-10 統括了承: AIDO.Cell+GEARS 本番 1 設定（batch 30 = 6×5, lr 1e-2, 15 epoch, scFoundation の起点設定; 部分スイープの逸脱として記録）。条件: smoke_aido rc=0 後に gpu_run_heavy.sh で投入。GEARS 部分を含め合計 ~45 GPU h を超える見込みなら投入せず報告"
 }

@@ -95,6 +95,14 @@
   - **新規**: `supplementary_methods.pdf`（15 ページ）。同ファイルの 15 件の引用はこれまで一度も
     組版されておらず生の `[@key]` のままだった。
   - `pytest -q tests/` **141 passed**（テスト 2 件を修正。理由は報告書 §8）。
+- **日本語版 `manuscript/manuscript_jp.pdf`（35 ページ、2026-12-27）**: ユーザー依頼により作成。
+  本文・Table 1–5・Figure 1–6 の Caption を日本語化し、図の画像・参考文献の書誌・手法名・
+  コード識別子・記号は英語のまま。**数値 304 種・引用キー・表の列幅指定が英語版と完全一致**
+  することを機械照合し、全 35 ページを目視確認した。正本は英語版である。
+  生成は `scripts/phase7/build_manuscript_jp.sh`。日本語フォント（Noto Sans JP Regular）は
+  `/data/rba/fonts/` に置き Git に入れていない。**Bold ウェイトがディスク上に無く、
+  太字は細い輪郭線で代用している**（入手すれば差し替え可能）。詳細は
+  `docs/phase7/manuscript_layout_report.md` §11。
 - **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。

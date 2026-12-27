@@ -12,14 +12,22 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 |---|---|---|---|---|
 | `nvme0n1` | 100 GB | **EBS（ルート）** | `/`, `/boot`, `/boot/efi` | OS、ホームディレクトリ、Git 作業ツリー |
 | `nvme1n1` | 2.9 TB | **EBS（研究用）** | `/data` | 生データ・前処理・モデル・実行結果・conda 環境 |
-| `nvme2n1` | 419.1 GB | **未マウント** | — | 未使用。研究データは置いていない |
-| `nvme3n1` | 419.1 GB | **未マウント** | — | 未使用。研究データは置いていない |
+| `nvme2n1` | 419.1 GB | **instance store（確認済み）** | 未マウント | 未使用。研究データは置いていない |
+| `nvme3n1` | 419.1 GB | **instance store（確認済み）** | 未マウント | 未使用。研究データは置いていない |
 
 - `findmnt /data` → `/dev/nvme1n1 ext4 rw,relatime`。**マウント済みであることを確認した。**
-- `nvme2n1` / `nvme3n1` は容量（419.1 GB = 450 GB 級の NVMe SSD）とマウントされていないことから
-  **instance store（インスタンスストア、エフェメラル）であると判断した。ただし AWS API で種別を直接
-  確認していないため「未確認」とする**（インスタンスのメタデータ照会や AWS 認証情報の使用は行わない方針）。
-  いずれにせよ**研究成果物はここに一切置かれていない**ので、インスタンス停止による消失リスクはない。
+- **【Phase 7c 更新】`nvme2n1` / `nvme3n1` の種別は確定した。** `lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT,MODEL`
+  の MODEL 列が `Amazon EC2 NVMe Instance Storage` であり（EBS の 2 本は
+  `Amazon Elastic Block Store`）、**instance store（エフェメラル）である**。前回「未確認」としていた
+  判断は正しかった。いずれにせよ**研究成果物はここに一切置かれていない**ので、
+  インスタンス停止による消失リスクはない。
+- **【Phase 7c 追加】インスタンス情報**: `i-0b49cbdd1596cc582` / `g6e.8xlarge` /
+  リージョン `ap-northeast-1`（EC2 インスタンスメタデータ IMDSv2 から取得。AWS 認証情報は使っていない）。
+- **【Phase 7c 追加】このインスタンスには IAM インスタンスプロファイルが付いていない。**
+  `http://169.254.169.254/latest/meta-data/iam/security-credentials/` が 404 を返す。
+  AWS CLI も boto3 も未インストールで、`~/.aws` も `AWS_*` 環境変数も存在しない。
+  **現状このインスタンスから AWS API を呼ぶ手段は一切ない**ため、S3 への退避も EBS スナップショットの
+  照会も実行できない（`docs/phase7/backup_report.md`）。
 
 ## 2. 容量の内訳（`du -sh`、2026-12-27）
 
@@ -45,10 +53,28 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 | `results/phase5`（本フェーズの notebook 24 再実行時） | `/data/tmp/phase7b_backup/`（1.5 MB） | 再実行後にバイト単位で一致を確認済み（`docs/phase7/notebook_rerun_2.md`） |
 | `/data/rba/` 全体（生データ・モデル・予測・チェックポイント） | **存在しない** | — |
 | `/data/conda/` | **存在しない** | — |
-| EBS スナップショット | **未確認** | AWS 認証情報を使わない方針のため照会していない |
-| S3 への退避 | **未実施** | `memory/rba-aws-cost-exit-plan.md` の手順はまだ 1 段階も実行していない |
+| EBS スナップショット | **未確認** | AWS API を呼ぶ手段がこのインスタンスに無い（下記） |
+| S3 への退避 | **未実施（Phase 7c で準備完了、実行は IAM ロール待ち）** | `docs/phase7/backup_report.md` |
 
-**したがって、`/data`（2.9 TB EBS, `nvme1n1`）が唯一のコピーである。** この EBS ボリュームを削除すると、
+**したがって、`/data`（2.9 TB EBS, `nvme1n1`）が依然として唯一のコピーである。**
+
+### 3.1 【Phase 7c】独立バックアップの準備状況（2026-12-27）
+
+ユーザーの承認（2026-12-27）: **保存先は本人の AWS アカウント内の非公開 S3 バケット（新規作成可）、
+リージョン `ap-northeast-1`、対象は `/data/rba` 全体（260.0 GB / 22,478 ファイル）。**
+
+| 作業 | 状態 |
+|---|---|
+| 保存対象の棚卸し・除外根拠・機密情報の確認 | **完了**（`docs/phase7/backup_report.md` §2） |
+| マニフェスト（相対パス・サイズ・mtime・SHA-256・symlink・空ディレクトリ） | **完了**（`/data/tmp/phase7c_backup/`） |
+| 全 22 conda 環境の explicit 仕様・pip freeze・版情報 | **完了**（`manifest/env_specs/`） |
+| バケット作成・転送・全数検証・復元テストのスクリプト | **完了**（`scripts/phase7c/01`〜`04`） |
+| 費用見積もり | **完了**（月 約 $6.0–6.5。ただし東京リージョンの単価は未確認） |
+| **S3 への転送** | **未実行。** このインスタンスには IAM インスタンスプロファイルが無く（メタデータ 404）、AWS CLI も boto3 も `~/.aws` も `AWS_*` も存在しないため、AWS API を呼べない |
+
+**ユーザーに実施してもらうこと**: `scripts/phase7c/iam_policy_rba_backup.json` の内容で IAM ポリシーと
+ロールを作り、インスタンス `i-0b49cbdd1596cc582` にアタッチする（再起動不要、長期アクセスキーは作らない）。
+手順は `docs/phase7/backup_report.md` §4.1。 この EBS ボリュームを削除すると、
 生データ（外部から再取得可能）、前処理データ・学習済み重み・予測行列（再計算に GPU 259.9 時間相当）は
 失われる。GitHub 上には集計表・図・コード・環境定義のみが存在する。
 

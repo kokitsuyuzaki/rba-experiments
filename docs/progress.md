@@ -16,7 +16,8 @@
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
 | 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
 | 7 投稿前最終修正 | 完了（レビュー済み） | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
-| 7b 残存査読コメント対応・投稿前検証 | **完了（レビュー待ち）** | `docs/phase7_final_revision_report.md`, `docs/phase7/final_response_to_reviewers.md`, `docs/phase7/verdict_robustness.md`, `docs/phase7/denominator_recompute.md`, `docs/phase7/notebook_rerun_2.md`, `docs/phase7/data_preservation.md` |
+| 7c 最終訂正・成果物バックアップ | **原稿訂正は完了（レビュー待ち）／バックアップは未完了（IAM ロール待ち）** | `docs/phase7/final_correction.md`, `docs/phase7/backup_report.md`, `docs/phase7/data_preservation.md` |
+| 7b 残存査読コメント対応・投稿前検証 | 完了（レビュー待ち） | `docs/phase7_final_revision_report.md`, `docs/phase7/final_response_to_reviewers.md`, `docs/phase7/verdict_robustness.md`, `docs/phase7/denominator_recompute.md`, `docs/phase7/notebook_rerun_2.md`, `docs/phase7/data_preservation.md` |
 
 ## 現在の状況
 - 実験計画 **v0.4.1**（Phase 4 の事前登録を §9.1–§9.6 に追加済み）。17 論文すべてで Phase 2–7 を完了。
@@ -36,6 +37,16 @@
 - **Phase 7b でも新規の大規模計算・モデル開発を行っていない。** 追加 GPU 時間 0。
   通し実行したのは `notebooks/24_IntegratedAnalysis.ipynb` のみ（29/29 セル）。
   18 と 20〜23 は静的検査のみ（再実行していない）。
+- **Phase 7c（2026-12-27）**: ChatGPT の最終確認で見つかった帰無分布の解釈の矛盾を訂正した。
+  Phase 7b で「neither count exceeds chance」と書いたが、**変種数 13/14 は条件スワップ帰無の
+  200 回すべて（最大 11）を上回っている**。帰無を上回らないのは組合せ数 23/113 だけである。
+  4 つの評価量を個別に書き分け、Supplementary Methods に帰無の定義を TSV・コードと一致する形で追記した
+  （`docs/phase7/final_correction.md`）。**主解析の結果・図表番号・タイトルは変更していない。**
+- **Phase 7c のバックアップは未完了。** 棚卸し・マニフェスト（22,478 ファイル / 260.0 GB の SHA-256）・
+  全 22 conda 環境の explicit 仕様・転送/検証/復元スクリプト・費用見積もりまで完了したが、
+  **このインスタンスには IAM インスタンスプロファイルが無く、AWS CLI も boto3 も無いため S3 に転送できない。**
+  ユーザーによる IAM ロールのアタッチ待ち（`docs/phase7/backup_report.md` §4）。
+  **研究用 EBS は保持している。インスタンスの停止・終了、EBS の削除・縮小は行っていない。**
 - **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。
@@ -62,7 +73,8 @@
 - **Phase 4C の CI が狭すぎた**（Phase 6 §3.3）: 組合せをクラスタとすると CI 幅が最大 2.2 倍になる。主要所見（14/14 変種で CI 上限 < 0）は保たれる。
 - **Phase 7b で新たに訂正した原稿側の誤り 13 件**（`docs/revision_notes.md` §N.1）。とくに
   (i) NaN→0 置換は GEARS Fig. 2f の正規化 MSE を**動かさない**（`m != 'mse'` 分岐内のみ。差は厳密に 0）、
-  (ii) 事後探索の「113 組合せ中 22」は実測 23 であり条件スワップ帰無の期待値 27.6 ± 3.3 を**下回る**、
+  (ii) 事後探索の「113 組合せ中 22」は実測 23 であり条件スワップ帰無の期待値 27.59 ± 3.32 を**上回らない**
+  （ただし変種数 13/14・集中度・陽性遺伝子数は帰無を上回る。Phase 7c で分離。`docs/phase7/final_correction.md`）、
   (iii) バッチ変動「≤ 0.006」はどの集計範囲とも一致せず実測の上限は 0.011 である、の 3 件は
   本文の主張の強さに影響する。
 - **05 scFoundation の遺伝子クラスター区間が 0 をまたぐことが未開示だった**

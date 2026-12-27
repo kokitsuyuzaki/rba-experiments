@@ -646,15 +646,15 @@ The negative values come from excessive variation on the many genes where ε ≈
 enter a top-20 DE list the pooled score is −0.496, against −2.676 on the other 4,698.
 
 **We searched for conditions where the audited methods do predict ε, and the search needs its own null,
-which two of its three results do not clear.** Thirteen of the 14 variants have a positive ε R² in at
+which one of its two counts does not clear.** Thirteen of the 14 variants have a positive ε R² in at
 least one condition and 23 of the 113 combinations have at least one variant positive. Under a
 condition-swap null — each variant's predicted residual scored against the observed residual of a
-different condition, 200 draws — the expected counts are 5.7 ± 1.4 variants and **27.6 ± 3.3
-combinations**, so neither count exceeds chance, and **the number of positive combinations is in fact
-below it** (93.5% of null draws give 23 or more). What does exceed the null is the *concentration* of
-the positives: 5.22 positive method × condition rows per positive combination against 1.41 ± 0.13 in the
+different condition, 200 draws — the expected counts are 5.68 ± 1.44 variants and 27.59 ± 3.32
+combinations. **The variant count clears the null** — 13 exceeds every one of the 200 draws, whose
+largest value is 11 — **while the combination count does not**: 187 of the 200 draws give 23 or more, so
+23 of 113 is if anything below chance. The *concentration* of the positives also exceeds the null: 5.22 positive method × condition rows per positive combination against 1.41 ± 0.13 in the
 null, and the positives cluster on combinations containing CEBPE or CEBPB (for CEBPE+ZC3HAV1, 8 of 10
-variants are positive). The gene-level result is the one that clears the null decisively: **76 of 5,045
+variants are positive). The gene-level result clears it by the widest margin: **76 of 5,045
 genes — carrying 23.6% of the total ε energy — have a positive pooled R², against 0 such genes in all 200
 null draws** (Supplementary Table S7d), many of them consistently across 9–14 variants (LST1 +0.40, AIF1 +0.48, MSN +0.45,
 LMO4 +0.39). **What we searched for and did not find is any original method variant whose score

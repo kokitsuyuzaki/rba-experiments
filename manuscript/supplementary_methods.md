@@ -417,6 +417,22 @@ being learned: **No-Change** (μ̂_AB = μ_0, so ε̂⁽ᵃ⁾ = −(δ_A+δ_B),
 cos(δ_A+δ_B, ε) < 0) and a **synthetic control with ε exactly zero**. A **condition-swap null** was also
 computed.
 
+**The condition-swap null used for the post hoc search (Results 5).** The search in Results 5 asks how
+often a variant attains a positive ε R² on *some* condition or gene, and that question needs a null of its
+own, built at the same unit as the search. Within each method variant, each evaluated row's predicted
+residual is scored against the **observed** residual of a *different* condition — a derangement of that
+variant's own rows, so no row keeps its own pairing — and the whole search is then recomputed on the
+permuted pairing. 200 draws, seed 20261227. The scan set is the 968 method × condition rows that make up
+the 14 variants, covering **113 unique perturbation combinations** over 5,045 genes; a combination
+recurs across variants, so the 968 rows and the 113 combinations are different units and the counts over
+them are reported separately. The set is the one `scripts/phase6/gene_unit.py` builds
+(`model_eps_percondition.tsv.gz`, rows with `n_singles_in_train == 2`), not a new selection. Every variant
+has at least two evaluated rows, so no variant is left with its observed pairing. Observed and null values
+for each quantity the search reports are in Supplementary Table S7d. The null bounds a search over
+conditions and genes; it is not a test of any single pre-specified condition, and the search itself was
+post hoc. Counts for which no null draw reached the observed value are reported as "0 of 200 draws", not
+as a p-value of zero: 200 draws bound the frequency only to within the resolution of 200 draws.
+
 A diagnostic reference model **Additive-Scaled** (μ̂_AB = μ_0 + α(δ_A+δ_B), α estimated by least squares
 from *training* doubles only) carries no gene–gene interaction term by construction and is used to show
 which part of ε is predictable without interactions.

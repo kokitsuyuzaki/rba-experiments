@@ -527,7 +527,8 @@ Major として記載されている。前回対応したのは M-1〜M-4 の 4 
 | N.1.3 | 「置換は比較の床を『相関 0』に固定する（置換しなければ負の値になるはず）」 | 「対象条件は全件未定義（107/107 等）であり、置換しなければ**値が存在しない**。置換はスコアを下げるのではなく**作り出す**」 | `nan_to_zero_affected_methods.tsv` の `mean_excluding_nan` が 15/15 行で未定義 |
 | N.1.4 | 「GEARS's own Figure 2f normalises by the No-Perturb model, so the model supplying the denominator is the sole target of the substitution.」 | **当該文を削除。** 置換は `m != 'mse'` 分岐内のみで、Fig. 2f（正規化 MSE）への影響は**厳密に 0**。動いた公表値は 1 つも特定できていない | `gears/inference.py` の 18 箇所を 1 箇所ずつ確認、`results/phase7/nan_to_zero_impact.tsv` |
 | N.1.5 | 「in our 15 evaluation packs」 | 「the **14** evaluation packs that carry a top-20 DE gene list」 | `results/phase7/evaluation_pack_inventory.tsv`（15 は 15 *行* の取り違え） |
-| N.1.6 | 「22 of the 113 combinations have at least one variant positive」（条件特異的な予測能力の証拠として提示） | 「**23** of the 113 … 帰無期待値は **27.6 ± 3.3** で、**偶然を超えない（むしろ下回る）**」 | `results/phase7/posthoc_positive_null_expectation.tsv`（200 回の条件スワップ帰無） |
+| N.1.6 | 「22 of the 113 combinations have at least one variant positive」（条件特異的な予測能力の証拠として提示） | 「**23** of the 113 … 帰無期待値は **27.59 ± 3.32** で、これを**上回らない**」 | `results/phase7/posthoc_positive_null_expectation.tsv`（200 回の条件スワップ帰無） |
+| N.1.6 の訂正（§O.1） | 上記の修正時に「neither count exceeds chance」と書いたが、**変種数 13/14 は帰無を超えている**（帰無 5.68 ± 1.44、最大 11、0/200） | 「変種数は帰無を超え、組合せ数は超えない」と分離 | 同上。詳細は `docs/phase7/final_correction.md` |
 | N.1.7 | 「Batch- and construct-level variation was below the detection limit (≤ 0.006)」 | 「バッチ ≤ **0.011**、構築物 ≤ **0.002**（相関差）。相対 L2 では対照平均で **1.97 倍**のバッチ成分が見える」 | `results/phase7/batch_construct_variation_definition.tsv`。0.006 の出所は**未確認** |
 | N.1.8 | 「原著の主要尺度の識別比 0.11–0.66」 | 「主要尺度が本表に現れる 9 pack で **0.07–0.77**（pooled・mean では 0.18–0.55）」 | `nochange_discrimination.tsv.gz` × `primary_metric_mapping.tsv` |
 | N.1.9 | 「8,624 中 2,267（26.3%）が非識別基準を満たす」 | 同左に加え「解釈可能な **6,700 行**に限ると **33.8%**」 | 同上（`ratio_interpretable` 列） |
@@ -566,3 +567,43 @@ Major として記載されている。前回対応したのは M-1〜M-4 の 4 
 307 語（`9175964` 時点） → スコープ語を 4 点挿入して 314 語 → 圧縮して **249 語**。
 Genome Biology の「Abstract は 250 語以内・構造化」のうち語数は満たす。構造化見出しは付けていない
 （投稿先を確定しない方針のため、投稿時の整形作業として残す）。
+
+---
+
+## O. Phase 7c 訂正（帰無分布の解釈、2026-12-27）
+
+### O.1 Phase 7b の訂正そのものの誤り
+
+Phase 7b（§N.1.6）で、事後探索の結果を条件スワップ帰無と突き合わせて本文を書き換えた際、
+**「so neither count exceeds chance」と書いたが、これは誤りである。**
+
+`results/phase7/posthoc_positive_null_expectation.tsv` の 6 つの評価量のうち、
+**帰無を上回らないのは組合せ数（`n_cond_pos`）だけ**である。
+
+| 評価量 | 観測 | 帰無 平均 ± SD | 帰無 最大 | 帰無 ≥ 観測 | 帰無を超えるか |
+|---|---:|---:|---:|---:|---|
+| 少なくとも 1 条件で正の変種数（/14） | 13 | 5.68 ± 1.44 | 11 | 0/200 | **超える** |
+| 少なくとも 1 変種が正の組合せ数（/113） | 23 | 27.59 ± 3.32 | 38 | 187/200 | **超えない** |
+| 正の 手法 × 条件 行数（/968） | 120 | 38.79 ± 5.06 | 55 | 0/200 | **超える** |
+| 陽性組合せあたりの陽性行数（集中度） | 5.217 | 1.410 ± 0.128 | 1.840 | 0/200 | **超える** |
+| pooled ε R² > 0 の遺伝子数（/5,045） | 76 | 0.00 ± 0.00 | 0 | 0/200 | **超える** |
+
+誤りの出所は `docs/phase7/denominator_recompute.md` の解釈項目 3 で、観測の 13 が帰無分布の外に
+あることを書いていなかった。TSV の `frac_null_ge_observed` 列は当時も 0.0 であり、照合すれば分かる誤りだった。
+
+### O.2 訂正内容
+
+| ファイル | 修正 |
+|---|---|
+| `manuscript/manuscript.md` Results 5 | 「which two of its three results do not clear」→「which one of its two counts does not clear」。「so neither count exceeds chance」→「The variant count clears the null — 13 exceeds every one of the 200 draws, whose largest value is 11 — while the combination count does not」。「The gene-level result is the one that clears the null decisively」→「clears it by the widest margin」 |
+| `manuscript/supplementary_methods.md` S9.3 | 条件スワップ帰無の定義を TSV の `null_definition` / `scan_set` 列と `scripts/phase7/posthoc_null_expectation.py` に一致させて追記。**968 行と 113 組合せが別の単位であること**、derangement であること、seed、走査集合の出所、**「0/200」を p 値 0 と書かないこと**を明記 |
+| `docs/phase7_final_revision_report.md`, `docs/phase7/final_response_to_reviewers.md`, `docs/phase7/denominator_recompute.md`, `docs/claim_evidence_matrix.tsv`（C84）, `docs/progress.md` | 同じ誤解を含む記述を訂正 |
+
+図凡例には当該帰無の記述が無いため変更していない。**実測値・集計ファイル（`results/`）は変更していない。**
+
+### O.3 主要結論への影響
+
+**無い。** 変わったのは事後探索の読み方だけで、E1 7/17・10/17、E2 9/17・10/17、E3 厳格 0/16・1/16、
+**14 変種すべての ε 予測スキルが負であること**、低ランク性、学習曲線、ノイズ天井はいずれも変更していない。
+訂正の向きは事後探索の結果をやや強く読むものであり、加法モデルに有利な向きではない。
+詳細は `docs/phase7/final_correction.md`。

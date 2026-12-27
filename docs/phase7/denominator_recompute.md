@@ -313,8 +313,12 @@ if len(cand) > 2:
    **「22 of the 113 combinations have at least one variant positive」は、条件特異的な予測能力の証拠として
    提示できない。** 組合せ数ではなく**集中度**（陽性組合せあたりの陽性行数 5.22 対帰無 1.41）が
    帰無から離れている量である。
-3. 「14 変種中 13 が少なくとも 1 条件で正」も帰無（5.68）より多いが、
-   帰無でも平均 5.7 変種が正になる（＝走査の自由度だけで半数近くが「どこかで正」になる）。
+3. **【Phase 7c 訂正】**「14 変種中 13 が少なくとも 1 条件で正」は帰無（5.68 ± 1.44）より多く、
+   **帰無試行 200 回のすべてを上回る**（帰無の最大値は 11、`frac_null_ge_observed` = 0.0）。
+   本項は当初「帰無でも平均 5.7 変種が正になる（＝走査の自由度だけで半数近くが『どこかで正』になる）」と
+   だけ書いており、観測の 13 が帰無分布の外にあることを述べていなかった。
+   これが原稿の「neither count exceeds chance」という誤りの出所である（`docs/phase7/final_correction.md`）。
+   正しくは、**帰無を超えないのは組合せ数だけ**であり、変種数・集中度・陽性遺伝子数はいずれも超える。
 4. 副次的な実測の食い違い: 本文は「22 of the 113」と書くが、
    `model_eps_percondition.tsv.gz` から直接数えた**陽性組合せ数は 23**
    （`t8_positive_eps_r2_search.tsv` の `n_cond_positive` の和ではなく、組合せのユニーク数）。
@@ -327,7 +331,13 @@ if len(cand) > 2:
 > 200 draws) the expected counts are 5.7 ± 1.4 variants and **27.6 ± 3.3 combinations**, so neither
 > count exceeds chance — **the number of positive combinations is in fact below it.** What does exceed
 > chance is the concentration (5.22 positive rows per positive combination against 1.41 ± 0.13) and,
-> decisively, the gene-level result: **76 of 5,045 genes — carrying 23.6% of the total ε energy — have
+> decisively, the gene-level result:
+
+**【Phase 7c 訂正】上の修正案の「so neither count exceeds chance」は誤りである。**
+変種数 13 は帰無試行 200 回すべて（最大 11）を上回る。帰無を超えないのは組合せ数だけである。
+原稿に採用された最終的な文言は `docs/phase7/final_correction.md` を参照。以下は当時の案をそのまま残したもの。
+
+> （続き） **76 of 5,045 genes — carrying 23.6% of the total ε energy — have
 > a positive pooled R², against 0 genes in all 200 null draws** (Supplementary Table;
 > `results/phase7/posthoc_positive_null_expectation.tsv`).
 

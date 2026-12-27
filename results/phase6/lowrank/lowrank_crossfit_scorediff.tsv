@@ -1,0 +1,4 @@
+k	r2_svd_only_mean	r2_svd_only_std	r2_svd_then_gene_additive_mean	r2_svd_then_gene_additive_std	diff_mean	diff_std	energy_frac_in_gene_additive_mean	energy_frac_in_gene_additive_std	r2_gene_additive_ls_mean	r2_gene_additive_ls_std
+5	0.597539	0.0333775	0.473917	0.0285835	0.123623	0.0103611	0.798843	0.00940342	0.308608	0.0297891
+10	0.629134	0.0345225	0.495439	0.0285442	0.133696	0.0105881	0.809279	0.00763351	0.308608	0.0297891
+20	0.592372	0.0348389	0.463043	0.0294604	0.129329	0.0105675	0.808137	0.0065471	0.308608	0.0297891

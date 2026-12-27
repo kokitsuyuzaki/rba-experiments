@@ -1,0 +1,14 @@
+{
+ "n_combos": 131,
+ "n_genes_expr": 5045,
+ "n_pert_genes_in_combos": 73,
+ "n_singles": 105,
+ "rank_of_design_M": 71,
+ "rank_of_design_M_numpy": 71,
+ "trace_Pi": 71.0,
+ "subspace_dim_fraction": 0.5419847328244275,
+ "frob_eps_from_pseudobulk": 34.347718759239164,
+ "frob_eps_mean_of_splithalf": 34.35077016786571,
+ "rowwise_corr_pseudobulk_vs_splithalf": 0.9999768014535417,
+ "n_combos_with_both_singles": 131
+}

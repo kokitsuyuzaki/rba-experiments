@@ -1,0 +1,574 @@
+% docs/phase6/rba_positioning_refs.bib
+% Phase 6 §5 (RBA の先行研究上の位置づけ) で参照した文献。
+% 収録基準: DOI または arXiv ID を Crossref REST API / arXiv API で照合できたものに限る（検索日 2026-12-27）。
+% 著者・誌名・巻号・年は Crossref または arXiv API の返り値に基づく。
+% DOI / arXiv ID を確認できなかった文献、および取り下げ済み文献は収録していない
+% （docs/phase6/rba_positioning.md §8.1 を参照）。
+% note フィールドの「未確認」は、その情報を一次情報で確認できていないことを示す。
+
+% ============================================================
+% B. neutral comparison study / ベンチマーク研究の方法論
+% ============================================================
+
+@article{boulesteix2013plea,
+  author  = {Boulesteix, Anne-Laure and Lauer, Sabine and Eugster, Manuel J. A.},
+  title   = {A Plea for Neutral Comparison Studies in Computational Sciences},
+  journal = {PLoS ONE},
+  volume  = {8},
+  number  = {4},
+  pages   = {e61562},
+  year    = {2013},
+  doi     = {10.1371/journal.pone.0061562}
+}
+
+@article{boulesteix2017evidence,
+  author  = {Boulesteix, Anne-Laure and Wilson, Rory and Hapfelmeier, Alexander},
+  title   = {Towards evidence-based computational statistics: lessons from clinical research on the role and design of real-data benchmark studies},
+  journal = {BMC Medical Research Methodology},
+  volume  = {17},
+  number  = {1},
+  pages   = {138},
+  year    = {2017},
+  doi     = {10.1186/s12874-017-0417-2}
+}
+
+@article{weber2019guidelines,
+  author  = {Weber, Lukas M. and Saelens, Wouter and Cannoodt, Robrecht and Soneson, Charlotte and Hapfelmeier, Alexander and Gardner, Paul P. and Boulesteix, Anne-Laure and Saeys, Yvan and Robinson, Mark D.},
+  title   = {Essential guidelines for computational method benchmarking},
+  journal = {Genome Biology},
+  volume  = {20},
+  number  = {1},
+  pages   = {125},
+  year    = {2019},
+  doi     = {10.1186/s13059-019-1738-8}
+}
+
+@article{niessl2022overoptimism,
+  author  = {Nie{\ss}l, Christina and Herrmann, Moritz and Wiedemann, Chiara and Casalicchio, Giuseppe and Boulesteix, Anne-Laure},
+  title   = {Over-optimism in benchmark studies and the multiplicity of design and analysis options when interpreting their results},
+  journal = {WIREs Data Mining and Knowledge Discovery},
+  volume  = {12},
+  number  = {2},
+  pages   = {e1441},
+  year    = {2022},
+  doi     = {10.1002/widm.1441}
+}
+
+@article{vanmechelen2023whitepaper,
+  author  = {Van Mechelen, Iven and Boulesteix, Anne-Laure and Dangl, Rainer and Dean, Nema and Hennig, Christian and Leisch, Friedrich and Steinley, Douglas and Warrens, Matthijs J.},
+  title   = {A white paper on good research practices in benchmarking: The case of cluster analysis},
+  journal = {WIREs Data Mining and Knowledge Discovery},
+  volume  = {13},
+  number  = {6},
+  pages   = {e1511},
+  year    = {2023},
+  doi     = {10.1002/widm.1511}
+}
+
+@article{jelizarow2010overoptimism,
+  author  = {Jelizarow, Monika and Guillemot, Vincent and Tenenhaus, Arthur and Strimmer, Korbinian and Boulesteix, Anne-Laure},
+  title   = {Over-optimism in bioinformatics: an illustration},
+  journal = {Bioinformatics},
+  volume  = {26},
+  number  = {16},
+  pages   = {1990--1998},
+  year    = {2010},
+  doi     = {10.1093/bioinformatics/btq323}
+}
+
+@article{buchka2021optimistic,
+  author  = {Buchka, Stefan and Hapfelmeier, Alexander and Gardner, Paul P. and Wilson, Rory and Boulesteix, Anne-Laure},
+  title   = {On the optimistic performance evaluation of newly introduced bioinformatic methods},
+  journal = {Genome Biology},
+  volume  = {22},
+  number  = {1},
+  pages   = {152},
+  year    = {2021},
+  doi     = {10.1186/s13059-021-02365-4}
+}
+
+@article{mangul2019omics,
+  author  = {Mangul, Serghei and Martin, Lana S. and Hill, Brian L. and Lam, Angela Ka-Mei and Distler, Margaret G. and Zelikovsky, Alex and Eskin, Eleazar and Flint, Jonathan},
+  title   = {Systematic benchmarking of omics computational tools},
+  journal = {Nature Communications},
+  volume  = {10},
+  number  = {1},
+  pages   = {1393},
+  year    = {2019},
+  doi     = {10.1038/s41467-019-09406-4}
+}
+
+@misc{mallona2024continuous,
+  author       = {Mallona, Izaskun and Soneson, Charlotte and Carrillo, Ben and Luetge, Almut and Incicau, Daniel and Gerber, Reto and Sonrel, Anthony and Robinson, Mark D.},
+  title        = {Building a continuous benchmarking ecosystem in bioinformatics},
+  year         = {2024},
+  eprint       = {2409.15472},
+  archivePrefix= {arXiv},
+  note         = {査読版の有無は未確認}
+}
+
+% ============================================================
+% C. reproducibility / replication study
+% ============================================================
+
+@misc{pineau2021reproducibility,
+  author       = {Pineau, Joelle and Vincent-Lamarre, Philippe and Sinha, Koustuv and Larivi{\`e}re, Vincent and Beygelzimer, Alina and d'Alch{\'e}-Buc, Florence and Fox, Emily and Larochelle, Hugo},
+  title        = {Improving Reproducibility in Machine Learning Research (A Report from the {NeurIPS} 2019 Reproducibility Program)},
+  year         = {2020},
+  eprint       = {2003.12206},
+  archivePrefix= {arXiv},
+  note         = {Journal of Machine Learning Research 22 (2021), paper 20-303 として掲載。JMLR は DOI を持たない。ページ番号は未確認}
+}
+
+@article{rougier2017rescience,
+  author  = {Rougier, Nicolas P. and Hinsen, Konrad and Alexandre, Fr{\'e}d{\'e}ric and Arildsen, Thomas and Barba, Lorena A. and Benureau, Fabien C. Y. and Brown, C. Titus and de Buyl, Pierre and Caglayan, Ozan and Davison, Andrew P. and Delsuc, Marc-Andr{\'e} and Detorakis, Georgios and others},
+  title   = {Sustainable computational science: the {ReScience} initiative},
+  journal = {PeerJ Computer Science},
+  volume  = {3},
+  pages   = {e142},
+  year    = {2017},
+  doi     = {10.7717/peerj-cs.142}
+}
+
+@article{osc2015reproducibility,
+  author  = {{Open Science Collaboration}},
+  title   = {Estimating the reproducibility of psychological science},
+  journal = {Science},
+  volume  = {349},
+  number  = {6251},
+  pages   = {aac4716},
+  year    = {2015},
+  doi     = {10.1126/science.aac4716},
+  note    = {Crossref の著者欄は空。著者は共同体名義}
+}
+
+@article{goodman2016reproducibility,
+  author  = {Goodman, Steven N. and Fanelli, Daniele and Ioannidis, John P. A.},
+  title   = {What does research reproducibility mean?},
+  journal = {Science Translational Medicine},
+  volume  = {8},
+  number  = {341},
+  year    = {2016},
+  doi     = {10.1126/scitranslmed.aaf5027},
+  note    = {ページ番号は Crossref に無く未確認}
+}
+
+@article{peng2011reproducible,
+  author  = {Peng, Roger D.},
+  title   = {Reproducible Research in Computational Science},
+  journal = {Science},
+  volume  = {334},
+  number  = {6060},
+  pages   = {1226--1227},
+  year    = {2011},
+  doi     = {10.1126/science.1213847}
+}
+
+@article{sandve2013tenrules,
+  author  = {Sandve, Geir Kjetil and Nekrutenko, Anton and Taylor, James and Hovig, Eivind},
+  title   = {Ten Simple Rules for Reproducible Computational Research},
+  journal = {PLoS Computational Biology},
+  volume  = {9},
+  number  = {10},
+  pages   = {e1003285},
+  year    = {2013},
+  doi     = {10.1371/journal.pcbi.1003285}
+}
+
+@article{haibekains2020transparency,
+  author  = {Haibe-Kains, Benjamin and Adam, George Alexandru and Hosny, Ahmed and Khodakarami, Farnoosh and Shraddha, Thakkar and Kusko, Rebecca and Sansone, Susanna-Assunta and Tong, Weida and Wolfinger, Russ D. and Mason, Christopher E. and Jones, Wendell and others},
+  title   = {Transparency and reproducibility in artificial intelligence},
+  journal = {Nature},
+  volume  = {586},
+  number  = {7829},
+  pages   = {E14--E16},
+  year    = {2020},
+  doi     = {10.1038/s41586-020-2766-y}
+}
+
+@article{kapoor2023leakage,
+  author  = {Kapoor, Sayash and Narayanan, Arvind},
+  title   = {Leakage and the reproducibility crisis in machine-learning-based science},
+  journal = {Patterns},
+  volume  = {4},
+  number  = {9},
+  pages   = {100804},
+  year    = {2023},
+  doi     = {10.1016/j.patter.2023.100804}
+}
+
+@article{baker2016reproducibility,
+  author  = {Baker, Monya},
+  title   = {1,500 scientists lift the lid on reproducibility},
+  journal = {Nature},
+  volume  = {533},
+  number  = {7604},
+  pages   = {452--454},
+  year    = {2016},
+  doi     = {10.1038/533452a}
+}
+
+% ============================================================
+% D. meta-research
+% ============================================================
+
+@article{ioannidis2005why,
+  author  = {Ioannidis, John P. A.},
+  title   = {Why Most Published Research Findings Are False},
+  journal = {PLoS Medicine},
+  volume  = {2},
+  number  = {8},
+  pages   = {e124},
+  year    = {2005},
+  doi     = {10.1371/journal.pmed.0020124}
+}
+
+@article{ioannidis2015metaresearch,
+  author  = {Ioannidis, John P. A. and Fanelli, Daniele and Dunne, Debbie Drake and Goodman, Steven N.},
+  title   = {Meta-research: Evaluation and Improvement of Research Methods and Practices},
+  journal = {PLOS Biology},
+  volume  = {13},
+  number  = {10},
+  pages   = {e1002264},
+  year    = {2015},
+  doi     = {10.1371/journal.pbio.1002264}
+}
+
+% ============================================================
+% F. 臨床試験データの再解析
+% ============================================================
+
+@article{ebrahim2014reanalyses,
+  author  = {Ebrahim, Shanil and Sohani, Zahra N. and Montoya, Luis and Agarwal, Arnav and Thorlund, Kristian and Mills, Edward J. and Ioannidis, John P. A.},
+  title   = {Reanalyses of Randomized Clinical Trial Data},
+  journal = {JAMA},
+  volume  = {312},
+  number  = {10},
+  pages   = {1024},
+  year    = {2014},
+  doi     = {10.1001/jama.2014.9646}
+}
+
+% ============================================================
+% E. benchmark audit / benchmark critique（「弱いベースライン」系を含む）
+% ============================================================
+
+@inproceedings{dacrema2019progress,
+  author    = {Ferrari Dacrema, Maurizio and Cremonesi, Paolo and Jannach, Dietmar},
+  title     = {Are we really making much progress? {A} worrying analysis of recent neural recommendation approaches},
+  booktitle = {Proceedings of the 13th ACM Conference on Recommender Systems (RecSys '19)},
+  pages     = {101--109},
+  year      = {2019},
+  doi       = {10.1145/3298689.3347058},
+  note      = {プレプリント arXiv:1907.06902。各原著の評価手続きを保存したうえで単純ベースラインを追加する設計（本文 §2.2 で確認）}
+}
+
+@article{dacrema2021troubling,
+  author  = {Ferrari Dacrema, Maurizio and Boglio, Simone and Cremonesi, Paolo and Jannach, Dietmar},
+  title   = {A Troubling Analysis of Reproducibility and Progress in Recommender Systems Research},
+  journal = {ACM Transactions on Information Systems},
+  volume  = {39},
+  number  = {2},
+  pages   = {1--49},
+  year    = {2021},
+  doi     = {10.1145/3434185},
+  note    = {本文未読。設計の詳細は未確認}
+}
+
+@inproceedings{rendle2020ncf,
+  author    = {Rendle, Steffen and Krichene, Walid and Zhang, Li and Anderson, John},
+  title     = {Neural Collaborative Filtering vs. Matrix Factorization Revisited},
+  booktitle = {Fourteenth ACM Conference on Recommender Systems (RecSys '20)},
+  pages     = {240--248},
+  year      = {2020},
+  doi       = {10.1145/3383313.3412488}
+}
+
+@article{lin2019neuralhype,
+  author  = {Lin, Jimmy},
+  title   = {The Neural Hype and Comparisons Against Weak Baselines},
+  journal = {ACM SIGIR Forum},
+  volume  = {52},
+  number  = {2},
+  pages   = {40--51},
+  year    = {2019},
+  doi     = {10.1145/3308774.3308781}
+}
+
+@inproceedings{yang2019critically,
+  author    = {Yang, Wei and Lu, Kuang and Yang, Peilin and Lin, Jimmy},
+  title     = {Critically Examining the ``Neural Hype''},
+  booktitle = {Proceedings of the 42nd International ACM SIGIR Conference on Research and Development in Information Retrieval},
+  pages     = {1129--1132},
+  year      = {2019},
+  doi       = {10.1145/3331184.3331340}
+}
+
+@article{makridakis2018statistical,
+  author  = {Makridakis, Spyros and Spiliotis, Evangelos and Assimakopoulos, Vassilios},
+  title   = {Statistical and Machine Learning forecasting methods: Concerns and ways forward},
+  journal = {PLOS ONE},
+  volume  = {13},
+  number  = {3},
+  pages   = {e0194889},
+  year    = {2018},
+  doi     = {10.1371/journal.pone.0194889}
+}
+
+@misc{zeng2022transformers,
+  author       = {Zeng, Ailing and Chen, Muxi and Zhang, Lei and Xu, Qiang},
+  title        = {Are Transformers Effective for Time Series Forecasting?},
+  year         = {2022},
+  eprint       = {2205.13504},
+  archivePrefix= {arXiv},
+  note         = {AAAI 2023 掲載という情報があるが未確認}
+}
+
+@misc{shchur2018pitfalls,
+  author       = {Shchur, Oleksandr and Mumme, Maximilian and Bojchevski, Aleksandar and G{\"u}nnemann, Stephan},
+  title        = {Pitfalls of Graph Neural Network Evaluation},
+  year         = {2018},
+  eprint       = {1811.05868},
+  archivePrefix= {arXiv},
+  note         = {NeurIPS 2018 ワークショップ掲載という情報があるが未確認}
+}
+
+@misc{errica2019faircomparison,
+  author       = {Errica, Federico and Podda, Marco and Bacciu, Davide and Micheli, Alessio},
+  title        = {A Fair Comparison of Graph Neural Networks for Graph Classification},
+  year         = {2019},
+  eprint       = {1912.09893},
+  archivePrefix= {arXiv},
+  note         = {ICLR 2020 掲載という情報があるが未確認}
+}
+
+@misc{musgrave2020metriclearning,
+  author       = {Musgrave, Kevin and Belongie, Serge and Lim, Ser-Nam},
+  title        = {A Metric Learning Reality Check},
+  year         = {2020},
+  eprint       = {2003.08505},
+  archivePrefix= {arXiv},
+  note         = {ECCV 2020 掲載という情報があるが未確認}
+}
+
+@misc{blalock2020pruning,
+  author       = {Blalock, Davis and Gonzalez Ortiz, Jose Javier and Frankle, Jonathan and Guttag, John},
+  title        = {What is the State of Neural Network Pruning?},
+  year         = {2020},
+  eprint       = {2003.03033},
+  archivePrefix= {arXiv},
+  note         = {MLSys 2020 掲載という情報があるが未確認}
+}
+
+@misc{wang2026autobenchmarkaudit,
+  author       = {Wang, Junlin and Bianchi, Federico and Zhu, Shang and Nie, Fan and Kwon, Yongchan and Dhingra, Bhuwan and Zou, James},
+  title        = {Automated Benchmark Auditing for {AI} Agents and Large Language Models},
+  year         = {2026},
+  eprint       = {2605.26079},
+  archivePrefix= {arXiv}
+}
+
+@misc{siedler2026monolithic,
+  author       = {Siedler, Philipp D. and Sassoon, Jordan},
+  title        = {Benchmarks Are Not Monolithic: Sample-Level Auditing and Orchestration for {LLM} Evaluation},
+  year         = {2026},
+  eprint       = {2607.28801},
+  archivePrefix= {arXiv}
+}
+
+@misc{wu2026patchcorrectness,
+  author       = {Wu, Shuai and Feng, Yanna and Li, Yufang and Li, Xue and Wang, Zhijun and Liu, Bolun and Cai, Weilin},
+  title        = {Patch correctness in automated program repair: A five-dimensional evidence framework and cross-benchmark audit from classical repair to coding agents},
+  year         = {2026},
+  eprint       = {2611.10837},
+  archivePrefix= {arXiv},
+  note         = {表題末尾の "coding agents" は arXiv ページ記載による。"retrospective" の語は使われていない}
+}
+
+@misc{zhang2026doublemeasurement,
+  author       = {Zhang, Yonghong and Motaali, Shadi and Dinh, Vu Phong and Piroutiniya, Avin and L{\'o}pez de Vergara, Jorge E. and de Pedro, Luis and Correia, Ricardo and Parra, Isabel M. and Xie, Yong},
+  title        = {The Double Measurement Confound in Agent Benchmarks: De-Scaffolding, Ground-Truth Scoring, and Reliability Beyond the Mean},
+  year         = {2026},
+  eprint       = {2609.09218},
+  archivePrefix= {arXiv},
+  note         = {要旨に "retrospective self-audit" の語。exact phrase ではない}
+}
+
+@article{kalhor2026fourgate,
+  author  = {Kalhor, Reyhaneh},
+  title   = {An exploratory four-gate evidence profile for assessing benchmark integrity in clinical machine learning},
+  journal = {Intelligence-Based Medicine},
+  volume  = {17},
+  pages   = {100558},
+  year    = {2026},
+  doi     = {10.1016/j.ibmed.2026.100558},
+  note    = {本文は HTTP 403 で未読。Crossref の published 年は 2027 表記。"retrospective multi-dataset benchmark audit" の語の有無は未確認}
+}
+
+% ============================================================
+% 多重遺伝子摂動予測の分野（本研究と直接関係するベンチマーク・監査研究）
+% ============================================================
+
+@article{ahlmanneltze2025linear,
+  author  = {Ahlmann-Eltze, Constantin and Huber, Wolfgang and Anders, Simon},
+  title   = {Deep-learning-based gene perturbation effect prediction does not yet outperform simple linear baselines},
+  journal = {Nature Methods},
+  volume  = {22},
+  number  = {8},
+  pages   = {1657--1661},
+  year    = {2025},
+  doi     = {10.1038/s41592-025-02772-6},
+  note    = {本研究の出発点。Methods を確認した結果、各原著の分割ではなく自ら設計した共通条件での比較に近い}
+}
+
+@article{csendes2025benchmarking,
+  author  = {Csendes, Gerold and Sanz, Gema and Szalay, Krist{\'o}f Z. and Szalai, Bence},
+  title   = {Benchmarking foundation cell models for post-perturbation {RNA}-seq prediction},
+  journal = {BMC Genomics},
+  volume  = {26},
+  number  = {1},
+  pages   = {393},
+  year    = {2025},
+  doi     = {10.1186/s12864-025-11600-2},
+  note    = {本文未読。条件の扱いは未確認}
+}
+
+@article{kernfeld2025expression,
+  author  = {Kernfeld, Eric and Yang, Yunxiao and Weinstock, Joshua S. and Battle, Alexis and Cahan, Patrick},
+  title   = {A comparison of computational methods for expression forecasting},
+  journal = {Genome Biology},
+  volume  = {26},
+  number  = {1},
+  pages   = {388},
+  year    = {2025},
+  doi     = {10.1186/s13059-025-03840-y},
+  note    = {本文未読。条件の扱いは未確認}
+}
+
+@article{vinas2026systema,
+  author  = {Vi{\~n}as Torn{\'e}, Ramon and Wiatrak, Maciej and Piran, Zoe and Fan, Shuyang and Jiang, Liangze and Teichmann, Sarah A. and Nitzan, Mor and Brbi{\'c}, Maria},
+  title   = {Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation},
+  journal = {Nature Biotechnology},
+  volume  = {44},
+  number  = {6},
+  pages   = {1050--1059},
+  year    = {2026},
+  doi     = {10.1038/s41587-025-02777-8},
+  note    = {Crossref の print 年は 2026。オンライン公開は 2025 年とする二次情報があるが未確認}
+}
+
+@article{miller2026calibrated,
+  author  = {Miller, Henry E. and Mejia, Gabriel M. and Leblanc, Francis J. A. and Swain, Brendan and Wang, Bo and de Lima Camillo, Lucas Paulo},
+  title   = {Deep learning perturbation models can outperform baselines on calibrated metrics},
+  journal = {Nature Biotechnology},
+  year    = {2026},
+  doi     = {10.1038/s41587-026-03307-w},
+  note    = {巻号・ページは Crossref に未登録（オンライン先行と見られる）}
+}
+
+@misc{miller2025calibratedpreprint,
+  author = {Miller, Henry E. and Mejia, Gabriel M. and Leblanc, Francis J. A. and Wang, Bo and Swain, Brendan and de Lima Camillo, Lucas Paulo},
+  title  = {Deep Learning-Based Genetic Perturbation Models \emph{Do} Outperform Uninformative Baselines on Well-Calibrated Metrics},
+  year   = {2025},
+  howpublished = {bioRxiv},
+  doi    = {10.1101/2025.10.20.683304},
+  note   = {miller2026calibrated のプレプリント版}
+}
+
+@misc{mejia2025diversity,
+  author       = {Mejia, Gabriel M. and Miller, Henry E. and Leblanc, Francis J. A. and Wang, Bo and Swain, Brendan and de Lima Camillo, Lucas Paulo},
+  title        = {Diversity by Design: Addressing Mode Collapse Improves {scRNA}-seq Perturbation Modeling on Well-Calibrated Metrics},
+  year         = {2025},
+  eprint       = {2506.22641},
+  archivePrefix= {arXiv}
+}
+
+@misc{wenteler2024perteval,
+  author = {Wenteler, Aaron and Occhetta, Martina and Branson, Nikhil and Curean, Victor and Huebner, Magdalena and Dee, William and Connell, William and Chung, Siu Pui and Hawkins-Hooker, Alex and Ektefaie, Yasha and Vald{\'e}z C{\'o}rdova, C{\'e}sar Miguel and Gallagher-Syed, Amaya},
+  title  = {{PertEval-scFM}: Benchmarking Single-Cell Foundation Models for Perturbation Effect Prediction},
+  year   = {2024},
+  howpublished = {bioRxiv},
+  doi    = {10.1101/2024.10.02.616248},
+  note   = {NeurIPS 2024 および ICML 2025 のページが検索に現れたが、最終掲載媒体は未確認}
+}
+
+@misc{wu2024perturbench,
+  author       = {Wu, Yan and Wershof, Esther and Schmon, Sebastian M. and Nassar, Marcel and Osi{\'n}ski, B{\l}a{\.z}ej and Eksi, Ridvan and Yan, Zichao and Stark, Rory and Zhang, Kun and Graepel, Thore},
+  title        = {{PerturBench}: Benchmarking Machine Learning Models for Cellular Perturbation Analysis},
+  year         = {2024},
+  eprint       = {2408.10609},
+  archivePrefix= {arXiv}
+}
+
+@misc{gaudelet2024saltpeper,
+  author       = {Gaudelet, Thomas and Del Vecchio, Alice and Carrami, Eli M. and Cudini, Juliana and Kapourani, Chantriolnt-Andreas and Uhler, Caroline and Edwards, Lindsay},
+  title        = {Season combinatorial intervention predictions with Salt \& Peper},
+  year         = {2024},
+  eprint       = {2404.16907},
+  archivePrefix= {arXiv}
+}
+
+@article{peidli2024scperturb,
+  author  = {Peidli, Stefan and Green, Tessa D. and Shen, Ciyue and Gross, Torsten and Min, Joseph and Garda, Samuele and Yuan, Bo and Schumacher, Linus J. and Taylor-King, Jake P. and Marks, Debora S. and Luna, Augustin and Bl{\"u}thgen, Nils and others},
+  title   = {{scPerturb}: harmonized single-cell perturbation data},
+  journal = {Nature Methods},
+  volume  = {21},
+  number  = {3},
+  pages   = {531--540},
+  year    = {2024},
+  doi     = {10.1038/s41592-023-02144-y}
+}
+
+@misc{wang2026reliable,
+  author = {Wang, Xi and Kuipers, Jack and Hugi, Florian and Platt, Randall J. and Beerenwinkel, Niko},
+  title  = {Reliable single-cell perturbations explain and improve model performance},
+  year   = {2026},
+  howpublished = {bioRxiv},
+  doi    = {10.64898/2026.08.11.744177},
+  note   = {各ベンチマークの原尺度を保存して再スコアリングするが、著者公表の結果表を直接使用し再実行はしていない（Methods で確認）。本研究と部分的に重複}
+}
+
+@misc{shoeibi2026prereg,
+  author       = {Shoeibi, Mehrdad and Yousefi, Niloofar},
+  title        = {Pre-Registered External Evaluation Yields a Consistent Partial-Replication Category across Three Transcriptomic Foundation Models},
+  year         = {2026},
+  eprint       = {2608.26170},
+  archivePrefix= {arXiv},
+  note         = {事前登録した外部評価。共通条件型で、多重摂動と加法ベースラインは扱っていない（要旨で確認）}
+}
+
+@misc{souza2026simple,
+  author       = {Souza, Huan and Mehta, Pankaj},
+  title        = {Simple models outperform single-cell foundation models on downstream benchmarks},
+  year         = {2026},
+  eprint       = {2602.16696},
+  archivePrefix= {arXiv},
+  note         = {本文未読}
+}
+
+@misc{chen2026harmonised,
+  author       = {Chen, Sally and Zahedi, Roxana and Chhuo, Lucy and Nguyen, Ricky and BaghGolshani, Marjan and Grosser, Mark and Yang, Min and Farbehi, Nona and Lovell, Nigel and Argha, Ahmadreza and Porntaveetus, Thantrira and Vafaee, Fatemeh and Ye, Youqiong and Alinejad-Rokny, Hamid},
+  title        = {Harmonised benchmarking of foundation models for single-cell and spatial transcriptomics reveals context-dependent generalisation},
+  year         = {2026},
+  eprint       = {2607.17227},
+  archivePrefix= {arXiv},
+  note         = {本文未読}
+}
+
+@misc{xia2026ablatecell,
+  author       = {Xia, Xue and Yao, Chengkai and Tsoi, Mingyu and Mao, Xinjie and Huang, Wenxuan and Wei, Jiaqi and Wu, Hao and Tan, Cheng and Yu, Lang and Yang, Yuejin and Liu, Mengdi and Sun, Siqi and Gao, Zhangyang},
+  title        = {{AblateCell}: A Reproduce-then-Ablate Agent for Virtual Cell Repositories},
+  year         = {2026},
+  eprint       = {2604.19606},
+  archivePrefix= {arXiv},
+  note         = {本文未読}
+}
+
+@misc{chen2026publications,
+  author       = {Chen, Yiqun T. and Matthias, Jan and Yao, Jianing and Zhao, Hongyu Eric and Hicks, Stephanie C.},
+  title        = {Publications as benchmarks: auditing {AI} agents on spatial transcriptomics alignment},
+  year         = {2026},
+  eprint       = {2611.11796},
+  archivePrefix= {arXiv},
+  note         = {本文未読}
+}

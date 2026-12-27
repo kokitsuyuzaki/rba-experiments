@@ -1,0 +1,5 @@
+matrix	correction	stat	total_sq	proj_sq	perp_sq	proj_frac	perp_frac	sd_proj_frac
+eps_observed_pseudobulk	none	exact_orthogonal	1179.77	903.937	275.829	0.7662	0.2338	
+eps_observed_splithalf_mean	none	exact_orthogonal	1179.98	904.001	275.975	0.766118	0.233882	
+eps_true_noise_corrected	splithalf_crossproduct	exact_orthogonal	894.658	695.121	199.537	0.776968	0.223032	0.00150734
+isotropic_null_reference	none	exact_orthogonal				0.541989	0.458011	0.00229269

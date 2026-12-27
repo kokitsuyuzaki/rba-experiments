@@ -1,0 +1,5 @@
+matrix	PR	erank	n90	n50	top1_frac	neg_frac
+eps_observed(splithalf mean)	8.11349	93.8292	46	4	0.314394	0
+eps_true(noise corrected)	5.24304	47.8879	18	2	0.396244	0.0315507
+eps_true projected onto gene-additive space	4.86553	32.3933	14	2	0.410672	0.0151867
+eps_true orthogonal complement	4.62749	26.6118	12	2	0.418857	0.0271929

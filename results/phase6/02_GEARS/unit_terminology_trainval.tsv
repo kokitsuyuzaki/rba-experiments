@@ -1,0 +1,16 @@
+seed	sg	n	tr_miss0	tr_miss1	tr_miss2	tv_miss0	tv_miss1	tv_miss2
+1	combo_seen0	9	0	0	9	0	0	9
+1	combo_seen1	43	0	40	3	0	43	0
+1	combo_seen2	19	15	4	0	19	0	0
+2	combo_seen0	12	0	0	12	0	0	12
+2	combo_seen1	52	0	50	2	0	52	0
+2	combo_seen2	16	15	1	0	16	0	0
+3	combo_seen0	4	0	0	4	0	0	4
+3	combo_seen1	51	0	42	9	0	51	0
+3	combo_seen2	19	9	10	0	19	0	0
+4	combo_seen0	4	0	0	4	0	0	4
+4	combo_seen1	52	0	48	4	0	52	0
+4	combo_seen2	18	12	5	1	18	0	0
+5	combo_seen0	3	0	0	3	0	0	3
+5	combo_seen1	56	0	50	6	0	56	0
+5	combo_seen2	18	13	5	0	18	0	0

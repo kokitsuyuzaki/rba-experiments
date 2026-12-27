@@ -1,0 +1,35 @@
+{
+ "paper": "02_GEARS",
+ "phase": "6 §3.1",
+ "date": "2026-12-27",
+ "adopted_convention": {
+  "evaluation_genes": "adata.uns['top_non_dropout_de_20'] (per-condition 20 genes); gears/inference.py:261 non_dropout_analysis; metric column mse_top20_de_non_dropout (inference.py:352-354)",
+  "denominator": "Fig.2f constant = mean over the 5 reproduced No-Perturb runs of the per-run mean of mse_top20_de_non_dropout over ALL combo_seen2 test conditions = 0.647798 (GEARS_misc/paper/Fig2f.ipynb cells 11-13)",
+  "aggregation": "numerator = per-seed unweighted mean over the applicable conditions (gears/gears.py:646-651) -> divide by the constant -> unweighted mean over the 5 seeds. mean-of-ratios == ratio-of-means because the denominator is a constant."
+ },
+ "condition_set": "combo_seen2, Additive-Single/Regression applicable subset, train scope; n = 15,15,9,12,13 of 19,16,19,18,18",
+ "final_values_normalized": {
+  "GEARS": 0.220115,
+  "Additive-Single": 0.078104,
+  "Additive-Regression": 0.059194,
+  "No-Perturb": 1.050367
+ },
+ "final_values_raw_mse_top20_de_non_dropout": {
+  "GEARS": 0.14259,
+  "Additive-Single": 0.050596,
+  "Additive-Regression": 0.038345,
+  "No-Perturb": 0.680426
+ },
+ "old_reported_values": {
+  "GEARS": 0.22,
+  "Additive-Single": 0.078,
+  "Additive-Regression": 0.059
+ },
+ "max_relative_difference_to_old": 0.0033,
+ "correction_needed": false,
+ "verdict": "逆転 (unchanged); CI excludes 0 in all 24 gene-set x scale x scope x model combinations, all 5 per-split deltas negative",
+ "phase5_discrepancy_causes": [
+  "denominator axis D1 (Fig.2f constant) was never enumerated",
+  "pivot_table(index=['additive_model','seed']) silently averaged the train and trainval scopes (aggfunc='mean')"
+ ]
+}

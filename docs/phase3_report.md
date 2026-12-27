@@ -55,7 +55,7 @@ GEARS 系の simulation 分割を使う論文では、これは実質的に **co
 | # | 手法 | 主要評価単位 | Additive-Single | Additive-Regression |
 |---|---|---|---|---|
 | 01 | CPA | OOD 組合せ・DEG R²（中央値集計） | **逆転** | **逆転** |
-| 02 | GEARS | Fig.2f 0/2 unseen・正規化 MSE | **逆転** | **逆転** |
+| 02 | GEARS | Fig.2f 0/2 unseen (combo_seen2) の適用可能部分集合・正規化 MSE<sup>†</sup> | **逆転** | **逆転** |
 | 03 | AttentionPert | seen 2/2・MSE と ρΔ | 評価尺度によって異なる | **逆転** |
 | 04 | scGPT | combo_seen2・Pearson_delta (+de) | **逆転** | **逆転** |
 | 05 | scFoundation | combo_seen2・MSE top20DE と frac_in_range | **逆転** | **逆転** |
@@ -95,6 +95,7 @@ GEARS 系の simulation 分割を使う論文では、これは実質的に **co
 - 「単一指標で加法モデルが勝ったことだけを理由に、原著の全主張が否定されたとは判定しない」に従い、以下は**原著の主張全体が否定されたとは判定していない**:
   - **17 SAMS-VAE**: 原著の主根拠である Relative IWELBO は決定論的な加法予測に定義できないため「判定不能（評価尺度が加法モデルに定義不能）」。ATE-Pearson の 8 セルがすべて逆転でも、C1 全体の否定とはしない。
   - **04 scGPT・05 scFoundation・15 scGenePT・16 SC-MAMBA2**: 判定できたのは test 条件の 12%（04）、combo_seen2 のみ（05・15・16）であり、原著が主張した pooled 全条件での優位性そのものは加法比較不能。
+  - **02 GEARS**（<sup>†</sup> 2026-12-27 追記、Phase 6 §3.1）: 判定できたのは Fig. 2f の 3 サブグループのうち 0/2 unseen（combo_seen2）のみ、かつその中の Additive-Single 適用可能部分集合（train 範囲で 5 split 合計 90 条件中 64 条件 = 71.1%、split あたり 47–94%）である。1/2 unseen・2/2 unseen は加法モデルを定義できず（適用 0 件）、**原著の主張の中心である未観測遺伝子を含む汎化そのものは加法比較不能**。機械可読な出力（`results/02_GEARS/claim_audit_provisional.tsv`）はすべて combo_seen2 上であり、これが正。初版の「Fig.2f 0/2 unseen・正規化 MSE」という記載は、Phase 2 の再現対象（Fig. 2f 全体）と Phase 3 の判定単位（combo_seen2 の適用可能部分集合）を同じ欄に書いたもので、判定単位を実際より広く読ませるものだった（`docs/phase6/gears_normalized_mse.md` §8.1）。
   - **07 AIDO.Cell**: 判定できたのは Table 4 の 4 列中 1 列・109 条件中 9 条件のみ。「AIDO.Cell が GEARS を上回る」という主張自体は再現値でも 4 列すべてで成立している。
 - **01 CPA**: 原著は Norman で CPA の優位性を主張していない（linear と「on par」）。したがって「主張が覆った」のではなく、原著が「同程度」と評価した位置づけが、効果の和を取る加法モデルを並べると「CPA が劣る」に変わる、という結果である。原著の `linear` は 2 つの単独効果の**平均**であり、和より一貫して弱いことも記録した。
 - **08 Scouter・13 biolord（Single）**: CI が 0 を含むため「明確な差なし」とした。同等性マージンを設定していないので「同等」とは書いていない。点推定での順位逆転は別欄に記録している（08 は Regression の 6 単位中 4 単位で順位逆転・非有意）。
@@ -104,7 +105,7 @@ GEARS 系の simulation 分割を使う論文では、これは実質的に **co
 | # | 尺度（向き） | A（再現値） | B\*（再現値） | Additive-Single | Additive-Regression |
 |---|---|---|---|---|---|
 | 01 | DEG R² ↑ | CPA 0.915 | linear 0.938 | 0.974 | 0.983 |
-| 02 | 正規化 MSE ↓ | GEARS 0.220 | — | 0.078 | 0.059 |
+| 02 | 正規化 MSE ↓<sup>‡</sup> | GEARS 0.220 | — | 0.078 | 0.059 |
 | 03 | MSE ↓ / ρΔ ↑ | AttentionPert 0.122 / 0.690 | — | 0.068 / 0.909 | 0.042 / 0.901 |
 | 04 | Pearson_delta +de ↑ | scGPT 0.876 | GEARS 0.796 | 0.967 | 0.970 |
 | 05 | MSE top20DE ↓ | scFoundation 0.0784 | GEARS 0.0929 | 0.0321 | 0.0184 |
@@ -122,6 +123,8 @@ GEARS 系の simulation 分割を使う論文では、これは実質的に **co
 | 17 | ATE-Pearson ↑ | SAMS-VAE 0.670–0.714 | CVAE 0.689–0.720 | 0.885 | 0.834–0.885 |
 
 ↑ は大きいほど良い、↓ は小さいほど良い。06・09・10・11・16 の A 列は再現値が無いため判定不能であり、これらの行は**比較ではなく参考値**である。
+
+<sup>‡</sup> 2026-12-27 追記（Phase 6 §3.1）: 02 の正規化 MSE は、`mse_top20_de_non_dropout`（評価遺伝子 `adata.uns['top_non_dropout_de_20']`）を、**再現した No-Perturb 5 run の全 combo_seen2 条件平均 0.6478**（原著 Fig. 2f と同一の定数）で割り、split ごとに条件単位平均を取ってから 5 split 平均したものである。正規化 MSE は `cell-gears` パッケージには存在せず、作図側（`GEARS_misc/paper/Fig2f.ipynb` セル 11–13）にのみ定義される。本研究側の規約は `scripts/papers/02_GEARS/analyze.py` L99–105・L258–262 と `docs/audits/02_GEARS.md` §6.3 に記録されている。評価遺伝子 3 通り × 分母 3 通り × 集計順序 2 通りの全組合せの検証は `docs/phase6/gears_normalized_mse.md`、機械可読な値は `results/phase6/02_GEARS/norm_mse_all_combinations.tsv`。**この 3 値は元データから再現でき、修正は不要である**（再計算値 0.220115 / 0.078104 / 0.059194、最大相対差 0.33% = 丸め）。
 
 ### 4.1 Additive-Single が負けた例
 

@@ -208,6 +208,21 @@ unconditionally.**
 5. Where uncertainty cannot be adequately estimated (e.g. a handful of applicable conditions, no
    repetition), the constraint is stated and **no test-based conclusion is drawn**.
 
+**What the gene-cluster bootstrap is and is not used for.** Rule 3 designates it a sensitivity analysis
+for studies with one or two splits; it is not a decision rule, and no verdict in this paper was derived
+from it. After the verdicts were fixed we nevertheless re-estimated every primary comparison under it,
+including the studies with three or more splits for which rule 3 does not call for it, in order to report
+how far the verdicts depend on the independence assumption (`results/phase7/verdict_robustness.tsv`,
+Supplementary Table S4d). That re-estimation is post hoc relative to the plan and is reported as such.
+Two properties of it must be read carefully. First, in the six studies whose reported estimator is
+already a condition-level paired bootstrap (scGPT, scFoundation, AIDO.Cell, GenePert, scGenePT,
+SC-MAMBA2), a *combination*-level bootstrap is the same estimand and differs only by Monte-Carlo error,
+whereas in the six whose reported estimator is a t interval over splits it also changes the aggregation
+unit — so a change there cannot be attributed to clustering alone. Second, condition-level clustering is
+inert in the studies that contribute one observation per condition, because each condition is then its
+own cluster; gene-level clustering is not inert in any of them, since conditions always share perturbed
+genes.
+
 ### S4.3 Multiplicity
 
 The metric and subgroup underlying the original claim were designated the **primary comparison** at the
@@ -262,6 +277,20 @@ statements, three events are counted with their own denominators:
 
 ## S6. Metric audit
 
+### S6.0 Evaluation pack — the unit of every pack-level denominator
+
+An **evaluation pack** is one study × one dataset × that study's own evaluation condition set (its split,
+its subgroup definition and its control source). A pack may carry more than one evaluation gene list —
+biolord and GeneCompass each carry two — and one study may contribute more than one pack: GenePert
+contributes two, Norman2019 and Wessels2023. The cohort of 17 studies therefore yields **18 packs**, of
+which **14 contain the study's own prediction** (GeneCompass, scLong, PertAdapt and TxPert do not). Which
+packs enter which analysis depends on what that analysis needs, so the denominators differ and we give
+both counts wherever they do: the rank-change analysis covers 17 packs from 16 studies (TxPert has no
+rank table), the No-Change discrimination analysis 18 packs from 17 studies, the undefined-value and
+degenerate-gene analyses the 14 packs that carry a top-20 DE gene list, and the degenerate-condition
+evidence the 9 packs that contain such conditions. Pack-level and study-level counts are never pooled
+into one rate. The full inventory is Supplementary Table S6c.
+
 ### S6.1 Inventory
 
 Every metric used in the 17 studies was inventoried by family, evaluation unit, aggregation method,
@@ -300,7 +329,7 @@ metric defect).
 inappropriate.** M2 claims are supported by pairing a synthetic diagnostic with a real-data instance of the
 same failure.
 
-### S6.5 Pre-registered operationalisations
+### S6.5 Operationalisations specified in advance
 
 - *Rank changes with the metric*: the rank under the original primary metric is compared pairwise against
   ranks under other metrics × gene sets; a pair counts if its order reverses at the point estimate.
@@ -492,7 +521,9 @@ intervals are wide.
 Synthetic data were generated under several structures for ε (gene-additive, bilinear low-rank, sparse,
 unstructured, none) crossed with training size and noise level, with the decision rules fixed before any
 numbers were inspected. **A positive ε R² does not establish that non-additive effects were learned**:
-with ε exactly zero (noise only), Additive-Regression reaches ε R² up to 0.58. This null level is used to
+with ε exactly zero (noise only), Additive-Regression reaches ε R² of 0.415 on average and 0.583 at most
+across the 21 runs of this control; the separate simulation grid of Results 7 gives 0.533 at 1,000 and
+0.56 at 10,000 training combinations in a single run. This null level is used to
 calibrate every positive ε R² reported.
 
 **Extrapolation is not performed.** How many combinations would be needed to recover the component of ε

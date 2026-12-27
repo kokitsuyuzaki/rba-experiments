@@ -10,30 +10,25 @@ Correspondence: [EMAIL — to be completed]
 
 ## Abstract
 
-Models that predict transcriptome-wide responses to combinations of genetic perturbations have
-proliferated, but each is evaluated in a benchmark of its own design. We carried out a retrospective
-benchmark audit of 17 such studies: rather than pooling the methods into one common comparison, we
-reproduced each study's own benchmark and added the additive baselines it omitted under that study's own
-split, preprocessing, expression space, evaluation genes and metric.
+Models predicting transcriptome-wide responses to genetic perturbation combinations have
+proliferated, each evaluated in a benchmark of its own design. We audited 17 such studies
+retrospectively: rather than pool the methods into one comparison, we reproduced each study's own
+benchmark and added the additive baselines it omitted, under that study's own split, preprocessing,
+expression space, evaluation genes and metric.
 
-Seven studies reproduced with the official implementation and nine reproduced the published conclusion;
-six satisfied both and five could not be audited. Adding the sum of observed single-gene effects and a
-ridge main-effects model reversed the overall verdict in 7 and 10 of 17 studies, and no study's own
-method was better overall than both baselines, though two were better on particular metrics. Far fewer
-specific published claims ceased to be supported — 0 of 16 and 1 of 16, and that one not robust to a
-stricter dependence assumption — because the additive baselines cannot be computed for the subgroups
-these benchmarks emphasise. That gap is coverage, not performance.
+Five studies could not be audited. Adding the sum of observed single-gene effects and a ridge
+main-effects model reversed the overall verdict in 7 and 10 of 17 studies. In the 12 auditable studies no
+study's own method beat both baselines overall where the baselines apply — predominantly `combo_seen2`,
+not the subgroup these benchmarks emphasise — though two won on particular metrics. Far fewer specific published claims ceased to be supported (0 and 1 of 16, the latter not robust
+to a stricter dependence assumption); that gap is coverage, not performance.
 
-Non-additive effects are not small (median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430) and survive subtraction of the
-expected cell-sampling error in all 131 combinations, yet none of 14 audited method variants predicts
-them better than assuming they are zero. In the 3 studies whose error could be placed on the same scale,
-cell-sampling error accounts for only 2.4–9.5% of the additive residual, and that floor, estimated
-without biological replicates, is an underestimate.
-
-Learning curves do not saturate, and the shape of perturbation coverage alone moves error by 7–17% at a
-fixed number of training combinations. All 17 studies use one experiment as their primary data, so these
-are 17 benchmark designs applied to one experiment rather than 17 independent validations. The results
-argue for better baselines, better-specified evaluation and broader perturbation coverage.
+Non-additive effects are not small (median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430 over all genes, 0.259 on the top-20
+differentially expressed genes these benchmarks score), and their point estimates stay positive in all
+131 combinations after subtracting expected cell-sampling error — point estimates, not
+per-combination tests. Yet none of 14 audited method variants predicts ε better than Additive-Single, the baseline that
+assumes it is zero. In 3 studies placed on a common scale, cell-sampling error explains only 2.4–9.5%
+of the additive residual, and that floor, estimated without biological replicates, is optimistic.
+Learning curves do not saturate, and all 17 studies audit one experiment.
 
 ---
 
@@ -102,10 +97,13 @@ are reported whether or not they were found.
 
 ### 1. A retrospective benchmark audit of 17 studies
 
-**Cohort.** We audited 17 studies in two strata: an initial 11 [@cpa_lotfollahi_2023; @gears_roohani_2024; @attentionpert_bai_2024; @scgpt_cui_2024; @scfoundation_hao_2024; @genecompass_yang_2024; @aidocell_ho_2024; @scouter_zhu_2025; @sclong_bai_2026; @pertadapt_bai_2026; @txpert_wenkel_2025] and 6 added later as studies that explicitly evaluate multi-gene perturbations [@sclambda_wang_2024; @biolord_piran_2024; @genepert_chen_2024; @scgenept_istrate_2024; @scmamba2_zhao_2024; @samsvae_bereket_2023]. **The two strata were selected by different criteria and are reported separately throughout; we
+**Cohort** (Supplementary Tables S1, S1b). We audited 17 studies in two strata: an initial 11 [@cpa_lotfollahi_2023; @gears_roohani_2024; @attentionpert_bai_2024; @scgpt_cui_2024; @scfoundation_hao_2024; @genecompass_yang_2024; @aidocell_ho_2024; @scouter_zhu_2025; @sclong_bai_2026; @pertadapt_bai_2026; @txpert_wenkel_2025] and 6 added later as studies that explicitly evaluate multi-gene perturbations [@sclambda_wang_2024; @biolord_piran_2024; @genepert_chen_2024; @scgenept_istrate_2024; @scmamba2_zhao_2024; @samsvae_bereket_2023]. **The two strata were selected by different criteria and are reported separately throughout; we
 do not treat the 17 as a random sample of the literature.** No study was dropped from the cohort: studies
-that could not be run remain in every denominator, with the reason recorded (Fig. 1b), so no rate in this
-paper is computed over "the studies that worked".
+that could not be run remain in the denominator of every verdict, with the reason recorded (Fig. 1b).
+Several later quantities are nevertheless restricted by what could be computed rather than by the cohort
+— a study's MSE can only be compared with the noise floor where both exist on the same conditions, for
+instance — and wherever that happens we give the restricted denominator, name the studies in it, and do
+not present the resulting range as an audit-wide rate.
 
 **The audit design** (Fig. 1a). A conventional benchmark study collects methods into one common evaluation
 — common data, common split, common metric — and reports a ranking. A retrospective benchmark audit
@@ -120,11 +118,24 @@ benchmark.
 the cohort there is one cell line, one perturbation modality, and **no triple-or-higher perturbation
 anywhere**. Norman2019's two-gene coverage is 2.40% of the pairs that could be formed from its 105
 single-gene perturbations (Fig. 6a) (5.0% restricted to the 73 genes that appear in a pair). The 17 studies use 8
-distinct preprocessing variants of this one experiment, reducible to 7 distinct contents (10 files and 8
-contents including data prepared for comparator methods); we do not count these as 8 datasets. Two
+distinct preprocessing variants of this one experiment, reducible to 7 distinct contents; counting the files prepared for the
+comparator methods as well, there are 10 files carrying 8 distinct contents (Supplementary Table S1b).
+We do not count these as 8 datasets. Two
 further experiments (Replogle2020, K562 CRISPRi [@replogle_2020]; Wessels2023, THP-1 Cas13d
 [@wessels_2023]) appear in this work only as
-additional analyses, never as reproductions of a published benchmark.
+additional analyses, never as reproductions of a published benchmark. One boundary needs stating, because
+a single study straddles it: GenePert claims Wessels2023 as well as Norman2019, and our failure to
+reproduce it there is reported in the reproduction axis of Results 2, but it is excluded from every
+additive-comparison verdict, which is scoped to Norman2019 alone.
+
+**Nor are there 17 independent designs.** Crossing the preprocessing content group, the split-generator
+family and the mapped primary metric gives **10 distinct combinations across the 17 studies**; at the
+finer grain of exact split-generator code and version together with the gene set it gives 15
+(Supplementary Table S1c). Twelve of the 17 generate their splits with a
+GEARS-lineage `DataSplitter`, 10 run the same official evaluation code (`gears/inference.py`), 11 contain
+the GEARS-lineage undefined-value substitution described in Results 4, and the single largest design —
+GEARS preprocessing, GEARS split, Pearson-delta on the top-20 DE genes — covers four studies. The heterogeneity this audit preserves is real, but it is concentrated on a small number of
+shared evaluation pipelines rather than spread over 17 independent ones.
 
 Consequently, every aggregate below is a count over benchmark designs applied to one experiment, not a
 count of independent biological evidence.
@@ -134,19 +145,21 @@ count of independent biological evidence.
 We separate two facts that are routinely merged into a single "reproduction rate": where the
 code we ran came from (Fig. 2a) and whether the published conclusion held when we ran it (Fig. 2b).
 
-**Provenance of the implementation.** Reproduced with the official implementation: 7/17 (GEARS,
+**Provenance of the implementation** (Supplementary Table S2a). Reproduced with the official
+implementation: 7/17 (GEARS,
 AttentionPert, scFoundation, Scouter, scLAMBDA, scGenePT, SAMS-VAE). With minimal fixes to the official
 implementation: 3/17 (CPA, scGPT, biolord). Reimplemented where code was unavailable: 2/17 (AIDO.Cell,
 GenePert). Ran but could not reproduce: 1/17 (SC-MAMBA2). Could not run: 4/17 (GeneCompass, scLong,
 PertAdapt, TxPert).
 
-**Whether the conclusion reproduced.** Held: 9/17 (CPA, GEARS, scGPT, scFoundation, AIDO.Cell,
+**Whether the conclusion reproduced** (Supplementary Table S2b). Held: 9/17 (CPA, GEARS, scGPT, scFoundation, AIDO.Cell,
 Scouter, scLAMBDA, scGenePT, SAMS-VAE). Held on one dataset only: 1/17 (GenePert — held on Norman2019,
 not reproduced on Wessels2023). Partly held: 2/17 (AttentionPert, biolord). Did not hold: 1/17
 (SC-MAMBA2). Undecidable because the study could not be run: 2/17 (GeneCompass, TxPert). Undecidable
 because it was not run, on compute-cost grounds: 2/17 (scLong, PertAdapt).
 
-**Both axes clean — official implementation and conclusion held — in 6/17 studies** (GEARS,
+**Both axes clean — official implementation and conclusion held — in 6/17 studies** (Supplementary
+Table S2c) (GEARS,
 scFoundation, Scouter, scLAMBDA, scGenePT, SAMS-VAE). We report this intersection explicitly rather than
 collapsing the two axes, and we do not describe either the 7 or the 9 alone as "reproduced".
 
@@ -169,9 +182,22 @@ all conditions in the training scope, with no interaction terms, selecting λ by
 the training scope only**. Both are treated as independent competing methods and judged separately; we
 never report whichever did better on test as "the additive model".
 
-**Applicability is the central result of this section** (Fig. 2c). The additive baselines could be added to
-at least one test condition in 17/17 studies, but to all test conditions in only 2/17 (CPA and
-SAMS-VAE). At the level of test conditions the applicable fraction ranges from 12.1% (scGPT, 14 of 116
+**Only one of the two assumes that non-additivity is zero.** Additive-Single predicts ε̂ = 0 by
+construction. Additive-Regression fits its main effects to *all* conditions in the training scope,
+multi-gene conditions included, so it can absorb the gene-additive part of ε into re-parameterised main
+effects and its ε̂ is not identically zero (Results 5 and 7 quantify this). Where the distinction matters
+we therefore name the baseline rather than writing "the additive baselines".
+
+Three reference models recur below and are defined once here: **No-Change** predicts the control mean for
+every condition (equivalently, zero effect); **No-Perturb** is the same prediction under the name used in
+the GEARS lineage, where it supplies the denominator of the normalised MSE; **Ctrl** is the label the
+released evaluation code uses for it. **Train Mean** predicts the mean over the training conditions.
+
+**Applicability** (Fig. 2c, Supplementary Table S3). The additive baselines could be *computed* for at
+least one test condition in 17/17 studies, and for all test conditions in only 2/17 (CPA and SAMS-VAE).
+Applicability is a property of the split alone; a *comparison* additionally needs the study's own
+predictions, which exist for the 12 studies that could be reproduced, so the five undecidable studies
+appear in the applicability column but in no comparison. At the level of test conditions the applicable fraction ranges from 12.1% (scGPT, 14 of 116
 conditions) to 100%; we do not average this across studies, because the denominator differs per study, and
 GEARS has no single value because its condition count varies by split.
 
@@ -202,14 +228,18 @@ unseen gene — and excluded them, re-aggregating the original method on the sam
 
 Even the definition of `combo_seen2` requires care. Counting rather than assuming, the label
 "0/2 unseen" = `combo_seen2` = 90 conditions across five GEARS splits. At the train+validation scope the
-label agrees exactly with the observed singles (90/254/32 on the diagonal). **On train alone, 26 of those
+label agrees exactly with the observed singles: cross-tabulating the split label against the observed
+singles puts all conditions on the diagonal (90 `combo_seen2`, 254 `combo_seen1`, 32 `combo_seen0`). **On train alone, 26 of those
 90 conditions (28.9%) have one more missing single than the label implies**, because the second stage of
 the GEARS split moves some training genes' singles into validation while the label is defined on the first
 stage. Additive-Single is applicable to 64/90 on train and 90/90 on train+validation. We report all
 results on the applicability level, not the label level.
 
-**Three events, counted separately** (Fig. 2d). Because "an additive baseline scored better" and "the
-paper's claim is overturned" are different statements, we count three events with their own denominators.
+**Three events, counted separately** (Fig. 2d, Table 1, Supplementary Tables S4a–S4c). Because "an
+additive baseline scored better" and "the paper's claim is overturned" are different statements, we count
+three events with their own denominators.
+
+**Table 1 | The three events, each with its own denominator.**
 
 | Event | Additive-Single | Additive-Regression |
 |---|---|---|
@@ -218,6 +248,32 @@ paper's claim is overturned" are different statements, we count three events wit
 | — of which: every original comparator was re-run | **4 / 17** | **4 / 17** |
 | **E3 (strict)** the original superiority claim is no longer supported | **0 / 16** | **1 / 16** |
 | **E3 (broad)** rank reversal within the auditable evaluation units | 6 / 16 | 9 / 16 |
+
+In every row of Table 1 the five studies that could not be reproduced (GeneCompass, scLong, PertAdapt,
+TxPert, SC-MAMBA2) are counted in the denominator and never in the numerator: for those five no additive
+comparison exists at all, and a "no" in this table means "not demonstrated", not "the original method
+won". The E3 rows have denominator 16 rather than 17 because CPA makes no superiority claim on
+Norman2019, not because any unreproducible study was dropped.
+
+**How much each verdict rests on, and what a stricter dependence assumption does to it** (Supplementary
+Table S4d). Each verdict in Table 1 is built on 9–131 applicable evaluation conditions per study (median
+54 distinct perturbation combinations; the smallest are scFoundation and AIDO.Cell with 9, the largest
+CPA with 131). Because the same perturbed genes recur across conditions, we re-estimated every primary
+comparison twice more: with a paired bootstrap over perturbation combinations, and with the gene-cluster
+bootstrap the analysis plan specifies as a sensitivity analysis for gene sharing. Intervals could be
+re-estimated for 12 of the 17 studies; for the five that could not be reproduced, and for SAMS-VAE —
+whose primary metric is a single correlation over a flattened condition × gene matrix, which does not
+decompose by condition without new inference — no condition-level interval exists. **The gene-cluster
+intervals are a median 1.8× wider than those reported above (range 0.8–3.3×, excluding CPA's DE-gene R²,
+where a few extreme per-condition values widen it far more), and under them the interval crosses zero for
+scFoundation (both baselines), biolord (Additive-Regression) and GenePert (both baselines).** Were that
+sensitivity interval used as the decision rule rather than as the sensitivity analysis the plan designates
+(Supplementary Methods S4.2), E1 would fall from 7/17 and 10/17 to at most 6/17 and 7/17 and strict E3
+from 1/16 to 0/16. **Every one of those movements is in the direction that weakens the additive
+baselines, and we report it for that reason**; the one movement in the other direction (AttentionPert,
+Additive-Single) comes from a re-estimation that also changes the aggregation unit from splits to
+conditions and cannot be attributed to clustering. We did not change the pre-specified rule after seeing
+these numbers, and the verdicts above are the pre-specified ones.
 
 Verdicts under the pre-specified criteria were: reversed 7 / no clear difference 2 / depends on the metric
 3 / undecidable 5 for Additive-Single, and reversed 10 / no clear difference 1 / depends on the metric 1 /
@@ -228,7 +284,7 @@ difference" and never as equivalence, since no equivalence margin was specified 
 **Where the original methods do win.** The paper-level verdict above is an aggregate, and reporting only
 the aggregate would hide real wins. At the level of individual metrics within a study, the original method
 is significantly better than an additive baseline in **2 of the 13 studies for which claim-level tables
-could be built** (17 of 232 method × metric × scope rows). scLAMBDA is the clearest case: on
+could be built** (17 of 232 method × metric × scope rows; Supplementary Table S4a). scLAMBDA is the clearest case: on
 Wasserstein-2 distance it beats both additive baselines on highly variable genes (13.26 versus 16.84–16.89)
 and on differentially expressed genes, and it also beats both on the magnitude and model-fit components of
 the genetic-interaction RMSE, with every interval excluding zero. Its verdict is "depends on the metric",
@@ -273,18 +329,20 @@ problems in the evaluation function; M4 effects of undefined-value handling; M5 
 entering training or model selection. M1 is not a defect, and we never use a change of rank alone as
 evidence that a metric is inappropriate.
 
-**M1 — ranks change with the metric, and that is expected** (Fig. 3d). Comparing ranks under each paper's
+**M1 — ranks change with the metric, and that is expected** (Fig. 3d, Supplementary Table S6). Comparing ranks under each paper's
 primary metric against ranks under other metrics and gene sets, 28,136 of 231,678 method pairs (12.1%)
 reverse. This rate is computed over 16 of the 17 studies: TxPert could not be run, so no rank table exists
 for it, and it is undecidable rather than zero. Restricting to the slice used for the per-study rates —
 mean aggregation, subgroups pooled — the pooled rate is 5,497 of 48,567 pairs (11.3%), and the per-study
-rate is above zero in all 16 studies for which it is defined. **Those 16 are not equivalent, and the
-range has to be split accordingly: in 3 of them (GeneCompass, scLong, PertAdapt) the study's own method
-could not be run, so the rank table contains only the additive baselines and the reference models, and
-the rate measures how those reorder among themselves (2.2%–3.0%, pooled 2.7%). In the 13 packs that do
-contain the study's own method the rate is 4.0%–29.2%, pooled 12.2% (5,374 of 44,025 pairs).** The claim
-that metric choice reorders methods therefore rests on the 13, and the lower end of the range quoted for
-all 16 comes from packs where no published method is being ranked. The metric that reverses
+rate is above zero in all 16 studies for which it is defined. **Those 16 studies occupy 17
+evaluation packs (GenePert contributes two, one per dataset), and they are not equivalent, so the range
+has to be split accordingly. In 3 packs (GeneCompass, scLong, PertAdapt) the study's own method could not
+be run: the rate there measures how the additive baselines, the reference models and — in GeneCompass's
+pack only — the GEARS comparator reorder among themselves (2.19%–2.97%, pooled 2.71%). In the 14 packs
+from the 13 studies whose own method is present the rate is 3.98%–29.20%, pooled 12.21% (5,374 of 44,025
+pairs).** The claim that metric choice reorders a study's own method against its comparators therefore
+rests on those 13 studies, and the lower end of the range quoted for all 16 comes from packs in which the
+study's own method is absent. The metric that reverses
 the most ranks has a clear interpretation: on effect-magnitude ratio, the **additive baselines
 over-estimate effect size (1.08–1.37) while the original methods under-estimate it (0.81–0.99)**. The
 additive baselines win on squared error; the original methods win on closeness to unit magnitude. Neither
@@ -293,9 +351,15 @@ metric is broken.
 **M2 — some metrics do not reflect the claim, shown by pairing a synthetic diagnostic with a real
 instance** (Fig. 3b). On a six-gene synthetic dataset with hand-checked expectations, raw Pearson
 correlation gives 0.914 to a No-Change prediction and 0.582 to a prediction with every sign inverted. In
-real data, **raw Pearson and raw R² fail to separate No-Change from the proposed method in all 13 studies
-where they could be evaluated** (ratios 0.981–1.015), and in two (scFoundation, AIDO.Cell) No-Change scores
-*better*. Raw Pearson is reported as a secondary metric in 7 of the 17 studies.
+real data, **raw Pearson correlation fails to separate No-Change from the proposed method in all 13
+studies (14 evaluation packs) where it could be evaluated**: with subgroups pooled, over all genes, under
+mean aggregation the ratio is 0.981–1.016, and in two studies (scFoundation, AIDO.Cell) No-Change scores
+*better*. Raw R² behaves the same way on the same slice (0.961–1.046). **Both statements are specific to
+that slice. Across all metric × subgroup × gene-set × aggregation slices the ratio runs from 0.50 to
+1.06 (Supplementary Table S6b), so what fails to discriminate is these raw, all-gene metrics, not every
+way of computing them** — on the top-20 DE genes, for instance, the same raw Pearson ratio falls to
+0.83–0.95. Raw Pearson is
+reported as a secondary metric in 7 of the 17 studies.
 
 A second, sharper instance concerns degenerate evaluation genes: conditions in which every one of the
 top-20 differential-expression genes has a true cell mean of exactly zero. Nine evaluation packs contain
@@ -304,17 +368,20 @@ better MSE than the proposed method in 6** — by 11.3× for AIDO.Cell and 8.8×
 1.3–1.8× in the other four; only CPA is better than No-Change there. We exclude the two remaining packs
 (GeneCompass, PertAdapt) from this count because neither study could be run, so neither has a prediction
 of its own to compare; in those two packs No-Change beats the GEARS comparator by 34× and the additive
-baselines respectively, which is a different statement. The original studies aggregated over these
-conditions. The cause is the choice of DE list
+baselines respectively, which is a different statement. These conditions were averaged into the reported scores, and their existence is not
+noted in any of the original reports. The cause is the choice of DE list
 (`rank_genes_groups_cov_all[:20]` vs `top_non_dropout_de_20`), not the gene space: on the same data and the
 same conditions, swapping the list takes the count of degenerate conditions from 15 to 0 in a 19,264-gene
 space and from 8 to 0 in a 5,045-gene space. Excluding these conditions changed no verdict in this audit.
 
 Across all 8,624 combinations of study × subgroup × gene set × metric × aggregation statistic in which the
-proposed method could be compared with No-Change, 2,267 (26.3%) met the pre-specified
-non-discrimination criterion. The original studies' primary metrics — MSE or Pearson-delta on the top
-differential-expression genes — do not meet it (ratios 0.11–0.66); on this criterion the primary metrics
-discriminate where the secondary ones do not.
+proposed method could be compared with No-Change, 2,267 (26.3%) met the non-discrimination criterion
+specified in advance; restricting the denominator to the 6,700 combinations in which the ratio is
+interpretable at all — the criterion itself excludes orientation-free and sign-discordant quantities —
+gives 33.8%. The original studies' primary metrics do not meet it: in the 9 packs where the primary
+metric appears in this table, the ratio runs from 0.07 to 0.77 over subgroups and aggregation statistics
+(0.18–0.55 with subgroups pooled under mean aggregation), and is lowest on `combo_seen2` and highest on
+`unseen_single`. On this criterion the primary metrics discriminate where the secondary ones do not.
 
 **M3 — differences in implementation and specification limit comparability.** Metrics sharing a name
 differ in definition between studies; the aggregation order (mean of ratios vs ratio of means) is frequently
@@ -323,10 +390,9 @@ and AIDO.Cell (1.82) *worse* than No-Change, while comparing mean MSEs on the sa
 better (0.193 vs 0.380 and 0.178 vs 0.380), because a few conditions with a very small No-Change MSE make
 the ratio diverge. We do not decide which convention is correct; we report both.
 
-The most striking case is that **GEARS's headline "normalised MSE" does not exist in the released
-`cell-gears` package at all**: the numerator is in the inference module, but the normalisation is defined
-only in the figure-generating notebook, so the released evaluation function alone does not reproduce the
-published number.
+The clearest case concerns GEARS's headline "normalised MSE": the numerator is in the inference module,
+but the normalisation is defined only in the figure-generating notebook of the repository, so the
+released evaluation function on its own does not reproduce the published number.
 
 **The same ambiguity caught us.** An earlier phase of this work
 reported that it could not reproduce GEARS's normalised MSE from raw data and concluded that the
@@ -338,14 +404,25 @@ scopes. The verdict was unaffected. We record it because the same class of
 ambiguity that an audit looks for in other work can occur in the audit itself; the superseded values and
 the correction history are given in Supplementary Methods.
 
-**M4 — undefined-value handling acts only on the baselines.** The GEARS-lineage metric code replaces a
-non-computable Pearson correlation with zero before averaging (`if np.isnan(val): val = 0`). Scanning
-the 31 located official implementations, 11 of 17 studies contain this substitution. Measuring who it
-affects: in our 15 evaluation packs, a top-20 DE Pearson-delta is undefined **only for the reference models
-(No-Change, No-Perturb, control) and for every one of their conditions** (107/107 for GEARS, 116/116 for
-scGPT); it never occurs for a trained method. The substitution therefore pins the floor of the comparison
-at "zero correlation", systematically and in one direction. GEARS's own Figure 2f normalises by the No-Perturb
-model, so the model supplying the denominator is the sole target of the substitution.
+**M4 — undefined-value handling acts only on the baselines, and only on correlation metrics.** The
+GEARS-lineage metric code replaces a non-computable Pearson correlation with zero before averaging
+(`if np.isnan(val): val = 0`). The substitution is gated: in `gears/inference.py` all 18 occurrences sit
+inside an `if m == 'pearson'` or `if m != 'mse'` branch, so MSE is computed in the `else` branch and is
+never substituted. Scanning the 31 located official implementations, 11 of 17 studies contain the
+substitution. Measuring who it affects: in the 14 evaluation packs that carry a top-20 DE gene list, a
+top-20 DE Pearson-delta is undefined **only for the reference models (No-Change, No-Perturb, control)
+and for every one of their conditions** (107/107 for GEARS, 116/116 for scGPT, 47/47 at fewest for
+Scouter); it never occurs for a trained method.
+
+**Its size cannot be quantified in either direction, and we state why rather than leaving the impression
+that it is large.** Because every one of those conditions is undefined, dropping them instead of
+substituting leaves the reference model with no top-20 DE Pearson-delta at all rather than a worse one,
+so there is no "without substitution" value to difference against. And GEARS's own Figure 2f is a
+*normalised MSE* — numerator and denominator both `mse_top20_de_non_dropout` — which the substitution
+does not touch: recomputing it with and without the substitution gives exactly the same value for GEARS
+(0.220115), Additive-Single (0.078104), Additive-Regression (0.059194) and No-Perturb (1.050367). The
+substitution replaces "undefined" with "zero correlation" for the reference models, in one direction and
+for every affected condition, but **we could not identify a single published number that it moved**.
 
 **M5 — test information entering training or model selection** is a property of the experimental design
 rather than of the metric. Confirmed in 1 study: GenePert has no validation set and selects λ and the model family on the test
@@ -359,13 +436,16 @@ We distinguish this from evaluation-time use of test data, which is the original
 these studies — selecting evaluation genes from a DE list computed over all cells — and which applies
 identically to every method, including ours. We record it as a fact and do not call it leakage.
 
-**Ablations** (Fig. 3c). Across 11 pre-specified ablation items × 17 studies (187 cells), the single most
-consistent gap concerns **the two components that are supposed to carry the ability to exceed an additive
+**Ablations** (Fig. 3c, Supplementary Table S5). The 11 pre-specified ablation items × 17 studies give
+187 cells, but the items are not all applicable to every architecture: 39 cells are marked not
+applicable, leaving 148 applicable cells, of which 2 could not be determined. Within those, the single
+most consistent gap concerns **the two components that are supposed to carry the ability to exceed an additive
 model: removal of non-linearity has a reported result in 0 of the 16 applicable studies**, and removal
 of the interaction term between perturbations in 2 of 10. Sixteen studies have a non-linear decoder and
-none reports what its predictions look like when that decoder is made linear; CPA even ships runnable code
-for the linear variant without publishing its result. **From the original results alone, it is therefore
-not possible to tell whether the proposed architecture contributes to predicting non-additive effects.**
+none reports what its predictions look like when that decoder is made linear; runnable code for the
+linear variant is included in CPA's public repository, but its result is not reported. No reported number
+in these studies separates the contribution of the non-linear or interaction component from the rest of
+the architecture.
 Where ablations were run, hyperparameters were re-tuned for the ablated model in only 1 of 14 studies,
 which biases ablations towards showing that the removed component mattered.
 
@@ -374,6 +454,8 @@ we give both denominators: 6 of 17 studies placed an additive model among the co
 benchmark, and 10 of 17 have something described as "additive" somewhere in the paper. Rather than
 sorting the latter into "correct" and "wrong", we separate six situations, because they have different
 consequences and only some are errors.
+
+**Table 2 | What the original studies called an additive baseline.**
 
 | What the baseline is | Studies | Consequence |
 |---|---|---|
@@ -386,9 +468,10 @@ consequences and only some are errors.
 
 So three of the ten are definitely not a sum of single effects in expression space, one is an
 extension whose effect we measure, and three we simply cannot classify. GEARS's "naive additive" is
-correctly defined but appears only in an extended-data figure, scored on the 20 genes that **deviate most
-from an additive prediction** — the gene set least favourable to an additive model — so its disadvantage
-there cannot be read as a general one. scLong's "ALM" deserves particular care: its reported MSE on the
+correctly defined but appears only in an extended-data figure, scored on the 20 genes that deviate most
+from an additive prediction. That gene set is a reasonable choice for the purpose of that figure, which
+is to display non-additive behaviour; it is simply not a gene set from which a general disadvantage of an
+additive model can be read. scLong's "ALM" deserves particular care: its reported MSE on the
 same 18 conditions (0.135) differs from our Additive-Single (0.069) by about a factor of two, which tells
 us the two are not the same quantity but not which one the paper computed.
 
@@ -397,13 +480,14 @@ hypotheses and decision rules written down before the numbers were seen. Two of 
 that cut against the simplest reading of our own findings, and we report them as prominently as the
 rest.
 
-*GenePert: separating a naming mismatch from test-set selection.* Two features of GenePert's released
+*GenePert: separating a naming mismatch from test-set selection* (Supplementary Table S5c). Two features of GenePert's released
 pipeline — a mismatch in condition naming, and the selection of λ and model family on the test fold —
 were separated in a 2 × 2 factorial design. The leakage changed the published numbers by exactly zero (paired interval [0, 0] for
 the headline method): the nested cross-validation selects ridge with α = 0.1 in every fold, every variant
 and both embeddings, identical to what test-fold selection chose, and not marginally so (the runner-up is
 0.034–0.054 behind). The entire difference between the original procedure and the fully corrected one is
-attributable to the condition-naming mismatch (+0.320 × 10⁻² RMSE; unpaired interval [−0.090, +0.750]).
+attributable to the condition-naming mismatch (+0.0032 RMSE; unpaired interval [−0.0009, +0.0075]; all
+RMSE values in this paragraph are on the same scale as the 3.73/4.16 figures above).
 The selection on test is real, but the inference that GenePert's reported performance was inflated by it
 does not follow for this paper — λ sat at the edge of the candidate grid, where the choice is stable across folds.
 The leakage did bite elsewhere in the same table: for the Train-mean row selected on RMSE, test-fold
@@ -416,16 +500,13 @@ before. GenePert's strict E3 verdict is unchanged.
 
 **This is the whole of the strict E3 count, so its fragility should be stated plainly.** The single
 strict E3 positive in this audit is this GenePert comparison, and it is positive under the primary
-estimator (paired bootstrap over test conditions, [−0.579, −0.090]) but not under the pre-specified
-sensitivity analysis for gene-sharing dependence (gene-cluster bootstrap, [−0.989, +0.041]). The
-analysis plan designates the paired bootstrap as the estimator and the gene-cluster bootstrap as a
-sensitivity analysis (Supplementary Methods S4.2), and we did not change that rule after seeing the
-result — but a reader should take "1 of 16" as a count that would become 0 of 16 under the stricter
-dependence assumption, not as a robust finding. The direction of the headline result is unaffected,
-because it is the *smallness* of the strict E3 count, not its being one rather than zero, that carries
-the argument.
+estimator (paired bootstrap over test conditions, [−0.579, −0.090]) but not under the gene-cluster
+bootstrap ([−0.989, +0.041]) — one of the three studies whose interval crosses zero under that stricter
+assumption (Results 3). A reader should take "1 of 16" as a count that would become 0 of 16 under it,
+not as a robust finding. The direction of the headline result is unaffected, because it is the
+*smallness* of the strict E3 count, not its being one rather than zero, that carries the argument.
 
-*TxPert: how far its additive baseline departs from a sum.* TxPert's "Additive Baseline" substitutes a global
+*TxPert: how far its additive baseline departs from a sum* (Supplementary Table S5d). TxPert's "Additive Baseline" substitutes a global
 mean Δ for single perturbations missing from training. Counting how often: the baseline is **purely
 additive in only 11.4% of test conditions (64 of 561)**, and in two of the three panels of the paper's
 combination figure not a single prediction is additive at all. Scoring only the conditions in which no substitution occurs raises the baseline's Pearson-delta on
@@ -444,7 +525,7 @@ interpretation, not a verdict. We also note that TxPert's additive baseline and 
 the same prediction where no substitution occurs (difference 3 × 10⁻⁸ over all 561 conditions), so even a
 successful reproduction of TxPert would not produce the comparison its benchmark implies.
 
-*biolord: the one ablation that supports the original design.* biolord conditions its decoder on Gene
+*biolord: the one ablation that supports the original design* (Supplementary Table S5b). biolord conditions its decoder on Gene
 Ontology features. We removed those features, randomised them (preserving the exact multiset of feature
 rows while destroying only the gene-to-annotation correspondence), and replaced the non-linear decoder with
 a linear map — 11 runs of five splits each, with the unablated control reproducing the earlier run to a
@@ -479,17 +560,16 @@ artefact. Non-additive effects are not small. Nor are they accounted for by cell
 subtracting the expected contribution of that error, the estimated ‖ε‖² remains positive in **131 of 131
 combinations** (123 of 125 in a second preprocessing). This is a statement about a point estimate in every
 combination, not a per-combination significance test, and the noise it corrects for is the sampling
-error of a finite number of cells from one pooled screen. Technical and batch-to-batch variation cannot be
-estimated here, because Norman2019 contains no independent biological replicates, so the correction is a
-lower bound on the noise and the residual ‖ε‖² is correspondingly an upper bound.
+error of a finite number of cells from one pooled screen; the correction is therefore a lower bound on
+the noise and the residual ‖ε‖² an upper bound (Results 6).
 
 Two cautions follow from the geometry. First, the additive and non-additive parts are not orthogonal:
 cos(δ_A+δ_B, ε) has median −0.420 and is negative in 72.5% of combinations, so ε typically *cancels*
 additive effects (saturation), and ‖ε‖²/‖δ_A+δ_B‖² must not be read as a fraction of unexplained variance.
-Second, on the top-20 DE genes that the original studies actually score, the ratio falls to 0.259:
-**these benchmarks are conducted on the gene set where additivity holds best.**
+Second, on the top-20 DE genes that the original studies actually score, the ratio falls to 0.259,
+against 0.430 over all 5,045 genes.
 
-**Predictability** (Fig. 4b). Scoring each method's predicted ε against the measured ε with a skill score
+**Predictability** (Fig. 4b, Supplementary Tables S7a–S7b). Scoring each method's predicted ε against the measured ε with a skill score
 whose zero point is the prediction ε̂ = 0 — that is, Additive-Single — **all 14 audited method variants
 have a 95% confidence interval below zero**: none predicts the non-additive component better than
 assuming it is absent. (Additive-Regression also contains no interaction term, but it is not the zero
@@ -505,11 +585,19 @@ correlation 0.29–0.53), and the over-estimation is what destroys squared error
 1. **The reference point is Additive-Single.** A negative skill score means the model's double-perturbation
    prediction has larger error than the sum of observed single effects. **It does not, by itself, establish
    that a model has learned nothing about gene–gene interaction.** We therefore also score each model
-   against its *own* predicted single effects, wherever stored predictions allow — now in **12 of the 17
-   studies**; the remaining five either have no stored predictions or would require GPU re-inference of
-   training-side singles, which we did not run.
+   against its *own* predicted single effects, wherever stored predictions allow — in 12 of the 17
+   studies, but on unequal condition sets, and the inequality falls exactly where it matters. **In 7 of
+   those 12 (GEARS, AttentionPert, scGPT, Scouter, biolord, scGenePT, SC-MAMBA2) the own-single score
+   exists only on `combo_seen0` conditions (4–34 per study), not on `combo_seen2`, the subgroup on which
+   the primary verdicts of this audit rest**, because only test-side predictions were stored and
+   recovering the training-side singles would require GPU re-inference, which we did not run. For
+   scFoundation and AIDO.Cell the score rests on the 10 combinations whose constituent singles are
+   themselves in the test set, and for GenePert on the 2–4 combinations per cross-validation fold whose
+   singles fall in the same fold. Only scLAMBDA, whose predictions are stored for all 234 conditions, and
+   SAMS-VAE, for which all 236 perturbation effects are stored, cover the condition set the primary
+   verdicts rest on. The other five studies have no stored predictions at all.
 
-   This distinction matters, and one study settles how much (Fig. 4c). scLAMBDA is the only method for which
+   This distinction matters, and one study settles how much (Fig. 4c, Supplementary Table S7c). scLAMBDA is the only method for which
    all 234 conditions are stored, so both references can be computed on identical conditions. Where the constituent
    singles are not in training, the two diverge sharply (−2.42 vs −0.22): most of the negative score
    comes from the model's own single-perturbation error, not from its handling of interaction. **Where both
@@ -521,8 +609,10 @@ correlation 0.29–0.53), and the over-estimation is what destroys squared error
    predictions — and is not a measure of skill.
 2. **A positive ε correlation is not evidence of skill.** No-Change — which predicts nothing — attains an ε
    correlation of 0.329 because cos(δ_A+δ_B, ε) < 0, and on synthetic data in which ε is exactly zero
-   Additive-Regression still reaches an ε R² of 0.56 (simulation with structure = none, 10,000 training
-   combinations) and of 0.415 on average, 0.583 at most across 21 runs of a separate synthetic control.
+   Additive-Regression still reaches a positive ε R². Two distinct nulls are quoted in this paper and
+   must not be merged: in the simulation grid (structure = none) a *single* run at 10,000 training
+   combinations gives 0.56, and 0.533 at 1,000; in a separate synthetic control of 21 runs the mean is
+   0.415 and the maximum 0.583.
    The improvement comes entirely from shrinking the sampling error in the
    single-perturbation means using the double-perturbation data. Every positive value is calibrated against
    these nulls.
@@ -542,7 +632,12 @@ not 968 independent samples**: each combination contributes 8.6 rows on average.
 Because the same combinations recur across methods and splits, we repeated the analysis with uncertainty
 clustered on the unit that actually repeats. **Clustering on combinations, all 14 variants still have an
 upper confidence bound below zero — but the intervals widen by up to 2.2×**, so the intervals reported
-in the earlier phase were correspondingly too narrow. Giving each combination one vote, the share of
+in the earlier phase were correspondingly too narrow. The widening is confined to the variants that have
+repeats to cluster: **in 6 of the 14 (scGenePT's five annotation variants and the scGPT checkpoint
+distributed with that study) there is one split, one run and 14 conditions, so each condition is its own
+cluster and the clustered interval is numerically identical to the unclustered one** (Supplementary Table
+S7b). For those six the robustness claim is that the unclustered interval was already the clustered one,
+not that clustering left it unchanged. Giving each combination one vote, the share of
 variants with a positive ε R² is 7.9% [4.5, 11.8]. Dropping the ten most influential combinations changes
 nothing. Clustering on genes, all 14 variants again have an upper bound below zero (pooled across
 variants, −1.259 [−1.415, −1.119]). The result is not driven by a few genes; if anything the reverse, since
@@ -550,20 +645,28 @@ removing the genes that contribute most of ε makes the scores *worse* (−4.42 
 The negative values come from excessive variation on the many genes where ε ≈ 0: on the 347 genes that
 enter a top-20 DE list the pooled score is −0.496, against −2.676 on the other 4,698.
 
-**We searched for conditions where the audited methods do predict ε, and found some.** Thirteen of the 14
-variants have a positive ε R² in at least one condition, 22 of the 113 combinations have at least one
-variant positive, and these concentrate on combinations containing CEBPE or CEBPB (for CEBPE+ZC3HAV1,
-8 of 10 variants are positive). At gene level, **76 of 5,045 genes — carrying 23.6% of the total ε energy —
-have a positive pooled R²**, many of them consistently across 9–14 variants (LST1 +0.40, AIF1 +0.48,
-MSN +0.45, LMO4 +0.39). **What we searched for and did not find is any original method variant whose score
+**We searched for conditions where the audited methods do predict ε, and the search needs its own null,
+which two of its three results do not clear.** Thirteen of the 14 variants have a positive ε R² in at
+least one condition and 23 of the 113 combinations have at least one variant positive. Under a
+condition-swap null — each variant's predicted residual scored against the observed residual of a
+different condition, 200 draws — the expected counts are 5.7 ± 1.4 variants and **27.6 ± 3.3
+combinations**, so neither count exceeds chance, and **the number of positive combinations is in fact
+below it** (93.5% of null draws give 23 or more). What does exceed the null is the *concentration* of
+the positives: 5.22 positive method × condition rows per positive combination against 1.41 ± 0.13 in the
+null, and the positives cluster on combinations containing CEBPE or CEBPB (for CEBPE+ZC3HAV1, 8 of 10
+variants are positive). The gene-level result is the one that clears the null decisively: **76 of 5,045
+genes — carrying 23.6% of the total ε energy — have a positive pooled R², against 0 such genes in all 200
+null draws** (Supplementary Table S7d), many of them consistently across 9–14 variants (LST1 +0.40, AIF1 +0.48, MSN +0.45,
+LMO4 +0.39). **What we searched for and did not find is any original method variant whose score
 clears zero under combination clustering, gene clustering or influential-combination removal: zero of 14.**
 
 **Low-rank structure, and what it does and does not imply** (Fig. 4d). The non-additive effect matrix is
 low-rank: after correcting for the sampling noise in ε, the effective rank falls to a participation ratio
 of 5.24 and n90 of 18 (from 8.12 and 46 uncorrected — the uncorrected estimate was inflated by
-sampling error), whereas sparse and unstructured surrogates have participation ratios of 124–128, about
-24 times higher than the corrected value. (This is a descriptive comparison over five repetitions, not a
-formal test of low-rankness.)
+sampling error), whereas sparse and unstructured surrogates have participation ratios of 124–128 before noise correction
+and 121–128 for their noise-free component, about 24 times the corrected real value either way. (This is
+a descriptive comparison — five repetitions per surrogate, twenty cell split-halves for the real matrix —
+and not a formal test of low-rankness.)
 
 We then decompose ε against the gene-additive subspace. Write the measured ε as a 131 × 5,045 matrix
 E whose rows are combinations and whose columns are genes, and let X be the 131 × 73 binary design matrix
@@ -578,14 +681,18 @@ These two fractions sum to 100% by construction. The orthogonal complement is it
 **The widely quoted "≈ 13%" is a different quantity and must not be substituted for the 22.30%.** It is a
 *cross-validated score difference between two shrinkage estimators*: the rank-10 truncation reaches
 R²_true = 0.6291 against the measured ε, while projecting that same truncation onto the gene-additive
-subspace reaches 0.4954, a difference of 0.1337. The two numbers are related by an identity we verified:
-0.2230 (the exact share outside gene-additivity) × 0.5995 (the share of that component a rank-10 estimator
-actually recovers) = 0.1337. **So 13% is not "the part of ε that is not gene-additive"; it is the ~60% of
+subspace reaches 0.4954, a difference of 0.1337. The two numbers are related by an identity we verified, and the
+verification is not circular: the recovery fraction of each component is estimated inside that subspace
+with its own denominator, giving R²_∥ = 0.638 ± 0.037 for the gene-additive part and R²_⊥ = 0.600 ± 0.046
+for its complement (± over 20 cell split-half repetitions × 2 fit/evaluate directions), neither defined
+as a ratio of the other. Both sides then check out: 0.2230 × 0.5995 = 0.1337 reproduces the score
+difference, and 0.7770 × 0.6376 = 0.4954 reproduces the cross-fitted score of the projected truncation
+itself (agreement to 4 × 10⁻⁵ on both). **So 13% is not "the part of ε that is not gene-additive"; it is the ~60% of
 that part which a rank-10 shrinkage estimator recovers, with 8.93% left unrecovered.** The percentages
 reported in earlier phases that did not sum to 100% were ratios taken over different denominators, and we
 state each denominator explicitly.
 
-**But low-rank is not bilinear, and approximability is not predictability.** At rank 10 the in-sample
+**But low-rank is not bilinear, and approximability is not predictability** (Supplementary Table S8). At rank 10 the in-sample
 variance captured is 0.833 (noise-corrected; 0.689 observed) and the cross-fit score 0.629, while the
 **out-of-sample skill on unobserved pairs is +0.00164 — about 1/500 of the in-sample figure.** Over all 120
 rank × λ settings the maximum out-of-sample ε R² is +0.0025 across all genes (+0.0062 on top-20 DE), even
@@ -596,15 +703,14 @@ prediction model**; both are recorded as separate research questions.
 
 ### 6. Measurement noise and achievable prediction accuracy
 
-**Reliability** (Fig. 5a). Splitting cells within each condition in half 100 times, mean expression itself
+**Reliability** (Fig. 5a, Supplementary Figure 8). Splitting cells within each condition in half 100 times, mean expression itself
 reproduces almost perfectly (r > 0.997), but subtracting the control collapses this: main effects reach
 r = 0.906 and total effects 0.937 over all 5,045 genes, while ε reaches only 0.544, with a relative L2
 error of 1.09 — the difference between two independent estimates of ε exceeds ε itself. **On the top-20 DE
 genes, however, ε reaches 0.858**, i.e. ε is poorly measured per gene across the whole transcriptome but
 adequately measured where these benchmarks score. The same reliability as a function of cells per
 condition (Fig. 5b) shows main effects passing 0.9 at a few hundred cells, while ε over all genes is
-still at 0.57 at 200 cells per condition — the quantity every non-additive method is built to predict
-is the least reliably measured one.
+still at 0.57 at 200 cells per condition.
 
 **Cell-sampling error does not account for the residual** (Fig. 5c, Supplementary Table S9). This
 comparison is possible only where a study's MSE could be recomputed on the conditions the noise floor is
@@ -624,13 +730,23 @@ negatively for every method audited here.
 
 Metric choice changes the picture in a way that must be stated: on correlation metrics the additive
 baselines already reach 91–97% of the estimated ceiling (96–97% for top-DE Pearson-delta, leaving about
-0.03 of headroom), while on MSE they are 10–42× above the floor. Correlation is insensitive to
+0.03 of headroom; 91–92% over all genes), while on MSE they are 10–42× above the floor. **This
+correlation range comes from the 2 studies in which an additive baseline could be placed against the
+ceiling (AttentionPert, scGPT); SC-MAMBA2 appears on the correlation axis of Fig. 5c with its own method
+only (0.63–0.74 of the ceiling) and contributes no additive value.** Correlation is insensitive to
 magnitude error; these two statements are not in conflict.
 
 **An explicit limitation.** Norman2019 is a single pooled screen with **no independent biological
-replicates**. Batch- and construct-level variation was below the detection limit (≤ 0.006) but could not be
-separated. Cell split-half is not a biological replicate, so **this ceiling reflects cell sampling error
-only and is optimistic.**
+replicates**. Batch- and construct-level variation was not detectable above cell-sampling error, which we
+state as a measured bound rather than as an absence: splitting each condition's cells by 10x gemgroup
+instead of at random changes the median split-half Pearson correlation by at most 0.011 (range −0.011 to
++0.003 across quantity × gene set × partition size, largest for ε and smallest for mean expression), and
+splitting by guide construct by at most 0.002. On the relative-L2 statistic a batch component does become
+visible where sampling error is smallest: for the control mean (≈3,600 cells per side) the batch split's
+relative L2 is 1.97× the cell-count-matched random split's. These are differences in a correlation and a
+ratio of L2 norms respectively, both estimated within one screen, so they cannot separate batch from
+biological variation. Cell split-half is not a biological replicate, so **this ceiling reflects cell
+sampling error only and is optimistic.**
 
 ### 7. Learning curves and the importance of perturbation coverage
 
@@ -639,12 +755,11 @@ training combinations, with the *last* interval no smaller than the previous one
 −6.0% to −9.2% over all genes, −10.4% to −15.2% on top-20 DE). The same holds in Replogle2020 (K562
 CRISPRi; 20→25 combinations, −4.3% to −13.1%) and Wessels2023 (THP-1 Cas13d; 80→118, −3% to −5%), across
 three experiments, two cell lines (K562 and THP-1) and three perturbation modalities (CRISPRa, CRISPRi
-and Cas13d). Every published benchmark in this cohort therefore compares methods on the rising part of the
-curve. Replogle2020 and Wessels2023 are additional analyses, not
+and Cas13d). No study in this cohort trains on more combinations than the largest size on this ladder. Replogle2020 and Wessels2023 are additional analyses, not
 reproductions; Replogle2020 has a training pool of only 25 combinations, so its intervals are wide, and
 top-20 DE values must not be compared between the three datasets because their DE definitions differ.
 
-**What the improvement actually is.** This is easy to misread. In the interaction model, **no interaction
+**What the improvement actually is.** In the interaction model, **no interaction
 term of an observed training pair ever enters a test prediction** — indicator variables for unobserved
 pairs are absent from the design matrix. The improvement comes from **re-estimating main effects using the
 double-perturbation data**, confirmed by the direction of the prediction change (cosine 0.90–0.94 with a
@@ -669,7 +784,9 @@ coverage would let a low-rank interaction model be learned was not supported: ε
 +0.0007 against a threshold of +0.05 set in advance. Increasing coverage 5–8× produced no learning of
 pair-specific interaction. In simulation, complex models beat additive ones in 24 of 111 settings, and only
 one of those corresponds to learning interaction as such: a truly bilinear low-rank ε together with
-1,000–3,000 training combinations. The null level is the benchmark here too: with ε exactly zero,
+1,000–3,000 training combinations. That range is where this simulation's non-additive models begin to
+win; it is an order-of-magnitude guide to a necessary condition under the simulated generative process,
+not a prediction of how many combinations a real experiment would need. The null level is the benchmark here too: with ε exactly zero,
 Additive-Regression reaches an ε R² of 0.533 at 1,000 training combinations and 0.56 at 10,000, so any
 positive value below that is uninformative. The other winning settings are ε absorbable into main
 effects, ε absent, high noise, or ε confined to very few pairs.
@@ -683,6 +800,9 @@ effects, ε absent, high noise, or ε confined to very few pairs.
 We evaluated seven candidate explanations; **they are not mutually exclusive, and more than one is
 supported.**
 
+**Table 3 | Seven candidate explanations. The verdict column is our overall judgement, not a
+pre-specified decision rule; the pre-specified rules govern the evidence column only.**
+
 | Explanation | Verdict | Principal evidence |
 |---|---|---|
 | Non-additive effects are small | **Weakly supported only** | Median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430; smaller (0.259) on the scored gene set but not small |
@@ -695,8 +815,20 @@ supported.**
 
 The sharpest way to state the finding is this: **the part of ε that current methods do capture is the part
 that requires no interaction model at all.** A uniform saturation of additive effects by about 20% — one
-scalar — reproduces as much of ε as any of the audited architectures, and the audited architectures'
-characteristic error is to predict ε with the right shape and roughly twice the right magnitude.
+scalar — reproduces *more* of ε than any of the audited architectures (+0.143, against negative scores
+for all 14 variants), and the audited architectures' characteristic error is to predict ε with the right shape and roughly twice the right magnitude.
+
+Four observations from the Results bear on this and are interpretations rather than measurements, so we
+state them here rather than there. The gene set on which these benchmarks score — the top-20
+differentially expressed genes — is the one of the two gene sets we measured on which ε is relatively
+smallest (ratio 0.259 against 0.430 over all genes), so these benchmarks are scored where non-additivity
+matters least of the two. The quantity every non-additive method is built to predict is also the least
+reliably measured one (split-half r = 0.544 over all genes against 0.906 for main effects). No study in
+this cohort trains on more combinations than the largest size on our ladder, and no curve saturates
+there, so every published comparison in the cohort is made on the rising part of the curve. And because
+no reported number in these studies separates the non-linear or interaction component from the rest of
+the architecture, the original results alone cannot say whether that component contributes to predicting
+non-additive effects.
 
 ### What this does not show
 
@@ -709,10 +841,14 @@ characteristic error is to predict ε with the right shape and roughly twice the
   improvement observed within the measured range comes from better main-effect estimates, not from learning
   interactions.
 - For 5 of 17 studies it shows nothing at all, because the original benchmark could not be reproduced.
+- It does not replicate anything independently. Seventeen is a count of benchmark designs, not of
+  independent validations, and those designs are themselves concentrated on a small number of shared
+  pipelines (Results 1). Repeating this audit on a second combinatorial experiment is the necessary next
+  step, and nothing here anticipates its result.
 
 ### Recommendations
 
-Table 2 lists what a benchmark of combinatorial perturbation prediction should report. Items 1–14 each
+Table 4 lists what a benchmark of combinatorial perturbation prediction should report. Items 1–14 each
 answer a defect measured in this audit, named in the evidence column. Item 15 is a recommendation we could
 not verify, and is marked as such, because a checklist whose items are not traceable to an observed
 failure is a matter of taste. Two of these recommendations follow from results reported above that are
@@ -720,7 +856,7 @@ otherwise easy to pass over: a metric whose normalisation lives only in plotting
 from the released evaluation function (item 9), and an ablation is uninformative unless the reader can
 tell whether the ablated component is on the prediction path for the conditions being scored (item 4).
 
-**Table 2 | Recommended reporting for benchmarks of combinatorial perturbation prediction.**
+**Table 4 | Recommended reporting for benchmarks of combinatorial perturbation prediction.**
 
 | # | Report this | Why — the defect observed in this audit |
 |---|---|---|
@@ -744,6 +880,8 @@ tell whether the ablated component is on the prediction path for the conditions 
 
 Six study designs can be separated by what they do with the original evaluation conditions and with the
 original claim.
+
+**Table 5 | Six study designs, separated by what they do with the original evaluation conditions.**
 
 | Design | Unifies conditions? | Re-runs the computation? | Adds missing baselines? | Tests each paper's own claim? | Unit |
 |---|---|---|---|---|---|
@@ -826,11 +964,27 @@ margin was pre-specified.
 **Non-additive effects.** ε_AB = μ_AB − μ_A − μ_B + μ_0 on pseudobulk condition means, computed on four
 expression scales. Skill scores use Additive-Single as the zero point, with nulls from No-Change, a
 condition-swap permutation, and synthetic data in which ε is exactly zero. Effective rank estimated from
-the singular spectrum before and after noise correction.
+the singular spectrum before and after noise correction. The noise-corrected spectrum contains negative
+eigenvalues contributing 3.2% of the positive eigenvalue sum (−Σλ⁻ / Σλ⁺ = 0.0316); these are clipped to
+zero before the participation ratio, n90 and the cumulative-variance curve are computed, which is why
+that curve reaches 0.968 rather than 1 at full rank. **The ± on the 77.70% / 22.30% decomposition is the
+standard deviation over 20 cell split-half repetitions — cell-sampling variability only, not uncertainty
+about the projection itself.**
 
 **Noise ceiling.** 100 within-condition cell split-halves with the control also split; downsampling to
-fixed cell counts; Spearman–Brown extrapolation with assumptions stated. **No biological replicates exist
-in this dataset**; the ceiling is optimistic.
+fixed cell counts. The ceiling is an attenuation bound, not a split-half correlation. For condition *c*
+and gene set *S*, let σ²_{c,g} = E[(a_{c,g} − b_{c,g})²]/4 be the sampling variance of the full-cell
+condition mean, estimated from random cell split-halves a and b over 100 repetitions; with
+d_c = μ_c − μ_0 the control-centred condition mean,
+
+ρ_max(c,S) = √( max(0, (Var_{g∈S}[d_c] − mean_{g∈S}[σ²_{c,g} + σ²_{ctrl,g}]) / Var_{g∈S}[d_c]) ).
+
+**Figure 5c reports this quantity; Figure 5a reports the raw split-half correlation; the Spearman–Brown
+extrapolation is a third estimator, tabulated separately in Supplementary Table S9 and not used in any
+figure.** The MSE floor of Figure 5c is mean_{g∈S} σ²_{c,g} in expression space, because the studies'
+`mse_de` compares predicted and observed absolute means; the delta-space floor σ²_c + σ²_ctrl is
+tabulated alongside it. Both rest on the assumption that estimation error is uncorrelated across cells
+and scales as 1/n. **No biological replicates exist in this dataset**; the ceiling is optimistic.
 
 **Learning curves and coverage.** Training combinations subsampled on a ladder with 20 repetitions per
 size and a fixed test set, checked against five alternative test sets. An experiment specified in advance held
@@ -846,12 +1000,16 @@ to draft the plan and review intermediate outputs; a coding agent implemented en
 reproductions, baselines, metrics, statistics, figures and reports under permanent rules requiring sourced
 statements, explicit "unconfirmed" markers, no post-hoc changes to criteria set in advance, and active
 search for conditions where the additive baselines lose. Each quantitative statement in this manuscript is
-tied to a named output file in a claim-evidence table in the repository, and an automated test suite
+tied to a named output file in a claim-evidence table (Supplementary Table S10), and an automated test suite
 re-checks the figures, the supplementary tables and the principal counts against those files. That
 re-checking is itself automated; it is not an independent human recomputation, and we do not claim one.
 The errors it has caught — including two of this study's own, retracted above and in Supplementary
-Methods — are recorded with their superseded values. The author read and is responsible for all content.
+Methods — are recorded with their superseded values. Before submission the manuscript was also reviewed
+against the output files by a separate language-model agent acting in a referee role; its report and a
+point-by-point response are in the repository. **That review is not peer review and is not an independent
+human verification**, and we claim neither. The author read and is responsible for all content.
 
 **Data and code availability.** All analysis code, notebooks, the pre-specified analysis plan, per-study audit
 reports and numerical outputs: `https://github.com/kokitsuyuzaki/rba-experiments`. Primary data:
-GEO GSE133344 (Norman2019). Additional analyses: Replogle2020 (GEO GSM4367984) and Wessels2023.
+GEO GSE133344 (Norman2019). Additional analyses: Replogle2020 (GEO GSM4367984) and Wessels2023 (GEO GSE213957, obtained through
+scPerturb v1.4, Zenodo 13350497).

@@ -1,0 +1,13 @@
+definition	granularity	n	members
+papers in the cohort	-	17	01;02;03;04;05;06;07;08;09;10;11;12;13;14;15;16;17
+distinct primary experiments (datasets)	-	1	Norman2019 (17/17 as the primary dataset); Wessels2023 only as an additional analysis for 14 GenePert
+distinct preprocessing variants of the primary data (files)	file	8	Norman2019/CPA;Norman2019/GEARS;Norman2019/GeneCompass(3040);Norman2019/PertAdapt;Norman2019/biolord;Norman2019/scFoundation;Norman2019/scLAMBDA;Norman2019/scPerturb
+distinct preprocessing content groups of the primary data	content (barcodes / nnz / X-sum matched)	7	N-GEARS;N-scFound;Norman2019/CPA;Norman2019/GeneCompass(3040);Norman2019/biolord;Norman2019/scLAMBDA;Norman2019/scPerturb
+distinct split-generator families	coarse	3	GEARS DataSplitter;author re-implementation of GEARS scheme;author-specific (not GEARS)
+distinct split-generator code+version strings	fine	15	(see crosstab)
+distinct mapped primary metrics	metric family	5	mse;normalized_mse_nochange;pearson_delta;r2_raw;rmse
+distinct (mapped primary metric, gene set)	metric family	6	
+**distinct (preprocessing content group, split-generator family, mapped primary metric)**	coarse	10	(N-GEARS, GEARS DataSplitter, mse) = 02+03+09 | (N-GEARS, GEARS DataSplitter, pearson_delta) = 04+11+15+16 | (N-GEARS, author-specific (not GEARS), normalized_mse_nochange) = 08 | (N-GEARS, author-specific (not GEARS), rmse) = 14 | (N-scFound, GEARS DataSplitter, mse) = 05+07+10 | (Norman2019/CPA, author-specific (not GEARS), r2_raw) = 01 | (Norman2019/GeneCompass(3040), GEARS DataSplitter, mse) = 06 | (Norman2019/biolord, GEARS DataSplitter, normalized_mse_nochange) = 13 | (Norman2019/scLAMBDA, author re-implementation of GEARS scheme, pearson_delta) = 12 | (Norman2019/scPerturb, author-specific (not GEARS), pearson_delta) = 17
+distinct (preprocessing content group, split-generator code+version, mapped primary metric + gene set)	fine	15	
+papers whose official evaluation code is gears/inference.py	-	10	02;03;05;06;07;09;10;13;15;16
+papers containing the GEARS-lineage NaN->0 substitution	-	11	02;03;05;06;07;09;10;11;13;15;16

@@ -15,16 +15,27 @@
 | 4E Learning Curve・シミュレーション | **完了（レビュー待ち）** | `docs/phase4e_learning_curve.md`, `notebooks/22_LearningCurve.ipynb`, `notebooks/23_Simulation.ipynb` |
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
 | 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
-| 7 投稿前最終修正 | **完了（レビュー待ち）** | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
+| 7 投稿前最終修正 | 完了（レビュー済み） | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
+| 7b 残存査読コメント対応・投稿前検証 | **完了（レビュー待ち）** | `docs/phase7_final_revision_report.md`, `docs/phase7/final_response_to_reviewers.md`, `docs/phase7/verdict_robustness.md`, `docs/phase7/denominator_recompute.md`, `docs/phase7/notebook_rerun_2.md`, `docs/phase7/data_preservation.md` |
 
 ## 現在の状況
 - 実験計画 **v0.4.1**（Phase 4 の事前登録を §9.1–§9.6 に追加済み）。17 論文すべてで Phase 2–7 を完了。
-- **Phase 7 完了（2026-12-27）**。ChatGPT が指摘した 9 項目（§2.1–§2.9）の修正、原稿のブラッシュアップ、
-  Main Figure 1–6 の目視確認と修正、Supplementary Figures 18 枚の選定、書誌 65 件の照合、
-  投稿先候補 6 誌の調査、投稿用ファイル一式（docx / pdf / xlsx / supplementary_figures.pdf）の作成を行った。
-  報告は `docs/phase7_final_report.md`、訂正履歴は `docs/revision_notes.md` §M。**ChatGPT のレビュー待ち。**
-- **Phase 7 では新たな大規模計算・モデル開発を行っていない。** 追加 GPU 時間 0。
-  実行したのは `notebooks/18_MetricAudit.ipynb` の CPU 再実行のみ。
+- **Phase 7b 完了（2026-12-27）**。模擬査読報告 `docs/phase7/referee_review.md` の全 **37 件**
+  （Major 10 / Moderate 11 / Minor 16）を実ファイルと照合し、**35 件に対応、2 件はユーザー判断待ち**。
+  対応表は `docs/phase7/final_response_to_reviewers.md`、改訂報告は `docs/phase7_final_revision_report.md`、
+  訂正履歴は `docs/revision_notes.md` §N。**ChatGPT のレビュー待ち。**
+- **前回報告の訂正**: `docs/phase7_final_report.md` §7 は「Major 4 件」と記載していたが、
+  実ファイルの Major は **10 件**であり、前回対応したのは M-1〜M-4 の 4 件だけだった（§N.0）。
+- **主要結論は変わっていない。** E1 7/17・10/17、E2 9/17・10/17、E3 厳格 0/16・1/16 はいずれも
+  事前登録した判定規則の下での値のまま。新たに追加したのは判定確定後の**感度解析**であり、
+  事前登録基準は変更していない。
+- **新たに開示した感度解析**: 主要判定を遺伝子クラスター bootstrap で再推定すると（17 本中 12 本で計算可能）
+  区間は中央値 1.76 倍に広がり、05 scFoundation・13 biolord・14 GenePert で 0 をまたぐ。
+  これを判定規則に用いた場合の参考値は E1 ≤6/17・≤7/17、E3 厳格 0/16。
+  **変化の向きは 1 件を除きすべて加法モデルの優位を弱める側である。**
+- **Phase 7b でも新規の大規模計算・モデル開発を行っていない。** 追加 GPU 時間 0。
+  通し実行したのは `notebooks/24_IntegratedAnalysis.ipynb` のみ（29/29 セル）。
+  18 と 20〜23 は静的検査のみ（再実行していない）。
 - **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。
@@ -49,30 +60,50 @@
 - ~~Phase 5 で見つかった本研究自身の記載の食い違い 2 件~~ → **Phase 6 §3.1 で解決。②「02 GEARS の正規化 MSE を再現できない」は本研究の再計算の誤りであり、旧報告値 0.220115 / 0.078104 / 0.059194 は正しかった。この主張は撤回した**（`docs/revision_notes.md` §E、`docs/phase6/gears_normalized_mse.md`）。
 - U10（遺伝子加法では表せない成分）→ **Phase 6 §3.4 で定量を確定。「約 13%」は縮約推定量間の交差評価スコア差であり、厳密な直交分解は 77.70% / 22.30% である**。両者は恒等式 0.2230 × 0.5995 = 0.1337 で結ばれる。**新規モデルの開発には着手していない**（CLAUDE.md §1）。
 - **Phase 4C の CI が狭すぎた**（Phase 6 §3.3）: 組合せをクラスタとすると CI 幅が最大 2.2 倍になる。主要所見（14/14 変種で CI 上限 < 0）は保たれる。
+- **Phase 7b で新たに訂正した原稿側の誤り 13 件**（`docs/revision_notes.md` §N.1）。とくに
+  (i) NaN→0 置換は GEARS Fig. 2f の正規化 MSE を**動かさない**（`m != 'mse'` 分岐内のみ。差は厳密に 0）、
+  (ii) 事後探索の「113 組合せ中 22」は実測 23 であり条件スワップ帰無の期待値 27.6 ± 3.3 を**下回る**、
+  (iii) バッチ変動「≤ 0.006」はどの集計範囲とも一致せず実測の上限は 0.011 である、の 3 件は
+  本文の主張の強さに影響する。
+- **05 scFoundation の遺伝子クラスター区間が 0 をまたぐことが未開示だった**
+  （`results/05_scFoundation/paired_differences.tsv` に既計算）。Phase 7b で本文に明記した。
+- **「≤ 0.006」の元の出所は未確認**（候補 2 つ。`docs/phase7/denominator_recompute.md` T7）。
+- **NaN→0 置換が実際に動かした公表値は特定できていない。**
+- **subgroup 定義の同一性**は、ラベル表記の一致しか機械的に確認できていない。
+  同じ `combo_seen2` が論文間で同一の条件集合を指すかは cell-gears の版・GO フィルタの有無で異なる。
 - **GPU を要する Notebook の通し再実行は依然として未実施**（指示により実施しない範囲）。
   静的検査は実施済み: 24 本すべてでコードセルが構文上有効、実行順が上から下、kernel が記録されている。
   ~~`notebooks/18_MetricAudit.ipynb` の DE 軸セル 3 件が未実行~~
   → **Phase 7 で CPU 再実行して解決**（`docs/phase7/notebook_rerun.md`）。
+  ~~`notebooks/24_IntegratedAnalysis.ipynb` の最終セルがエラーで止まる~~
+  → **Phase 7b で解消**（`docs/phase7/notebook_rerun_2.md`）。29/29 セル通し実行、`results/phase5` はバイト一致。
   再実行前後で `rank_changes.tsv.gz` ほかの**非圧縮内容のハッシュが一致**し、原稿の数値
   （231,678 行・16 論文・12.14%・11.32%）は変わらなかった。
 - ~~`docs/literature_audit.md` §7 の書誌 2 件（Systema・scELMo の出版年）が Crossref と不一致~~
   → **Phase 7 で照合・修正**（`docs/phase7/references_fixes.md`）。
 
 ## 次に必要な判断
-`docs/phase7_final_report.md` §8。要点:
+`docs/phase7_final_revision_report.md` §5–§6。要点:
 
-1. **投稿先の決定。** `docs/journal_candidates.md` に 6 誌（+ 参考 1 誌）を調査した。
-   **本段階では確定しておらず、特定誌に合わせた大幅な変更も行っていない。**
-   最大の障害は語数: 本文約 10,300 語に対し Nature Methods の Analysis は 3,000 語（裁量 5,000 語）。
-   語数制限の無い Genome Biology / PLOS Computational Biology / eLife なら圧縮は不要。
-2. **出版社サイトの自動取得が広く拒否された**ため（nature.com・biomedcentral.com は 503、
-   cell.com・plos.org は 403）、Nature 系・BMC 系の情報は Wayback Machine のスナップショット
-   （出版社自身のページ、日付併記）に依拠している。投稿前に本人による一次確認が必要。
-3. **著者名・所属・謝辞・利益相反・Funding はプレースホルダーのまま。** 記入が必要。
-4. **Abstract が 295 語**で、指示の目安 250 語をやや超えている。さらに削るか、
-   語数制限の緩い誌を選ぶかの判断。
-5. AWS 費用の後始末（EBS 縮小 → S3 退避 → インスタンス終了）に着手してよいか。
+1. **投稿可否**: 科学的内容の側で投稿を妨げる未解決の誤りは、Phase 7b の照合の範囲では残っていない。
+   残るのは著者情報・Abstract の体裁・タイトルという、いずれもユーザーの判断を要する 3 点である。
+2. **著者名・所属・連絡先・謝辞・利益相反・Funding はプレースホルダーのまま。** 記入が必要。
+3. **Abstract は 249 語**（307 → 314 → 249）。Genome Biology の 250 語以内は満たすが、
+   同誌が求める**構造化（Background / Results / Conclusions）にはしていない**。
+   投稿先確定時の整形作業として残す。
+4. **タイトルの扱い。** 模擬査読は "Beyond Model Complexity" がスコープに対して広すぎるとして
+   `A retrospective benchmark audit of 17 combinatorial perturbation-prediction studies` を代案に挙げている。
+   Phase 7 の作業指示が維持を明示しているため変更していない。**ユーザー判断待ち。**
+5. **投稿先の決定。** `docs/journal_candidates.md` に 6 誌（+ 参考 1 誌）。Genome Biology を第一候補と想定した。
+   出版社サイトの自動取得が広く拒否されたため（nature.com・biomedcentral.com は 503、cell.com・plos.org は 403）、
+   Nature 系・BMC 系の情報は Wayback のスナップショットに依拠している。**投稿前に一次確認が必要。**
+6. **追加計算を行うか。** 実施しなかったもののうち、判定に関わるのは
+   (a) 17 SAMS-VAE の条件単位 ATE 再推論、(b) 02/03/04/08/13/15/16 の `combo_seen2` における
+   「モデル自身の単独予測」基準（GPU 24〜26 時間）。いずれも限界として本文に明記済み。
+7. AWS 費用の後始末（EBS 縮小 → S3 退避 → インスタンス終了）に着手してよいか。
    **各操作は実施時に改めて承認が必要**（memory: rba-aws-cost-exit-plan）。
+   成果物の保全状況は `docs/phase7/data_preservation.md`。**`/data`（2.9 TB EBS）が唯一のコピーであり、
+   バックアップも S3 退避も存在しない。**
 
 ### Phase 6 からの持ち越しで Phase 7 中に解決したもの
 - 題名は候補 2 を採用（Phase 7 指示で維持が確認された）。

@@ -1,0 +1,11 @@
+preprocessing_content_group	split_generator_family	primary_metric_mapped	paper_id
+N-GEARS	GEARS DataSplitter	mse	02+03+09
+N-GEARS	GEARS DataSplitter	pearson_delta	04+11+15+16
+N-GEARS	author-specific (not GEARS)	normalized_mse_nochange	08
+N-GEARS	author-specific (not GEARS)	rmse	14
+N-scFound	GEARS DataSplitter	mse	05+07+10
+Norman2019/CPA	author-specific (not GEARS)	r2_raw	01
+Norman2019/GeneCompass(3040)	GEARS DataSplitter	mse	06
+Norman2019/biolord	GEARS DataSplitter	normalized_mse_nochange	13
+Norman2019/scLAMBDA	author re-implementation of GEARS scheme	pearson_delta	12
+Norman2019/scPerturb	author-specific (not GEARS)	pearson_delta	17

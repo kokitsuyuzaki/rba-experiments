@@ -503,3 +503,66 @@ v0.4.1 で後続の解析を追加）を示して、**追加解析を当初の�
 初稿では「Regression の方が適用範囲が広く、より多くの判定を覆す」と書いていたが、**これは誤り**。
 Regression がより多くの判定を覆すのは適用範囲が広いからではなく、
 **両方が適用できる条件において、より精度の高い推定量だから**である。この点を訂正した。
+
+---
+
+## N. Phase 7 追加改訂（残存査読コメントへの対応、2026-12-27）
+
+対象: `docs/phase7/referee_review.md` の全 37 件（Major 10 / Moderate 11 / Minor 16）。
+対応表は `docs/phase7/final_response_to_reviewers.md`。改訂前のコミットは `9175964`。
+
+### N.0 件数の訂正（本報告自身の訂正）
+
+**前回の報告 `docs/phase7_final_report.md` §7 は「Major 4 件 + Moderate 11 件」と記載していたが、
+これは誤りである。** 実ファイル `docs/phase7/referee_review.md` §1 には M-1 から M-10 までの 10 件が
+Major として記載されている。前回対応したのは M-1〜M-4 の 4 件のみで、M-5〜M-10 は未対応のまま
+「Major は対応済み」と書かれていた。本フェーズで残り 6 件を含む全件を照合した。
+
+### N.1 本フェーズで訂正した原稿側の誤り
+
+| # | 修正前 | 修正後 | 根拠 |
+|---|---|---|---|
+| N.1.1 | 「提案手法を含む 13 pack の順位逆転率は 4.0%–29.2%、プール 12.2%」 | 「**14 packs from the 13 studies**、3.98%–29.20%、プール 12.21%」 | `results/phase4/metric_audit/rank_changes.tsv.gz`（14 GenePert が 2 pack） |
+| N.1.2 | 「06 GeneCompass の pack は加法ベースラインと参照モデルのみを含む」 | 「06 の pack は**比較手法 GEARS を含む**。参照モデルのみなのは 09 scLong と 10 PertAdapt」 | 同上（pack 別の手法集合） |
+| N.1.3 | 「置換は比較の床を『相関 0』に固定する（置換しなければ負の値になるはず）」 | 「対象条件は全件未定義（107/107 等）であり、置換しなければ**値が存在しない**。置換はスコアを下げるのではなく**作り出す**」 | `nan_to_zero_affected_methods.tsv` の `mean_excluding_nan` が 15/15 行で未定義 |
+| N.1.4 | 「GEARS's own Figure 2f normalises by the No-Perturb model, so the model supplying the denominator is the sole target of the substitution.」 | **当該文を削除。** 置換は `m != 'mse'` 分岐内のみで、Fig. 2f（正規化 MSE）への影響は**厳密に 0**。動いた公表値は 1 つも特定できていない | `gears/inference.py` の 18 箇所を 1 箇所ずつ確認、`results/phase7/nan_to_zero_impact.tsv` |
+| N.1.5 | 「in our 15 evaluation packs」 | 「the **14** evaluation packs that carry a top-20 DE gene list」 | `results/phase7/evaluation_pack_inventory.tsv`（15 は 15 *行* の取り違え） |
+| N.1.6 | 「22 of the 113 combinations have at least one variant positive」（条件特異的な予測能力の証拠として提示） | 「**23** of the 113 … 帰無期待値は **27.6 ± 3.3** で、**偶然を超えない（むしろ下回る）**」 | `results/phase7/posthoc_positive_null_expectation.tsv`（200 回の条件スワップ帰無） |
+| N.1.7 | 「Batch- and construct-level variation was below the detection limit (≤ 0.006)」 | 「バッチ ≤ **0.011**、構築物 ≤ **0.002**（相関差）。相対 L2 では対照平均で **1.97 倍**のバッチ成分が見える」 | `results/phase7/batch_construct_variation_definition.tsv`。0.006 の出所は**未確認** |
+| N.1.8 | 「原著の主要尺度の識別比 0.11–0.66」 | 「主要尺度が本表に現れる 9 pack で **0.07–0.77**（pooled・mean では 0.18–0.55）」 | `nochange_discrimination.tsv.gz` × `primary_metric_mapping.tsv` |
+| N.1.9 | 「8,624 中 2,267（26.3%）が非識別基準を満たす」 | 同左に加え「解釈可能な **6,700 行**に限ると **33.8%**」 | 同上（`ratio_interpretable` 列） |
+| N.1.10 | 「加法ベースラインは相関天井の 91–97% に達する」（分母なし） | 「この範囲は加法値を天井と突き合わせられた **2 本（03 AttentionPert, 04 scGPT）**。16 SC-MAMBA2 は自手法のみで 0.63–0.74」 | `ceiling_vs_methods_summary.tsv` |
+| N.1.11 | 「so no rate in this paper is computed over "the studies that worked"」 | 制限分母を使う箇所があることを認め、「制限分母を与えるときは分母・論文名を明示し、監査全体の率としては提示しない」という規則として述べ直した | 査読 M-2 / M-3 |
+| N.1.12 | 05 scFoundation の遺伝子クラスター区間が 0 をまたぐことが未開示 | Results 3 の感度解析段落に明記 | `results/05_scFoundation/paired_differences.tsv`（既計算） |
+| N.1.13 | Supplementary Methods 見出し「S6.5 Pre-registered operationalisations」 | 「S6.5 Operationalisations specified in advance」 | 外部の事前登録サービスには登録していない（Phase 7 §2.8） |
+| N.1.14 | Fig 2c 凡例「04 scGPT reaches 12%」 | 「04 scGPT reaches 12.1% (14 of 116 conditions)」 | 本文と桁を統一（Minor 14） |
+| N.1.15 | Fig 4a 凡例「73% of combinations are negative」 | 「72.5%」 | 本文と統一（Minor 4） |
+| N.1.16 | Fig 5c 凡例「92% over all genes」 | 「91–92% over all genes」 | 実測 0.9132–0.9242（Minor 5） |
+| N.1.17 | Fig 4d 凡例「77.70% of ε … a decomposition of the **observed** matrix」 | 「77.70% ± 0.15 of the ***noise-corrected*** ‖ε‖²（76.62% / 23.38% uncorrected）」 | 査読 M-6(d)。凡例と本文で量が入れ替わっていた |
+| N.1.18 | 「+0.320 × 10⁻² RMSE; unpaired interval [−0.090, +0.750]」 | 「+0.0032 RMSE; unpaired interval [−0.0009, +0.0075]」（同じ節の 3.73/4.16 と同一スケール） | Minor 6 |
+| N.1.19 | 「(90/254/32 on the diagonal)」（説明なし） | 「90 `combo_seen2`, 254 `combo_seen1`, 32 `combo_seen0`」 | Minor 7 |
+| N.1.20 | 「187 cells」（適用対象の内訳なし） | 「187 cells … 39 not applicable, 148 applicable, of which 2 undetermined」 | `results/phase4/ablation_audit/ablation_inventory_all.tsv` を 11 列 × 17 行で集計（Minor 9） |
+| N.1.21 | ε=0 帰無が 0.56 / 0.58 / 0.583 / 0.533 と混在 | 2 つの別々の null として書き分け（シミュレーショングリッド単一実行 0.533/0.56、合成対照 21 反復の平均 0.415・最大 0.583） | Minor 10。Supplementary Methods S11.5 も同じ書き分けに統一 |
+| N.1.22 | Data availability に Wessels2023 の識別子なし | 「Wessels2023 (GEO GSE213957, obtained through scPerturb v1.4, Zenodo 13350497)」 | `results/phase4/learning_curve/dataset_inventory.tsv` 18 行（Minor 12） |
+| N.1.23 | 無番号の表 4 つ + 単独の「Table 2」 | Table 1〜5 に番号を振り直し（1 = 三事象、2 = 加法ベースライン分類、3 = 7 つの説明、4 = 推奨報告、5 = 6 デザイン比較） | Minor 2。`tests/test_phase6.py::test46` も更新 |
+| N.1.24 | Supplementary Table / Figure への本文参照が 0 件 | 本文 24 箇所に S1/S1b/S1c/S2a/S2b/S2c/S3/S4a/S4d/S5/S5b/S5c/S5d/S6/S6b/S7a/S7b/S7c/S7d/S8/S9/S10 と Supplementary Figure 8 の参照を付した | Minor 1 |
+
+### N.2 新たに追加した解析（新規 GPU 計算なし、CPU のみ）
+
+| 追加 | 内容 | 出力 |
+|---|---|---|
+| 主要判定のクラスター化再推定 | 全 17 本（計算できたのは 12 本）の主要比較を、組合せ bootstrap と遺伝子クラスター bootstrap で再推定 | `results/phase7/verdict_robustness.tsv`, `scripts/phase7/verdict_robustness.py`, Supplementary Table S4d |
+| 識別比のスライス別再集計 | 指標 × subgroup × gene set × 集計の 1,286 スライス | `results/phase7/nochange_discrimination_by_slice.tsv`, Supplementary Table S6b |
+| evaluation pack の棚卸し | 18 pack の定義・所属・手法集合 | `results/phase7/evaluation_pack_inventory.tsv`, Supplementary Table S6c |
+| NaN→0 置換の定量 | 置換あり/なしの正規化 MSE | `results/phase7/nan_to_zero_impact.tsv` |
+| 事後探索の帰無期待値 | 条件スワップ帰無 200 回 | `results/phase7/posthoc_positive_null_expectation.tsv`, Supplementary Table S7d |
+| ベンチマーク設計のクロス表 | 論文 × 前処理 × 分割生成 × subgroup × 主要尺度 × 評価関数 | `results/phase7/benchmark_design_crosstab.tsv`, Supplementary Table S1c |
+| 低ランク解析の未記載値の確定 | 負固有値 3.16%、± の定義、R²_∥/R²_⊥ | `results/phase7/lowrank_reported_values_check.tsv` |
+| バッチ変動の定義の確定 | 推定量と実測の上限 | `results/phase7/batch_construct_variation_definition.tsv` |
+| ノイズ天井の estimand の確定 | 分散分解による減衰上限であることの確認 | `results/phase7/noise_ceiling_estimand.tsv` |
+
+### N.3 Abstract の改訂履歴
+
+307 語（`9175964` 時点） → スコープ語を 4 点挿入して 314 語 → 圧縮して **249 語**。
+Genome Biology の「Abstract は 250 語以内・構造化」のうち語数は満たす。構造化見出しは付けていない
+（投稿先を確定しない方針のため、投稿時の整形作業として残す）。

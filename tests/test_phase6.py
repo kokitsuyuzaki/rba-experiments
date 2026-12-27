@@ -479,8 +479,11 @@ def test34_manuscript_states_what_the_study_does_not_show():
 def test35_manuscript_states_the_single_dataset_limitation():
     """17 本を独立した生物学的検証として扱っていないことが明記されていること。"""
     text = _plain(MS.read_text())
-    assert "17 benchmark designs applied to one experiment" in text
-    assert "rather than 17 independent validations" in text
+    # Phase 7 改訂: Abstract を 250 語に圧縮した際にこの語を削除し、Results 1 と
+    # Discussion「What this does not show」に移した。語ではなく主張の所在を検査する。
+    assert "benchmark designs applied to one experiment" in text
+    assert "not a count of independent biological evidence" in text
+    assert "Seventeen is a count of benchmark designs, not of independent validations" in text
 
 
 # --------------------------------------------------------------------------
@@ -608,8 +611,9 @@ def test45_every_supplementary_table_on_disk_is_in_the_index():
 def test46_reporting_table_separates_verified_from_unverified():
     """§9 のガイドライン表が、検証済み項目と未検証の推奨を分けていること。"""
     text = (ROOT / "manuscript" / "manuscript.md").read_text()
-    assert "**Table 2 | Recommended reporting" in text
-    block = text.split("**Table 2 | Recommended reporting")[1].split("### ")[0]
+    # Phase 7 改訂: 無番号の表に番号を振り直したため、推奨表は Table 4 になった（査読 Minor 2）。
+    assert "**Table 4 | Recommended reporting" in text
+    block = text.split("**Table 4 | Recommended reporting")[1].split("### ")[0]
     items = [ln for ln in block.splitlines() if ln.startswith("| ") and ln[2].isdigit()]
     assert len(items) >= 12, f"ガイドライン項目が {len(items)} 件しかない（12 件以上が必要）"
     unverified = [ln for ln in items if "recommended, not verified here" in ln]

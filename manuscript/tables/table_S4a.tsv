@@ -1,0 +1,17 @@
+additive_model	label	n	denominator	rate	members
+single	優位性維持	0	17	0.0	
+single	優位性縮小	0	17	0.0	
+single	明確な差なし	2	17	0.11764705882352941	08 Scouter;13 biolord
+single	逆転	7	17	0.4117647058823529	01 CPA;02 GEARS;04 scGPT;05 scFoundation;07 AIDO.Cell;15 scGenePT;17 SAMS-VAE
+single	評価尺度によって異なる	3	17	0.17647058823529413	03 AttentionPert;12 scLAMBDA;14 GenePert
+single	判定不能（再現不能）	5	17	0.29411764705882354	06 GeneCompass;09 scLong;10 PertAdapt;11 TxPert;16 SC-MAMBA2
+single	判定不能（加法比較不能）	0	17	0.0	
+single	判定不能（評価尺度が加法モデルに定義不能）	0	17	0.0	
+regression	優位性維持	0	17	0.0	
+regression	優位性縮小	0	17	0.0	
+regression	明確な差なし	1	17	0.058823529411764705	08 Scouter
+regression	逆転	10	17	0.5882352941176471	01 CPA;02 GEARS;03 AttentionPert;04 scGPT;05 scFoundation;07 AIDO.Cell;13 biolord;14 GenePert;15 scGenePT;17 SAMS-VAE
+regression	評価尺度によって異なる	1	17	0.058823529411764705	12 scLAMBDA
+regression	判定不能（再現不能）	5	17	0.29411764705882354	06 GeneCompass;09 scLong;10 PertAdapt;11 TxPert;16 SC-MAMBA2
+regression	判定不能（加法比較不能）	0	17	0.0	
+regression	判定不能（評価尺度が加法モデルに定義不能）	0	17	0.0	

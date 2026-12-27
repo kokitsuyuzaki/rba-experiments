@@ -1,0 +1,16 @@
+seed	split_label	paper_label	n_test_conditions	n_both_singles_in_train	n_one_single_missing_in_train	n_two_singles_missing_in_train	n_genes_unseen_in_train_gt0	n_control_in_train	n_single_applicable_train	n_single_applicable_trainval
+1	combo_seen0	2/2 unseen	9	0	0	9	9	9	0	0
+1	combo_seen1	1/2 unseen	43	0	40	3	43	43	0	0
+1	combo_seen2	0/2 unseen (= 2/2 seen)	19	15	4	0	4	19	15	19
+2	combo_seen0	2/2 unseen	12	0	0	12	12	12	0	0
+2	combo_seen1	1/2 unseen	52	0	50	2	52	52	0	0
+2	combo_seen2	0/2 unseen (= 2/2 seen)	16	15	1	0	1	16	15	16
+3	combo_seen0	2/2 unseen	4	0	0	4	4	4	0	0
+3	combo_seen1	1/2 unseen	51	0	42	9	51	51	0	0
+3	combo_seen2	0/2 unseen (= 2/2 seen)	19	9	10	0	10	19	9	19
+4	combo_seen0	2/2 unseen	4	0	0	4	4	4	0	0
+4	combo_seen1	1/2 unseen	52	0	48	4	52	52	0	0
+4	combo_seen2	0/2 unseen (= 2/2 seen)	18	12	5	1	6	18	12	18
+5	combo_seen0	2/2 unseen	3	0	0	3	3	3	0	0
+5	combo_seen1	1/2 unseen	56	0	50	6	56	56	0	0
+5	combo_seen2	0/2 unseen (= 2/2 seen)	18	13	5	0	5	18	13	18

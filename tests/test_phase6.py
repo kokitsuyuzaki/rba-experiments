@@ -559,3 +559,49 @@ def test43_figure_legends_do_not_attribute_the_122x_to_a_paper_own_method():
         text = (ROOT / path).read_text()
         assert "own methods and the\nGEARS baselines 45–122" not in text
         assert "the original methods sit further away still (45–122" not in text
+
+
+# --------------------------------------------------------------------------
+# 11. Supplementary tables（Phase 6 §10）
+# --------------------------------------------------------------------------
+
+
+def test44_supplementary_tables_match_their_sources_byte_for_byte():
+    """各 Supplementary Table が元の TSV のコピーであり、転記のずれが無いこと。"""
+    idx = _read_tsv("manuscript/tables/supplementary_tables_index.tsv")
+    assert len(idx) >= 12, f"Supplementary Table が {len(idx)} 件しかない"
+    for _, r in idx.iterrows():
+        copy = ROOT / "manuscript" / "tables" / f"table_{r['table']}.tsv"
+        src = ROOT / r["source"]
+        assert copy.exists(), f"{copy} がない"
+        assert src.exists(), f"{src} がない"
+        assert copy.read_bytes() == src.read_bytes(), f"{r['table']} が出典と一致しない"
+        assert sum(1 for _ in copy.open()) - 1 == int(r["rows"])
+
+
+def test45_every_supplementary_table_on_disk_is_in_the_index():
+    idx = set(_read_tsv("manuscript/tables/supplementary_tables_index.tsv")["table"])
+    disk = {p.stem.replace("table_", "") for p in (ROOT / "manuscript" / "tables").glob("table_*.tsv")}
+    assert idx == disk, idx ^ disk
+
+
+def test46_reporting_table_separates_verified_from_unverified():
+    """§9 のガイドライン表が、検証済み項目と未検証の推奨を分けていること。"""
+    text = (ROOT / "manuscript" / "manuscript.md").read_text()
+    assert "**Table 2 | Recommended reporting" in text
+    block = text.split("**Table 2 | Recommended reporting")[1].split("### ")[0]
+    items = [ln for ln in block.splitlines() if ln.startswith("| ") and ln[2].isdigit()]
+    assert len(items) >= 12, f"ガイドライン項目が {len(items)} 件しかない（12 件以上が必要）"
+    unverified = [ln for ln in items if "recommended, not verified here" in ln]
+    assert len(unverified) == 1, "未検証の推奨が明示されていない"
+    assert "independent experimental replicates" in unverified[0]
+
+
+def test47_reproduction_counts_in_the_reporting_table_match_the_ledger():
+    """表 2 項目 14 の「公式実装のまま 7/17、実行不能 4」が元表と一致すること。"""
+    a = _read_tsv("manuscript/tables/figure_source_data/fig2_a.tsv").set_index("label_en")
+    assert int(a.loc["Official implementation", "n"]) == 7
+    assert int(a.loc["Could not be run", "n"]) == 4
+    text = (ROOT / "manuscript" / "manuscript.md").read_text()
+    assert "only 7 of 17 studies ran on their official implementation unmodified" in text
+    assert "11 of 17 studies required substituted" not in text

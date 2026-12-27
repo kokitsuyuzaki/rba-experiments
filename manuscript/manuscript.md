@@ -611,22 +611,30 @@ characteristic error is to predict ε with the right shape and roughly twice the
 
 ### Recommendations
 
-Separating what this audit **verified** from what it **recommends** without direct verification:
+Table 2 lists what a benchmark of combinatorial perturbation prediction should report. Items 1–14 each
+answer a defect this audit measured, and the evidence column names it; item 15 is a recommendation we could
+**not** verify, and is marked as such. The distinction is deliberate: a checklist whose items are not
+traceable to an observed failure is a matter of taste.
 
-**Verified gaps, with evidence** — report, per subgroup, **which prediction path a model actually uses**
-(the biolord ablation above left the benchmark verdict untouched only because the ablated component does
-not participate in the conditions being scored); report Additive-Single and Additive-Regression as comparators; report
-No-Change and Train Mean to locate the floor of each metric; state the training-information scope (train vs
-train+validation) explicitly; re-aggregate the proposed method and all comparators on **the same evaluation
-set** as any baseline being compared; separate main effects from non-additive effects in the evaluation;
-report more than one metric; ablate **the component that generates non-additivity**, and **re-tune the
-ablated model's hyperparameters** rather than reusing the full model's; use nested
-cross-validation or an independent validation set for all model and hyperparameter selection; report
-combination and gene coverage, including **the fraction of test conditions whose perturbed genes appear in a
-training pair**; report a learning curve; release data, code, configurations and trained weights.
+**Table 2 | Recommended reporting for benchmarks of combinatorial perturbation prediction.**
 
-**Recommended but not verified here** — evaluate reproducibility against **independent experimental
-replicates**. We could not do this: Norman2019 has none, and cell split-half is not a substitute.
+| # | Report this | Why — the defect observed in this audit |
+|---|---|---|
+| 1 | **Additive-Single and Additive-Regression as comparators**, separately, neither chosen on the test set | An additive comparison appears in 6/17 studies (10/17 under a looser definition); an additive baseline beat the original method in 7/17 and 10/17 |
+| 2 | **Additive baselines defined as a sum**, with the control term written out | 5 of the studies that have an "additive" baseline define it as a *mean* of the two single profiles, or omit the control |
+| 3 | **No-Change and Train Mean**, to locate the floor of each metric | Raw Pearson cannot separate No-Change from the proposed method in 13/13 studies where it could be computed; in 2, No-Change scores better |
+| 4 | **Which prediction path each subgroup actually uses** | All four biolord ablations are bit-identical on `combo_seen2`, because that subgroup never reaches the ablated decoder: the verdict is insensitive to the component being tested |
+| 5 | **The training-information scope** (train, or train + validation) | Moving GEARS's singles into validation changes the Additive-Single applicable set from 90/90 to 64/90 on the same split label |
+| 6 | **The evaluation set re-aggregated identically** for the proposed method and every comparator | Where a baseline covers fewer conditions, comparing it against a method scored on all conditions changes the ranking |
+| 7 | **Main effects and non-additive effects scored separately** | ε is 0.430 of the main effects in norm but the two do not add in norm (median cos = −0.420), so a single aggregate score hides which part failed |
+| 8 | **More than one metric**, with the aspect each one measures stated | Ranks reverse between metrics in 17/17 studies (12.1% of 231,678 method pairs); this is metrics measuring different things, not a defect, and is only legible if more than one is shown |
+| 9 | **The evaluation-gene list and its construction** | Swapping `rank_genes_groups_cov_all[:20]` for `top_non_dropout_de_20` takes degenerate conditions — every scored gene with a true mean of exactly zero — from 15 to 0 |
+| 10 | **An ablation of the component that generates non-additivity** | Removal of non-linearity has a reported result in 0 of the 16 applicable studies; removal of the interaction term in 2 of 10 |
+| 11 | **Hyperparameters re-tuned for each ablated model** | Done in 1 of 14 studies; reusing the full model's settings biases the ablation towards showing the removed component mattered |
+| 12 | **Nested cross-validation or an independent validation set** for every model and hyperparameter choice | One study selects its reported model on the test set. Here the leakage changed the published numbers by exactly zero — but that could only be established by re-running it, not assumed |
+| 13 | **Combination and gene coverage**, including the fraction of test conditions whose perturbed genes appear in some training pair | That fraction, not the raw number of training combinations, is what tracks performance; Norman2019 observes 2.40% of the pairs its genes could form |
+| 14 | **A learning curve**, and **released data, code, configurations and trained weights** | No curve saturates in any of three experiments, so a single training-set size cannot show whether a method is data-limited; and only 7 of 17 studies ran on their official implementation unmodified, while 4 could not be run at all |
+| 15 | **Reproducibility against independent experimental replicates** — *recommended, not verified here* | We could not do this. Norman2019 has no biological replicates, and a split-half of cells from one experiment is not a substitute; every reliability figure in this paper is therefore optimistic |
 
 ### Retrospective benchmark auditing as a study design
 

@@ -1,0 +1,22 @@
+table	title	rows	source
+S1	The 17-study audit cohort	2	results/phase5/t01_cohort.tsv
+S1b	The 17 studies, one row each: identifiers, scope and verdict	17	results/phase5/paper_ledger.tsv
+S2a	Reproduction, axis A: provenance of the implementation we ran	7	results/phase5/t02a_reproduction_implementation_axis.tsv
+S2b	Reproduction, axis B: whether the study's own conclusion reproduced	6	results/phase5/t02b_reproduction_conclusion_axis.tsv
+S2c	Reproduction, the two axes crossed	5	results/phase5/t02c_reproduction_cross.tsv
+S3	Additive-baseline applicability, per study	17	results/phase5/t04b_applicability_per_paper.tsv
+S4a	Verdict per study	16	results/phase5/t07_verdicts.tsv
+S4b	The three events, final wording and denominators	10	results/phase6/t10_three_events_final.tsv
+S4c	Comparator inventory behind event E2	17	results/phase6/e2_comparator_inventory.tsv
+S5	Eleven ablation items x 17 studies	17	results/phase4/ablation_audit/ablation_inventory_all.tsv
+S5b	Ablation C1: biolord, normalised MSE by configuration	5	results/phase6/13_biolord/summary_by_config.tsv
+S5c	Ablation C2: GenePert, factor contributions	36	results/phase6/14_GenePert/factor_contributions_norman.tsv
+S5d	Ablation C3: TxPert, additive-baseline substitution	36	results/phase6/11_TxPert/subgroup_summary.tsv
+S6	Metric inventory	104	results/phase4/metric_audit/metric_inventory.tsv
+S7a	Non-additive skill score: units of aggregation	10	results/phase6/nonadditive/t3_unit_hierarchy.tsv
+S7b	Non-additive skill score per variant, with clustered intervals	14	results/phase6/nonadditive/t1_variant_units_and_cluster_ci.tsv
+S7c	Own-single reference: scLAMBDA, both references on identical conditions	24	results/phase6/nonadditive/o4_sclambda_a_vs_b.tsv
+S8	Low-rankness: exact orthogonal decomposition and out-of-sample scores	9	results/phase6/lowrank/lowrank_insample_vs_outofsample.tsv
+S9	Noise floor and ceiling versus method performance	68	results/phase4/noise_ceiling/ceiling_vs_methods_summary.tsv
+S10	Claim-evidence matrix: every number in the manuscript and its source	68	docs/claim_evidence_matrix.tsv
+S11	GEARS normalised MSE: evaluation-unit terminology	15	results/phase6/02_GEARS/unit_terminology.tsv

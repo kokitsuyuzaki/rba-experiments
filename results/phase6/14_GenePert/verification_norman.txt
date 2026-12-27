@@ -1,0 +1,21 @@
+--- norman: cell (a) shifted x test_corr  vs  Phase 2 table3_published_procedure.tsv ---
+  GenePert (GPT-4)       rmse_x100  phase6=3.505521965 phase2=3.505521965 OK
+  GenePert (GPT-4)       corr       phase6=0.8534091715 phase2=0.8534091715 OK
+  GenePert (GPT-4)       n          phase6=129 phase2=129 OK
+  Train mean             rmse_x100  phase6=6.157752763 phase2=6.157752499 OK
+  Train mean             corr       phase6=0.5315577176 phase2=0.5315577176 OK
+  Train mean             n          phase6=129 phase2=129 OK
+  GenePert (GPT-3.5)     rmse_x100  phase6=4.155907477 phase2=4.155907477 OK
+  GenePert (GPT-3.5)     corr       phase6=0.8062728837 phase2=0.8062728837 OK
+  GenePert (GPT-3.5)     n          phase6=129 phase2=129 OK
+--- norman: cell (b) correct x test_corr vs Phase 2 doubles_all_models_correct_labels.tsv ---
+  GenePert (GPT-4)       rmse_x100  phase6=3.825401981 phase2=3.825401981 OK
+  GenePert (GPT-4)       corr       phase6=0.8723496942 phase2=0.8723496942 OK
+  GenePert (GPT-4)       n          phase6=131 phase2=131 OK
+  Train mean             rmse_x100  phase6=6.810507441 phase2=6.810507441 OK
+  Train mean             corr       phase6=0.5569192431 phase2=0.5569192431 OK
+  Train mean             n          phase6=131 phase2=131 OK
+  GenePert (GPT-3.5)     rmse_x100  phase6=4.456944243 phase2=4.456944243 OK
+  GenePert (GPT-3.5)     corr       phase6=0.8411493985 phase2=0.8411493985 OK
+  GenePert (GPT-3.5)     n          phase6=131 phase2=131 OK
+ALL VERIFICATIONS PASSED

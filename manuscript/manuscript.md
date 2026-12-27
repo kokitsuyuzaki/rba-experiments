@@ -328,7 +328,45 @@ only in an extended-data figure, scored on the 20 genes that **deviate most from
 the gene set least favourable to an additive model — so its disadvantage there cannot be read as a general
 one.
 
-**Additional ablations run in this audit.** **[pending: C1 biolord, C2 GenePert, C3 TxPert]**
+**Additional ablations run in this audit.** We ran the three ablations that were feasible on CPU, with the
+hypotheses and decision rules written down before the numbers were seen. Two of the three produced results
+that **cut against the simplest reading of our own findings**, and we report them as prominently as the
+rest.
+
+*GenePert: separating a label error from a leakage.* GenePert's two documented problems — a mismatch in
+condition naming and the selection of λ and model family on the test fold — were separated in a 2 × 2
+factorial design. **The leakage changed the published numbers by exactly zero** (paired interval [0, 0] for
+the headline method): the nested cross-validation selects ridge with α = 0.1 in every fold, every variant
+and both embeddings, identical to what test-fold selection chose, and not marginally so (the runner-up is
+0.034–0.054 behind). The entire difference between the original procedure and the fully corrected one is
+attributable to the condition-naming mismatch (+0.320 × 10⁻² RMSE; unpaired interval [−0.090, +0.750]).
+**The leakage is real, but the reading that GenePert's reported performance was inflated by it does not
+hold for this paper** — λ sat at the edge of the candidate grid, where the choice is stable across folds.
+The leakage did bite elsewhere in the same table: for the Train-mean row selected on RMSE, test-fold
+selection is *worse* than nested selection (7.009 → 6.927, interval [−0.118, −0.047]). GenePert's
+`interaction=True` option **cannot be run as published** (the feature matrix is ragged, and the public
+driver never forwards the flag); with the minimal fix, it makes Norman2019 results worse (RMSE 3.768 →
+3.941). Re-comparing on the corrected conditions, Additive-Regression still beats GenePert (3.459 vs
+3.768; ΔRMSE −0.310 [−0.570, −0.084]), though the gene-cluster bootstrap interval crosses zero as it did
+before. **GenePert's strict E3 verdict is unchanged.**
+
+*TxPert: the mis-defined additive baseline, quantified.* TxPert's "Additive Baseline" substitutes a global
+mean Δ for single perturbations missing from training. Counting how often: the baseline is **purely
+additive in only 11.4% of test conditions (64 of 561)**, and in two of the three panels of the paper's
+combination figure **not a single prediction is additive at all**. Removing the substitution raises the
+baseline's Pearson-delta on `combo_seen2` from 0.8673 ± 0.0342 to 0.9176 ± 0.0139 (difference −0.0502,
+interval [−0.0938, −0.0067]); the effect is split-dependent (1–10 substituted conditions per split), and in
+one split 92% of the gap comes from three conditions sharing a single gene. **But the direction is the
+opposite of the obvious one**: comparing the published substitution against imputing zero shows the
+substitution *helps* the baseline rather than weakening it (+0.0431 [+0.0147, +0.0715] over all doubles;
+sign undetermined on `combo_seen2` alone, +0.0211 [−0.0161, +0.0583]). So the mis-definition is a real
+departure from an additive baseline, but it did not disadvantage the baseline. **TxPert's verdict remains
+undecidable (not reproducible)** — none of its predictions could be recovered — and this ablation adds
+interpretation, not a verdict. We also note that TxPert's additive baseline and our Additive-Single return
+the same prediction where no substitution occurs (difference 3 × 10⁻⁸ over all 561 conditions), so even a
+successful reproduction of TxPert would not produce the comparison its benchmark implies.
+
+*biolord.* **[pending: C1 biolord]**
 
 ### 5. Magnitude and predictability of non-additive effects
 

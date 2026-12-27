@@ -1,0 +1,241 @@
+dataset	embedding	variant	pool	scheme	fold	selected_family	selected_params	inner_rmse	inner_corr
+wessels	GPT-4	sum	genepert_all_candidates	test_corr	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_corr	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_corr	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_corr	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_corr	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_rmse	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_rmse	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_rmse	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_rmse	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	test_rmse	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	sum	genepert_all_candidates	nested_corr	0	ridge	(('alpha', 0.1),)	0.0560271007941326	0.7665804519370452
+wessels	GPT-4	sum	genepert_all_candidates	nested_corr	1	ridge	(('alpha', 0.1),)	0.0572532003238241	0.7754895763995695
+wessels	GPT-4	sum	genepert_all_candidates	nested_corr	2	ridge	(('alpha', 0.1),)	0.0572175846706052	0.767225772680417
+wessels	GPT-4	sum	genepert_all_candidates	nested_corr	3	ridge	(('alpha', 0.1),)	0.0569959871904571	0.7578863939409404
+wessels	GPT-4	sum	genepert_all_candidates	nested_corr	4	ridge	(('alpha', 0.1),)	0.0569578149666252	0.7638773866500517
+wessels	GPT-4	sum	genepert_all_candidates	nested_rmse	0	ridge	(('alpha', 0.1),)	0.0560271007941326	0.7665804519370452
+wessels	GPT-4	sum	genepert_all_candidates	nested_rmse	1	ridge	(('alpha', 0.1),)	0.0572532003238241	0.7754895763995695
+wessels	GPT-4	sum	genepert_all_candidates	nested_rmse	2	ridge	(('alpha', 0.1),)	0.0572175846706052	0.767225772680417
+wessels	GPT-4	sum	genepert_all_candidates	nested_rmse	3	ridge	(('alpha', 0.1),)	0.0569959871904571	0.7578863939409404
+wessels	GPT-4	sum	genepert_all_candidates	nested_rmse	4	ridge	(('alpha', 0.1),)	0.0569578149666252	0.7638773866500517
+wessels	GPT-4	sum	train_condition_only	test_corr	0	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_corr	1	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_corr	2	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_corr	3	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_corr	4	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_rmse	0	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_rmse	1	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_rmse	2	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_rmse	3	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	test_rmse	4	train_condition	mean		
+wessels	GPT-4	sum	train_condition_only	nested_corr	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-4	sum	train_condition_only	nested_corr	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-4	sum	train_condition_only	nested_corr	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-4	sum	train_condition_only	nested_corr	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-4	sum	train_condition_only	nested_corr	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-4	sum	train_condition_only	nested_rmse	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-4	sum	train_condition_only	nested_rmse	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-4	sum	train_condition_only	nested_rmse	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-4	sum	train_condition_only	nested_rmse	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-4	sum	train_condition_only	nested_rmse	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-4	interaction	genepert_all_candidates	test_corr	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_corr	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_corr	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_corr	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_corr	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_rmse	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_rmse	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_rmse	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_rmse	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	test_rmse	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-4	interaction	genepert_all_candidates	nested_corr	0	ridge	(('alpha', 0.1),)	0.0563360676703455	0.7599618765624921
+wessels	GPT-4	interaction	genepert_all_candidates	nested_corr	1	ridge	(('alpha', 0.1),)	0.057301890081775	0.7697595785742299
+wessels	GPT-4	interaction	genepert_all_candidates	nested_corr	2	ridge	(('alpha', 0.1),)	0.0576583458338876	0.7598664801690354
+wessels	GPT-4	interaction	genepert_all_candidates	nested_corr	3	ridge	(('alpha', 0.1),)	0.0572363669863043	0.7514754222404456
+wessels	GPT-4	interaction	genepert_all_candidates	nested_corr	4	ridge	(('alpha', 0.1),)	0.0574836197036489	0.756026460815012
+wessels	GPT-4	interaction	genepert_all_candidates	nested_rmse	0	ridge	(('alpha', 0.1),)	0.0563360676703455	0.7599618765624921
+wessels	GPT-4	interaction	genepert_all_candidates	nested_rmse	1	ridge	(('alpha', 0.1),)	0.057301890081775	0.7697595785742299
+wessels	GPT-4	interaction	genepert_all_candidates	nested_rmse	2	ridge	(('alpha', 0.1),)	0.0576583458338876	0.7598664801690354
+wessels	GPT-4	interaction	genepert_all_candidates	nested_rmse	3	ridge	(('alpha', 0.1),)	0.0572363669863043	0.7514754222404456
+wessels	GPT-4	interaction	genepert_all_candidates	nested_rmse	4	ridge	(('alpha', 0.1),)	0.0574836197036489	0.756026460815012
+wessels	GPT-4	interaction	train_condition_only	test_corr	0	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_corr	1	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_corr	2	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_corr	3	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_corr	4	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_rmse	0	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_rmse	1	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_rmse	2	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_rmse	3	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	test_rmse	4	train_condition	mean		
+wessels	GPT-4	interaction	train_condition_only	nested_corr	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-4	interaction	train_condition_only	nested_corr	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-4	interaction	train_condition_only	nested_corr	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-4	interaction	train_condition_only	nested_corr	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-4	interaction	train_condition_only	nested_corr	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-4	interaction	train_condition_only	nested_rmse	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-4	interaction	train_condition_only	nested_rmse	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-4	interaction	train_condition_only	nested_rmse	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-4	interaction	train_condition_only	nested_rmse	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-4	interaction	train_condition_only	nested_rmse	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_corr	0	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_corr	1	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_corr	2	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_corr	3	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_corr	4	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_rmse	0	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_rmse	1	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_rmse	2	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_rmse	3	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	test_rmse	4	ridge	(('alpha', 1.0),)		
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_corr	0	ridge	(('alpha', 1.0),)	0.0565124859863392	0.7572127048984001
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_corr	1	ridge	(('alpha', 1.0),)	0.0572336956802361	0.7664260619749026
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_corr	2	ridge	(('alpha', 1.0),)	0.0573118665658725	0.7599888131045972
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_corr	3	ridge	(('alpha', 1.0),)	0.0572115413768371	0.7471517704512927
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_corr	4	ridge	(('alpha', 1.0),)	0.0571041837362312	0.7545626361519355
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_rmse	0	ridge	(('alpha', 1.0),)	0.0565124859863392	0.7572127048984001
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_rmse	1	ridge	(('alpha', 1.0),)	0.0572336956802361	0.7664260619749026
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_rmse	2	ridge	(('alpha', 1.0),)	0.0573118665658725	0.7599888131045972
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_rmse	3	ridge	(('alpha', 1.0),)	0.0572115413768371	0.7471517704512927
+wessels	GPT-4	interaction_l2	genepert_all_candidates	nested_rmse	4	ridge	(('alpha', 1.0),)	0.0571041837362312	0.7545626361519355
+wessels	GPT-4	interaction_l2	train_condition_only	test_corr	0	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_corr	1	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_corr	2	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_corr	3	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_corr	4	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_rmse	0	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_rmse	1	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_rmse	2	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_rmse	3	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	test_rmse	4	train_condition	mean		
+wessels	GPT-4	interaction_l2	train_condition_only	nested_corr	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-4	interaction_l2	train_condition_only	nested_corr	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-4	interaction_l2	train_condition_only	nested_corr	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-4	interaction_l2	train_condition_only	nested_corr	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-4	interaction_l2	train_condition_only	nested_corr	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-4	interaction_l2	train_condition_only	nested_rmse	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-4	interaction_l2	train_condition_only	nested_rmse	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-4	interaction_l2	train_condition_only	nested_rmse	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-4	interaction_l2	train_condition_only	nested_rmse	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-4	interaction_l2	train_condition_only	nested_rmse	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-3.5	sum	genepert_all_candidates	test_corr	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_corr	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_corr	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_corr	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_corr	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_rmse	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_rmse	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_rmse	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_rmse	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	test_rmse	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_corr	0	ridge	(('alpha', 0.1),)	0.0563019460205169	0.7661371879986102
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_corr	1	ridge	(('alpha', 0.1),)	0.0576297271334723	0.7748476706454318
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_corr	2	ridge	(('alpha', 0.1),)	0.0574648881953919	0.7677344011374218
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_corr	3	ridge	(('alpha', 0.1),)	0.0572722565116879	0.757013424053506
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_corr	4	ridge	(('alpha', 0.1),)	0.0573676148144146	0.763602045814102
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_rmse	0	ridge	(('alpha', 0.1),)	0.0563019460205169	0.7661371879986102
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_rmse	1	ridge	(('alpha', 0.1),)	0.0576297271334723	0.7748476706454318
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_rmse	2	ridge	(('alpha', 0.1),)	0.0574648881953919	0.7677344011374218
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_rmse	3	ridge	(('alpha', 0.1),)	0.0572722565116879	0.757013424053506
+wessels	GPT-3.5	sum	genepert_all_candidates	nested_rmse	4	ridge	(('alpha', 0.1),)	0.0573676148144146	0.763602045814102
+wessels	GPT-3.5	sum	train_condition_only	test_corr	0	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_corr	1	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_corr	2	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_corr	3	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_corr	4	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_rmse	0	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_rmse	1	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_rmse	2	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_rmse	3	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	test_rmse	4	train_condition	mean		
+wessels	GPT-3.5	sum	train_condition_only	nested_corr	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-3.5	sum	train_condition_only	nested_corr	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-3.5	sum	train_condition_only	nested_corr	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-3.5	sum	train_condition_only	nested_corr	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-3.5	sum	train_condition_only	nested_corr	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-3.5	sum	train_condition_only	nested_rmse	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-3.5	sum	train_condition_only	nested_rmse	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-3.5	sum	train_condition_only	nested_rmse	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-3.5	sum	train_condition_only	nested_rmse	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-3.5	sum	train_condition_only	nested_rmse	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_corr	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_corr	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_corr	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_corr	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_corr	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_rmse	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_rmse	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_rmse	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_rmse	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	test_rmse	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_corr	0	ridge	(('alpha', 0.1),)	0.056032175433924	0.7599815090704558
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_corr	1	ridge	(('alpha', 0.1),)	0.0569278689226722	0.7694672225764444
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_corr	2	ridge	(('alpha', 0.1),)	0.0570990297498184	0.7606601757146321
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_corr	3	ridge	(('alpha', 0.1),)	0.0569429666253561	0.7506234299232536
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_corr	4	ridge	(('alpha', 0.1),)	0.0568556410471877	0.7580645843333765
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_rmse	0	ridge	(('alpha', 0.1),)	0.056032175433924	0.7599815090704558
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_rmse	1	ridge	(('alpha', 0.1),)	0.0569278689226722	0.7694672225764444
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_rmse	2	ridge	(('alpha', 0.1),)	0.0570990297498184	0.7606601757146321
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_rmse	3	ridge	(('alpha', 0.1),)	0.0569429666253561	0.7506234299232536
+wessels	GPT-3.5	interaction	genepert_all_candidates	nested_rmse	4	ridge	(('alpha', 0.1),)	0.0568556410471877	0.7580645843333765
+wessels	GPT-3.5	interaction	train_condition_only	test_corr	0	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_corr	1	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_corr	2	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_corr	3	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_corr	4	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_rmse	0	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_rmse	1	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_rmse	2	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_rmse	3	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	test_rmse	4	train_condition	mean		
+wessels	GPT-3.5	interaction	train_condition_only	nested_corr	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-3.5	interaction	train_condition_only	nested_corr	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-3.5	interaction	train_condition_only	nested_corr	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-3.5	interaction	train_condition_only	nested_corr	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-3.5	interaction	train_condition_only	nested_corr	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-3.5	interaction	train_condition_only	nested_rmse	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-3.5	interaction	train_condition_only	nested_rmse	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-3.5	interaction	train_condition_only	nested_rmse	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-3.5	interaction	train_condition_only	nested_rmse	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-3.5	interaction	train_condition_only	nested_rmse	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_corr	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_corr	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_corr	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_corr	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_corr	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_rmse	0	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_rmse	1	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_rmse	2	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_rmse	3	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	test_rmse	4	ridge	(('alpha', 0.1),)		
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_corr	0	ridge	(('alpha', 0.1),)	0.0560210517950226	0.7599311349228138
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_corr	1	ridge	(('alpha', 0.1),)	0.0568704056534246	0.769387317203097
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_corr	2	ridge	(('alpha', 0.1),)	0.0570402488513528	0.7606685562684833
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_corr	3	ridge	(('alpha', 0.1),)	0.0568821523520946	0.7505947432431153
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_corr	4	ridge	(('alpha', 0.1),)	0.0567881806322905	0.7580605776237668
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_rmse	0	ridge	(('alpha', 0.1),)	0.0560210517950226	0.7599311349228138
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_rmse	1	ridge	(('alpha', 0.1),)	0.0568704056534246	0.769387317203097
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_rmse	2	ridge	(('alpha', 0.1),)	0.0570402488513528	0.7606685562684833
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_rmse	3	ridge	(('alpha', 0.1),)	0.0568821523520946	0.7505947432431153
+wessels	GPT-3.5	interaction_l2	genepert_all_candidates	nested_rmse	4	ridge	(('alpha', 0.1),)	0.0567881806322905	0.7580605776237668
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_corr	0	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_corr	1	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_corr	2	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_corr	3	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_corr	4	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_rmse	0	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_rmse	1	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_rmse	2	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_rmse	3	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	test_rmse	4	train_condition	mean		
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_corr	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_corr	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_corr	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_corr	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_corr	4	train_condition	mean	0.0747145563364029	0.6212026442322716
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_rmse	0	train_condition	mean	0.0742623209953308	0.6232115949431534
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_rmse	1	train_condition	mean	0.0745686367154121	0.6426289935819616
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_rmse	2	train_condition	mean	0.0756150335073471	0.6296610330623953
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_rmse	3	train_condition	mean	0.0741462782025337	0.6243632512925327
+wessels	GPT-3.5	interaction_l2	train_condition_only	nested_rmse	4	train_condition	mean	0.0747145563364029	0.6212026442322716

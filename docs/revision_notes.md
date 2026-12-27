@@ -172,3 +172,26 @@ in-sample 分散説明率 0.833（ノイズ補正）/ 0.689（観測）、交差
 | 同 §2.6 | 「全 240 設定」 | **120 設定**（rank × λ）。240 は 2 つの遺伝子集合を掛けた数 |
 | 同 §2.6 | 「最大 +0.0025」 | 全遺伝子についての値。**上位 20 DE では +0.0062** |
 | `results/phase4/learning_curve/eps_crossfit_incremental.tsv` | 列名 `svd_then_gene_additive` が `r2_true` 系の名前 | 中身は**エネルギー比**であり R² ではない（列名が内容と不一致） |
+
+## J. Phase 6 の追加アブレーション C1–C3 による既存報告書への追記（2026-12-27）
+
+ユーザー指示 §2 により CPU のみの 3 件を実施した。いずれも**判定を変えないが、解釈を変える**。
+既存報告書には追記のみを行い、元の記述は削除していない。
+
+| 追記先 | 内容 | 出典 |
+|---|---|---|
+| `docs/phase4a_metric_audit.md` §8.2（14 GenePert のリーク） | **確定したリークは、本論文の報告値を数値的には変えていない。** 入れ子 CV での再計算との差は**厳密に 0**（対応つき CI [0, 0]）。内側 CV が全 fold・全変種・両埋め込みで ridge α = 0.1 を選び、原著の test fold 選択と完全一致したため（2 位との差 0.034–0.054、λ 格子の端で fold 間安定）。**「リークのおかげで GenePert が過大評価されていた」という読み方は本論文では成り立たない。** ただし同じ表の Train mean 行（RMSE 基準）では**逆向きに効いている**（test 選択 7.009 → 入れ子 6.927、CI [−0.118, −0.047]）。原著手続きと完全修正版の差（RMSE +0.320×10⁻²）は**100% が条件名ずれ**に由来する | `docs/phase6/ablation_c2_genepert.md`、`results/phase6/14_GenePert/factor_contributions_norman.tsv` |
+| `docs/phase4b_ablation_audit.md` §2.3（11 TxPert の代替） | 代替の量を全 test 条件で数え直した。**純粋に加法なのは 561 条件中 64 条件（11.4%）のみ**。原著 Fig. 11 の One / None パネルは**加法予測 0 件**。代替を外すと combo_seen2 の Pearson Δ は 0.8673 ± 0.0342 → 0.9176 ± 0.0139（差 −0.0502 [−0.0938, −0.0067]）。**ただし向きは直観と逆で、代替はベースラインを助けている**（+0.0431 [+0.0147, +0.0715]、二重摂動全体）。代替が起きない条件では原著 Additive Baseline と Additive-Single は同一予測（最大差 3.0×10⁻⁸） | `docs/phase6/ablation_c3_txpert.md`、`results/phase6/11_TxPert/subgroup_summary.tsv` |
+| `docs/phase4b_ablation_audit.md` §4.1 | C1–C3 を実施済みとして記録。§4.2・§4.3（GPU を要するもの）は未実施 | ユーザー指示 §2 |
+
+**判定への影響（3 件とも）**: なし。
+- 14 GenePert: E3 厳格版の yes は維持（完全修正版でも Additive-Regression が逆転、被覆 129/131 = 98%）。
+- 11 TxPert: 「判定不能（再現不能）」のまま（TxPert の予測値は 1 件も復元していない）。
+- 13 biolord: `docs/phase6/ablation_c1_biolord.md` を参照。
+
+**原著のままでは実行できなかった項目（記録）**:
+- 14 GenePert の `interaction=True` は**公開コードのままでは実行不能**（単独摂動に d 次元・二重に 2d 次元を与えるため
+  `np.array(X)` が ValueError。さらに `run_experiment_with_conditions` が `interaction` を転送しないため
+  公開ドライバから到達不能）。最小修正して実行したところ Norman では悪化（RMSE 3.768 → 3.941）。
+- 11 TxPert は学習ループが非公開のため**原著モデル自体のアブレーションは不可能**。C3 が対象にしたのは
+  原著の Additive Baseline の定義のアブレーションである。

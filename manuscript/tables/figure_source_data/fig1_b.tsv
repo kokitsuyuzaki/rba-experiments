@@ -1,0 +1,9 @@
+stage	n_carried_forward	denominator	note
+1_cohort_selected	17	17	11 initial + 6 added (2026-12-10)
+2_original_code_run	13	17	4 not runnable: 06, 09, 10, 11
+3_conclusion_reproduced	12	17	kept 9 + partial 2 + Norman-only 1; 1 not reproduced (16); 4 undecidable
+4_additive_added_ge1_condition	17	17	all test conditions only 2 (01 CPA, 17 SAMS-VAE)
+5_metric_audit	16	17	11 TxPert absent from rank_changes.tsv.gz
+5_ablation_audit	17	17	all 17 papers inventoried
+6_verdict_additive_single	12	17	5 undecidable (reproduction)
+6_verdict_additive_regression	12	17	5 undecidable (reproduction)

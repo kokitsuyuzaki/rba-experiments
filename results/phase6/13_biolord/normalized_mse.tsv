@@ -1,0 +1,1301 @@
+seed	subgroup	method	n	n_set	mean_mse_de	normaliser	nmse	set
+1	combo_seen0	ABL0 original[seed42]	9	9	0.15132060067521202	0.36536023020744324	0.4141682322383463	all [original normaliser]
+1	combo_seen0	ABL0 original[seed0]	9	9	0.16473332171638808	0.36536023020744324	0.45087918195928506	all [original normaliser]
+1	combo_seen0	ABL0 original[seed1]	9	9	0.19908012449741364	0.36536023020744324	0.5448872319364931	all [original normaliser]
+1	combo_seen0	CTRL none[seed42]	9	9	0.15132060067521202	0.36536023020744324	0.4141682322383463	all [original normaliser]
+1	combo_seen0	ABL1 GO-zero[seed42]	9	9	0.3296082814534505	0.36536023020744324	0.9021460306895099	all [original normaliser]
+1	combo_seen0	ABL1 GO-zero[seed0]	9	9	0.33567552847994697	0.36536023020744324	0.9187522360858981	all [original normaliser]
+1	combo_seen0	ABL1 GO-zero[seed1]	9	9	0.38167986853255165	0.36536023020744324	1.0446672543309996	all [original normaliser]
+1	combo_seen0	ABL2 GO-shuffle[perm1]	9	9	0.4853185589114825	0.36536023020744324	1.3283289170141197	all [original normaliser]
+1	combo_seen0	ABL2 GO-shuffle[perm2]	9	9	0.38487618996037376	0.36536023020744324	1.053415665251387	all [original normaliser]
+1	combo_seen0	ABL2 GO-shuffle[perm3]	9	9	0.5761188119649887	0.36536023020744324	1.5768514587312406	all [original normaliser]
+1	combo_seen0	ABL3 lin-decoder[seed42]	9	9	0.1653596568438742	0.36536023020744324	0.45259347671744876	all [original normaliser]
+1	combo_seen0	ABL3 lin-decoder[seed0]	9	9	0.15202166181471613	0.36536023020744324	0.41608705394235623	all [original normaliser]
+1	combo_seen0	ABL3 lin-decoder[seed1]	9	9	0.28124649243222344	0.36536023020744324	0.769778616223605	all [original normaliser]
+1	combo_seen0	ABL3b lin-all[seed42]	9	9	0.1810744901498159	0.36536023020744324	0.4956053647300526	all [original normaliser]
+1	combo_seen0	GEARS	9	9	0.1358731070326434	0.36536023020744324	0.371888059506361	all [original normaliser]
+1	combo_seen0	NoPerturb(rerun)	9	9	0.3689071576162759	0.36536023020744324	1.009708028174875	all [original normaliser]
+1	combo_seen0	Additive-Single[train]	0	9		0.36536023020744324		all [original normaliser]
+1	combo_seen0	Additive-Regression[train]	0	9		0.36536023020744324		all [original normaliser]
+1	combo_seen0	Additive-Single[train+val]	0	9		0.36536023020744324		all [original normaliser]
+1	combo_seen0	Additive-Regression[train+val]	0	9		0.36536023020744324		all [original normaliser]
+1	combo_seen1	ABL0 original[seed42]	43	43	0.2323942887921666	0.488387793302536	0.4758396749040121	all [original normaliser]
+1	combo_seen1	ABL0 original[seed0]	43	43	0.20377923799462097	0.488387793302536	0.4172488354318638	all [original normaliser]
+1	combo_seen1	ABL0 original[seed1]	43	43	0.259029159192429	0.488387793302536	0.5303759896225972	all [original normaliser]
+1	combo_seen1	CTRL none[seed42]	43	43	0.2323942887921666	0.488387793302536	0.4758396749040121	all [original normaliser]
+1	combo_seen1	ABL1 GO-zero[seed42]	43	43	0.24117973784721175	0.488387793302536	0.49382834942766657	all [original normaliser]
+1	combo_seen1	ABL1 GO-zero[seed0]	43	43	0.24174680937688017	0.488387793302536	0.4949894585656199	all [original normaliser]
+1	combo_seen1	ABL1 GO-zero[seed1]	43	43	0.2618285331355278	0.488387793302536	0.5361078567607357	all [original normaliser]
+1	combo_seen1	ABL2 GO-shuffle[perm1]	43	43	0.28612976495263187	0.488387793302536	0.5858659222782546	all [original normaliser]
+1	combo_seen1	ABL2 GO-shuffle[perm2]	43	43	0.2892312613250904	0.488387793302536	0.5922164011702143	all [original normaliser]
+1	combo_seen1	ABL2 GO-shuffle[perm3]	43	43	0.3056441508233547	0.488387793302536	0.6258226659527111	all [original normaliser]
+1	combo_seen1	ABL3 lin-decoder[seed42]	43	43	0.18708060231319693	0.488387793302536	0.383057490131225	all [original normaliser]
+1	combo_seen1	ABL3 lin-decoder[seed0]	43	43	0.21717947071721388	0.488387793302536	0.44468652512508683	all [original normaliser]
+1	combo_seen1	ABL3 lin-decoder[seed1]	43	43	0.3063961667723434	0.488387793302536	0.6273624586324246	all [original normaliser]
+1	combo_seen1	ABL3b lin-all[seed42]	43	43	0.23287396462157714	0.488387793302536	0.47682183669427086	all [original normaliser]
+1	combo_seen1	GEARS	43	43	0.18534960688719915	0.488387793302536	0.3795131848686127	all [original normaliser]
+1	combo_seen1	NoPerturb(rerun)	43	43	0.48507344280098846	0.488387793302536	0.9932136909501044	all [original normaliser]
+1	combo_seen1	Additive-Single[train]	0	43		0.488387793302536		all [original normaliser]
+1	combo_seen1	Additive-Regression[train]	0	43		0.488387793302536		all [original normaliser]
+1	combo_seen1	Additive-Single[train+val]	0	43		0.488387793302536		all [original normaliser]
+1	combo_seen1	Additive-Regression[train+val]	0	43		0.488387793302536		all [original normaliser]
+1	combo_seen2	ABL0 original[seed42]	19	19	0.1083421832636783	0.6092319488525391	0.17783404738989136	all [original normaliser]
+1	combo_seen2	ABL0 original[seed0]	19	19	0.11806635009615045	0.6092319488525391	0.19379540143704396	all [original normaliser]
+1	combo_seen2	ABL0 original[seed1]	19	19	0.1169651934975072	0.6092319488525391	0.19198795092379162	all [original normaliser]
+1	combo_seen2	CTRL none[seed42]	19	19	0.1083421832636783	0.6092319488525391	0.17783404738989136	all [original normaliser]
+1	combo_seen2	ABL1 GO-zero[seed42]	19	19	0.11555131171879016	0.6092319488525391	0.18966718987148629	all [original normaliser]
+1	combo_seen2	ABL1 GO-zero[seed0]	19	19	0.1162100795068239	0.6092319488525391	0.1907484985409914	all [original normaliser]
+1	combo_seen2	ABL1 GO-zero[seed1]	19	19	0.11865642353108055	0.6092319488525391	0.1947639544422524	all [original normaliser]
+1	combo_seen2	ABL2 GO-shuffle[perm1]	19	19	0.11278043295207776	0.6092319488525391	0.1851190390860076	all [original normaliser]
+1	combo_seen2	ABL2 GO-shuffle[perm2]	19	19	0.1094258051169546	0.6092319488525391	0.17961271617986085	all [original normaliser]
+1	combo_seen2	ABL2 GO-shuffle[perm3]	19	19	0.14122357807661357	0.6092319488525391	0.2318059293223243	all [original normaliser]
+1	combo_seen2	ABL3 lin-decoder[seed42]	19	19	0.11697854807502345	0.6092319488525391	0.19200987127373617	all [original normaliser]
+1	combo_seen2	ABL3 lin-decoder[seed0]	19	19	0.13967962641465037	0.6092319488525391	0.22927167013767197	all [original normaliser]
+1	combo_seen2	ABL3 lin-decoder[seed1]	19	19	0.13166218682339317	0.6092319488525391	0.21611175689550258	all [original normaliser]
+1	combo_seen2	ABL3b lin-all[seed42]	19	19	0.13139544348967702	0.6092319488525391	0.21567392146317083	all [original normaliser]
+1	combo_seen2	GEARS	19	19	0.1723477438484367	0.6092319488525391	0.2828934762417597	all [original normaliser]
+1	combo_seen2	NoPerturb(rerun)	19	19	0.6151486446982936	0.6092319488525391	1.0097117294273525	all [original normaliser]
+1	combo_seen2	Additive-Single[train]	15	19		0.6092319488525391		all [original normaliser]
+1	combo_seen2	Additive-Regression[train]	15	19		0.6092319488525391		all [original normaliser]
+1	combo_seen2	Additive-Single[train+val]	19	19	0.0487191857671265	0.6092319488525391	0.07996820563807741	all [original normaliser]
+1	combo_seen2	Additive-Regression[train+val]	19	19	0.0418601454645005	0.6092319488525391	0.06870970168807168	all [original normaliser]
+1	unseen_single	ABL0 original[seed42]	36	36	0.20087739597592089	0.30637770891189575	0.6556527780344708	all [original normaliser]
+1	unseen_single	ABL0 original[seed0]	36	36	0.20951636663327614	0.30637770891189575	0.6838499033672395	all [original normaliser]
+1	unseen_single	ABL0 original[seed1]	36	36	0.24404677293366855	0.30637770891189575	0.7965552513608242	all [original normaliser]
+1	unseen_single	CTRL none[seed42]	36	36	0.20087739597592089	0.30637770891189575	0.6556527780344708	all [original normaliser]
+1	unseen_single	ABL1 GO-zero[seed42]	36	36	0.25777944368827677	0.30637770891189575	0.8413779338052486	all [original normaliser]
+1	unseen_single	ABL1 GO-zero[seed0]	36	36	0.258235115195728	0.30637770891189575	0.842865220556852	all [original normaliser]
+1	unseen_single	ABL1 GO-zero[seed1]	36	36	0.26953587701751125	0.30637770891189575	0.8797502859289968	all [original normaliser]
+1	unseen_single	ABL2 GO-shuffle[perm1]	36	36	0.3034268237857355	0.30637770891189575	0.9903684731613133	all [original normaliser]
+1	unseen_single	ABL2 GO-shuffle[perm2]	36	36	0.27956313929624027	0.30637770891189575	0.9124787187981536	all [original normaliser]
+1	unseen_single	ABL2 GO-shuffle[perm3]	36	36	0.34493668667144245	0.30637770891189575	1.1258543837816706	all [original normaliser]
+1	unseen_single	ABL3 lin-decoder[seed42]	36	36	0.20150308797342908	0.30637770891189575	0.657695002319424	all [original normaliser]
+1	unseen_single	ABL3 lin-decoder[seed0]	36	36	0.23055243890525567	0.30637770891189575	0.7525104868890936	all [original normaliser]
+1	unseen_single	ABL3 lin-decoder[seed1]	36	36	0.23062953828937477	0.30637770891189575	0.7527621350406283	all [original normaliser]
+1	unseen_single	ABL3b lin-all[seed42]	36	36	0.2248349261159698	0.30637770891189575	0.7338488394422488	all [original normaliser]
+1	unseen_single	GEARS	36	36	0.19422056314134448	0.30637770891189575	0.633925241595158	all [original normaliser]
+1	unseen_single	NoPerturb(rerun)	36	36	0.30281268142991596	0.30637770891189575	0.9883639462719366	all [original normaliser]
+1	unseen_single	Additive-Single[train]	0	36		0.30637770891189575		all [original normaliser]
+1	unseen_single	Additive-Regression[train]	0	36		0.30637770891189575		all [original normaliser]
+1	unseen_single	Additive-Single[train+val]	0	36		0.30637770891189575		all [original normaliser]
+1	unseen_single	Additive-Regression[train+val]	0	36		0.30637770891189575		all [original normaliser]
+2	combo_seen0	ABL0 original[seed42]	12	12	0.47898164205253124	0.6817669868469238	0.7025591606712343	all [original normaliser]
+2	combo_seen0	ABL0 original[seed0]	12	12	0.42219075933098793	0.6817669868469238	0.6192596113865246	all [original normaliser]
+2	combo_seen0	ABL0 original[seed1]	12	12	0.37292733167608577	0.6817669868469238	0.5470011585641923	all [original normaliser]
+2	combo_seen0	CTRL none[seed42]	12	12	0.47898164205253124	0.6817669868469238	0.7025591606712343	all [original normaliser]
+2	combo_seen0	ABL1 GO-zero[seed42]	12	12	0.5186501027395328	0.6817669868469238	0.7607439385386148	all [original normaliser]
+2	combo_seen0	ABL1 GO-zero[seed0]	12	12	0.48243389030297595	0.6817669868469238	0.7076228383163061	all [original normaliser]
+2	combo_seen0	ABL1 GO-zero[seed1]	12	12	0.4387005188812812	0.6817669868469238	0.6434757436851104	all [original normaliser]
+2	combo_seen0	ABL2 GO-shuffle[perm1]	12	12	0.4980762017269929	0.6817669868469238	0.7305666178271921	all [original normaliser]
+2	combo_seen0	ABL2 GO-shuffle[perm2]	12	12	0.6491488659133514	0.6817669868469238	0.9521564969221719	all [original normaliser]
+2	combo_seen0	ABL2 GO-shuffle[perm3]	12	12	0.7191652022302151	0.6817669868469238	1.0548548347233015	all [original normaliser]
+2	combo_seen0	ABL3 lin-decoder[seed42]	12	12	0.45127858966588974	0.6817669868469238	0.6619249661134071	all [original normaliser]
+2	combo_seen0	ABL3 lin-decoder[seed0]	12	12	0.4133690521121025	0.6817669868469238	0.6063201358925813	all [original normaliser]
+2	combo_seen0	ABL3 lin-decoder[seed1]	12	12	0.3841282657037179	0.6817669868469238	0.563430428745541	all [original normaliser]
+2	combo_seen0	ABL3b lin-all[seed42]	12	12	0.42642225231975317	0.6817669868469238	0.6254662671360723	all [original normaliser]
+2	combo_seen0	GEARS	12	12	0.45534105024610955	0.6817669868469238	0.6678836890474819	all [original normaliser]
+2	combo_seen0	NoPerturb(rerun)	12	12	0.6810378835846981	0.6817669868469238	0.9989305682494283	all [original normaliser]
+2	combo_seen0	Additive-Single[train]	0	12		0.6817669868469238		all [original normaliser]
+2	combo_seen0	Additive-Regression[train]	0	12		0.6817669868469238		all [original normaliser]
+2	combo_seen0	Additive-Single[train+val]	0	12		0.6817669868469238		all [original normaliser]
+2	combo_seen0	Additive-Regression[train+val]	0	12		0.6817669868469238		all [original normaliser]
+2	combo_seen1	ABL0 original[seed42]	52	52	0.1676377491810574	0.5526655316352844	0.30332586272393963	all [original normaliser]
+2	combo_seen1	ABL0 original[seed0]	52	52	0.16299272051009422	0.5526655316352844	0.29492108912204884	all [original normaliser]
+2	combo_seen1	ABL0 original[seed1]	52	52	0.15147185296966478	0.5526655316352844	0.27407508574213785	all [original normaliser]
+2	combo_seen1	CTRL none[seed42]	52	52	0.1676377491810574	0.5526655316352844	0.30332586272393963	all [original normaliser]
+2	combo_seen1	ABL1 GO-zero[seed42]	52	52	0.24877798387136024	0.5526655316352844	0.4501420291858079	all [original normaliser]
+2	combo_seen1	ABL1 GO-zero[seed0]	52	52	0.23869599364339733	0.5526655316352844	0.4318995486060416	all [original normaliser]
+2	combo_seen1	ABL1 GO-zero[seed1]	52	52	0.2474883241364016	0.5526655316352844	0.4478085025568852	all [original normaliser]
+2	combo_seen1	ABL2 GO-shuffle[perm1]	52	52	0.2558516238529522	0.5526655316352844	0.46294116279680353	all [original normaliser]
+2	combo_seen1	ABL2 GO-shuffle[perm2]	52	52	0.2863999320409046	0.5526655316352844	0.5182156578382491	all [original normaliser]
+2	combo_seen1	ABL2 GO-shuffle[perm3]	52	52	0.2737907602523382	0.5526655316352844	0.4954004629929019	all [original normaliser]
+2	combo_seen1	ABL3 lin-decoder[seed42]	52	52	0.1666851551271975	0.5526655316352844	0.3016022269997408	all [original normaliser]
+2	combo_seen1	ABL3 lin-decoder[seed0]	52	52	0.1551899177273019	0.5526655316352844	0.2808025991201401	all [original normaliser]
+2	combo_seen1	ABL3 lin-decoder[seed1]	52	52	0.16403479664586484	0.5526655316352844	0.29680663485653175	all [original normaliser]
+2	combo_seen1	ABL3b lin-all[seed42]	52	52	0.20787606470716688	0.5526655316352844	0.3761335795487037	all [original normaliser]
+2	combo_seen1	GEARS	52	52	0.2114185694551382	0.5526655316352844	0.382543432425704	all [original normaliser]
+2	combo_seen1	NoPerturb(rerun)	52	52	0.5548821822158061	0.5526655316352844	1.0040108355843413	all [original normaliser]
+2	combo_seen1	Additive-Single[train]	0	52		0.5526655316352844		all [original normaliser]
+2	combo_seen1	Additive-Regression[train]	0	52		0.5526655316352844		all [original normaliser]
+2	combo_seen1	Additive-Single[train+val]	0	52		0.5526655316352844		all [original normaliser]
+2	combo_seen1	Additive-Regression[train+val]	0	52		0.5526655316352844		all [original normaliser]
+2	combo_seen2	ABL0 original[seed42]	16	16	0.05789332166023087	0.5144702196121216	0.1125299763781834	all [original normaliser]
+2	combo_seen2	ABL0 original[seed0]	16	16	0.05424545593268704	0.5144702196121216	0.10543944793069795	all [original normaliser]
+2	combo_seen2	ABL0 original[seed1]	16	16	0.056170270589063875	0.5144702196121216	0.10918080084676768	all [original normaliser]
+2	combo_seen2	CTRL none[seed42]	16	16	0.05789332166023087	0.5144702196121216	0.1125299763781834	all [original normaliser]
+2	combo_seen2	ABL1 GO-zero[seed42]	16	16	0.05296491067565512	0.5144702196121216	0.10295039179447035	all [original normaliser]
+2	combo_seen2	ABL1 GO-zero[seed0]	16	16	0.053572085496853106	0.5144702196121216	0.10413058609542669	all [original normaliser]
+2	combo_seen2	ABL1 GO-zero[seed1]	16	16	0.05500325821049046	0.5144702196121216	0.10691242391437056	all [original normaliser]
+2	combo_seen2	ABL2 GO-shuffle[perm1]	16	16	0.05505351703322958	0.5144702196121216	0.10701011435557241	all [original normaliser]
+2	combo_seen2	ABL2 GO-shuffle[perm2]	16	16	0.055092675422201864	0.5144702196121216	0.10708622836077529	all [original normaliser]
+2	combo_seen2	ABL2 GO-shuffle[perm3]	16	16	0.05371991060383152	0.5144702196121216	0.10441792071916813	all [original normaliser]
+2	combo_seen2	ABL3 lin-decoder[seed42]	16	16	0.05365630406595301	0.5144702196121216	0.10429428569530519	all [original normaliser]
+2	combo_seen2	ABL3 lin-decoder[seed0]	16	16	0.051058311757515185	0.5144702196121216	0.09924444566686477	all [original normaliser]
+2	combo_seen2	ABL3 lin-decoder[seed1]	16	16	0.057876918275724165	0.5144702196121216	0.11249809234703564	all [original normaliser]
+2	combo_seen2	ABL3b lin-all[seed42]	16	16	0.05193506022624206	0.5144702196121216	0.10094862296480027	all [original normaliser]
+2	combo_seen2	GEARS	16	16	0.09503362677060065	0.5144702196121216	0.1847213369167414	all [original normaliser]
+2	combo_seen2	NoPerturb(rerun)	16	16	0.4979720492847264	0.5144702196121216	0.9679317291876801	all [original normaliser]
+2	combo_seen2	Additive-Single[train]	15	16		0.5144702196121216		all [original normaliser]
+2	combo_seen2	Additive-Regression[train]	15	16		0.5144702196121216		all [original normaliser]
+2	combo_seen2	Additive-Single[train+val]	16	16	0.0470713120460516	0.5144702196121216	0.09149472651991485	all [original normaliser]
+2	combo_seen2	Additive-Regression[train+val]	16	16	0.02360846181478425	0.5144702196121216	0.04588887930691801	all [original normaliser]
+2	unseen_single	ABL0 original[seed42]	37	37	0.2865450324339641	0.41096580028533936	0.6972478786191256	all [original normaliser]
+2	unseen_single	ABL0 original[seed0]	37	37	0.2864131767906853	0.41096580028533936	0.6969270352711213	all [original normaliser]
+2	unseen_single	ABL0 original[seed1]	37	37	0.23892075054951617	0.41096580028533936	0.5813640706443945	all [original normaliser]
+2	unseen_single	CTRL none[seed42]	37	37	0.2865450324339641	0.41096580028533936	0.6972478786191256	all [original normaliser]
+2	unseen_single	ABL1 GO-zero[seed42]	37	37	0.3817836360351459	0.41096580028533936	0.9289912585671805	all [original normaliser]
+2	unseen_single	ABL1 GO-zero[seed0]	37	37	0.37027783243841417	0.41096580028533936	0.900994272957324	all [original normaliser]
+2	unseen_single	ABL1 GO-zero[seed1]	37	37	0.3704288455003218	0.41096580028533936	0.9013617319084163	all [original normaliser]
+2	unseen_single	ABL2 GO-shuffle[perm1]	37	37	0.3792777205691547	0.41096580028533936	0.9228936332556549	all [original normaliser]
+2	unseen_single	ABL2 GO-shuffle[perm2]	37	37	0.44970497370672385	0.41096580028533936	1.0942637401810256	all [original normaliser]
+2	unseen_single	ABL2 GO-shuffle[perm3]	37	37	0.43070860978568326	0.41096580028533936	1.0480400303057729	all [original normaliser]
+2	unseen_single	ABL3 lin-decoder[seed42]	37	37	0.2939638148087102	0.41096580028533936	0.7152999461381141	all [original normaliser]
+2	unseen_single	ABL3 lin-decoder[seed0]	37	37	0.26919255123750585	0.41096580028533936	0.6550242162501154	all [original normaliser]
+2	unseen_single	ABL3 lin-decoder[seed1]	37	37	0.27864129665131504	0.41096580028533936	0.6780157776093545	all [original normaliser]
+2	unseen_single	ABL3b lin-all[seed42]	37	37	0.3032905132685964	0.41096580028533936	0.737994531559603	all [original normaliser]
+2	unseen_single	GEARS	37	37	0.26820778525182726	0.41096580028533936	0.652627992561928	all [original normaliser]
+2	unseen_single	NoPerturb(rerun)	37	37	0.41364785861475645	0.41096580028533936	1.0065262324202036	all [original normaliser]
+2	unseen_single	Additive-Single[train]	0	37		0.41096580028533936		all [original normaliser]
+2	unseen_single	Additive-Regression[train]	0	37		0.41096580028533936		all [original normaliser]
+2	unseen_single	Additive-Single[train+val]	0	37		0.41096580028533936		all [original normaliser]
+2	unseen_single	Additive-Regression[train+val]	0	37		0.41096580028533936		all [original normaliser]
+3	combo_seen0	ABL0 original[seed42]	4	4	0.4560949206352234	0.7452218532562256	0.6120256922718109	all [original normaliser]
+3	combo_seen0	ABL0 original[seed0]	4	4	0.391722958534956	0.7452218532562256	0.5256460969620439	all [original normaliser]
+3	combo_seen0	ABL0 original[seed1]	4	4	0.4148320183157921	0.7452218532562256	0.5566557348032608	all [original normaliser]
+3	combo_seen0	CTRL none[seed42]	4	4	0.4560949206352234	0.7452218532562256	0.6120256922718109	all [original normaliser]
+3	combo_seen0	ABL1 GO-zero[seed42]	4	4	0.43154798820614815	0.7452218532562256	0.5790865986021633	all [original normaliser]
+3	combo_seen0	ABL1 GO-zero[seed0]	4	4	0.4601851776242256	0.7452218532562256	0.617514335648451	all [original normaliser]
+3	combo_seen0	ABL1 GO-zero[seed1]	4	4	0.4566473439335823	0.7452218532562256	0.6127669793072691	all [original normaliser]
+3	combo_seen0	ABL2 GO-shuffle[perm1]	4	4	0.3723914008587599	0.7452218532562256	0.4997054222599704	all [original normaliser]
+3	combo_seen0	ABL2 GO-shuffle[perm2]	4	4	0.48572637140750885	0.7452218532562256	0.6517876110115952	all [original normaliser]
+3	combo_seen0	ABL2 GO-shuffle[perm3]	4	4	0.45699429884552956	0.7452218532562256	0.6132325519557781	all [original normaliser]
+3	combo_seen0	ABL3 lin-decoder[seed42]	4	4	0.3859258256852627	0.7452218532562256	0.5178670271127596	all [original normaliser]
+3	combo_seen0	ABL3 lin-decoder[seed0]	4	4	0.3055862095206976	0.7452218532562256	0.4100607197513699	all [original normaliser]
+3	combo_seen0	ABL3 lin-decoder[seed1]	4	4	0.36336007341742516	0.7452218532562256	0.48758644399615186	all [original normaliser]
+3	combo_seen0	ABL3b lin-all[seed42]	4	4	0.4510020464658737	0.7452218532562256	0.605191654666638	all [original normaliser]
+3	combo_seen0	GEARS	4	4	0.43508801981806744	0.7452218532562256	0.5838369042949596	all [original normaliser]
+3	combo_seen0	NoPerturb(rerun)	4	4	0.7339380420744419	0.7452218532562256	0.9848584537175348	all [original normaliser]
+3	combo_seen0	Additive-Single[train]	0	4		0.7452218532562256		all [original normaliser]
+3	combo_seen0	Additive-Regression[train]	0	4		0.7452218532562256		all [original normaliser]
+3	combo_seen0	Additive-Single[train+val]	0	4		0.7452218532562256		all [original normaliser]
+3	combo_seen0	Additive-Regression[train+val]	0	4		0.7452218532562256		all [original normaliser]
+3	combo_seen1	ABL0 original[seed42]	51	51	0.22379114953618423	0.5357590317726135	0.4177085896167692	all [original normaliser]
+3	combo_seen1	ABL0 original[seed0]	51	51	0.19422747107113109	0.5357590317726135	0.3625276655225198	all [original normaliser]
+3	combo_seen1	ABL0 original[seed1]	51	51	0.20224866281975717	0.5357590317726135	0.3774993062657232	all [original normaliser]
+3	combo_seen1	CTRL none[seed42]	51	51	0.22379114953618423	0.5357590317726135	0.4177085896167692	all [original normaliser]
+3	combo_seen1	ABL1 GO-zero[seed42]	51	51	0.19673922197783694	0.5357590317726135	0.3672158756277148	all [original normaliser]
+3	combo_seen1	ABL1 GO-zero[seed0]	51	51	0.20086692350313945	0.5357590317726135	0.3749202749574761	all [original normaliser]
+3	combo_seen1	ABL1 GO-zero[seed1]	51	51	0.2034538047862988	0.5357590317726135	0.37974871671906507	all [original normaliser]
+3	combo_seen1	ABL2 GO-shuffle[perm1]	51	51	0.1760136624980791	0.5357590317726135	0.3285313957577531	all [original normaliser]
+3	combo_seen1	ABL2 GO-shuffle[perm2]	51	51	0.21649904198506298	0.5357590317726135	0.4040977923764603	all [original normaliser]
+3	combo_seen1	ABL2 GO-shuffle[perm3]	51	51	0.1878546936547055	0.5357590317726135	0.350632807874781	all [original normaliser]
+3	combo_seen1	ABL3 lin-decoder[seed42]	51	51	0.20375042752015823	0.5357590317726135	0.3803023662448193	all [original normaliser]
+3	combo_seen1	ABL3 lin-decoder[seed0]	51	51	0.1942520987461595	0.5357590317726135	0.3625736333430658	all [original normaliser]
+3	combo_seen1	ABL3 lin-decoder[seed1]	51	51	0.18831720254292675	0.5357590317726135	0.35149608569333873	all [original normaliser]
+3	combo_seen1	ABL3b lin-all[seed42]	51	51	0.2172231636941433	0.5357590317726135	0.4054493733412916	all [original normaliser]
+3	combo_seen1	GEARS	51	51	0.2320796488419029	0.5357590317726135	0.4331791627927273	all [original normaliser]
+3	combo_seen1	NoPerturb(rerun)	51	51	0.5300143156075101	0.5357590317726135	0.9892774254386408	all [original normaliser]
+3	combo_seen1	Additive-Single[train]	0	51		0.5357590317726135		all [original normaliser]
+3	combo_seen1	Additive-Regression[train]	0	51		0.5357590317726135		all [original normaliser]
+3	combo_seen1	Additive-Single[train+val]	0	51		0.5357590317726135		all [original normaliser]
+3	combo_seen1	Additive-Regression[train+val]	0	51		0.5357590317726135		all [original normaliser]
+3	combo_seen2	ABL0 original[seed42]	19	19	0.10938829771782223	0.5225222706794739	0.20934667067027907	all [original normaliser]
+3	combo_seen2	ABL0 original[seed0]	19	19	0.13165324186219982	0.5225222706794739	0.2519571877596748	all [original normaliser]
+3	combo_seen2	ABL0 original[seed1]	19	19	0.09400872778343528	0.5225222706794739	0.17991334160970568	all [original normaliser]
+3	combo_seen2	CTRL none[seed42]	19	19	0.10938829771782223	0.5225222706794739	0.20934667067027907	all [original normaliser]
+3	combo_seen2	ABL1 GO-zero[seed42]	19	19	0.09607751608679169	0.5225222706794739	0.1838725763054177	all [original normaliser]
+3	combo_seen2	ABL1 GO-zero[seed0]	19	19	0.09624664514864746	0.5225222706794739	0.18419625449359492	all [original normaliser]
+3	combo_seen2	ABL1 GO-zero[seed1]	19	19	0.096558887021322	0.5225222706794739	0.1847938211241397	all [original normaliser]
+3	combo_seen2	ABL2 GO-shuffle[perm1]	19	19	0.11567755229771137	0.5225222706794739	0.2213830085123212	all [original normaliser]
+3	combo_seen2	ABL2 GO-shuffle[perm2]	19	19	0.10580507048258656	0.5225222706794739	0.2024891117942217	all [original normaliser]
+3	combo_seen2	ABL2 GO-shuffle[perm3]	19	19	0.10840884821587488	0.5225222706794739	0.20747220606483036	all [original normaliser]
+3	combo_seen2	ABL3 lin-decoder[seed42]	19	19	0.09828968150051016	0.5225222706794739	0.1881062052583843	all [original normaliser]
+3	combo_seen2	ABL3 lin-decoder[seed0]	19	19	0.13445177723310495	0.5225222706794739	0.2573130080336432	all [original normaliser]
+3	combo_seen2	ABL3 lin-decoder[seed1]	19	19	0.1099853598953862	0.5225222706794739	0.21048932469876203	all [original normaliser]
+3	combo_seen2	ABL3b lin-all[seed42]	19	19	0.1302389394687979	0.5225222706794739	0.2492505042884367	all [original normaliser]
+3	combo_seen2	GEARS	19	19	0.11079741235038165	0.5225222706794739	0.21204342583580923	all [original normaliser]
+3	combo_seen2	NoPerturb(rerun)	19	19	0.5242772785468811	0.5225222706794739	1.0033587235719639	all [original normaliser]
+3	combo_seen2	Additive-Single[train]	9	19		0.5225222706794739		all [original normaliser]
+3	combo_seen2	Additive-Regression[train]	9	19		0.5225222706794739		all [original normaliser]
+3	combo_seen2	Additive-Single[train+val]	19	19	0.05513123934275678	0.5225222706794739	0.10550983649187928	all [original normaliser]
+3	combo_seen2	Additive-Regression[train+val]	19	19	0.04234541322761868	0.5225222706794739	0.08104039885716995	all [original normaliser]
+3	unseen_single	ABL0 original[seed42]	35	35	0.21136910053236144	0.2615097761154175	0.8082646227308671	all [original normaliser]
+3	unseen_single	ABL0 original[seed0]	35	35	0.21356350790177073	0.2615097761154175	0.8166559242034391	all [original normaliser]
+3	unseen_single	ABL0 original[seed1]	35	35	0.22031962628077184	0.2615097761154175	0.8424909751118966	all [original normaliser]
+3	unseen_single	CTRL none[seed42]	35	35	0.21136910053236144	0.2615097761154175	0.8082646227308671	all [original normaliser]
+3	unseen_single	ABL1 GO-zero[seed42]	35	35	0.20915697179734707	0.2615097761154175	0.7998055556631869	all [original normaliser]
+3	unseen_single	ABL1 GO-zero[seed0]	35	35	0.2128915704254593	0.2615097761154175	0.8140864696832577	all [original normaliser]
+3	unseen_single	ABL1 GO-zero[seed1]	35	35	0.21340192998094218	0.2615097761154175	0.8160380585036221	all [original normaliser]
+3	unseen_single	ABL2 GO-shuffle[perm1]	35	35	0.2144776081134166	0.2615097761154175	0.8201513966298407	all [original normaliser]
+3	unseen_single	ABL2 GO-shuffle[perm2]	35	35	0.23328715589429652	0.2615097761154175	0.892078144686014	all [original normaliser]
+3	unseen_single	ABL2 GO-shuffle[perm3]	35	35	0.22039298540247337	0.2615097761154175	0.8427714966388209	all [original normaliser]
+3	unseen_single	ABL3 lin-decoder[seed42]	35	35	0.20839989855885505	0.2615097761154175	0.7969105463456083	all [original normaliser]
+3	unseen_single	ABL3 lin-decoder[seed0]	35	35	0.21422723031469754	0.2615097761154175	0.8191939647416785	all [original normaliser]
+3	unseen_single	ABL3 lin-decoder[seed1]	35	35	0.20767428189782158	0.2615097761154175	0.7941358253703082	all [original normaliser]
+3	unseen_single	ABL3b lin-all[seed42]	35	35	0.2108596533403865	0.2615097761154175	0.8063165227418629	all [original normaliser]
+3	unseen_single	GEARS	35	35	0.2191296706508313	0.2615097761154175	0.8379406456840004	all [original normaliser]
+3	unseen_single	NoPerturb(rerun)	35	35	0.2589573629815797	0.2615097761154175	0.9902397028067077	all [original normaliser]
+3	unseen_single	Additive-Single[train]	0	35		0.2615097761154175		all [original normaliser]
+3	unseen_single	Additive-Regression[train]	0	35		0.2615097761154175		all [original normaliser]
+3	unseen_single	Additive-Single[train+val]	0	35		0.2615097761154175		all [original normaliser]
+3	unseen_single	Additive-Regression[train+val]	0	35		0.2615097761154175		all [original normaliser]
+4	combo_seen0	ABL0 original[seed42]	4	4	0.14407268725335598	0.43063676357269287	0.3345573333267819	all [original normaliser]
+4	combo_seen0	ABL0 original[seed0]	4	4	0.1967276930809021	0.43063676357269287	0.45682976866347785	all [original normaliser]
+4	combo_seen0	ABL0 original[seed1]	4	4	0.16391492262482643	0.43063676357269287	0.3806338345684624	all [original normaliser]
+4	combo_seen0	CTRL none[seed42]	4	4	0.14407268725335598	0.43063676357269287	0.3345573333267819	all [original normaliser]
+4	combo_seen0	ABL1 GO-zero[seed42]	4	4	0.22723406925797462	0.43063676357269287	0.5276699262106004	all [original normaliser]
+4	combo_seen0	ABL1 GO-zero[seed0]	4	4	0.25265591219067574	0.43063676357269287	0.586703072200724	all [original normaliser]
+4	combo_seen0	ABL1 GO-zero[seed1]	4	4	0.2564634867012501	0.43063676357269287	0.5955448034058946	all [original normaliser]
+4	combo_seen0	ABL2 GO-shuffle[perm1]	4	4	0.15141866728663445	0.43063676357269287	0.35161574694742587	all [original normaliser]
+4	combo_seen0	ABL2 GO-shuffle[perm2]	4	4	0.1928679198026657	0.43063676357269287	0.4478668244730782	all [original normaliser]
+4	combo_seen0	ABL2 GO-shuffle[perm3]	4	4	0.15308282896876335	0.43063676357269287	0.35548016778396224	all [original normaliser]
+4	combo_seen0	ABL3 lin-decoder[seed42]	4	4	0.1542155258357525	0.43063676357269287	0.35811045150054965	all [original normaliser]
+4	combo_seen0	ABL3 lin-decoder[seed0]	4	4	0.1813350822776556	0.43063676357269287	0.42108593045620374	all [original normaliser]
+4	combo_seen0	ABL3 lin-decoder[seed1]	4	4	0.2500201314687729	0.43063676357269287	0.5805824133418852	all [original normaliser]
+4	combo_seen0	ABL3b lin-all[seed42]	4	4	0.17516166530549526	0.43063676357269287	0.4067503755422577	all [original normaliser]
+4	combo_seen0	GEARS	4	4	0.11062753759324548	0.43063676357269287	0.25689292450427587	all [original normaliser]
+4	combo_seen0	NoPerturb(rerun)	4	4	0.4077226370573043	0.43063676357269287	0.9467901292837007	all [original normaliser]
+4	combo_seen0	Additive-Single[train]	0	4		0.43063676357269287		all [original normaliser]
+4	combo_seen0	Additive-Regression[train]	0	4		0.43063676357269287		all [original normaliser]
+4	combo_seen0	Additive-Single[train+val]	0	4		0.43063676357269287		all [original normaliser]
+4	combo_seen0	Additive-Regression[train+val]	0	4		0.43063676357269287		all [original normaliser]
+4	combo_seen1	ABL0 original[seed42]	52	52	0.12716047612663645	0.45155924558639526	0.28160308391317673	all [original normaliser]
+4	combo_seen1	ABL0 original[seed0]	52	52	0.14401645105905259	0.45155924558639526	0.31893146351600593	all [original normaliser]
+4	combo_seen1	ABL0 original[seed1]	52	52	0.1394429701881913	0.45155924558639526	0.3088032667941734	all [original normaliser]
+4	combo_seen1	CTRL none[seed42]	52	52	0.12716047612663645	0.45155924558639526	0.28160308391317673	all [original normaliser]
+4	combo_seen1	ABL1 GO-zero[seed42]	52	52	0.14123086471898624	0.45155924558639526	0.3127626465395116	all [original normaliser]
+4	combo_seen1	ABL1 GO-zero[seed0]	52	52	0.14259842761720604	0.45155924558639526	0.3157911813587774	all [original normaliser]
+4	combo_seen1	ABL1 GO-zero[seed1]	52	52	0.14158054153757313	0.45155924558639526	0.31353702292977415	all [original normaliser]
+4	combo_seen1	ABL2 GO-shuffle[perm1]	52	52	0.16157875838689506	0.45155924558639526	0.357824050700299	all [original normaliser]
+4	combo_seen1	ABL2 GO-shuffle[perm2]	52	52	0.15082527245753086	0.45155924558639526	0.33400993099292875	all [original normaliser]
+4	combo_seen1	ABL2 GO-shuffle[perm3]	52	52	0.16492052824917033	0.45155924558639526	0.3652245632464116	all [original normaliser]
+4	combo_seen1	ABL3 lin-decoder[seed42]	52	52	0.1323563229615012	0.45155924558639526	0.2931095404538183	all [original normaliser]
+4	combo_seen1	ABL3 lin-decoder[seed0]	52	52	0.14019614447338077	0.45155924558639526	0.3104712080279121	all [original normaliser]
+4	combo_seen1	ABL3 lin-decoder[seed1]	52	52	0.1424885494634509	0.45155924558639526	0.3155478508216904	all [original normaliser]
+4	combo_seen1	ABL3b lin-all[seed42]	52	52	0.16144164707153463	0.45155924558639526	0.35752041099698084	all [original normaliser]
+4	combo_seen1	GEARS	52	52	0.1516932790042259	0.45155924558639526	0.33593217387728797	all [original normaliser]
+4	combo_seen1	NoPerturb(rerun)	52	52	0.4447741290731266	0.45155924558639526	0.9849740281489364	all [original normaliser]
+4	combo_seen1	Additive-Single[train]	0	52		0.45155924558639526		all [original normaliser]
+4	combo_seen1	Additive-Regression[train]	0	52		0.45155924558639526		all [original normaliser]
+4	combo_seen1	Additive-Single[train+val]	0	52		0.45155924558639526		all [original normaliser]
+4	combo_seen1	Additive-Regression[train+val]	0	52		0.45155924558639526		all [original normaliser]
+4	combo_seen2	ABL0 original[seed42]	18	18	0.05451120022270414	0.5045316815376282	0.10804316600411282	all [original normaliser]
+4	combo_seen2	ABL0 original[seed0]	18	18	0.06637358355025451	0.5045316815376282	0.13155483784085092	all [original normaliser]
+4	combo_seen2	ABL0 original[seed1]	18	18	0.06548880464914772	0.5045316815376282	0.12980117412956463	all [original normaliser]
+4	combo_seen2	CTRL none[seed42]	18	18	0.05451120022270414	0.5045316815376282	0.10804316600411282	all [original normaliser]
+4	combo_seen2	ABL1 GO-zero[seed42]	18	18	0.08620957176511486	0.5045316815376282	0.17087048231020813	all [original normaliser]
+4	combo_seen2	ABL1 GO-zero[seed0]	18	18	0.08858391725354725	0.5045316815376282	0.1755765207520286	all [original normaliser]
+4	combo_seen2	ABL1 GO-zero[seed1]	18	18	0.0865382200313939	0.5045316815376282	0.17152187503400587	all [original normaliser]
+4	combo_seen2	ABL2 GO-shuffle[perm1]	18	18	0.08690702004565133	0.5045316815376282	0.17225284997126541	all [original normaliser]
+4	combo_seen2	ABL2 GO-shuffle[perm2]	18	18	0.1019351555344959	0.5045316815376282	0.20203915683517595	all [original normaliser]
+4	combo_seen2	ABL2 GO-shuffle[perm3]	18	18	0.12192117816044225	0.5045316815376282	0.24165217492164429	all [original normaliser]
+4	combo_seen2	ABL3 lin-decoder[seed42]	18	18	0.06106737504402796	0.5045316815376282	0.12103774109470573	all [original normaliser]
+4	combo_seen2	ABL3 lin-decoder[seed0]	18	18	0.07485836723612414	0.5045316815376282	0.14837198529928428	all [original normaliser]
+4	combo_seen2	ABL3 lin-decoder[seed1]	18	18	0.05937015306618479	0.5045316815376282	0.11767378588644078	all [original normaliser]
+4	combo_seen2	ABL3b lin-all[seed42]	18	18	0.07267319969832897	0.5045316815376282	0.1440409043825506	all [original normaliser]
+4	combo_seen2	GEARS	18	18	0.1144273166234294	0.5045316815376282	0.22679907092196225	all [original normaliser]
+4	combo_seen2	NoPerturb(rerun)	18	18	0.5084957488709025	0.5045316815376282	1.007856924507086	all [original normaliser]
+4	combo_seen2	Additive-Single[train]	12	18		0.5045316815376282		all [original normaliser]
+4	combo_seen2	Additive-Regression[train]	12	18		0.5045316815376282		all [original normaliser]
+4	combo_seen2	Additive-Single[train+val]	18	18	0.03893339070574716	0.5045316815376282	0.0771673853802251	all [original normaliser]
+4	combo_seen2	Additive-Regression[train+val]	18	18	0.028471139170650788	0.5045316815376282	0.056430825283124264	all [original normaliser]
+4	unseen_single	ABL0 original[seed42]	37	37	0.18098187172231642	0.23805367946624756	0.7602565611592529	all [original normaliser]
+4	unseen_single	ABL0 original[seed0]	37	37	0.17810235344930678	0.23805367946624756	0.7481604730858992	all [original normaliser]
+4	unseen_single	ABL0 original[seed1]	37	37	0.17414626172064124	0.23805367946624756	0.7315419871312367	all [original normaliser]
+4	unseen_single	CTRL none[seed42]	37	37	0.18098187172231642	0.23805367946624756	0.7602565611592529	all [original normaliser]
+4	unseen_single	ABL1 GO-zero[seed42]	37	37	0.19623604735258865	0.23805367946624756	0.8243352835065588	all [original normaliser]
+4	unseen_single	ABL1 GO-zero[seed0]	37	37	0.19437621006540753	0.23805367946624756	0.8165226032264171	all [original normaliser]
+4	unseen_single	ABL1 GO-zero[seed1]	37	37	0.2000656569175221	0.23805367946624756	0.8404224516340164	all [original normaliser]
+4	unseen_single	ABL2 GO-shuffle[perm1]	37	37	0.22015975843611602	0.23805367946624756	0.9248324114533645	all [original normaliser]
+4	unseen_single	ABL2 GO-shuffle[perm2]	37	37	0.19923300117354942	0.23805367946624756	0.8369246869876577	all [original normaliser]
+4	unseen_single	ABL2 GO-shuffle[perm3]	37	37	0.21181776054908294	0.23805367946624756	0.889789903789811	all [original normaliser]
+4	unseen_single	ABL3 lin-decoder[seed42]	37	37	0.17274497056732308	0.23805367946624756	0.725655536829523	all [original normaliser]
+4	unseen_single	ABL3 lin-decoder[seed0]	37	37	0.18390775675809867	0.23805367946624756	0.7725474236333912	all [original normaliser]
+4	unseen_single	ABL3 lin-decoder[seed1]	37	37	0.1746655661814116	0.23805367946624756	0.7337234466320297	all [original normaliser]
+4	unseen_single	ABL3b lin-all[seed42]	37	37	0.1828132504471452	0.23805367946624756	0.7679496946110651	all [original normaliser]
+4	unseen_single	GEARS	37	37	0.151813508250524	0.23805367946624756	0.6377280476861895	all [original normaliser]
+4	unseen_single	NoPerturb(rerun)	37	37	0.23589483194990787	0.23805367946624756	0.9909312575164553	all [original normaliser]
+4	unseen_single	Additive-Single[train]	0	37		0.23805367946624756		all [original normaliser]
+4	unseen_single	Additive-Regression[train]	0	37		0.23805367946624756		all [original normaliser]
+4	unseen_single	Additive-Single[train+val]	0	37		0.23805367946624756		all [original normaliser]
+4	unseen_single	Additive-Regression[train+val]	0	37		0.23805367946624756		all [original normaliser]
+5	combo_seen0	ABL0 original[seed42]	3	3	0.5131406188011169	0.752053439617157	0.6823193562711954	all [original normaliser]
+5	combo_seen0	ABL0 original[seed0]	3	3	0.5667804876963297	0.752053439617157	0.7536439006047988	all [original normaliser]
+5	combo_seen0	ABL0 original[seed1]	3	3	0.7942052781581879	0.752053439617157	1.0560489937556683	all [original normaliser]
+5	combo_seen0	CTRL none[seed42]	3	3	0.5131406188011169	0.752053439617157	0.6823193562711954	all [original normaliser]
+5	combo_seen0	ABL1 GO-zero[seed42]	3	3	0.9142901400725046	0.752053439617157	1.2157249630264793	all [original normaliser]
+5	combo_seen0	ABL1 GO-zero[seed0]	3	3	1.024523377418518	0.752053439617157	1.3623012986152494	all [original normaliser]
+5	combo_seen0	ABL1 GO-zero[seed1]	3	3	1.1162949800491333	0.752053439617157	1.4843293325237612	all [original normaliser]
+5	combo_seen0	ABL2 GO-shuffle[perm1]	3	3	0.9165808955828348	0.752053439617157	1.2187709640014848	all [original normaliser]
+5	combo_seen0	ABL2 GO-shuffle[perm2]	3	3	0.9875977238019308	0.752053439617157	1.3132015250201912	all [original normaliser]
+5	combo_seen0	ABL2 GO-shuffle[perm3]	3	3	1.0240768194198608	0.752053439617157	1.3617075136857044	all [original normaliser]
+5	combo_seen0	ABL3 lin-decoder[seed42]	3	3	0.7387156287829081	0.752053439617157	0.982264809744054	all [original normaliser]
+5	combo_seen0	ABL3 lin-decoder[seed0]	3	3	0.6233519315719604	0.752053439617157	0.8288665389114984	all [original normaliser]
+5	combo_seen0	ABL3 lin-decoder[seed1]	3	3	1.2954971690972645	0.752053439617157	1.7226131825907942	all [original normaliser]
+5	combo_seen0	ABL3b lin-all[seed42]	3	3	0.7239465912183126	0.752053439617157	0.9626265276930951	all [original normaliser]
+5	combo_seen0	GEARS	3	3	0.4114927351474762	0.752053439617157	0.5471589031717642	all [original normaliser]
+5	combo_seen0	NoPerturb(rerun)	3	3	0.7703597148259481	0.752053439617157	1.0243417212719752	all [original normaliser]
+5	combo_seen0	Additive-Single[train]	0	3		0.752053439617157		all [original normaliser]
+5	combo_seen0	Additive-Regression[train]	0	3		0.752053439617157		all [original normaliser]
+5	combo_seen0	Additive-Single[train+val]	0	3		0.752053439617157		all [original normaliser]
+5	combo_seen0	Additive-Regression[train+val]	0	3		0.752053439617157		all [original normaliser]
+5	combo_seen1	ABL0 original[seed42]	56	56	0.28188300545194317	0.6308644413948059	0.4468202468801628	all [original normaliser]
+5	combo_seen1	ABL0 original[seed0]	56	56	0.25147930304852445	0.6308644413948059	0.3986265298017397	all [original normaliser]
+5	combo_seen1	ABL0 original[seed1]	56	56	0.24906279136692838	0.6308644413948059	0.3947960528830322	all [original normaliser]
+5	combo_seen1	CTRL none[seed42]	56	56	0.28188300545194317	0.6308644413948059	0.4468202468801628	all [original normaliser]
+5	combo_seen1	ABL1 GO-zero[seed42]	56	56	0.33803633586337256	0.6308644413948059	0.5358303839664718	all [original normaliser]
+5	combo_seen1	ABL1 GO-zero[seed0]	56	56	0.3852751219611881	0.6308644413948059	0.6107098398340005	all [original normaliser]
+5	combo_seen1	ABL1 GO-zero[seed1]	56	56	0.3890714125175561	0.6308644413948059	0.6167274409338098	all [original normaliser]
+5	combo_seen1	ABL2 GO-shuffle[perm1]	56	56	0.35651104238682557	0.6308644413948059	0.5651151324975611	all [original normaliser]
+5	combo_seen1	ABL2 GO-shuffle[perm2]	56	56	0.38018415312814924	0.6308644413948059	0.6026400097738642	all [original normaliser]
+5	combo_seen1	ABL2 GO-shuffle[perm3]	56	56	0.42190343979746103	0.6308644413948059	0.6687703603402597	all [original normaliser]
+5	combo_seen1	ABL3 lin-decoder[seed42]	56	56	0.28358938415268703	0.6308644413948059	0.4495250731293189	all [original normaliser]
+5	combo_seen1	ABL3 lin-decoder[seed0]	56	56	0.3463481545248734	0.6308644413948059	0.5490056687283199	all [original normaliser]
+5	combo_seen1	ABL3 lin-decoder[seed1]	56	56	0.34358189035473125	0.6308644413948059	0.5446207898405099	all [original normaliser]
+5	combo_seen1	ABL3b lin-all[seed42]	56	56	0.2751840724210654	0.6308644413948059	0.4362015900161513	all [original normaliser]
+5	combo_seen1	GEARS	56	56	0.27102672250475734	0.6308644413948059	0.42961166412475627	all [original normaliser]
+5	combo_seen1	NoPerturb(rerun)	56	56	0.6259826462774072	0.6308644413948059	0.9922617367582085	all [original normaliser]
+5	combo_seen1	Additive-Single[train]	0	56		0.6308644413948059		all [original normaliser]
+5	combo_seen1	Additive-Regression[train]	0	56		0.6308644413948059		all [original normaliser]
+5	combo_seen1	Additive-Single[train+val]	0	56		0.6308644413948059		all [original normaliser]
+5	combo_seen1	Additive-Regression[train+val]	0	56		0.6308644413948059		all [original normaliser]
+5	combo_seen2	ABL0 original[seed42]	18	18	0.09842095011845231	0.5423223972320557	0.18148051900637016	all [original normaliser]
+5	combo_seen2	ABL0 original[seed0]	18	18	0.11623080659450756	0.5423223972320557	0.21432049863279623	all [original normaliser]
+5	combo_seen2	ABL0 original[seed1]	18	18	0.09667441212675637	0.5423223972320557	0.1782600398216453	all [original normaliser]
+5	combo_seen2	CTRL none[seed42]	18	18	0.09842095011845231	0.5423223972320557	0.18148051900637016	all [original normaliser]
+5	combo_seen2	ABL1 GO-zero[seed42]	18	18	0.09296146185240811	0.5423223972320557	0.17141365049068885	all [original normaliser]
+5	combo_seen2	ABL1 GO-zero[seed0]	18	18	0.09746489720419049	0.5423223972320557	0.17971763235602825	all [original normaliser]
+5	combo_seen2	ABL1 GO-zero[seed1]	18	18	0.0975349235555364	0.5423223972320557	0.17984675546011417	all [original normaliser]
+5	combo_seen2	ABL2 GO-shuffle[perm1]	18	18	0.10494226781237456	0.5423223972320557	0.19350531777405194	all [original normaliser]
+5	combo_seen2	ABL2 GO-shuffle[perm2]	18	18	0.11666444963258174	0.5423223972320557	0.21512010241144788	all [original normaliser]
+5	combo_seen2	ABL2 GO-shuffle[perm3]	18	18	0.14269969762406415	0.5423223972320557	0.26312705938826275	all [original normaliser]
+5	combo_seen2	ABL3 lin-decoder[seed42]	18	18	0.10209505327252878	0.5423223972320557	0.18825527729190036	all [original normaliser]
+5	combo_seen2	ABL3 lin-decoder[seed0]	18	18	0.1842631770608326	0.5423223972320557	0.3397668582402061	all [original normaliser]
+5	combo_seen2	ABL3 lin-decoder[seed1]	18	18	0.20003554209445915	0.5423223972320557	0.36884986332007497	all [original normaliser]
+5	combo_seen2	ABL3b lin-all[seed42]	18	18	0.19248223413402835	0.5423223972320557	0.3549221553755351	all [original normaliser]
+5	combo_seen2	GEARS	18	18	0.18921647593379015	0.5423223972320557	0.3489003531838753	all [original normaliser]
+5	combo_seen2	NoPerturb(rerun)	18	18	0.5336870493160354	0.5423223972320557	0.98407709517421	all [original normaliser]
+5	combo_seen2	Additive-Single[train]	13	18		0.5423223972320557		all [original normaliser]
+5	combo_seen2	Additive-Regression[train]	13	18		0.5423223972320557		all [original normaliser]
+5	combo_seen2	Additive-Single[train+val]	18	18	0.05025307889540523	0.5423223972320557	0.0926627392707558	all [original normaliser]
+5	combo_seen2	Additive-Regression[train+val]	18	18	0.036433716800583944	0.5423223972320557	0.06718091855792235	all [original normaliser]
+5	unseen_single	ABL0 original[seed42]	40	40	0.27957149015273897	0.3988726735115051	0.7009040947616457	all [original normaliser]
+5	unseen_single	ABL0 original[seed0]	40	40	0.25644805617630484	0.3988726735115051	0.6429321264819807	all [original normaliser]
+5	unseen_single	ABL0 original[seed1]	40	40	0.27119291594717654	0.3988726735115051	0.6798984587229544	all [original normaliser]
+5	unseen_single	CTRL none[seed42]	40	40	0.27957149015273897	0.3988726735115051	0.7009040947616457	all [original normaliser]
+5	unseen_single	ABL1 GO-zero[seed42]	40	40	0.33764910269528625	0.3988726735115051	0.8465084853338469	all [original normaliser]
+5	unseen_single	ABL1 GO-zero[seed0]	40	40	0.3647135769133456	0.3988726735115051	0.9143609004411423	all [original normaliser]
+5	unseen_single	ABL1 GO-zero[seed1]	40	40	0.3728048610268161	0.3988726735115051	0.9346462813428679	all [original normaliser]
+5	unseen_single	ABL2 GO-shuffle[perm1]	40	40	0.3600116619374603	0.3988726735115051	0.9025728906622531	all [original normaliser]
+5	unseen_single	ABL2 GO-shuffle[perm2]	40	40	0.369516632752493	0.3988726735115051	0.926402477009583	all [original normaliser]
+5	unseen_single	ABL2 GO-shuffle[perm3]	40	40	0.38065949075389655	0.3988726735115051	0.9543383541487876	all [original normaliser]
+5	unseen_single	ABL3 lin-decoder[seed42]	40	40	0.29727693102322517	0.3988726735115051	0.7452927983411992	all [original normaliser]
+5	unseen_single	ABL3 lin-decoder[seed0]	40	40	0.3229206966236234	0.3988726735115051	0.8095834035978627	all [original normaliser]
+5	unseen_single	ABL3 lin-decoder[seed1]	40	40	0.3408988619223237	0.3988726735115051	0.8546558452380187	all [original normaliser]
+5	unseen_single	ABL3b lin-all[seed42]	40	40	0.2701527843018994	0.3988726735115051	0.6772907803474961	all [original normaliser]
+5	unseen_single	GEARS	40	40	0.258920592762297	0.3988726735115051	0.6491309381584615	all [original normaliser]
+5	unseen_single	NoPerturb(rerun)	40	40	0.40269650863829154	0.3988726735115051	1.0095866059038916	all [original normaliser]
+5	unseen_single	Additive-Single[train]	0	40		0.3988726735115051		all [original normaliser]
+5	unseen_single	Additive-Regression[train]	0	40		0.3988726735115051		all [original normaliser]
+5	unseen_single	Additive-Single[train+val]	0	40		0.3988726735115051		all [original normaliser]
+5	unseen_single	Additive-Regression[train+val]	0	40		0.3988726735115051		all [original normaliser]
+1	combo_seen2	ABL0 original[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL0 original[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL0 original[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	CTRL none[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL1 GO-zero[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL1 GO-zero[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL1 GO-zero[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL2 GO-shuffle[perm1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL2 GO-shuffle[perm2]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL2 GO-shuffle[perm3]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL3 lin-decoder[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL3 lin-decoder[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL3 lin-decoder[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	ABL3b lin-all[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	obs+obs only
+1	combo_seen2	GEARS	15	15	0.13311645860473315	0.6155207137266795	0.21626641579416156	obs+obs only
+1	combo_seen2	NoPerturb(rerun)	15	15	0.6155207137266795	0.6155207137266795	1.0	obs+obs only
+1	combo_seen2	Additive-Single[train]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	obs+obs only
+1	combo_seen2	Additive-Regression[train]	15	15	0.04972405967674232	0.6155207137266795	0.080783730860473	obs+obs only
+1	combo_seen2	Additive-Single[train+val]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	obs+obs only
+1	combo_seen2	Additive-Regression[train+val]	15	15	0.04544351168688905	0.6155207137266795	0.07382937840020139	obs+obs only
+2	combo_seen2	ABL0 original[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL0 original[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL0 original[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	CTRL none[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL1 GO-zero[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL1 GO-zero[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL1 GO-zero[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL2 GO-shuffle[perm1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL2 GO-shuffle[perm2]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL2 GO-shuffle[perm3]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL3 lin-decoder[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL3 lin-decoder[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL3 lin-decoder[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	ABL3b lin-all[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	obs+obs only
+2	combo_seen2	GEARS	15	15	0.09231066281596818	0.5179323012630145	0.17822920600020914	obs+obs only
+2	combo_seen2	NoPerturb(rerun)	15	15	0.5179323012630145	0.5179323012630145	1.0	obs+obs only
+2	combo_seen2	Additive-Single[train]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	obs+obs only
+2	combo_seen2	Additive-Regression[train]	15	15	0.02160237355349071	0.5179323012630145	0.04170887488733913	obs+obs only
+2	combo_seen2	Additive-Single[train+val]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	obs+obs only
+2	combo_seen2	Additive-Regression[train+val]	15	15	0.0228851024951471	0.5179323012630145	0.04418550926316077	obs+obs only
+3	combo_seen2	ABL0 original[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL0 original[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL0 original[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	CTRL none[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL1 GO-zero[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL1 GO-zero[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL1 GO-zero[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL2 GO-shuffle[perm1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL2 GO-shuffle[perm2]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL2 GO-shuffle[perm3]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL3 lin-decoder[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL3 lin-decoder[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL3 lin-decoder[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	ABL3b lin-all[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	obs+obs only
+3	combo_seen2	GEARS	9	9	0.1107985712587833	0.6112310497814583	0.18127117609355517	obs+obs only
+3	combo_seen2	NoPerturb(rerun)	9	9	0.6112310497814583	0.6112310497814583	1.0	obs+obs only
+3	combo_seen2	Additive-Single[train]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	obs+obs only
+3	combo_seen2	Additive-Regression[train]	9	9	0.05790089600353327	0.6112310497814583	0.09472832904060643	obs+obs only
+3	combo_seen2	Additive-Single[train+val]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	obs+obs only
+3	combo_seen2	Additive-Regression[train+val]	9	9	0.05653081332756425	0.6112310497814583	0.09248681549763625	obs+obs only
+4	combo_seen2	ABL0 original[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL0 original[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL0 original[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	CTRL none[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL1 GO-zero[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL1 GO-zero[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL1 GO-zero[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL2 GO-shuffle[perm1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL2 GO-shuffle[perm2]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL2 GO-shuffle[perm3]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL3 lin-decoder[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL3 lin-decoder[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL3 lin-decoder[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	ABL3b lin-all[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	obs+obs only
+4	combo_seen2	GEARS	12	12	0.13125159327561656	0.5332351264854273	0.24614206145926795	obs+obs only
+4	combo_seen2	NoPerturb(rerun)	12	12	0.5332351264854273	0.5332351264854273	1.0	obs+obs only
+4	combo_seen2	Additive-Single[train]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	obs+obs only
+4	combo_seen2	Additive-Regression[train]	12	12	0.03370542944555579	0.5332351264854273	0.06320931943795514	obs+obs only
+4	combo_seen2	Additive-Single[train+val]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	obs+obs only
+4	combo_seen2	Additive-Regression[train+val]	12	12	0.031723822913034286	0.5332351264854273	0.05949312289707393	obs+obs only
+5	combo_seen2	ABL0 original[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL0 original[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL0 original[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	CTRL none[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL1 GO-zero[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL1 GO-zero[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL1 GO-zero[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL2 GO-shuffle[perm1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL2 GO-shuffle[perm2]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL2 GO-shuffle[perm3]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL3 lin-decoder[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL3 lin-decoder[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL3 lin-decoder[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	ABL3b lin-all[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	obs+obs only
+5	combo_seen2	GEARS	13	13	0.18906671381913695	0.5085453471312156	0.37177945857865397	obs+obs only
+5	combo_seen2	NoPerturb(rerun)	13	13	0.5085453471312156	0.5085453471312156	1.0	obs+obs only
+5	combo_seen2	Additive-Single[train]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	obs+obs only
+5	combo_seen2	Additive-Regression[train]	13	13	0.028794604091763577	0.5085453471312156	0.05662150731335657	obs+obs only
+5	combo_seen2	Additive-Single[train+val]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	obs+obs only
+5	combo_seen2	Additive-Regression[train+val]	13	13	0.03066900319252401	0.5085453471312156	0.060307312544560066	obs+obs only
+1	combo_seen0	ABL0 original[seed42]	9	9	0.15132060067521202	0.3689071576162759	0.4101861336954875	>=1 decoder term
+1	combo_seen0	ABL0 original[seed0]	9	9	0.16473332171638808	0.3689071576162759	0.4465441190700285	>=1 decoder term
+1	combo_seen0	ABL0 original[seed1]	9	9	0.19908012449741364	0.3689071576162759	0.5396483109294662	>=1 decoder term
+1	combo_seen0	CTRL none[seed42]	9	9	0.15132060067521202	0.3689071576162759	0.4101861336954875	>=1 decoder term
+1	combo_seen0	ABL1 GO-zero[seed42]	9	9	0.3296082814534505	0.3689071576162759	0.8934721776157494	>=1 decoder term
+1	combo_seen0	ABL1 GO-zero[seed0]	9	9	0.33567552847994697	0.3689071576162759	0.9099187195199523	>=1 decoder term
+1	combo_seen0	ABL1 GO-zero[seed1]	9	9	0.38167986853255165	0.3689071576162759	1.0346231040861547	>=1 decoder term
+1	combo_seen0	ABL2 GO-shuffle[perm1]	9	9	0.4853185589114825	0.3689071576162759	1.31555744824093	>=1 decoder term
+1	combo_seen0	ABL2 GO-shuffle[perm2]	9	9	0.38487618996037376	0.3689071576162759	1.043287401760603	>=1 decoder term
+1	combo_seen0	ABL2 GO-shuffle[perm3]	9	9	0.5761188119649887	0.3689071576162759	1.5616905231322376	>=1 decoder term
+1	combo_seen0	ABL3 lin-decoder[seed42]	9	9	0.1653596568438742	0.3689071576162759	0.44824193141808166	>=1 decoder term
+1	combo_seen0	ABL3 lin-decoder[seed0]	9	9	0.15202166181471613	0.3689071576162759	0.4120865065265111	>=1 decoder term
+1	combo_seen0	ABL3 lin-decoder[seed1]	9	9	0.28124649243222344	0.3689071576162759	0.7623774346085365	>=1 decoder term
+1	combo_seen0	ABL3b lin-all[seed42]	9	9	0.1810744901498159	0.3689071576162759	0.49084027352530557	>=1 decoder term
+1	combo_seen0	GEARS	9	9	0.1358731070326434	0.3689071576162759	0.3683124716543824	>=1 decoder term
+1	combo_seen0	NoPerturb(rerun)	9	9	0.3689071576162759	0.3689071576162759	1.0	>=1 decoder term
+1	combo_seen0	Additive-Single[train]	0	9		0.3689071576162759		>=1 decoder term
+1	combo_seen0	Additive-Regression[train]	0	9		0.3689071576162759		>=1 decoder term
+1	combo_seen0	Additive-Single[train+val]	0	9		0.3689071576162759		>=1 decoder term
+1	combo_seen0	Additive-Regression[train+val]	0	9		0.3689071576162759		>=1 decoder term
+1	combo_seen1	ABL0 original[seed42]	43	43	0.2323942887921666	0.48507344280098846	0.47909093404544767	>=1 decoder term
+1	combo_seen1	ABL0 original[seed0]	43	43	0.20377923799462097	0.48507344280098846	0.4200997622502819	>=1 decoder term
+1	combo_seen1	ABL0 original[seed1]	43	43	0.259029159192429	0.48507344280098846	0.5339998778261319	>=1 decoder term
+1	combo_seen1	CTRL none[seed42]	43	43	0.2323942887921666	0.48507344280098846	0.47909093404544767	>=1 decoder term
+1	combo_seen1	ABL1 GO-zero[seed42]	43	43	0.24117973784721175	0.48507344280098846	0.49720251938459714	>=1 decoder term
+1	combo_seen1	ABL1 GO-zero[seed0]	43	43	0.24174680937688017	0.48507344280098846	0.4983715620070791	>=1 decoder term
+1	combo_seen1	ABL1 GO-zero[seed1]	43	43	0.2618285331355278	0.48507344280098846	0.539770908965116	>=1 decoder term
+1	combo_seen1	ABL2 GO-shuffle[perm1]	43	43	0.28612976495263187	0.48507344280098846	0.5898689553079133	>=1 decoder term
+1	combo_seen1	ABL2 GO-shuffle[perm2]	43	43	0.2892312613250904	0.48507344280098846	0.5962628249754617	>=1 decoder term
+1	combo_seen1	ABL2 GO-shuffle[perm3]	43	43	0.3056441508233547	0.48507344280098846	0.6300987105343379	>=1 decoder term
+1	combo_seen1	ABL3 lin-decoder[seed42]	43	43	0.18708060231319693	0.48507344280098846	0.38567479850664727	>=1 decoder term
+1	combo_seen1	ABL3 lin-decoder[seed0]	43	43	0.21717947071721388	0.48507344280098846	0.447724924834354	>=1 decoder term
+1	combo_seen1	ABL3 lin-decoder[seed1]	43	43	0.3063961667723434	0.48507344280098846	0.6316490241211759	>=1 decoder term
+1	combo_seen1	ABL3b lin-all[seed42]	43	43	0.23287396462157714	0.48507344280098846	0.4800798066306808	>=1 decoder term
+1	combo_seen1	GEARS	43	43	0.18534960688719915	0.48507344280098846	0.3821062761484609	>=1 decoder term
+1	combo_seen1	NoPerturb(rerun)	43	43	0.48507344280098846	0.48507344280098846	1.0	>=1 decoder term
+1	combo_seen1	Additive-Single[train]	0	43		0.48507344280098846		>=1 decoder term
+1	combo_seen1	Additive-Regression[train]	0	43		0.48507344280098846		>=1 decoder term
+1	combo_seen1	Additive-Single[train+val]	0	43		0.48507344280098846		>=1 decoder term
+1	combo_seen1	Additive-Regression[train+val]	0	43		0.48507344280098846		>=1 decoder term
+1	combo_seen2	ABL0 original[seed42]	4	4	0.3447631970047951	0.6137533858418465	0.5617291976840264	>=1 decoder term
+1	combo_seen2	ABL0 original[seed0]	4	4	0.3909529894590378	0.6137533858418465	0.6369871001571624	>=1 decoder term
+1	combo_seen2	ABL0 original[seed1]	4	4	0.38572249561548233	0.6137533858418465	0.6284649576090099	>=1 decoder term
+1	combo_seen2	CTRL none[seed42]	4	4	0.3447631970047951	0.6137533858418465	0.5617291976840264	>=1 decoder term
+1	combo_seen2	ABL1 GO-zero[seed42]	4	4	0.3790065571665764	0.6137533858418465	0.6175225520698631	>=1 decoder term
+1	combo_seen2	ABL1 GO-zero[seed0]	4	4	0.38213570415973663	0.6137533858418465	0.6226209304500787	>=1 decoder term
+1	combo_seen2	ABL1 GO-zero[seed1]	4	4	0.39375583827495575	0.6137533858418465	0.641553834745638	>=1 decoder term
+1	combo_seen2	ABL2 GO-shuffle[perm1]	4	4	0.36584488302469254	0.6137533858418465	0.596077987452381	>=1 decoder term
+1	combo_seen2	ABL2 GO-shuffle[perm2]	4	4	0.3499104008078575	0.6137533858418465	0.5701156341938671	>=1 decoder term
+1	combo_seen2	ABL2 GO-shuffle[perm3]	4	4	0.5009498223662376	0.6137533858418465	0.8162070204779671	>=1 decoder term
+1	combo_seen2	ABL3 lin-decoder[seed42]	4	4	0.38578592985868454	0.6137533858418465	0.6285683122212459	>=1 decoder term
+1	combo_seen2	ABL3 lin-decoder[seed0]	4	4	0.4936160519719124	0.6137533858418465	0.8042579696645594	>=1 decoder term
+1	combo_seen2	ABL3 lin-decoder[seed1]	4	4	0.4555332139134407	0.6137533858418465	0.7422088813222835	>=1 decoder term
+1	combo_seen2	ABL3b lin-all[seed42]	4	4	0.45426618307828903	0.6137533858418465	0.7401444840181224	>=1 decoder term
+1	combo_seen2	GEARS	4	4	0.3194650635123253	0.6137533858418465	0.5205104702992969	>=1 decoder term
+1	combo_seen2	NoPerturb(rerun)	4	4	0.6137533858418465	0.6137533858418465	1.0	>=1 decoder term
+1	combo_seen2	Additive-Single[train]	0	4		0.6137533858418465		>=1 decoder term
+1	combo_seen2	Additive-Regression[train]	0	4		0.6137533858418465		>=1 decoder term
+1	combo_seen2	Additive-Single[train+val]	4	4	0.05725547161334473	0.6137533858418465	0.09328742282180821	>=1 decoder term
+1	combo_seen2	Additive-Regression[train+val]	4	4	0.028422522130543467	0.6137533858418465	0.046309352887003795	>=1 decoder term
+1	unseen_single	ABL0 original[seed42]	36	36	0.20087739597592089	0.30281268142991596	0.6633718080344421	>=1 decoder term
+1	unseen_single	ABL0 original[seed0]	36	36	0.20951636663327614	0.30281268142991596	0.6919008994072375	>=1 decoder term
+1	unseen_single	ABL0 original[seed1]	36	36	0.24404677293366855	0.30281268142991596	0.8059331325929017	>=1 decoder term
+1	unseen_single	CTRL none[seed42]	36	36	0.20087739597592089	0.30281268142991596	0.6633718080344421	>=1 decoder term
+1	unseen_single	ABL1 GO-zero[seed42]	36	36	0.25777944368827677	0.30281268142991596	0.8512835145179947	>=1 decoder term
+1	unseen_single	ABL1 GO-zero[seed0]	36	36	0.258235115195728	0.30281268142991596	0.8527883111642233	>=1 decoder term
+1	unseen_single	ABL1 GO-zero[seed1]	36	36	0.26953587701751125	0.30281268142991596	0.8901076260899383	>=1 decoder term
+1	unseen_single	ABL2 GO-shuffle[perm1]	36	36	0.3034268237857355	0.30281268142991596	1.0020281262756878	>=1 decoder term
+1	unseen_single	ABL2 GO-shuffle[perm2]	36	36	0.27956313929624027	0.30281268142991596	0.9232213722890048	>=1 decoder term
+1	unseen_single	ABL2 GO-shuffle[perm3]	36	36	0.34493668667144245	0.30281268142991596	1.139109118688861	>=1 decoder term
+1	unseen_single	ABL3 lin-decoder[seed42]	36	36	0.20150308797342908	0.30281268142991596	0.6654380755188606	>=1 decoder term
+1	unseen_single	ABL3 lin-decoder[seed0]	36	36	0.23055243890525567	0.30281268142991596	0.7613698271042045	>=1 decoder term
+1	unseen_single	ABL3 lin-decoder[seed1]	36	36	0.23062953828937477	0.30281268142991596	0.7616244379208817	>=1 decoder term
+1	unseen_single	ABL3b lin-all[seed42]	36	36	0.2248349261159698	0.30281268142991596	0.7424884752325223	>=1 decoder term
+1	unseen_single	GEARS	36	36	0.19422056314134448	0.30281268142991596	0.6413884723196296	>=1 decoder term
+1	unseen_single	NoPerturb(rerun)	36	36	0.30281268142991596	0.30281268142991596	1.0	>=1 decoder term
+1	unseen_single	Additive-Single[train]	0	36		0.30281268142991596		>=1 decoder term
+1	unseen_single	Additive-Regression[train]	0	36		0.30281268142991596		>=1 decoder term
+1	unseen_single	Additive-Single[train+val]	0	36		0.30281268142991596		>=1 decoder term
+1	unseen_single	Additive-Regression[train+val]	0	36		0.30281268142991596		>=1 decoder term
+2	combo_seen0	ABL0 original[seed42]	12	12	0.47898164205253124	0.6810378835846981	0.703311304110386	>=1 decoder term
+2	combo_seen0	ABL0 original[seed0]	12	12	0.42219075933098793	0.6810378835846981	0.6199225762724867	>=1 decoder term
+2	combo_seen0	ABL0 original[seed1]	12	12	0.37292733167608577	0.6810378835846981	0.5475867652371298	>=1 decoder term
+2	combo_seen0	CTRL none[seed42]	12	12	0.47898164205253124	0.6810378835846981	0.703311304110386	>=1 decoder term
+2	combo_seen0	ABL1 GO-zero[seed42]	12	12	0.5186501027395328	0.6810378835846981	0.7615583732428746	>=1 decoder term
+2	combo_seen0	ABL1 GO-zero[seed0]	12	12	0.48243389030297595	0.6810378835846981	0.7083804028105545	>=1 decoder term
+2	combo_seen0	ABL1 GO-zero[seed1]	12	12	0.4387005188812812	0.6810378835846981	0.6441646337970884	>=1 decoder term
+2	combo_seen0	ABL2 GO-shuffle[perm1]	12	12	0.4980762017269929	0.6810378835846981	0.7313487453962597	>=1 decoder term
+2	combo_seen0	ABL2 GO-shuffle[perm2]	12	12	0.6491488659133514	0.6810378835846981	0.9531758534437229	>=1 decoder term
+2	combo_seen0	ABL2 GO-shuffle[perm3]	12	12	0.7191652022302151	0.6810378835846981	1.0559841376882455	>=1 decoder term
+2	combo_seen0	ABL3 lin-decoder[seed42]	12	12	0.45127858966588974	0.6810378835846981	0.662633607532298	>=1 decoder term
+2	combo_seen0	ABL3 lin-decoder[seed0]	12	12	0.4133690521121025	0.6810378835846981	0.6069692480780966	>=1 decoder term
+2	combo_seen0	ABL3 lin-decoder[seed1]	12	12	0.3841282657037179	0.6810378835846981	0.564033624211663	>=1 decoder term
+2	combo_seen0	ABL3b lin-all[seed42]	12	12	0.42642225231975317	0.6810378835846981	0.6261358767228118	>=1 decoder term
+2	combo_seen0	GEARS	12	12	0.45534105024610955	0.6810378835846981	0.6685987097360649	>=1 decoder term
+2	combo_seen0	NoPerturb(rerun)	12	12	0.6810378835846981	0.6810378835846981	1.0	>=1 decoder term
+2	combo_seen0	Additive-Single[train]	0	12		0.6810378835846981		>=1 decoder term
+2	combo_seen0	Additive-Regression[train]	0	12		0.6810378835846981		>=1 decoder term
+2	combo_seen0	Additive-Single[train+val]	0	12		0.6810378835846981		>=1 decoder term
+2	combo_seen0	Additive-Regression[train+val]	0	12		0.6810378835846981		>=1 decoder term
+2	combo_seen1	ABL0 original[seed42]	52	52	0.1676377491810574	0.5548821822158061	0.3021141326103337	>=1 decoder term
+2	combo_seen1	ABL0 original[seed0]	52	52	0.16299272051009422	0.5548821822158061	0.29374293450767663	>=1 decoder term
+2	combo_seen1	ABL0 original[seed1]	52	52	0.15147185296966478	0.5548821822158061	0.27298020701402514	>=1 decoder term
+2	combo_seen1	CTRL none[seed42]	52	52	0.1676377491810574	0.5548821822158061	0.3021141326103337	>=1 decoder term
+2	combo_seen1	ABL1 GO-zero[seed42]	52	52	0.24877798387136024	0.5548821822158061	0.44834379593505297	>=1 decoder term
+2	combo_seen1	ABL1 GO-zero[seed0]	52	52	0.23869599364339733	0.5548821822158061	0.43017419065469853	>=1 decoder term
+2	combo_seen1	ABL1 GO-zero[seed1]	52	52	0.2474883241364016	0.5548821822158061	0.44601959130875074	>=1 decoder term
+2	combo_seen1	ABL2 GO-shuffle[perm1]	52	52	0.2558516238529522	0.5548821822158061	0.46109179940012157	>=1 decoder term
+2	combo_seen1	ABL2 GO-shuffle[perm2]	52	52	0.2863999320409046	0.5548821822158061	0.5161454831676632	>=1 decoder term
+2	combo_seen1	ABL2 GO-shuffle[perm3]	52	52	0.2737907602523382	0.5548821822158061	0.4934214307603318	>=1 decoder term
+2	combo_seen1	ABL3 lin-decoder[seed42]	52	52	0.1666851551271975	0.5548821822158061	0.30039738248861253	>=1 decoder term
+2	combo_seen1	ABL3 lin-decoder[seed0]	52	52	0.1551899177273019	0.5548821822158061	0.2796808452338177	>=1 decoder term
+2	combo_seen1	ABL3 lin-decoder[seed1]	52	52	0.16403479664586484	0.5548821822158061	0.2956209478394605	>=1 decoder term
+2	combo_seen1	ABL3b lin-all[seed42]	52	52	0.20787606470716688	0.5548821822158061	0.37463099621807505	>=1 decoder term
+2	combo_seen1	GEARS	52	52	0.2114185694551382	0.5548821822158061	0.3810152429311792	>=1 decoder term
+2	combo_seen1	NoPerturb(rerun)	52	52	0.5548821822158061	0.5548821822158061	1.0	>=1 decoder term
+2	combo_seen1	Additive-Single[train]	0	52		0.5548821822158061		>=1 decoder term
+2	combo_seen1	Additive-Regression[train]	0	52		0.5548821822158061		>=1 decoder term
+2	combo_seen1	Additive-Single[train+val]	0	52		0.5548821822158061		>=1 decoder term
+2	combo_seen1	Additive-Regression[train+val]	0	52		0.5548821822158061		>=1 decoder term
+2	combo_seen2	ABL0 original[seed42]	1	1	0.2055855542421341	0.1985682696104049	1.0353394056638416	>=1 decoder term
+2	combo_seen2	ABL0 original[seed0]	1	1	0.1472197026014328	0.1985682696104049	0.7414059803728004	>=1 decoder term
+2	combo_seen2	ABL0 original[seed1]	1	1	0.17801673710346222	0.1985682696104049	0.8965014272055388	>=1 decoder term
+2	combo_seen2	CTRL none[seed42]	1	1	0.2055855542421341	0.1985682696104049	1.0353394056638416	>=1 decoder term
+2	combo_seen2	ABL1 GO-zero[seed42]	1	1	0.12673097848892212	0.1985682696104049	0.6382237138772018	>=1 decoder term
+2	combo_seen2	ABL1 GO-zero[seed0]	1	1	0.1364457756280899	0.1985682696104049	0.6871479310153599	>=1 decoder term
+2	combo_seen2	ABL1 GO-zero[seed1]	1	1	0.15934453904628754	0.1985682696104049	0.8024672791827457	>=1 decoder term
+2	combo_seen2	ABL2 GO-shuffle[perm1]	1	1	0.16014868021011353	0.1985682696104049	0.8065169753673564	>=1 decoder term
+2	combo_seen2	ABL2 GO-shuffle[perm2]	1	1	0.16077521443367004	0.1985682696104049	0.809672233882656	>=1 decoder term
+2	combo_seen2	ABL2 GO-shuffle[perm3]	1	1	0.13881097733974457	0.1985682696104049	0.6990592082616955	>=1 decoder term
+2	combo_seen2	ABL3 lin-decoder[seed42]	1	1	0.13779327273368835	0.1985682696104049	0.6939339956179386	>=1 decoder term
+2	combo_seen2	ABL3 lin-decoder[seed0]	1	1	0.09622539579868317	0.1985682696104049	0.4845960333314049	>=1 decoder term
+2	combo_seen2	ABL3 lin-decoder[seed1]	1	1	0.20532310009002686	0.1985682696104049	1.0340176730797679	>=1 decoder term
+2	combo_seen2	ABL3b lin-all[seed42]	1	1	0.11025337129831314	0.1985682696104049	0.555241638125933	>=1 decoder term
+2	combo_seen2	GEARS	1	1	0.1358780860900879	0.1985682696104049	0.6842890173575241	>=1 decoder term
+2	combo_seen2	NoPerturb(rerun)	1	1	0.1985682696104049	0.1985682696104049	1.0	>=1 decoder term
+2	combo_seen2	Additive-Single[train]	0	1		0.1985682696104049		>=1 decoder term
+2	combo_seen2	Additive-Regression[train]	0	1		0.1985682696104049		>=1 decoder term
+2	combo_seen2	Additive-Single[train+val]	1	1	0.03870871707789926	0.1985682696104049	0.1949390864605235	>=1 decoder term
+2	combo_seen2	Additive-Regression[train+val]	1	1	0.03445885160934152	0.1985682696104049	0.17353654577818756	>=1 decoder term
+2	unseen_single	ABL0 original[seed42]	37	37	0.2865450324339641	0.41364785861475645	0.6927269813351862	>=1 decoder term
+2	unseen_single	ABL0 original[seed0]	37	37	0.2864131767906853	0.41364785861475645	0.6924082183087791	>=1 decoder term
+2	unseen_single	ABL0 original[seed1]	37	37	0.23892075054951617	0.41364785861475645	0.5775945543381399	>=1 decoder term
+2	unseen_single	CTRL none[seed42]	37	37	0.2865450324339641	0.41364785861475645	0.6927269813351862	>=1 decoder term
+2	unseen_single	ABL1 GO-zero[seed42]	37	37	0.3817836360351459	0.41364785861475645	0.9229677564720897	>=1 decoder term
+2	unseen_single	ABL1 GO-zero[seed0]	37	37	0.37027783243841417	0.41364785861475645	0.895152300989586	>=1 decoder term
+2	unseen_single	ABL1 GO-zero[seed1]	37	37	0.3704288455003218	0.41364785861475645	0.8955173773673856	>=1 decoder term
+2	unseen_single	ABL2 GO-shuffle[perm1]	37	37	0.3792777205691547	0.41364785861475645	0.916909667656199	>=1 decoder term
+2	unseen_single	ABL2 GO-shuffle[perm2]	37	37	0.44970497370672385	0.41364785861475645	1.0871686250539703	>=1 decoder term
+2	unseen_single	ABL2 GO-shuffle[perm3]	37	37	0.43070860978568326	0.41364785861475645	1.0412446258710504	>=1 decoder term
+2	unseen_single	ABL3 lin-decoder[seed42]	37	37	0.2939638148087102	0.41364785861475645	0.7106620007490191	>=1 decoder term
+2	unseen_single	ABL3 lin-decoder[seed0]	37	37	0.26919255123750585	0.41364785861475645	0.6507770936829955	>=1 decoder term
+2	unseen_single	ABL3 lin-decoder[seed1]	37	37	0.27864129665131504	0.41364785861475645	0.6736195796696306	>=1 decoder term
+2	unseen_single	ABL3b lin-all[seed42]	37	37	0.3032905132685964	0.41364785861475645	0.7332094363651973	>=1 decoder term
+2	unseen_single	GEARS	37	37	0.26820778525182726	0.41364785861475645	0.6483964069100084	>=1 decoder term
+2	unseen_single	NoPerturb(rerun)	37	37	0.41364785861475645	0.41364785861475645	1.0	>=1 decoder term
+2	unseen_single	Additive-Single[train]	0	37		0.41364785861475645		>=1 decoder term
+2	unseen_single	Additive-Regression[train]	0	37		0.41364785861475645		>=1 decoder term
+2	unseen_single	Additive-Single[train+val]	0	37		0.41364785861475645		>=1 decoder term
+2	unseen_single	Additive-Regression[train+val]	0	37		0.41364785861475645		>=1 decoder term
+3	combo_seen0	ABL0 original[seed42]	4	4	0.4560949206352234	0.7339380420744419	0.6214351818391811	>=1 decoder term
+3	combo_seen0	ABL0 original[seed0]	4	4	0.391722958534956	0.7339380420744419	0.5337275574757907	>=1 decoder term
+3	combo_seen0	ABL0 original[seed1]	4	4	0.4148320183157921	0.7339380420744419	0.5652139479557274	>=1 decoder term
+3	combo_seen0	CTRL none[seed42]	4	4	0.4560949206352234	0.7339380420744419	0.6214351818391811	>=1 decoder term
+3	combo_seen0	ABL1 GO-zero[seed42]	4	4	0.43154798820614815	0.7339380420744419	0.5879896714256666	>=1 decoder term
+3	combo_seen0	ABL1 GO-zero[seed0]	4	4	0.4601851776242256	0.7339380420744419	0.6270082094716517	>=1 decoder term
+3	combo_seen0	ABL1 GO-zero[seed1]	4	4	0.4566473439335823	0.7339380420744419	0.6221878656717258	>=1 decoder term
+3	combo_seen0	ABL2 GO-shuffle[perm1]	4	4	0.3723914008587599	0.7339380420744419	0.5073880620852038	>=1 decoder term
+3	combo_seen0	ABL2 GO-shuffle[perm2]	4	4	0.48572637140750885	0.7339380420744419	0.6618084137383392	>=1 decoder term
+3	combo_seen0	ABL2 GO-shuffle[perm3]	4	4	0.45699429884552956	0.7339380420744419	0.6226605961912757	>=1 decoder term
+3	combo_seen0	ABL3 lin-decoder[seed42]	4	4	0.3859258256852627	0.7339380420744419	0.5258288895810077	>=1 decoder term
+3	combo_seen0	ABL3 lin-decoder[seed0]	4	4	0.3055862095206976	0.7339380420744419	0.4163651316628476	>=1 decoder term
+3	combo_seen0	ABL3 lin-decoder[seed1]	4	4	0.36336007341742516	0.7339380420744419	0.4950827625590911	>=1 decoder term
+3	combo_seen0	ABL3b lin-all[seed42]	4	4	0.4510020464658737	0.7339380420744419	0.6144960754332032	>=1 decoder term
+3	combo_seen0	GEARS	4	4	0.43508801981806744	0.7339380420744419	0.5928130099215341	>=1 decoder term
+3	combo_seen0	NoPerturb(rerun)	4	4	0.7339380420744419	0.7339380420744419	1.0	>=1 decoder term
+3	combo_seen0	Additive-Single[train]	0	4		0.7339380420744419		>=1 decoder term
+3	combo_seen0	Additive-Regression[train]	0	4		0.7339380420744419		>=1 decoder term
+3	combo_seen0	Additive-Single[train+val]	0	4		0.7339380420744419		>=1 decoder term
+3	combo_seen0	Additive-Regression[train+val]	0	4		0.7339380420744419		>=1 decoder term
+3	combo_seen1	ABL0 original[seed42]	51	51	0.22379114953618423	0.5300143156075101	0.4222360471144474	>=1 decoder term
+3	combo_seen1	ABL0 original[seed0]	51	51	0.19422747107113109	0.5300143156075101	0.36645702833234745	>=1 decoder term
+3	combo_seen1	ABL0 original[seed1]	51	51	0.20224866281975717	0.5300143156075101	0.3815909436105265	>=1 decoder term
+3	combo_seen1	CTRL none[seed42]	51	51	0.22379114953618423	0.5300143156075101	0.4222360471144474	>=1 decoder term
+3	combo_seen1	ABL1 GO-zero[seed42]	51	51	0.19673922197783694	0.5300143156075101	0.37119605298270403	>=1 decoder term
+3	combo_seen1	ABL1 GO-zero[seed0]	51	51	0.20086692350313945	0.5300143156075101	0.3789839587123281	>=1 decoder term
+3	combo_seen1	ABL1 GO-zero[seed1]	51	51	0.2034538047862988	0.5300143156075101	0.38386473496116247	>=1 decoder term
+3	combo_seen1	ABL2 GO-shuffle[perm1]	51	51	0.1760136624980791	0.5300143156075101	0.33209227999121055	>=1 decoder term
+3	combo_seen1	ABL2 GO-shuffle[perm2]	51	51	0.21649904198506298	0.5300143156075101	0.40847772524202225	>=1 decoder term
+3	combo_seen1	ABL2 GO-shuffle[perm3]	51	51	0.1878546936547055	0.5300143156075101	0.35443324476883936	>=1 decoder term
+3	combo_seen1	ABL3 lin-decoder[seed42]	51	51	0.20375042752015823	0.5300143156075101	0.3844243853802638	>=1 decoder term
+3	combo_seen1	ABL3 lin-decoder[seed0]	51	51	0.1942520987461595	0.5300143156075101	0.3665034943886467	>=1 decoder term
+3	combo_seen1	ABL3 lin-decoder[seed1]	51	51	0.18831720254292675	0.5300143156075101	0.35530587947813225	>=1 decoder term
+3	combo_seen1	ABL3b lin-all[seed42]	51	51	0.2172231636941433	0.5300143156075101	0.40984395571496773	>=1 decoder term
+3	combo_seen1	GEARS	51	51	0.2320796488419029	0.5300143156075101	0.43787430265141014	>=1 decoder term
+3	combo_seen1	NoPerturb(rerun)	51	51	0.5300143156075101	0.5300143156075101	1.0	>=1 decoder term
+3	combo_seen1	Additive-Single[train]	0	51		0.5300143156075101		>=1 decoder term
+3	combo_seen1	Additive-Regression[train]	0	51		0.5300143156075101		>=1 decoder term
+3	combo_seen1	Additive-Single[train+val]	0	51		0.5300143156075101		>=1 decoder term
+3	combo_seen1	Additive-Regression[train+val]	0	51		0.5300143156075101		>=1 decoder term
+3	combo_seen2	ABL0 original[seed42]	10	10	0.1359264614060521	0.4460188844357617	0.3047549468180176	>=1 decoder term
+3	combo_seen2	ABL0 original[seed0]	10	10	0.17822985528036953	0.4460188844357617	0.3996015897529542	>=1 decoder term
+3	combo_seen2	ABL0 original[seed1]	10	10	0.1067052785307169	0.4460188844357617	0.23923937361016656	>=1 decoder term
+3	combo_seen2	CTRL none[seed42]	10	10	0.1359264614060521	0.4460188844357617	0.3047549468180176	>=1 decoder term
+3	combo_seen2	ABL1 GO-zero[seed42]	10	10	0.1106359763070941	0.4460188844357617	0.24805222417219994	>=1 decoder term
+3	combo_seen2	ABL1 GO-zero[seed0]	10	10	0.11095732152462005	0.4460188844357617	0.24877269863805684	>=1 decoder term
+3	combo_seen2	ABL1 GO-zero[seed1]	10	10	0.11155058108270169	0.4460188844357617	0.2501028206996645	>=1 decoder term
+3	combo_seen2	ABL2 GO-shuffle[perm1]	10	10	0.1478760451078415	0.4460188844357617	0.3315466009806127	>=1 decoder term
+3	combo_seen2	ABL2 GO-shuffle[perm2]	10	10	0.12911832965910436	0.4460188844357617	0.28949072374468204	>=1 decoder term
+3	combo_seen2	ABL2 GO-shuffle[perm3]	10	10	0.13406550735235215	0.4460188844357617	0.3005825807621405	>=1 decoder term
+3	combo_seen2	ABL3 lin-decoder[seed42]	10	10	0.1148390905931592	0.4460188844357617	0.2574758482220701	>=1 decoder term
+3	combo_seen2	ABL3 lin-decoder[seed0]	10	10	0.1835470724850893	0.4460188844357617	0.4115230966448571	>=1 decoder term
+3	combo_seen2	ABL3 lin-decoder[seed1]	10	10	0.13706087954342366	0.4460188844357617	0.30729837754922235	>=1 decoder term
+3	combo_seen2	ABL3b lin-all[seed42]	10	10	0.17554268073290585	0.4460188844357617	0.3935767898145769	>=1 decoder term
+3	combo_seen2	GEARS	10	10	0.11079636933282015	0.4460188844357617	0.24841183456387417	>=1 decoder term
+3	combo_seen2	NoPerturb(rerun)	10	10	0.4460188844357617	0.4460188844357617	1.0	>=1 decoder term
+3	combo_seen2	Additive-Single[train]	0	10		0.4460188844357617		>=1 decoder term
+3	combo_seen2	Additive-Regression[train]	0	10		0.4460188844357617		>=1 decoder term
+3	combo_seen2	Additive-Single[train+val]	10	10	0.04184653272533079	0.4460188844357617	0.09382233395401843	>=1 decoder term
+3	combo_seen2	Additive-Regression[train+val]	10	10	0.02957855313766767	0.4460188844357617	0.06631681789681654	>=1 decoder term
+3	unseen_single	ABL0 original[seed42]	35	35	0.21136910053236144	0.2589573629815797	0.8162312826277763	>=1 decoder term
+3	unseen_single	ABL0 original[seed0]	35	35	0.21356350790177073	0.2589573629815797	0.8247052929596062	>=1 decoder term
+3	unseen_single	ABL0 original[seed1]	35	35	0.22031962628077184	0.2589573629815797	0.8507949870359306	>=1 decoder term
+3	unseen_single	CTRL none[seed42]	35	35	0.21136910053236144	0.2589573629815797	0.8162312826277763	>=1 decoder term
+3	unseen_single	ABL1 GO-zero[seed42]	35	35	0.20915697179734707	0.2589573629815797	0.8076888387692802	>=1 decoder term
+3	unseen_single	ABL1 GO-zero[seed0]	35	35	0.2128915704254593	0.2589573629815797	0.8221105126120815	>=1 decoder term
+3	unseen_single	ABL1 GO-zero[seed1]	35	35	0.21340192998094218	0.2589573629815797	0.8240813372667918	>=1 decoder term
+3	unseen_single	ABL2 GO-shuffle[perm1]	35	35	0.2144776081134166	0.2589573629815797	0.8282352185084344	>=1 decoder term
+3	unseen_single	ABL2 GO-shuffle[perm2]	35	35	0.23328715589429652	0.2589573629815797	0.9008709125250509	>=1 decoder term
+3	unseen_single	ABL2 GO-shuffle[perm3]	35	35	0.22039298540247337	0.2589573629815797	0.8510782735231611	>=1 decoder term
+3	unseen_single	ABL3 lin-decoder[seed42]	35	35	0.20839989855885505	0.2589573629815797	0.8047652947936417	>=1 decoder term
+3	unseen_single	ABL3 lin-decoder[seed0]	35	35	0.21422723031469754	0.2589573629815797	0.8272683496932894	>=1 decoder term
+3	unseen_single	ABL3 lin-decoder[seed1]	35	35	0.20767428189782158	0.2589573629815797	0.8019632247822743	>=1 decoder term
+3	unseen_single	ABL3b lin-all[seed42]	35	35	0.2108596533403865	0.2589573629815797	0.8142639811920911	>=1 decoder term
+3	unseen_single	GEARS	35	35	0.2191296706508313	0.2589573629815797	0.8461998072880383	>=1 decoder term
+3	unseen_single	NoPerturb(rerun)	35	35	0.2589573629815797	0.2589573629815797	1.0	>=1 decoder term
+3	unseen_single	Additive-Single[train]	0	35		0.2589573629815797		>=1 decoder term
+3	unseen_single	Additive-Regression[train]	0	35		0.2589573629815797		>=1 decoder term
+3	unseen_single	Additive-Single[train+val]	0	35		0.2589573629815797		>=1 decoder term
+3	unseen_single	Additive-Regression[train+val]	0	35		0.2589573629815797		>=1 decoder term
+4	combo_seen0	ABL0 original[seed42]	4	4	0.14407268725335598	0.4077226370573043	0.35335954925923563	>=1 decoder term
+4	combo_seen0	ABL0 original[seed0]	4	4	0.1967276930809021	0.4077226370573043	0.48250372974324834	>=1 decoder term
+4	combo_seen0	ABL0 original[seed1]	4	4	0.16391492262482643	0.4077226370573043	0.4020255627891189	>=1 decoder term
+4	combo_seen0	CTRL none[seed42]	4	4	0.14407268725335598	0.4077226370573043	0.35335954925923563	>=1 decoder term
+4	combo_seen0	ABL1 GO-zero[seed42]	4	4	0.22723406925797462	0.4077226370573043	0.5573251240058998	>=1 decoder term
+4	combo_seen0	ABL1 GO-zero[seed0]	4	4	0.25265591219067574	0.4077226370573043	0.6196759493517295	>=1 decoder term
+4	combo_seen0	ABL1 GO-zero[seed1]	4	4	0.2564634867012501	0.4077226370573043	0.6290145883295777	>=1 decoder term
+4	combo_seen0	ABL2 GO-shuffle[perm1]	4	4	0.15141866728663445	0.4077226370573043	0.37137665050800933	>=1 decoder term
+4	combo_seen0	ABL2 GO-shuffle[perm2]	4	4	0.1928679198026657	0.4077226370573043	0.47303706557641695	>=1 decoder term
+4	combo_seen0	ABL2 GO-shuffle[perm3]	4	4	0.15308282896876335	0.4077226370573043	0.3754582528790227	>=1 decoder term
+4	combo_seen0	ABL3 lin-decoder[seed42]	4	4	0.1542155258357525	0.4077226370573043	0.37823635927793214	>=1 decoder term
+4	combo_seen0	ABL3 lin-decoder[seed0]	4	4	0.1813350822776556	0.4077226370573043	0.444751077807263	>=1 decoder term
+4	combo_seen0	ABL3 lin-decoder[seed1]	4	4	0.2500201314687729	0.4077226370573043	0.6132113077489814	>=1 decoder term
+4	combo_seen0	ABL3b lin-all[seed42]	4	4	0.17516166530549526	0.4077226370573043	0.4296098606879087	>=1 decoder term
+4	combo_seen0	GEARS	4	4	0.11062753759324548	0.4077226370573043	0.2713303788862159	>=1 decoder term
+4	combo_seen0	NoPerturb(rerun)	4	4	0.4077226370573043	0.4077226370573043	1.0	>=1 decoder term
+4	combo_seen0	Additive-Single[train]	0	4		0.4077226370573043		>=1 decoder term
+4	combo_seen0	Additive-Regression[train]	0	4		0.4077226370573043		>=1 decoder term
+4	combo_seen0	Additive-Single[train+val]	0	4		0.4077226370573043		>=1 decoder term
+4	combo_seen0	Additive-Regression[train+val]	0	4		0.4077226370573043		>=1 decoder term
+4	combo_seen1	ABL0 original[seed42]	52	52	0.12716047612663645	0.4447741290731266	0.28589899415154524	>=1 decoder term
+4	combo_seen1	ABL0 original[seed0]	52	52	0.14401645105905259	0.4447741290731266	0.32379682550145455	>=1 decoder term
+4	combo_seen1	ABL0 original[seed1]	52	52	0.1394429701881913	0.4447741290731266	0.31351412115353744	>=1 decoder term
+4	combo_seen1	CTRL none[seed42]	52	52	0.12716047612663645	0.4447741290731266	0.28589899415154524	>=1 decoder term
+4	combo_seen1	ABL1 GO-zero[seed42]	52	52	0.14123086471898624	0.4447741290731266	0.31753390201291604	>=1 decoder term
+4	combo_seen1	ABL1 GO-zero[seed0]	52	52	0.14259842761720604	0.4447741290731266	0.32060863772443254	>=1 decoder term
+4	combo_seen1	ABL1 GO-zero[seed1]	52	52	0.14158054153757313	0.4447741290731266	0.31832009166678726	>=1 decoder term
+4	combo_seen1	ABL2 GO-shuffle[perm1]	52	52	0.16157875838689506	0.4447741290731266	0.36328272672606243	>=1 decoder term
+4	combo_seen1	ABL2 GO-shuffle[perm2]	52	52	0.15082527245753086	0.4447741290731266	0.3391053179550676	>=1 decoder term
+4	combo_seen1	ABL2 GO-shuffle[perm3]	52	52	0.16492052824917033	0.4447741290731266	0.370796135541542	>=1 decoder term
+4	combo_seen1	ABL3 lin-decoder[seed42]	52	52	0.1323563229615012	0.4447741290731266	0.29758098394194177	>=1 decoder term
+4	combo_seen1	ABL3 lin-decoder[seed0]	52	52	0.14019614447338077	0.4447741290731266	0.31520750715770773	>=1 decoder term
+4	combo_seen1	ABL3 lin-decoder[seed1]	52	52	0.1424885494634509	0.4447741290731266	0.32036159513231033	>=1 decoder term
+4	combo_seen1	ABL3b lin-all[seed42]	52	52	0.16144164707153463	0.4447741290731266	0.36297445493955777	>=1 decoder term
+4	combo_seen1	GEARS	52	52	0.1516932790042259	0.4447741290731266	0.34105688503138093	>=1 decoder term
+4	combo_seen1	NoPerturb(rerun)	52	52	0.4447741290731266	0.4447741290731266	1.0	>=1 decoder term
+4	combo_seen1	Additive-Single[train]	0	52		0.4447741290731266		>=1 decoder term
+4	combo_seen1	Additive-Regression[train]	0	52		0.4447741290731266		>=1 decoder term
+4	combo_seen1	Additive-Single[train+val]	0	52		0.4447741290731266		>=1 decoder term
+4	combo_seen1	Additive-Regression[train+val]	0	52		0.4447741290731266		>=1 decoder term
+4	combo_seen2	ABL0 original[seed42]	6	6	0.06369657441973686	0.45901699364185333	0.13876735567972442	>=1 decoder term
+4	combo_seen2	ABL0 original[seed0]	6	6	0.09928372440238793	0.45901699364185333	0.21629640248102397	>=1 decoder term
+4	combo_seen2	ABL0 original[seed1]	6	6	0.09662938769906759	0.45901699364185333	0.2105137479386273	>=1 decoder term
+4	combo_seen2	CTRL none[seed42]	6	6	0.06369657441973686	0.45901699364185333	0.13876735567972442	>=1 decoder term
+4	combo_seen2	ABL1 GO-zero[seed42]	6	6	0.15879168904696903	0.45901699364185333	0.34593858451102527	>=1 decoder term
+4	combo_seen2	ABL1 GO-zero[seed0]	6	6	0.16591472551226616	0.45901699364185333	0.3614566079479851	>=1 decoder term
+4	combo_seen2	ABL1 GO-zero[seed1]	6	6	0.15977763384580612	0.45901699364185333	0.3480865328713127	>=1 decoder term
+4	combo_seen2	ABL2 GO-shuffle[perm1]	6	6	0.16088403388857841	0.45901699364185333	0.35049690124132465	>=1 decoder term
+4	combo_seen2	ABL2 GO-shuffle[perm2]	6	6	0.20596844035511216	0.45901699364185333	0.4487163726139047	>=1 decoder term
+4	combo_seen2	ABL2 GO-shuffle[perm3]	6	6	0.26592650823295116	0.45901699364185333	0.5793391354056044	>=1 decoder term
+4	combo_seen2	ABL3 lin-decoder[seed42]	6	6	0.08336509888370831	0.45901699364185333	0.18161658509042847	>=1 decoder term
+4	combo_seen2	ABL3 lin-decoder[seed0]	6	6	0.12473807545999686	0.45901699364185333	0.27175045191752395	>=1 decoder term
+4	combo_seen2	ABL3 lin-decoder[seed1]	6	6	0.07827343295017879	0.45901699364185333	0.17052404166816404	>=1 decoder term
+4	combo_seen2	ABL3b lin-all[seed42]	6	6	0.11818257284661134	0.45901699364185333	0.2574688398983828	>=1 decoder term
+4	combo_seen2	GEARS	6	6	0.08077876331905519	0.45901699364185333	0.1759820756921313	>=1 decoder term
+4	combo_seen2	NoPerturb(rerun)	6	6	0.45901699364185333	0.45901699364185333	1.0	>=1 decoder term
+4	combo_seen2	Additive-Single[train]	0	6		0.45901699364185333		>=1 decoder term
+4	combo_seen2	Additive-Regression[train]	0	6		0.45901699364185333		>=1 decoder term
+4	combo_seen2	Additive-Single[train+val]	6	6	0.030296201181568828	0.45901699364185333	0.06600235198526734	>=1 decoder term
+4	combo_seen2	Additive-Regression[train+val]	6	6	0.02196577168588379	0.45901699364185333	0.04785394002868338	>=1 decoder term
+4	unseen_single	ABL0 original[seed42]	37	37	0.18098187172231642	0.23589483194990787	0.7672142294357166	>=1 decoder term
+4	unseen_single	ABL0 original[seed0]	37	37	0.17810235344930678	0.23589483194990787	0.7550074411427831	>=1 decoder term
+4	unseen_single	ABL0 original[seed1]	37	37	0.17414626172064124	0.23589483194990787	0.7382368671714736	>=1 decoder term
+4	unseen_single	CTRL none[seed42]	37	37	0.18098187172231642	0.23589483194990787	0.7672142294357166	>=1 decoder term
+4	unseen_single	ABL1 GO-zero[seed42]	37	37	0.19623604735258865	0.23589483194990787	0.831879383412093	>=1 decoder term
+4	unseen_single	ABL1 GO-zero[seed0]	37	37	0.19437621006540753	0.23589483194990787	0.8239952035349516	>=1 decoder term
+4	unseen_single	ABL1 GO-zero[seed1]	37	37	0.2000656569175221	0.23589483194990787	0.8481137770750565	>=1 decoder term
+4	unseen_single	ABL2 GO-shuffle[perm1]	37	37	0.22015975843611602	0.23589483194990787	0.9332962346664161	>=1 decoder term
+4	unseen_single	ABL2 GO-shuffle[perm2]	37	37	0.19923300117354942	0.23589483194990787	0.8445840018057557	>=1 decoder term
+4	unseen_single	ABL2 GO-shuffle[perm3]	37	37	0.21181776054908294	0.23589483194990787	0.8979330271807833	>=1 decoder term
+4	unseen_single	ABL3 lin-decoder[seed42]	37	37	0.17274497056732308	0.23589483194990787	0.7322965456233707	>=1 decoder term
+4	unseen_single	ABL3 lin-decoder[seed0]	37	37	0.18390775675809867	0.23589483194990787	0.7796175746535701	>=1 decoder term
+4	unseen_single	ABL3 lin-decoder[seed1]	37	37	0.1746655661814116	0.23589483194990787	0.7404382908163997	>=1 decoder term
+4	unseen_single	ABL3b lin-all[seed42]	37	37	0.1828132504471452	0.23589483194990787	0.7749777684233687	>=1 decoder term
+4	unseen_single	GEARS	37	37	0.151813508250524	0.23589483194990787	0.6435643672039475	>=1 decoder term
+4	unseen_single	NoPerturb(rerun)	37	37	0.23589483194990787	0.23589483194990787	1.0	>=1 decoder term
+4	unseen_single	Additive-Single[train]	0	37		0.23589483194990787		>=1 decoder term
+4	unseen_single	Additive-Regression[train]	0	37		0.23589483194990787		>=1 decoder term
+4	unseen_single	Additive-Single[train+val]	0	37		0.23589483194990787		>=1 decoder term
+4	unseen_single	Additive-Regression[train+val]	0	37		0.23589483194990787		>=1 decoder term
+5	combo_seen0	ABL0 original[seed42]	3	3	0.5131406188011169	0.7703597148259481	0.6661052089374297	>=1 decoder term
+5	combo_seen0	ABL0 original[seed0]	3	3	0.5667804876963297	0.7703597148259481	0.7357348480045919	>=1 decoder term
+5	combo_seen0	ABL0 original[seed1]	3	3	0.7942052781581879	0.7703597148259481	1.0309538036235804	>=1 decoder term
+5	combo_seen0	CTRL none[seed42]	3	3	0.5131406188011169	0.7703597148259481	0.6661052089374297	>=1 decoder term
+5	combo_seen0	ABL1 GO-zero[seed42]	3	3	0.9142901400725046	0.7703597148259481	1.186835347794732	>=1 decoder term
+5	combo_seen0	ABL1 GO-zero[seed0]	3	3	1.024523377418518	0.7703597148259481	1.3299285485742134	>=1 decoder term
+5	combo_seen0	ABL1 GO-zero[seed1]	3	3	1.1162949800491333	0.7703597148259481	1.4490567958909226	>=1 decoder term
+5	combo_seen0	ABL2 GO-shuffle[perm1]	3	3	0.9165808955828348	0.7703597148259481	1.1898089657893434	>=1 decoder term
+5	combo_seen0	ABL2 GO-shuffle[perm2]	3	3	0.9875977238019308	0.7703597148259481	1.281995546749306	>=1 decoder term
+5	combo_seen0	ABL2 GO-shuffle[perm3]	3	3	1.0240768194198608	0.7703597148259481	1.3293488739234456	>=1 decoder term
+5	combo_seen0	ABL3 lin-decoder[seed42]	3	3	0.7387156287829081	0.7703597148259481	0.9589229739898982	>=1 decoder term
+5	combo_seen0	ABL3 lin-decoder[seed0]	3	3	0.6233519315719604	0.7703597148259481	0.8091699495381817	>=1 decoder term
+5	combo_seen0	ABL3 lin-decoder[seed1]	3	3	1.2954971690972645	0.7703597148259481	1.6816782396129888	>=1 decoder term
+5	combo_seen0	ABL3b lin-all[seed42]	3	3	0.7239465912183126	0.7703597148259481	0.9397513619749419	>=1 decoder term
+5	combo_seen0	GEARS	3	3	0.4114927351474762	0.7703597148259481	0.5341566118114668	>=1 decoder term
+5	combo_seen0	NoPerturb(rerun)	3	3	0.7703597148259481	0.7703597148259481	1.0	>=1 decoder term
+5	combo_seen0	Additive-Single[train]	0	3		0.7703597148259481		>=1 decoder term
+5	combo_seen0	Additive-Regression[train]	0	3		0.7703597148259481		>=1 decoder term
+5	combo_seen0	Additive-Single[train+val]	0	3		0.7703597148259481		>=1 decoder term
+5	combo_seen0	Additive-Regression[train+val]	0	3		0.7703597148259481		>=1 decoder term
+5	combo_seen1	ABL0 original[seed42]	56	56	0.28188300545194317	0.6259826462774072	0.4503048241484723	>=1 decoder term
+5	combo_seen1	ABL0 original[seed0]	56	56	0.25147930304852445	0.6259826462774072	0.40173526302050266	>=1 decoder term
+5	combo_seen1	ABL0 original[seed1]	56	56	0.24906279136692838	0.6259826462774072	0.3978749137025678	>=1 decoder term
+5	combo_seen1	CTRL none[seed42]	56	56	0.28188300545194317	0.6259826462774072	0.4503048241484723	>=1 decoder term
+5	combo_seen1	ABL1 GO-zero[seed42]	56	56	0.33803633586337256	0.6259826462774072	0.5400091166641865	>=1 decoder term
+5	combo_seen1	ABL1 GO-zero[seed0]	56	56	0.3852751219611881	0.6259826462774072	0.6154725282758903	>=1 decoder term
+5	combo_seen1	ABL1 GO-zero[seed1]	56	56	0.3890714125175561	0.6259826462774072	0.6215370583055065	>=1 decoder term
+5	combo_seen1	ABL2 GO-shuffle[perm1]	56	56	0.35651104238682557	0.6259826462774072	0.5695222455557275	>=1 decoder term
+5	combo_seen1	ABL2 GO-shuffle[perm2]	56	56	0.38018415312814924	0.6259826462774072	0.6073397647507129	>=1 decoder term
+5	combo_seen1	ABL2 GO-shuffle[perm3]	56	56	0.42190343979746103	0.6259826462774072	0.6739858401929125	>=1 decoder term
+5	combo_seen1	ABL3 lin-decoder[seed42]	56	56	0.28358938415268703	0.6259826462774072	0.45303074428522266	>=1 decoder term
+5	combo_seen1	ABL3 lin-decoder[seed0]	56	56	0.3463481545248734	0.6259826462774072	0.5532871503459978	>=1 decoder term
+5	combo_seen1	ABL3 lin-decoder[seed1]	56	56	0.34358189035473125	0.6259826462774072	0.5488680754936955	>=1 decoder term
+5	combo_seen1	ABL3b lin-all[seed42]	56	56	0.2751840724210654	0.6259826462774072	0.43960335651080695	>=1 decoder term
+5	combo_seen1	GEARS	56	56	0.27102672250475734	0.6259826462774072	0.4329620383512206	>=1 decoder term
+5	combo_seen1	NoPerturb(rerun)	56	56	0.6259826462774072	0.6259826462774072	1.0	>=1 decoder term
+5	combo_seen1	Additive-Single[train]	0	56		0.6259826462774072		>=1 decoder term
+5	combo_seen1	Additive-Regression[train]	0	56		0.6259826462774072		>=1 decoder term
+5	combo_seen1	Additive-Single[train+val]	0	56		0.6259826462774072		>=1 decoder term
+5	combo_seen1	Additive-Regression[train+val]	0	56		0.6259826462774072		>=1 decoder term
+5	combo_seen2	ABL0 original[seed42]	5	5	0.23331350982189178	0.5990554749965668	0.3894689549798855	>=1 decoder term
+5	combo_seen2	ABL0 original[seed0]	5	5	0.2974289931356907	0.5990554749965668	0.4964965776122742	>=1 decoder term
+5	combo_seen2	ABL0 original[seed1]	5	5	0.22702597305178643	0.5990554749965668	0.3789732045318299	>=1 decoder term
+5	combo_seen2	CTRL none[seed42]	5	5	0.23331350982189178	0.5990554749965668	0.3894689549798855	>=1 decoder term
+5	combo_seen2	ABL1 GO-zero[seed42]	5	5	0.2136593520641327	0.5990554749965668	0.35666037784790666	>=1 decoder term
+5	combo_seen2	ABL1 GO-zero[seed0]	5	5	0.22987171933054923	0.5990554749965668	0.3837235930977288	>=1 decoder term
+5	combo_seen2	ABL1 GO-zero[seed1]	5	5	0.23012381419539452	0.5990554749965668	0.3841444136650506	>=1 decoder term
+5	combo_seen2	ABL2 GO-shuffle[perm1]	5	5	0.2567902535200119	0.5990554749965668	0.42865855373658607	>=1 decoder term
+5	combo_seen2	ABL2 GO-shuffle[perm2]	5	5	0.2989901080727577	0.5990554749965668	0.4991025381655535	>=1 decoder term
+5	combo_seen2	ABL2 GO-shuffle[perm3]	5	5	0.39271700084209443	0.5990554749965668	0.6555603232644608	>=1 decoder term
+5	combo_seen2	ABL3 lin-decoder[seed42]	5	5	0.24654028117656707	0.5990554749965668	0.41154833144289354	>=1 decoder term
+5	combo_seen2	ABL3 lin-decoder[seed0]	5	5	0.5423455268144608	0.5990554749965668	0.9053343963137455	>=1 decoder term
+5	combo_seen2	ABL3 lin-decoder[seed1]	5	5	0.5991260409355164	0.5990554749965668	1.0001177953326443	>=1 decoder term
+5	combo_seen2	ABL3b lin-all[seed42]	5	5	0.5719341322779655	0.5990554749965668	0.954726492202151	>=1 decoder term
+5	combo_seen2	GEARS	5	5	0.18960585743188854	0.5990554749965668	0.31650801193825195	>=1 decoder term
+5	combo_seen2	NoPerturb(rerun)	5	5	0.5990554749965668	0.5990554749965668	1.0	>=1 decoder term
+5	combo_seen2	Additive-Single[train]	0	5		0.5990554749965668		>=1 decoder term
+5	combo_seen2	Additive-Regression[train]	0	5		0.5990554749965668		>=1 decoder term
+5	combo_seen2	Additive-Single[train+val]	5	5	0.061927985551931145	0.5990554749965668	0.10337604468481998	>=1 decoder term
+5	combo_seen2	Additive-Regression[train+val]	5	5	0.051421972181539786	0.5990554749965668	0.08583841451717722	>=1 decoder term
+5	unseen_single	ABL0 original[seed42]	40	40	0.27957149015273897	0.40269650863829154	0.6942486069673243	>=1 decoder term
+5	unseen_single	ABL0 original[seed0]	40	40	0.25644805617630484	0.40269650863829154	0.6368271158930027	>=1 decoder term
+5	unseen_single	ABL0 original[seed1]	40	40	0.27119291594717654	0.40269650863829154	0.6734424315328901	>=1 decoder term
+5	unseen_single	CTRL none[seed42]	40	40	0.27957149015273897	0.40269650863829154	0.6942486069673243	>=1 decoder term
+5	unseen_single	ABL1 GO-zero[seed42]	40	40	0.33764910269528625	0.40269650863829154	0.8384704000465226	>=1 decoder term
+5	unseen_single	ABL1 GO-zero[seed0]	40	40	0.3647135769133456	0.40269650863829154	0.9056785174190253	>=1 decoder term
+5	unseen_single	ABL1 GO-zero[seed1]	40	40	0.3728048610268161	0.40269650863829154	0.9257712769535715	>=1 decoder term
+5	unseen_single	ABL2 GO-shuffle[perm1]	40	40	0.3600116619374603	0.40269650863829154	0.8940024415777306	>=1 decoder term
+5	unseen_single	ABL2 GO-shuffle[perm2]	40	40	0.369516632752493	0.40269650863829154	0.917605752287261	>=1 decoder term
+5	unseen_single	ABL2 GO-shuffle[perm3]	40	40	0.38065949075389655	0.40269650863829154	0.9452763621941679	>=1 decoder term
+5	unseen_single	ABL3 lin-decoder[seed42]	40	40	0.29727693102322517	0.40269650863829154	0.7382158142578884	>=1 decoder term
+5	unseen_single	ABL3 lin-decoder[seed0]	40	40	0.3229206966236234	0.40269650863829154	0.8018959432143374	>=1 decoder term
+5	unseen_single	ABL3 lin-decoder[seed1]	40	40	0.3408988619223237	0.40269650863829154	0.8465403960790843	>=1 decoder term
+5	unseen_single	ABL3b lin-all[seed42]	40	40	0.2701527843018994	0.40269650863829154	0.6708595145644904	>=1 decoder term
+5	unseen_single	GEARS	40	40	0.258920592762297	0.40269650863829154	0.6429670662848076	>=1 decoder term
+5	unseen_single	NoPerturb(rerun)	40	40	0.40269650863829154	0.40269650863829154	1.0	>=1 decoder term
+5	unseen_single	Additive-Single[train]	0	40		0.40269650863829154		>=1 decoder term
+5	unseen_single	Additive-Regression[train]	0	40		0.40269650863829154		>=1 decoder term
+5	unseen_single	Additive-Single[train+val]	0	40		0.40269650863829154		>=1 decoder term
+5	unseen_single	Additive-Regression[train+val]	0	40		0.40269650863829154		>=1 decoder term
+1	combo_seen2	ABL0 original[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL0 original[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL0 original[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	CTRL none[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL1 GO-zero[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL1 GO-zero[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL1 GO-zero[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL2 GO-shuffle[perm1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL2 GO-shuffle[perm2]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL2 GO-shuffle[perm3]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL3 lin-decoder[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL3 lin-decoder[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL3 lin-decoder[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	ABL3b lin-all[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Single applicable [train]
+1	combo_seen2	GEARS	15	15	0.13311645860473315	0.6155207137266795	0.21626641579416156	Additive-Single applicable [train]
+1	combo_seen2	NoPerturb(rerun)	15	15	0.6155207137266795	0.6155207137266795	1.0	Additive-Single applicable [train]
+1	combo_seen2	Additive-Single[train]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Single applicable [train]
+1	combo_seen2	Additive-Regression[train]	15	15	0.04972405967674232	0.6155207137266795	0.080783730860473	Additive-Single applicable [train]
+1	combo_seen2	Additive-Single[train+val]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Single applicable [train]
+1	combo_seen2	Additive-Regression[train+val]	15	15	0.04544351168688905	0.6155207137266795	0.07382937840020139	Additive-Single applicable [train]
+2	combo_seen2	ABL0 original[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL0 original[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL0 original[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	CTRL none[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL1 GO-zero[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL1 GO-zero[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL1 GO-zero[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL2 GO-shuffle[perm1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL2 GO-shuffle[perm2]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL2 GO-shuffle[perm3]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL3 lin-decoder[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL3 lin-decoder[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL3 lin-decoder[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	ABL3b lin-all[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Single applicable [train]
+2	combo_seen2	GEARS	15	15	0.09231066281596818	0.5179323012630145	0.17822920600020914	Additive-Single applicable [train]
+2	combo_seen2	NoPerturb(rerun)	15	15	0.5179323012630145	0.5179323012630145	1.0	Additive-Single applicable [train]
+2	combo_seen2	Additive-Single[train]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Single applicable [train]
+2	combo_seen2	Additive-Regression[train]	15	15	0.02160237355349071	0.5179323012630145	0.04170887488733913	Additive-Single applicable [train]
+2	combo_seen2	Additive-Single[train+val]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Single applicable [train]
+2	combo_seen2	Additive-Regression[train+val]	15	15	0.0228851024951471	0.5179323012630145	0.04418550926316077	Additive-Single applicable [train]
+3	combo_seen2	ABL0 original[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL0 original[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL0 original[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	CTRL none[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL1 GO-zero[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL1 GO-zero[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL1 GO-zero[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL2 GO-shuffle[perm1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL2 GO-shuffle[perm2]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL2 GO-shuffle[perm3]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL3 lin-decoder[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL3 lin-decoder[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL3 lin-decoder[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	ABL3b lin-all[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Single applicable [train]
+3	combo_seen2	GEARS	9	9	0.1107985712587833	0.6112310497814583	0.18127117609355517	Additive-Single applicable [train]
+3	combo_seen2	NoPerturb(rerun)	9	9	0.6112310497814583	0.6112310497814583	1.0	Additive-Single applicable [train]
+3	combo_seen2	Additive-Single[train]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Single applicable [train]
+3	combo_seen2	Additive-Regression[train]	9	9	0.05790089600353327	0.6112310497814583	0.09472832904060643	Additive-Single applicable [train]
+3	combo_seen2	Additive-Single[train+val]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Single applicable [train]
+3	combo_seen2	Additive-Regression[train+val]	9	9	0.05653081332756425	0.6112310497814583	0.09248681549763625	Additive-Single applicable [train]
+4	combo_seen2	ABL0 original[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL0 original[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL0 original[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	CTRL none[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL1 GO-zero[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL1 GO-zero[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL1 GO-zero[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL2 GO-shuffle[perm1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL2 GO-shuffle[perm2]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL2 GO-shuffle[perm3]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL3 lin-decoder[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL3 lin-decoder[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL3 lin-decoder[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	ABL3b lin-all[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Single applicable [train]
+4	combo_seen2	GEARS	12	12	0.13125159327561656	0.5332351264854273	0.24614206145926795	Additive-Single applicable [train]
+4	combo_seen2	NoPerturb(rerun)	12	12	0.5332351264854273	0.5332351264854273	1.0	Additive-Single applicable [train]
+4	combo_seen2	Additive-Single[train]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Single applicable [train]
+4	combo_seen2	Additive-Regression[train]	12	12	0.03370542944555579	0.5332351264854273	0.06320931943795514	Additive-Single applicable [train]
+4	combo_seen2	Additive-Single[train+val]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Single applicable [train]
+4	combo_seen2	Additive-Regression[train+val]	12	12	0.031723822913034286	0.5332351264854273	0.05949312289707393	Additive-Single applicable [train]
+5	combo_seen2	ABL0 original[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL0 original[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL0 original[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	CTRL none[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL1 GO-zero[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL1 GO-zero[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL1 GO-zero[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL2 GO-shuffle[perm1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL2 GO-shuffle[perm2]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL2 GO-shuffle[perm3]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL3 lin-decoder[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL3 lin-decoder[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL3 lin-decoder[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	ABL3b lin-all[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Single applicable [train]
+5	combo_seen2	GEARS	13	13	0.18906671381913695	0.5085453471312156	0.37177945857865397	Additive-Single applicable [train]
+5	combo_seen2	NoPerturb(rerun)	13	13	0.5085453471312156	0.5085453471312156	1.0	Additive-Single applicable [train]
+5	combo_seen2	Additive-Single[train]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Single applicable [train]
+5	combo_seen2	Additive-Regression[train]	13	13	0.028794604091763577	0.5085453471312156	0.05662150731335657	Additive-Single applicable [train]
+5	combo_seen2	Additive-Single[train+val]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Single applicable [train]
+5	combo_seen2	Additive-Regression[train+val]	13	13	0.03066900319252401	0.5085453471312156	0.060307312544560066	Additive-Single applicable [train]
+1	combo_seen2	ABL0 original[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL0 original[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL0 original[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	CTRL none[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL1 GO-zero[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL1 GO-zero[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL1 GO-zero[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL2 GO-shuffle[perm1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL2 GO-shuffle[perm2]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL2 GO-shuffle[perm3]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL3 lin-decoder[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL3 lin-decoder[seed0]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL3 lin-decoder[seed1]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	ABL3b lin-all[seed42]	15	15	0.04529657959938049	0.6155207137266795	0.0735906665514661	Additive-Regression applicable [train]
+1	combo_seen2	GEARS	15	15	0.13311645860473315	0.6155207137266795	0.21626641579416156	Additive-Regression applicable [train]
+1	combo_seen2	NoPerturb(rerun)	15	15	0.6155207137266795	0.6155207137266795	1.0	Additive-Regression applicable [train]
+1	combo_seen2	Additive-Single[train]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Regression applicable [train]
+1	combo_seen2	Additive-Regression[train]	15	15	0.04972405967674232	0.6155207137266795	0.080783730860473	Additive-Regression applicable [train]
+1	combo_seen2	Additive-Single[train+val]	15	15	0.04644284287480163	0.6155207137266795	0.07545293251564636	Additive-Regression applicable [train]
+1	combo_seen2	Additive-Regression[train+val]	15	15	0.04544351168688905	0.6155207137266795	0.07382937840020139	Additive-Regression applicable [train]
+2	combo_seen2	ABL0 original[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL0 original[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL0 original[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	CTRL none[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL1 GO-zero[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL1 GO-zero[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL1 GO-zero[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL2 GO-shuffle[perm1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL2 GO-shuffle[perm2]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL2 GO-shuffle[perm3]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL3 lin-decoder[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL3 lin-decoder[seed0]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL3 lin-decoder[seed1]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	ABL3b lin-all[seed42]	15	15	0.04804717282143732	0.5179323012630145	0.09276728387913033	Additive-Regression applicable [train]
+2	combo_seen2	GEARS	15	15	0.09231066281596818	0.5179323012630145	0.17822920600020914	Additive-Regression applicable [train]
+2	combo_seen2	NoPerturb(rerun)	15	15	0.5179323012630145	0.5179323012630145	1.0	Additive-Regression applicable [train]
+2	combo_seen2	Additive-Single[train]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Regression applicable [train]
+2	combo_seen2	Additive-Regression[train]	15	15	0.02160237355349071	0.5179323012630145	0.04170887488733913	Additive-Regression applicable [train]
+2	combo_seen2	Additive-Single[train+val]	15	15	0.04762881837726175	0.5179323012630145	0.09195954425146977	Additive-Regression applicable [train]
+2	combo_seen2	Additive-Regression[train+val]	15	15	0.0228851024951471	0.5179323012630145	0.04418550926316077	Additive-Regression applicable [train]
+3	combo_seen2	ABL0 original[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL0 original[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL0 original[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	CTRL none[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL1 GO-zero[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL1 GO-zero[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL1 GO-zero[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL2 GO-shuffle[perm1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL2 GO-shuffle[perm2]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL2 GO-shuffle[perm3]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL3 lin-decoder[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL3 lin-decoder[seed0]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL3 lin-decoder[seed1]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	ABL3b lin-all[seed42]	9	9	0.07990144917534457	0.6112310497814583	0.13072216996160915	Additive-Regression applicable [train]
+3	combo_seen2	GEARS	9	9	0.1107985712587833	0.6112310497814583	0.18127117609355517	Additive-Regression applicable [train]
+3	combo_seen2	NoPerturb(rerun)	9	9	0.6112310497814583	0.6112310497814583	1.0	Additive-Regression applicable [train]
+3	combo_seen2	Additive-Single[train]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Regression applicable [train]
+3	combo_seen2	Additive-Regression[train]	9	9	0.05790089600353327	0.6112310497814583	0.09472832904060643	Additive-Regression applicable [train]
+3	combo_seen2	Additive-Single[train+val]	9	9	0.06989202447323009	0.6112310497814583	0.11434632533510779	Additive-Regression applicable [train]
+3	combo_seen2	Additive-Regression[train+val]	9	9	0.05653081332756425	0.6112310497814583	0.09248681549763625	Additive-Regression applicable [train]
+4	combo_seen2	ABL0 original[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL0 original[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL0 original[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	CTRL none[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL1 GO-zero[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL1 GO-zero[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL1 GO-zero[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL2 GO-shuffle[perm1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL2 GO-shuffle[perm2]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL2 GO-shuffle[perm3]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL3 lin-decoder[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL3 lin-decoder[seed0]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL3 lin-decoder[seed1]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	ABL3b lin-all[seed42]	12	12	0.04991851312418779	0.5332351264854273	0.09361445007046439	Additive-Regression applicable [train]
+4	combo_seen2	GEARS	12	12	0.13125159327561656	0.5332351264854273	0.24614206145926795	Additive-Regression applicable [train]
+4	combo_seen2	NoPerturb(rerun)	12	12	0.5332351264854273	0.5332351264854273	1.0	Additive-Regression applicable [train]
+4	combo_seen2	Additive-Single[train]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Regression applicable [train]
+4	combo_seen2	Additive-Regression[train]	12	12	0.03370542944555579	0.5332351264854273	0.06320931943795514	Additive-Regression applicable [train]
+4	combo_seen2	Additive-Single[train+val]	12	12	0.04325198546783632	0.5332351264854273	0.08111240861589854	Additive-Regression applicable [train]
+4	combo_seen2	Additive-Regression[train+val]	12	12	0.031723822913034286	0.5332351264854273	0.05949312289707393	Additive-Regression applicable [train]
+5	combo_seen2	ABL0 original[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL0 original[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL0 original[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	CTRL none[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL1 GO-zero[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL1 GO-zero[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL1 GO-zero[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL2 GO-shuffle[perm1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL2 GO-shuffle[perm2]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL2 GO-shuffle[perm3]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL3 lin-decoder[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL3 lin-decoder[seed0]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL3 lin-decoder[seed1]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	ABL3b lin-all[seed42]	13	13	0.046539196386360206	0.5085453471312156	0.0915143490131119	Additive-Regression applicable [train]
+5	combo_seen2	GEARS	13	13	0.18906671381913695	0.5085453471312156	0.37177945857865397	Additive-Regression applicable [train]
+5	combo_seen2	NoPerturb(rerun)	13	13	0.5085453471312156	0.5085453471312156	1.0	Additive-Regression applicable [train]
+5	combo_seen2	Additive-Single[train]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Regression applicable [train]
+5	combo_seen2	Additive-Regression[train]	13	13	0.028794604091763577	0.5085453471312156	0.05662150731335657	Additive-Regression applicable [train]
+5	combo_seen2	Additive-Single[train+val]	13	13	0.04576273018135679	0.5085453471312156	0.08998751131931805	Additive-Regression applicable [train]
+5	combo_seen2	Additive-Regression[train+val]	13	13	0.03066900319252401	0.5085453471312156	0.060307312544560066	Additive-Regression applicable [train]
+1	combo_seen2	ABL0 original[seed42]	19	19	0.1083421832636783	0.6151486446982936	0.17612358280788526	Additive-Single applicable [train+val]
+1	combo_seen2	ABL0 original[seed0]	19	19	0.11806635009615045	0.6151486446982936	0.19193141546147338	Additive-Single applicable [train+val]
+1	combo_seen2	ABL0 original[seed1]	19	19	0.1169651934975072	0.6151486446982936	0.19014134958368326	Additive-Single applicable [train+val]
+1	combo_seen2	CTRL none[seed42]	19	19	0.1083421832636783	0.6151486446982936	0.17612358280788526	Additive-Single applicable [train+val]
+1	combo_seen2	ABL1 GO-zero[seed42]	19	19	0.11555131171879016	0.6151486446982936	0.18784291035130798	Additive-Single applicable [train+val]
+1	combo_seen2	ABL1 GO-zero[seed0]	19	19	0.1162100795068239	0.6151486446982936	0.1889138186491826	Additive-Single applicable [train+val]
+1	combo_seen2	ABL1 GO-zero[seed1]	19	19	0.11865642353108055	0.6151486446982936	0.19289065261499017	Additive-Single applicable [train+val]
+1	combo_seen2	ABL2 GO-shuffle[perm1]	19	19	0.11278043295207776	0.6151486446982936	0.1833385051305643	Additive-Single applicable [train+val]
+1	combo_seen2	ABL2 GO-shuffle[perm2]	19	19	0.1094258051169546	0.6151486446982936	0.17788514379418602	Additive-Single applicable [train+val]
+1	combo_seen2	ABL2 GO-shuffle[perm3]	19	19	0.14122357807661357	0.6151486446982936	0.22957634596736895	Additive-Single applicable [train+val]
+1	combo_seen2	ABL3 lin-decoder[seed42]	19	19	0.11697854807502345	0.6151486446982936	0.19016305909671127	Additive-Single applicable [train+val]
+1	combo_seen2	ABL3 lin-decoder[seed0]	19	19	0.13967962641465037	0.6151486446982936	0.22706646209577164	Additive-Single applicable [train+val]
+1	combo_seen2	ABL3 lin-decoder[seed1]	19	19	0.13166218682339317	0.6151486446982936	0.21403312509607877	Additive-Single applicable [train+val]
+1	combo_seen2	ABL3b lin-all[seed42]	19	19	0.13139544348967702	0.6151486446982936	0.21359950090456814	Additive-Single applicable [train+val]
+1	combo_seen2	GEARS	19	19	0.1723477438484367	0.6151486446982936	0.28017251656787207	Additive-Single applicable [train+val]
+1	combo_seen2	NoPerturb(rerun)	19	19	0.6151486446982936	0.6151486446982936	1.0	Additive-Single applicable [train+val]
+1	combo_seen2	Additive-Single[train]	15	19		0.6151486446982936		Additive-Single applicable [train+val]
+1	combo_seen2	Additive-Regression[train]	15	19		0.6151486446982936		Additive-Single applicable [train+val]
+1	combo_seen2	Additive-Single[train+val]	19	19	0.0487191857671265	0.6151486446982936	0.07919904593307096	Additive-Single applicable [train+val]
+1	combo_seen2	Additive-Regression[train+val]	19	19	0.0418601454645005	0.6151486446982936	0.06804882986457894	Additive-Single applicable [train+val]
+2	combo_seen2	ABL0 original[seed42]	16	16	0.05789332166023087	0.4979720492847264	0.11625817501883343	Additive-Single applicable [train+val]
+2	combo_seen2	ABL0 original[seed0]	16	16	0.05424545593268704	0.4979720492847264	0.10893273229010292	Additive-Single applicable [train+val]
+2	combo_seen2	ABL0 original[seed1]	16	16	0.056170270589063875	0.4979720492847264	0.11279803890548744	Additive-Single applicable [train+val]
+2	combo_seen2	CTRL none[seed42]	16	16	0.05789332166023087	0.4979720492847264	0.11625817501883343	Additive-Single applicable [train+val]
+2	combo_seen2	ABL1 GO-zero[seed42]	16	16	0.05296491067565512	0.4979720492847264	0.10636121194298452	Additive-Single applicable [train+val]
+2	combo_seen2	ABL1 GO-zero[seed0]	16	16	0.053572085496853106	0.4979720492847264	0.10758050692564493	Additive-Single applicable [train+val]
+2	combo_seen2	ABL1 GO-zero[seed1]	16	16	0.05500325821049046	0.4979720492847264	0.11045450902213418	Additive-Single applicable [train+val]
+2	combo_seen2	ABL2 GO-shuffle[perm1]	16	16	0.05505351703322958	0.4979720492847264	0.11055543601755755	Additive-Single applicable [train+val]
+2	combo_seen2	ABL2 GO-shuffle[perm2]	16	16	0.055092675422201864	0.4979720492847264	0.11063407173421781	Additive-Single applicable [train+val]
+2	combo_seen2	ABL2 GO-shuffle[perm3]	16	16	0.05371991060383152	0.4979720492847264	0.10787736115107936	Additive-Single applicable [train+val]
+2	combo_seen2	ABL3 lin-decoder[seed42]	16	16	0.05365630406595301	0.4979720492847264	0.10774963001040616	Additive-Single applicable [train+val]
+2	combo_seen2	ABL3 lin-decoder[seed0]	16	16	0.051058311757515185	0.4979720492847264	0.10253248516830205	Additive-Single applicable [train+val]
+2	combo_seen2	ABL3 lin-decoder[seed1]	16	16	0.057876918275724165	0.4979720492847264	0.11622523464691846	Additive-Single applicable [train+val]
+2	combo_seen2	ABL3b lin-all[seed42]	16	16	0.05193506022624206	0.4979720492847264	0.10429312307957882	Additive-Single applicable [train+val]
+2	combo_seen2	GEARS	16	16	0.09503362677060065	0.4979720492847264	0.19084128699011196	Additive-Single applicable [train+val]
+2	combo_seen2	NoPerturb(rerun)	16	16	0.4979720492847264	0.4979720492847264	1.0	Additive-Single applicable [train+val]
+2	combo_seen2	Additive-Single[train]	15	16		0.4979720492847264		Additive-Single applicable [train+val]
+2	combo_seen2	Additive-Regression[train]	15	16		0.4979720492847264		Additive-Single applicable [train+val]
+2	combo_seen2	Additive-Single[train+val]	16	16	0.0470713120460516	0.4979720492847264	0.09452601228053574	Additive-Single applicable [train+val]
+2	combo_seen2	Additive-Regression[train+val]	16	16	0.02360846181478425	0.4979720492847264	0.04740921071512911	Additive-Single applicable [train+val]
+3	combo_seen2	ABL0 original[seed42]	19	19	0.10938829771782223	0.5242772785468811	0.20864588681205012	Additive-Single applicable [train+val]
+3	combo_seen2	ABL0 original[seed0]	19	19	0.13165324186219982	0.5242772785468811	0.2511137660344503	Additive-Single applicable [train+val]
+3	combo_seen2	ABL0 original[seed1]	19	19	0.09400872778343528	0.5242772785468811	0.17931108524099232	Additive-Single applicable [train+val]
+3	combo_seen2	CTRL none[seed42]	19	19	0.10938829771782223	0.5242772785468811	0.20864588681205012	Additive-Single applicable [train+val]
+3	combo_seen2	ABL1 GO-zero[seed42]	19	19	0.09607751608679169	0.5242772785468811	0.1832570664765141	Additive-Single applicable [train+val]
+3	combo_seen2	ABL1 GO-zero[seed0]	19	19	0.09624664514864746	0.5242772785468811	0.1835796611583293	Additive-Single applicable [train+val]
+3	combo_seen2	ABL1 GO-zero[seed1]	19	19	0.096558887021322	0.5242772785468811	0.18417522744634385	Additive-Single applicable [train+val]
+3	combo_seen2	ABL2 GO-shuffle[perm1]	19	19	0.11567755229771137	0.5242772785468811	0.22064193325015025	Additive-Single applicable [train+val]
+3	combo_seen2	ABL2 GO-shuffle[perm2]	19	19	0.10580507048258656	0.5242772785468811	0.20181128347931146	Additive-Single applicable [train+val]
+3	combo_seen2	ABL2 GO-shuffle[perm3]	19	19	0.10840884821587488	0.5242772785468811	0.20677769693996173	Additive-Single applicable [train+val]
+3	combo_seen2	ABL3 lin-decoder[seed42]	19	19	0.09828968150051016	0.5242772785468811	0.18747652343991683	Additive-Single applicable [train+val]
+3	combo_seen2	ABL3 lin-decoder[seed0]	19	19	0.13445177723310495	0.5242772785468811	0.25645165780550266	Additive-Single applicable [train+val]
+3	combo_seen2	ABL3 lin-decoder[seed1]	19	19	0.1099853598953862	0.5242772785468811	0.20978471582867053	Additive-Single applicable [train+val]
+3	combo_seen2	ABL3b lin-all[seed42]	19	19	0.1302389394687979	0.5242772785468811	0.24841614313284008	Additive-Single applicable [train+val]
+3	combo_seen2	GEARS	19	19	0.11079741235038165	0.5242772785468811	0.21133361464276026	Additive-Single applicable [train+val]
+3	combo_seen2	NoPerturb(rerun)	19	19	0.5242772785468811	0.5242772785468811	1.0	Additive-Single applicable [train+val]
+3	combo_seen2	Additive-Single[train]	9	19		0.5242772785468811		Additive-Single applicable [train+val]
+3	combo_seen2	Additive-Regression[train]	9	19		0.5242772785468811		Additive-Single applicable [train+val]
+3	combo_seen2	Additive-Single[train+val]	19	19	0.05513123934275678	0.5242772785468811	0.10515664439161256	Additive-Single applicable [train+val]
+3	combo_seen2	Additive-Regression[train+val]	19	19	0.04234541322761868	0.5242772785468811	0.0807691177176051	Additive-Single applicable [train+val]
+4	combo_seen2	ABL0 original[seed42]	18	18	0.05451120022270414	0.5084957488709025	0.10720089665202591	Additive-Single applicable [train+val]
+4	combo_seen2	ABL0 original[seed0]	18	18	0.06637358355025451	0.5084957488709025	0.13052927914861587	Additive-Single applicable [train+val]
+4	combo_seen2	ABL0 original[seed1]	18	18	0.06548880464914772	0.5084957488709025	0.12878928642877227	Additive-Single applicable [train+val]
+4	combo_seen2	CTRL none[seed42]	18	18	0.05451120022270414	0.5084957488709025	0.10720089665202591	Additive-Single applicable [train+val]
+4	combo_seen2	ABL1 GO-zero[seed42]	18	18	0.08620957176511486	0.5084957488709025	0.16953843165167118	Additive-Single applicable [train+val]
+4	combo_seen2	ABL1 GO-zero[seed0]	18	18	0.08858391725354725	0.5084957488709025	0.17420778334970316	Additive-Single applicable [train+val]
+4	combo_seen2	ABL1 GO-zero[seed1]	18	18	0.0865382200313939	0.5084957488709025	0.17018474632983474	Additive-Single applicable [train+val]
+4	combo_seen2	ABL2 GO-shuffle[perm1]	18	18	0.08690702004565133	0.5084957488709025	0.17091002282442952	Additive-Single applicable [train+val]
+4	combo_seen2	ABL2 GO-shuffle[perm2]	18	18	0.1019351555344959	0.5084957488709025	0.2004641253360317	Additive-Single applicable [train+val]
+4	combo_seen2	ABL2 GO-shuffle[perm3]	18	18	0.12192117816044225	0.5084957488709025	0.2397683332282798	Additive-Single applicable [train+val]
+4	combo_seen2	ABL3 lin-decoder[seed42]	18	18	0.06106737504402796	0.5084957488709025	0.12009417026519098	Additive-Single applicable [train+val]
+4	combo_seen2	ABL3 lin-decoder[seed0]	18	18	0.07485836723612414	0.5084957488709025	0.14721532559976086	Additive-Single applicable [train+val]
+4	combo_seen2	ABL3 lin-decoder[seed1]	18	18	0.05937015306618479	0.5084957488709025	0.11675643935669902	Additive-Single applicable [train+val]
+4	combo_seen2	ABL3b lin-all[seed42]	18	18	0.07267319969832897	0.5084957488709025	0.1429180083800058	Additive-Single applicable [train+val]
+4	combo_seen2	GEARS	18	18	0.1144273166234294	0.5084957488709025	0.2250310191924148	Additive-Single applicable [train+val]
+4	combo_seen2	NoPerturb(rerun)	18	18	0.5084957488709025	0.5084957488709025	1.0	Additive-Single applicable [train+val]
+4	combo_seen2	Additive-Single[train]	12	18		0.5084957488709025		Additive-Single applicable [train+val]
+4	combo_seen2	Additive-Regression[train]	12	18		0.5084957488709025		Additive-Single applicable [train+val]
+4	combo_seen2	Additive-Single[train+val]	18	18	0.03893339070574716	0.5084957488709025	0.07656581356323514	Additive-Single applicable [train+val]
+4	combo_seen2	Additive-Regression[train+val]	18	18	0.028471139170650788	0.5084957488709025	0.05599090893851125	Additive-Single applicable [train+val]
+5	combo_seen2	ABL0 original[seed42]	18	18	0.09842095011845231	0.5336870493160354	0.18441697291434558	Additive-Single applicable [train+val]
+5	combo_seen2	ABL0 original[seed0]	18	18	0.11623080659450756	0.5336870493160354	0.2177883213457532	Additive-Single applicable [train+val]
+5	combo_seen2	ABL0 original[seed1]	18	18	0.09667441212675637	0.5336870493160354	0.1811443846176382	Additive-Single applicable [train+val]
+5	combo_seen2	CTRL none[seed42]	18	18	0.09842095011845231	0.5336870493160354	0.18441697291434558	Additive-Single applicable [train+val]
+5	combo_seen2	ABL1 GO-zero[seed42]	18	18	0.09296146185240811	0.5336870493160354	0.17418721696834502	Additive-Single applicable [train+val]
+5	combo_seen2	ABL1 GO-zero[seed0]	18	18	0.09746489720419049	0.5336870493160354	0.18262556179525044	Additive-Single applicable [train+val]
+5	combo_seen2	ABL1 GO-zero[seed1]	18	18	0.0975349235555364	0.5336870493160354	0.18275677418167738	Additive-Single applicable [train+val]
+5	combo_seen2	ABL2 GO-shuffle[perm1]	18	18	0.10494226781237456	0.5336870493160354	0.19663633949309217	Additive-Single applicable [train+val]
+5	combo_seen2	ABL2 GO-shuffle[perm2]	18	18	0.11666444963258174	0.5336870493160354	0.21860086315022445	Additive-Single applicable [train+val]
+5	combo_seen2	ABL2 GO-shuffle[perm3]	18	18	0.14269969762406415	0.5336870493160354	0.2673845989085659	Additive-Single applicable [train+val]
+5	combo_seen2	ABL3 lin-decoder[seed42]	18	18	0.10209505327252878	0.5336870493160354	0.19130135048877828	Additive-Single applicable [train+val]
+5	combo_seen2	ABL3 lin-decoder[seed0]	18	18	0.1842631770608326	0.5336870493160354	0.34526447156059203	Additive-Single applicable [train+val]
+5	combo_seen2	ABL3 lin-decoder[seed1]	18	18	0.20003554209445915	0.5336870493160354	0.37481805554551384	Additive-Single applicable [train+val]
+5	combo_seen2	ABL3b lin-all[seed42]	18	18	0.19248223413402835	0.5336870493160354	0.3606649896802076	Additive-Single applicable [train+val]
+5	combo_seen2	GEARS	18	18	0.18921647593379015	0.5336870493160354	0.3545457514404498	Additive-Single applicable [train+val]
+5	combo_seen2	NoPerturb(rerun)	18	18	0.5336870493160354	0.5336870493160354	1.0	Additive-Single applicable [train+val]
+5	combo_seen2	Additive-Single[train]	13	18		0.5336870493160354		Additive-Single applicable [train+val]
+5	combo_seen2	Additive-Regression[train]	13	18		0.5336870493160354		Additive-Single applicable [train+val]
+5	combo_seen2	Additive-Single[train+val]	18	18	0.05025307889540523	0.5336870493160354	0.09416207299729075	Additive-Single applicable [train+val]
+5	combo_seen2	Additive-Regression[train+val]	18	18	0.036433716800583944	0.5336870493160354	0.06826794250914801	Additive-Single applicable [train+val]
+1	combo_seen2	ABL0 original[seed42]	19	19	0.1083421832636783	0.6151486446982936	0.17612358280788526	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL0 original[seed0]	19	19	0.11806635009615045	0.6151486446982936	0.19193141546147338	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL0 original[seed1]	19	19	0.1169651934975072	0.6151486446982936	0.19014134958368326	Additive-Regression applicable [train+val]
+1	combo_seen2	CTRL none[seed42]	19	19	0.1083421832636783	0.6151486446982936	0.17612358280788526	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL1 GO-zero[seed42]	19	19	0.11555131171879016	0.6151486446982936	0.18784291035130798	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL1 GO-zero[seed0]	19	19	0.1162100795068239	0.6151486446982936	0.1889138186491826	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL1 GO-zero[seed1]	19	19	0.11865642353108055	0.6151486446982936	0.19289065261499017	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL2 GO-shuffle[perm1]	19	19	0.11278043295207776	0.6151486446982936	0.1833385051305643	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL2 GO-shuffle[perm2]	19	19	0.1094258051169546	0.6151486446982936	0.17788514379418602	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL2 GO-shuffle[perm3]	19	19	0.14122357807661357	0.6151486446982936	0.22957634596736895	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL3 lin-decoder[seed42]	19	19	0.11697854807502345	0.6151486446982936	0.19016305909671127	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL3 lin-decoder[seed0]	19	19	0.13967962641465037	0.6151486446982936	0.22706646209577164	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL3 lin-decoder[seed1]	19	19	0.13166218682339317	0.6151486446982936	0.21403312509607877	Additive-Regression applicable [train+val]
+1	combo_seen2	ABL3b lin-all[seed42]	19	19	0.13139544348967702	0.6151486446982936	0.21359950090456814	Additive-Regression applicable [train+val]
+1	combo_seen2	GEARS	19	19	0.1723477438484367	0.6151486446982936	0.28017251656787207	Additive-Regression applicable [train+val]
+1	combo_seen2	NoPerturb(rerun)	19	19	0.6151486446982936	0.6151486446982936	1.0	Additive-Regression applicable [train+val]
+1	combo_seen2	Additive-Single[train]	15	19		0.6151486446982936		Additive-Regression applicable [train+val]
+1	combo_seen2	Additive-Regression[train]	15	19		0.6151486446982936		Additive-Regression applicable [train+val]
+1	combo_seen2	Additive-Single[train+val]	19	19	0.0487191857671265	0.6151486446982936	0.07919904593307096	Additive-Regression applicable [train+val]
+1	combo_seen2	Additive-Regression[train+val]	19	19	0.0418601454645005	0.6151486446982936	0.06804882986457894	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL0 original[seed42]	16	16	0.05789332166023087	0.4979720492847264	0.11625817501883343	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL0 original[seed0]	16	16	0.05424545593268704	0.4979720492847264	0.10893273229010292	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL0 original[seed1]	16	16	0.056170270589063875	0.4979720492847264	0.11279803890548744	Additive-Regression applicable [train+val]
+2	combo_seen2	CTRL none[seed42]	16	16	0.05789332166023087	0.4979720492847264	0.11625817501883343	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL1 GO-zero[seed42]	16	16	0.05296491067565512	0.4979720492847264	0.10636121194298452	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL1 GO-zero[seed0]	16	16	0.053572085496853106	0.4979720492847264	0.10758050692564493	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL1 GO-zero[seed1]	16	16	0.05500325821049046	0.4979720492847264	0.11045450902213418	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL2 GO-shuffle[perm1]	16	16	0.05505351703322958	0.4979720492847264	0.11055543601755755	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL2 GO-shuffle[perm2]	16	16	0.055092675422201864	0.4979720492847264	0.11063407173421781	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL2 GO-shuffle[perm3]	16	16	0.05371991060383152	0.4979720492847264	0.10787736115107936	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL3 lin-decoder[seed42]	16	16	0.05365630406595301	0.4979720492847264	0.10774963001040616	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL3 lin-decoder[seed0]	16	16	0.051058311757515185	0.4979720492847264	0.10253248516830205	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL3 lin-decoder[seed1]	16	16	0.057876918275724165	0.4979720492847264	0.11622523464691846	Additive-Regression applicable [train+val]
+2	combo_seen2	ABL3b lin-all[seed42]	16	16	0.05193506022624206	0.4979720492847264	0.10429312307957882	Additive-Regression applicable [train+val]
+2	combo_seen2	GEARS	16	16	0.09503362677060065	0.4979720492847264	0.19084128699011196	Additive-Regression applicable [train+val]
+2	combo_seen2	NoPerturb(rerun)	16	16	0.4979720492847264	0.4979720492847264	1.0	Additive-Regression applicable [train+val]
+2	combo_seen2	Additive-Single[train]	15	16		0.4979720492847264		Additive-Regression applicable [train+val]
+2	combo_seen2	Additive-Regression[train]	15	16		0.4979720492847264		Additive-Regression applicable [train+val]
+2	combo_seen2	Additive-Single[train+val]	16	16	0.0470713120460516	0.4979720492847264	0.09452601228053574	Additive-Regression applicable [train+val]
+2	combo_seen2	Additive-Regression[train+val]	16	16	0.02360846181478425	0.4979720492847264	0.04740921071512911	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL0 original[seed42]	19	19	0.10938829771782223	0.5242772785468811	0.20864588681205012	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL0 original[seed0]	19	19	0.13165324186219982	0.5242772785468811	0.2511137660344503	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL0 original[seed1]	19	19	0.09400872778343528	0.5242772785468811	0.17931108524099232	Additive-Regression applicable [train+val]
+3	combo_seen2	CTRL none[seed42]	19	19	0.10938829771782223	0.5242772785468811	0.20864588681205012	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL1 GO-zero[seed42]	19	19	0.09607751608679169	0.5242772785468811	0.1832570664765141	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL1 GO-zero[seed0]	19	19	0.09624664514864746	0.5242772785468811	0.1835796611583293	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL1 GO-zero[seed1]	19	19	0.096558887021322	0.5242772785468811	0.18417522744634385	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL2 GO-shuffle[perm1]	19	19	0.11567755229771137	0.5242772785468811	0.22064193325015025	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL2 GO-shuffle[perm2]	19	19	0.10580507048258656	0.5242772785468811	0.20181128347931146	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL2 GO-shuffle[perm3]	19	19	0.10840884821587488	0.5242772785468811	0.20677769693996173	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL3 lin-decoder[seed42]	19	19	0.09828968150051016	0.5242772785468811	0.18747652343991683	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL3 lin-decoder[seed0]	19	19	0.13445177723310495	0.5242772785468811	0.25645165780550266	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL3 lin-decoder[seed1]	19	19	0.1099853598953862	0.5242772785468811	0.20978471582867053	Additive-Regression applicable [train+val]
+3	combo_seen2	ABL3b lin-all[seed42]	19	19	0.1302389394687979	0.5242772785468811	0.24841614313284008	Additive-Regression applicable [train+val]
+3	combo_seen2	GEARS	19	19	0.11079741235038165	0.5242772785468811	0.21133361464276026	Additive-Regression applicable [train+val]
+3	combo_seen2	NoPerturb(rerun)	19	19	0.5242772785468811	0.5242772785468811	1.0	Additive-Regression applicable [train+val]
+3	combo_seen2	Additive-Single[train]	9	19		0.5242772785468811		Additive-Regression applicable [train+val]
+3	combo_seen2	Additive-Regression[train]	9	19		0.5242772785468811		Additive-Regression applicable [train+val]
+3	combo_seen2	Additive-Single[train+val]	19	19	0.05513123934275678	0.5242772785468811	0.10515664439161256	Additive-Regression applicable [train+val]
+3	combo_seen2	Additive-Regression[train+val]	19	19	0.04234541322761868	0.5242772785468811	0.0807691177176051	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL0 original[seed42]	18	18	0.05451120022270414	0.5084957488709025	0.10720089665202591	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL0 original[seed0]	18	18	0.06637358355025451	0.5084957488709025	0.13052927914861587	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL0 original[seed1]	18	18	0.06548880464914772	0.5084957488709025	0.12878928642877227	Additive-Regression applicable [train+val]
+4	combo_seen2	CTRL none[seed42]	18	18	0.05451120022270414	0.5084957488709025	0.10720089665202591	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL1 GO-zero[seed42]	18	18	0.08620957176511486	0.5084957488709025	0.16953843165167118	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL1 GO-zero[seed0]	18	18	0.08858391725354725	0.5084957488709025	0.17420778334970316	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL1 GO-zero[seed1]	18	18	0.0865382200313939	0.5084957488709025	0.17018474632983474	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL2 GO-shuffle[perm1]	18	18	0.08690702004565133	0.5084957488709025	0.17091002282442952	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL2 GO-shuffle[perm2]	18	18	0.1019351555344959	0.5084957488709025	0.2004641253360317	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL2 GO-shuffle[perm3]	18	18	0.12192117816044225	0.5084957488709025	0.2397683332282798	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL3 lin-decoder[seed42]	18	18	0.06106737504402796	0.5084957488709025	0.12009417026519098	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL3 lin-decoder[seed0]	18	18	0.07485836723612414	0.5084957488709025	0.14721532559976086	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL3 lin-decoder[seed1]	18	18	0.05937015306618479	0.5084957488709025	0.11675643935669902	Additive-Regression applicable [train+val]
+4	combo_seen2	ABL3b lin-all[seed42]	18	18	0.07267319969832897	0.5084957488709025	0.1429180083800058	Additive-Regression applicable [train+val]
+4	combo_seen2	GEARS	18	18	0.1144273166234294	0.5084957488709025	0.2250310191924148	Additive-Regression applicable [train+val]
+4	combo_seen2	NoPerturb(rerun)	18	18	0.5084957488709025	0.5084957488709025	1.0	Additive-Regression applicable [train+val]
+4	combo_seen2	Additive-Single[train]	12	18		0.5084957488709025		Additive-Regression applicable [train+val]
+4	combo_seen2	Additive-Regression[train]	12	18		0.5084957488709025		Additive-Regression applicable [train+val]
+4	combo_seen2	Additive-Single[train+val]	18	18	0.03893339070574716	0.5084957488709025	0.07656581356323514	Additive-Regression applicable [train+val]
+4	combo_seen2	Additive-Regression[train+val]	18	18	0.028471139170650788	0.5084957488709025	0.05599090893851125	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL0 original[seed42]	18	18	0.09842095011845231	0.5336870493160354	0.18441697291434558	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL0 original[seed0]	18	18	0.11623080659450756	0.5336870493160354	0.2177883213457532	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL0 original[seed1]	18	18	0.09667441212675637	0.5336870493160354	0.1811443846176382	Additive-Regression applicable [train+val]
+5	combo_seen2	CTRL none[seed42]	18	18	0.09842095011845231	0.5336870493160354	0.18441697291434558	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL1 GO-zero[seed42]	18	18	0.09296146185240811	0.5336870493160354	0.17418721696834502	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL1 GO-zero[seed0]	18	18	0.09746489720419049	0.5336870493160354	0.18262556179525044	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL1 GO-zero[seed1]	18	18	0.0975349235555364	0.5336870493160354	0.18275677418167738	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL2 GO-shuffle[perm1]	18	18	0.10494226781237456	0.5336870493160354	0.19663633949309217	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL2 GO-shuffle[perm2]	18	18	0.11666444963258174	0.5336870493160354	0.21860086315022445	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL2 GO-shuffle[perm3]	18	18	0.14269969762406415	0.5336870493160354	0.2673845989085659	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL3 lin-decoder[seed42]	18	18	0.10209505327252878	0.5336870493160354	0.19130135048877828	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL3 lin-decoder[seed0]	18	18	0.1842631770608326	0.5336870493160354	0.34526447156059203	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL3 lin-decoder[seed1]	18	18	0.20003554209445915	0.5336870493160354	0.37481805554551384	Additive-Regression applicable [train+val]
+5	combo_seen2	ABL3b lin-all[seed42]	18	18	0.19248223413402835	0.5336870493160354	0.3606649896802076	Additive-Regression applicable [train+val]
+5	combo_seen2	GEARS	18	18	0.18921647593379015	0.5336870493160354	0.3545457514404498	Additive-Regression applicable [train+val]
+5	combo_seen2	NoPerturb(rerun)	18	18	0.5336870493160354	0.5336870493160354	1.0	Additive-Regression applicable [train+val]
+5	combo_seen2	Additive-Single[train]	13	18		0.5336870493160354		Additive-Regression applicable [train+val]
+5	combo_seen2	Additive-Regression[train]	13	18		0.5336870493160354		Additive-Regression applicable [train+val]
+5	combo_seen2	Additive-Single[train+val]	18	18	0.05025307889540523	0.5336870493160354	0.09416207299729075	Additive-Regression applicable [train+val]
+5	combo_seen2	Additive-Regression[train+val]	18	18	0.036433716800583944	0.5336870493160354	0.06826794250914801	Additive-Regression applicable [train+val]

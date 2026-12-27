@@ -1,0 +1,7 @@
+method	condition_role	n_singles_in_train	reference	n_rows	n_unique_conditions	eps_r2_mean	lo_cluster	hi_cluster	n_clusters
+scLAMBDA (generate)	test	0	(a) 実測単独基準	121	79	-2.4161039694589075	-3.0127633612922446	-1.8733309188315357	79
+scLAMBDA (generate)	test	0	(b) モデル自身の単独基準	121	79	-0.2185457644047275	-0.3374770010927592	-0.1061869990605362	79
+scLAMBDA (generate)	test	1	(a) 実測単独基準	461	129	-1.2426679001280865	-1.5651654810532454	-0.9458809272149742	129
+scLAMBDA (generate)	test	1	(b) モデル自身の単独基準	461	129	-0.2224736253658493	-0.3212538991393081	-0.1278629355082526	129
+scLAMBDA (generate)	test	2	(a) 実測単独基準	157	91	-0.1659469293391552	-0.317523415031587	-0.0283077550892703	91
+scLAMBDA (generate)	test	2	(b) モデル自身の単独基準	157	91	-0.1973933642763581	-0.334086432216915	-0.0678577859255587	91

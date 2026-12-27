@@ -1,0 +1,8 @@
+label	label_en	n	denominator	rate	members
+公式実装による再現	Official implementation	7	17	0.4117647058823529	02 GEARS;03 AttentionPert;05 scFoundation;08 Scouter;12 scLAMBDA;15 scGenePT;17 SAMS-VAE
+公式実装の最小限の修正による再現	Official code, minimal fixes	3	17	0.1764705882352941	01 CPA;04 scGPT;13 biolord
+非公開部分の独自再実装	Re-implemented by us	2	17	0.1176470588235294	07 AIDO.Cell;14 GenePert
+原著の公開済み予測値による再評価	Authors' released predictions	0	17	0.0	
+原著の報告値を参照した比較	Reported values only	0	17	0.0	
+実行したが再現できなかった	Ran, values not reproduced	1	17	0.0588235294117647	16 SC-MAMBA2
+実行不能	Could not be run	4	17	0.2352941176470588	06 GeneCompass;09 scLong;10 PertAdapt;11 TxPert

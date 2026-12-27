@@ -1,0 +1,125 @@
+--- scripts/papers/13_biolord/base_experiment_norman.py	2026-12-10 13:31:26.885739908 +0000
++++ scripts/papers/13_biolord/phase6_ablation_experiment.py	2026-12-27 00:16:41.115726132 +0000
+@@ -1,3 +1,11 @@
++# Phase 6 C1 ablation driver for 13 biolord.
++# Copy of base_experiment_norman.py (itself the original
++# biolord_reproducibility/scripts/biolord/norman/base_experiment_norman.py plus the RBA fixes recorded in
++# biolord_reproducibility_16bfefc.diff) with ONE added hook: --ablation / --perm_seed.
++# Data, split, evaluation genes, metric, normaliser, epochs and optimiser settings are unchanged.
++# Diff vs base_experiment_norman.py: scripts/papers/13_biolord/phase6_ablation.diff
++import hashlib
++import json
+ import os
+ import sys
+ import scanpy as sc
+@@ -36,6 +44,70 @@
+     no_perturb_subgroup = pickle.load(f)
+ 
+ 
++ABLATIONS = ("none", "go_zero", "go_shuffle", "lin_dec", "lin_all")
++
++
++def _md5_arr(a):
++    return hashlib.md5(np.ascontiguousarray(np.asarray(a, dtype=np.float64)).tobytes()).hexdigest()
++
++
++def apply_go_ablation(adata_single_, key, ablation, perm_seed):
++    """Phase 6 C1: modify ONLY the GO-derived ordered attribute matrix (adata_single.obsm[key]).
++
++    go_zero    : same shape, all zeros (the GO feature is biolord's only perturbation representation here).
++    go_shuffle : permute the GO vectors across the *gene names* (both guide orientations of a gene keep the
++                 same vector; the `ctrl` row is left in place). Dimension and the multiset of rows -- hence
++                 the marginal distribution of the features -- are preserved exactly; only the
++                 gene <-> annotation correspondence is destroyed.
++    """
++    M = np.asarray(adata_single_.obsm[key], dtype=np.float64).copy()
++    info = {"ablation": ablation, "key": key, "shape": list(M.shape), "md5_before": _md5_arr(M)}
++    if ablation in ("none", "lin_dec", "lin_all"):
++        info["md5_after"] = info["md5_before"]
++        return info
++    if ablation == "go_zero":
++        adata_single_.obsm[key] = np.zeros_like(M)
++    elif ablation == "go_shuffle":
++        genes = adata_single_.obs["perts_name"].astype(str).to_numpy()
++        uniq = [g for g in pd.unique(genes) if g != "ctrl"]
++        # one GO vector per gene name (identical across the two guide orientations -- asserted below)
++        vec = {}
++        for g in uniq:
++            rows = M[genes == g]
++            assert np.abs(rows - rows[0]).max() == 0.0, f"GO vectors differ between orientations of {g}"
++            vec[g] = rows[0]
++        # Permute within groups of equal orientation-multiplicity (1 row vs 2 rows per gene) so that the
++        # multiset of the 149 attribute rows -- i.e. the marginal distribution the model is trained on --
++        # is preserved exactly. Only the gene <-> annotation correspondence changes.
++        mult = {g: int((genes == g).sum()) for g in uniq}
++        groups = {}
++        for g in uniq:
++            groups.setdefault(mult[g], []).append(g)
++        rng = np.random.RandomState(int(perm_seed))
++        mapping, fixed = {}, []
++        for m_, gs in sorted(groups.items()):
++            for _ in range(1000):
++                perm = rng.permutation(len(gs))
++                fx = [gs[i] for i, j in enumerate(perm) if np.abs(vec[gs[i]] - vec[gs[j]]).max() == 0.0]
++                if not fx:
++                    break
++            fixed += fx
++            mapping.update({gs[i]: gs[j] for i, j in enumerate(perm)})
++        info["n_fixed_points"] = len(fixed)
++        info["perm_seed"] = int(perm_seed)
++        info["multiplicity_groups"] = {str(k): len(v) for k, v in sorted(groups.items())}
++        newM = M.copy()
++        for g_from, g_to in mapping.items():
++            newM[genes == g_from] = vec[g_to]
++        assert np.abs(np.sort(newM, axis=0) - np.sort(M, axis=0)).max() == 0.0, "row multiset changed"
++        adata_single_.obsm[key] = newM
++    else:
++        raise ValueError(ablation)
++    info["md5_after"] = _md5_arr(adata_single_.obsm[key])
++    info["n_rows_changed"] = int((np.abs(np.asarray(adata_single_.obsm[key]) - M).max(1) > 0).sum())
++    return info
++
++
+ def train_dataset():
+     """
+     Read arguments if this script is called from a terminal.
+@@ -52,6 +124,9 @@
+     parser.add_argument("--latent_lr", type=float, default=None)
+     parser.add_argument("--model_seed", type=int, default=None)
+     parser.add_argument("--max_epochs", type=int, default=None)  # smoke tests only
++    # Phase 6 C1 additions
++    parser.add_argument("--ablation", type=str, default="none", choices=ABLATIONS)
++    parser.add_argument("--perm_seed", type=int, default=1)  # go_shuffle only
+ 
+     args = parser.parse_args()
+     
+@@ -134,6 +209,12 @@
+         "unknown_attributes": varying_arg["unknown_attributes"],
+     }
+ 
++    # Phase 6 C1: architecture ablations (structure only; no hyper-parameter re-tuning)
++    if args.ablation in ("lin_dec", "lin_all"):
++        module_params["decoder_activation"] = False
++    if args.ablation == "lin_all":
++        module_params["attribute_nn_activation"] = False
++
+ 
+     trainer_params = {
+         "n_epochs_warmup": 0,
+@@ -154,6 +235,16 @@
+     
+     ordered_attributes_key = varying_arg["ordered_attributes_key"]
+ 
++    # Phase 6 C1: GO-feature ablation, applied before setup_anndata (the model reads
++    # adata_single.obsm[ordered_attributes_key] through scvi's ObsmField; biolord/_model.py L287-322).
++    abl_info = apply_go_ablation(adata_single, ordered_attributes_key, args.ablation, args.perm_seed)
++    abl_info.update({"module_params_changed": {k: module_params[k] for k in ("decoder_activation", "attribute_nn_activation")},
++                     "model_seed": int(varying_arg["seed"]), "latent_lr": varying_arg["latent_lr"],
++                     "max_epochs": int(varying_arg["max_epochs"])})
++    with open(os.path.join(OUT_DIR, "ablation_manifest.json"), "w") as f_:
++        json.dump(abl_info, f_, indent=1, default=str)
++    print("ABLATION", json.dumps(abl_info, default=str))
++
+     biolord.Biolord.setup_anndata(
+         adata_single,
+         ordered_attributes_keys=[ordered_attributes_key],

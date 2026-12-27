@@ -1,0 +1,6 @@
+event	label_en	n_single	denominator_single	n_regression	denominator_regression	pct_single	pct_regression	note
+E1	additive model beats the paper's own method	7	17	10	17	41.1764705882353	58.8235294117647	verdict = reversal
+E2	best among comparators this study could reproduce and evaluate	9	17	10	17	52.94117647058823	58.8235294117647	point estimate; significance not required
+E2 (inner)	best after re-running ALL of the paper's comparators	4	17	4	17	23.529411764705884	23.529411764705884	subset of E2 with e2_scope = all_comparators_rerun (01, 05, 13, 17)
+E3 strict	original superiority claim overturned	0	16	1	16	0.0	6.25	denominator 16: 01 CPA claimed no superiority on Norman
+E3 broad	rank reversal within auditable evaluation units	6	16	9	16	37.5	56.25	denominator 16; includes papers whose evaluation units are limited

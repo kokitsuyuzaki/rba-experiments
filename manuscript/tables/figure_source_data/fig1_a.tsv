@@ -1,0 +1,15 @@
+panel	side	role	text
+a	conventional	input	Method A
+a	conventional	input	Method B
+a	conventional	input	Method C
+a	conventional	harmonisation	one common dataset / split / metric
+a	conventional	output	a single ranking; original conditions discarded
+a	conventional	question	which method is best here?
+a	RBA	input	Paper 1: own data, split, metric
+a	RBA	input	Paper 2: own data, split, metric
+a	RBA	input	Paper 17: own data, split, metric
+a	RBA	procedure	keep each paper's condition; add Additive-Single and Additive-Regression
+a	RBA	output	Verdict paper 1
+a	RBA	output	Verdict paper 2
+a	RBA	output	Verdict paper 17
+a	RBA	question	is each paper's own claim still supported?

@@ -309,10 +309,14 @@ these studies — selecting evaluation genes from a DE list computed over all ce
 identically to every method, including ours. We record it as a fact and do not call it leakage.
 
 **Ablations** (Fig. 3c). Across 11 pre-specified ablation items × 17 studies (187 cells), the single most
-consistent gap is that **no study (0/17) ablated the component that generates non-additivity itself** —
-that is, no study tested whether its combination prediction degrades when the mechanism by which two
-perturbations interact is removed. Where ablations were run, hyperparameters were generally not re-tuned
-for the ablated model, which biases ablations towards showing that the removed component mattered.
+consistent gap concerns **the two components that are supposed to carry the ability to exceed an additive
+model**: removal of non-linearity has a reported result in **0 of the 16 applicable studies**, and removal
+of the interaction term between perturbations in **2 of 10**. Sixteen studies have a non-linear decoder and
+none reports what its predictions look like when that decoder is made linear; CPA even ships runnable code
+for the linear variant without publishing its result. **From the original results alone, it is therefore
+not possible to tell whether the proposed architecture contributes to predicting non-additive effects.**
+Where ablations were run, hyperparameters were re-tuned for the ablated model in only **1 of 14** studies,
+which biases ablations towards showing that the removed component mattered.
 
 **The additive baseline the original studies used was often not additive** (Fig. 3a). Counting is
 definition-dependent, so we give both: **6/17** studies placed an additive model among the comparators of
@@ -366,7 +370,32 @@ interpretation, not a verdict. We also note that TxPert's additive baseline and 
 the same prediction where no substitution occurs (difference 3 × 10⁻⁸ over all 561 conditions), so even a
 successful reproduction of TxPert would not produce the comparison its benchmark implies.
 
-*biolord.* **[pending: C1 biolord]**
+*biolord: the one ablation that supports the original design.* biolord conditions its decoder on Gene
+Ontology features. We removed those features, randomised them (preserving the exact multiset of feature
+rows while destroying only the gene-to-annotation correspondence), and replaced the non-linear decoder with
+a linear map — 11 runs of five splits each, with the unablated control reproducing the earlier run to a
+maximum prediction difference of **0.0**.
+
+**The GO features matter.** Removing them degrades normalised MSE by 12–81% in the three subgroups whose
+predictions actually pass through the decoder (0.576 → 0.837 on `combo_seen0`, 0.723 → 0.860 on
+`unseen_single`), with the paired condition-level interval excluding zero in 6 of 6 runs; under the
+stricter split-level criterion (n = 5) the evidence is conclusive in 3 of 12 cells and suggestive in the
+rest. **Randomising the features is consistently worse than removing them** (0.901 and 0.939), approaching
+the No-Change prediction: a wrong gene-to-annotation mapping is more harmful than none. **This is a result
+in the original study's favour, and we report it as such.** Replacing the non-linear decoder with a linear
+map produced **no clear degradation** (0.652, 0.751; on `unseen_single` the paired interval contains zero in
+3 of 3 runs, and the change is within the model-seed variation) — we do not call this equivalence, since no
+margin was pre-specified. **This is the first actual execution of ablation item 7** (removal of
+non-linearity), which 0 of the 16 applicable studies had performed with a reported result.
+
+Two things follow that matter for the audit as a whole. First, **biolord's verdict is strictly unchanged**:
+on the condition set where the additive comparison is made (`combo_seen2`, 64 condition-splits), biolord's
+prediction is the sum of observed single means, so all four ablations are **bit-identical** to the original
+(0.0964, against Additive-Single 0.0906, Additive-Regression 0.0674, GEARS 0.2387). An ablation can leave a
+benchmark verdict untouched simply because the ablated component does not participate in the conditions
+being scored — which is itself an argument for reporting, per subgroup, which prediction path is used.
+Second, in the 26 `combo_seen2` conditions that *do* use the decoder, the original biolord (0.485) is worse
+than GEARS (0.389), and removing the GO features *improves* the point estimate (0.462).
 
 ### 5. Magnitude and predictability of non-additive effects
 
@@ -409,9 +438,12 @@ correlation 0.29–0.53), and the over-estimation is what destroys squared error
    score is exactly zero, but that is structural — its combination prediction *is* the sum of its own single
    predictions — and is not a measure of skill.
 2. **A positive ε correlation is not evidence of skill.** No-Change — which predicts nothing — attains an ε
-   correlation of 0.329 because cos(δ_A+δ_B, ε) < 0, and on synthetic data in which ε is exactly zero,
-   Additive-Regression reaches an ε R² of up to 0.58. Every positive value is calibrated against these
-   nulls.
+   correlation of 0.329 because cos(δ_A+δ_B, ε) < 0, and on synthetic data in which ε is **exactly zero**
+   Additive-Regression still reaches an ε R² of **0.56** (simulation with structure = none, 10,000 training
+   combinations) and of **0.415 on average, 0.583 at most** across 21 runs of a separate synthetic control.
+   The improvement comes entirely from shrinking the sampling error in the
+   single-perturbation means using the double-perturbation data. Every positive value is calibrated against
+   these nulls.
 3. **The only models that beat the zero-ε baseline carry no interaction term at all.** Additive-Regression
    (+0.145 [0.093, 0.193]) and a diagnostic uniform-saturation model μ_0 + α(δ_A+δ_B) with α ≈ 0.80
    (+0.143 [0.103, 0.181]) are the only ones whose intervals exclude zero. The component of ε that is
@@ -485,8 +517,8 @@ genes, however, ε reaches 0.858**, i.e. ε is poorly measured per gene across t
 adequately measured where these benchmarks score.
 
 **Noise does not explain the result** (Fig. 5c). The additive model's residual MSE sits **10–42× above the
-noise floor**, and measurement noise accounts for only **2.4–9.5%** of it; the original methods sit further
-away still (45–122×). Excluding the degenerate conditions of Results 4 **strengthens** this: the
+noise floor**, and measurement noise accounts for only **2.4–9.5%** of it; the papers' own methods sit
+further away still (44.6–51.7×), as do the GEARS baselines they compare against (53× and 121×). Excluding the degenerate conditions of Results 4 **strengthens** this: the
 noise-explained fraction falls to 2.4–7.5% and the number of conditions below the floor becomes zero.
 Because the additive model's residual *is* ε, the gap between the additive model and the noise floor is
 non-additive signal, not noise — and in principle predictable.
@@ -523,7 +555,9 @@ the gene-additive part of ε into re-parameterised main effects.
 **Coverage shape matters, not only coverage amount** (Fig. 6d). Holding the number of training
 combinations fixed and varying only the *shape* of coverage moves MSE by **7–17%** — comparable to
 multiplying the number of combinations by 1.5 — with consistent sign in 32/32 comparisons and significance
-in 24/32. The helpful direction is **broad-and-thin rather than hub-concentrated**, and the operative
+in 24/32. **Hub-concentrated coverage is the worst at every one of the four sizes tested**; broad-and-thin and random
+coverage are close to each other (random is marginally better at the two smallest sizes), so we claim the
+ordering only against hub concentration, not between the other two. The operative
 quantity is whether a test condition's perturbed genes appear in *any* training pair, not how many pairs
 each gene has. **None of the 17 studies reports this quantity**, although it strongly affects benchmark
 difficulty. A limitation constrains this result: hub concentration and test-gene coverage move two coverage
@@ -535,7 +569,8 @@ coverage would let a low-rank interaction model be learned was **not** supported
 +0.0007 against a pre-registered threshold of +0.05. Increasing coverage 5–8× produced no learning of
 pair-specific interaction. In simulation, complex models beat additive ones in 24 of 111 settings, and only
 one of those corresponds to learning interaction as such: a **truly bilinear low-rank** ε together with
-1,000–3,000 training combinations. The other winning settings are ε absorbable into main effects, ε absent,
+1,000–3,000 training combinations. The null level is the benchmark here too: with ε exactly zero,
+Additive-Regression reaches ε R² 0.56, so any positive value below that is uninformative. The other winning settings are ε absorbable into main effects, ε absent,
 high noise, or ε confined to very few pairs.
 
 ---
@@ -555,7 +590,7 @@ supported.**
 | The models' hypothesis space | **Consistent with the data, not isolated** | ε is low-rank but not bilinear; the only models beating the zero-ε baseline carry no interaction term |
 | Evaluation metrics | **Supported** | Ranks change with the metric in 17/17; raw Pearson cannot separate No-Change from the proposed method in 13/13 |
 | Baseline selection | **Supported** | An additive comparator in 6/17 (or 10/17 by a looser definition), of which 5 are mis-defined |
-| Missing ablations | **Supported** | 0/17 ablated the component that generates non-additivity |
+| Missing ablations | **Supported** | Non-linearity removal reported in 0/16; interaction-term removal in 2/10; ablation-side re-tuning in 1/14 |
 
 The sharpest way to state the finding is this: **the part of ε that current methods do capture is the part
 that requires no interaction model at all.** A uniform saturation of additive effects by about 20% — one
@@ -578,11 +613,14 @@ characteristic error is to predict ε with the right shape and roughly twice the
 
 Separating what this audit **verified** from what it **recommends** without direct verification:
 
-**Verified gaps, with evidence** — report Additive-Single and Additive-Regression as comparators; report
+**Verified gaps, with evidence** — report, per subgroup, **which prediction path a model actually uses**
+(the biolord ablation above left the benchmark verdict untouched only because the ablated component does
+not participate in the conditions being scored); report Additive-Single and Additive-Regression as comparators; report
 No-Change and Train Mean to locate the floor of each metric; state the training-information scope (train vs
 train+validation) explicitly; re-aggregate the proposed method and all comparators on **the same evaluation
 set** as any baseline being compared; separate main effects from non-additive effects in the evaluation;
-report more than one metric; ablate **the component that generates non-additivity**; use nested
+report more than one metric; ablate **the component that generates non-additivity**, and **re-tune the
+ablated model's hyperparameters** rather than reusing the full model's; use nested
 cross-validation or an independent validation set for all model and hyperparameter selection; report
 combination and gene coverage, including **the fraction of test conditions whose perturbed genes appear in a
 training pair**; report a learning curve; release data, code, configurations and trained weights.

@@ -1,0 +1,35 @@
+paper	space	unit	metric	method	scope	n_cond	value_mean	floor_or_ceiling_mean	ratio_value_over_floor	kind
+03_AttentionPert	gears	combo_seen2	mse_de	Additive-Regression	common_subset	14	0.02642475875	0.0013501567175678	19.571623357621306	Additive-Regression
+03_AttentionPert	gears	combo_seen2	mse_de	Additive-Single	common_subset	14	0.0563597243571428	0.0013501567175678	41.74309813357729	Additive-Single
+03_AttentionPert	gears	combo_seen2	mse_de	AttentionPert	common_subset	14	0.0698617667428571	0.0013501567175678	51.74345010015253	paper's own method
+03_AttentionPert	gears	combo_seen2	mse_de	Ctrl	common_subset	14	0.4787091214285715	0.0013501567175678	354.55818957884725	Ctrl reference
+03_AttentionPert	gears	combo_seen2	pearson_de_delta	Additive-Regression	common_subset	14	0.9699945882837612	0.997858117854023	0.9720766619304708	Additive-Regression
+03_AttentionPert	gears	combo_seen2	pearson_de_delta	Additive-Single	common_subset	14	0.9669853813401466	0.997858117854023	0.969060995785382	Additive-Single
+03_AttentionPert	gears	combo_seen2	pearson_de_delta	AttentionPert	common_subset	14	0.905444658780304	0.997858117854023	0.9073881773167692	paper's own method
+03_AttentionPert	gears	combo_seen2	pearson_de_delta	Ctrl	common_subset	14	0.0909115996668462	0.997858117854023	0.0911067395657002	Ctrl reference
+03_AttentionPert	gears	combo_seen2	pearson_delta	Additive-Regression	common_subset	14	0.9013744596811848	0.981983293892148	0.9179122142786512	Additive-Regression
+03_AttentionPert	gears	combo_seen2	pearson_delta	Additive-Single	common_subset	14	0.9075401607123776	0.981983293892148	0.9241910390504604	Additive-Single
+03_AttentionPert	gears	combo_seen2	pearson_delta	AttentionPert	common_subset	14	0.6870840199015383	0.981983293892148	0.6996901313649042	paper's own method
+03_AttentionPert	gears	combo_seen2	pearson_delta	Ctrl	common_subset	14	-0.009087180049988	0.981983293892148	-0.009253904935562	Ctrl reference
+04_scGPT	gears	combo_seen2	pearson_de_delta	Additive-Regression[train+val]	common_subset	9	0.9619758103932736	0.9974186816715936	0.9644654026141556	Additive-Regression
+04_scGPT	gears	combo_seen2	pearson_de_delta	Additive-Regression[train]	common_subset	9	0.9633765202923846	0.9974186816715936	0.9658697375487724	Additive-Regression
+04_scGPT	gears	combo_seen2	pearson_de_delta	Additive-Single[train+val]	common_subset	9	0.9615669328179204	0.9974186816715936	0.9640554668641372	Additive-Single
+04_scGPT	gears	combo_seen2	pearson_de_delta	Additive-Single[train]	common_subset	9	0.9615669328179204	0.9974186816715936	0.9640554668641372	Additive-Single
+04_scGPT	gears	combo_seen2	pearson_de_delta	GEARS	common_subset	9	0.7468400510045098	0.9974186816715936	0.7487728721431866	GEARS baseline
+04_scGPT	gears	combo_seen2	pearson_de_delta	scGPT	common_subset	9	0.8781467564722913	0.9974186816715936	0.8804193992041416	paper's own method
+04_scGPT	gears	combo_seen2	pearson_delta	Additive-Regression[train+val]	common_subset	9	0.8948429403532641	0.9795667030337074	0.9135089398015932	Additive-Regression
+04_scGPT	gears	combo_seen2	pearson_delta	Additive-Regression[train]	common_subset	9	0.894515421525421	0.9795667030337074	0.9131745890862936	Additive-Regression
+04_scGPT	gears	combo_seen2	pearson_delta	Additive-Single[train+val]	common_subset	9	0.89990166970021	0.9795667030337074	0.9186731918441332	Additive-Single
+04_scGPT	gears	combo_seen2	pearson_delta	Additive-Single[train]	common_subset	9	0.89990166970021	0.9795667030337074	0.9186731918441332	Additive-Single
+04_scGPT	gears	combo_seen2	pearson_delta	GEARS	common_subset	9	0.5516373670388313	0.9795667030337074	0.5631442609578463	GEARS baseline
+04_scGPT	gears	combo_seen2	pearson_delta	scGPT	common_subset	9	0.720299493310834	0.9795667030337074	0.7353245992131769	paper's own method
+05_scFoundation	scfoundation	combo_seen2	mse_de	Additive-Regression	common_subset	9	0.0184056524400754	0.0017483522598113	10.527427946391644	Additive-Regression
+05_scFoundation	scfoundation	combo_seen2	mse_de	Additive-Single	common_subset	9	0.0321491807375827	0.0017483522598113	18.388274191981743	Additive-Single
+05_scFoundation	scfoundation	combo_seen2	mse_de	GEARS (baseline)	common_subset	9	0.092872591728034	0.0017483522598113	53.1200684569442	GEARS baseline
+05_scFoundation	scfoundation	combo_seen2	mse_de	scFoundation	common_subset	9	0.0784107544976803	0.0017483522598113	44.84837312255326	paper's own method
+07_AIDO.Cell	scfoundation	combo_seen2	mse_de	AIDO.Cell(100M)+GEARS	common_subset	9	0.0779666403929392	0.0017483522598113	44.59435445883783	paper's own method
+07_AIDO.Cell	scfoundation	combo_seen2	mse_de	Additive-Regression	common_subset	9	0.0184056304185988	0.0017483522598113	10.527415350831236	Additive-Regression
+07_AIDO.Cell	scfoundation	combo_seen2	mse_de	Additive-Single	common_subset	9	0.0321492673569384	0.0017483522598113	18.38832373540485	Additive-Single
+07_AIDO.Cell	scfoundation	combo_seen2	mse_de	GEARS	common_subset	9	0.2123777023645945	0.0017483522598113	121.47306194891507	GEARS baseline
+16_SC-MAMBA2	gears	Seen2	pearson_de_delta	SC-MAMBA2 (RBA mean of 3 seeds)	common_subset	18	0.7394013724942888	0.9980060029195674	0.740878682423997	paper's own method
+16_SC-MAMBA2	gears	Seen2	pearson_delta	SC-MAMBA2 (RBA mean of 3 seeds)	common_subset	18	0.6157805818009021	0.9837693177105532	0.6259400153218425	paper's own method

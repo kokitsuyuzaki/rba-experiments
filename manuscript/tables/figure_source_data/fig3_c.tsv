@@ -1,0 +1,13 @@
+item	item_en	applicable	done	rate	実施なし	未確認	該当しない
+i07_remove_nonlinearity	"Remove the non-linearity
+(the very component that creates non-additivity)"	16	0	0.0	15	0	1
+i11_hp_retune_per_ablation	Re-tune hyper-parameters for each ablation	14	1	0.071	11	0	3
+i06_remove_interaction	Remove the interaction module	10	2	0.2	8	0	7
+i05_remove_attention	Remove attention	8	2	0.25	6	1	8
+i09_compute_aware	Compute-matched comparison	16	4	0.25	12	1	0
+i08_random_embedding	Replace embeddings with random vectors	15	4	0.267	11	0	2
+i01_remove_dl	Remove the deep-learning component	16	5	0.312	11	0	1
+i10_additive_comparison	Comparison against an additive baseline	17	6	0.353	11	0	0
+i02_remove_pretrain	Remove pre-training	10	4	0.4	6	0	7
+i03_remove_gene_emb	Remove gene embeddings	13	8	0.615	5	0	4
+i04_remove_graph	Remove the knowledge graph	11	7	0.636	4	0	6

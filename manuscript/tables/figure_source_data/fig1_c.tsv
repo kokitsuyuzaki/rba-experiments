@@ -1,0 +1,11 @@
+unit	n	source
+Papers in the audit cohort	17.0	results/phase5/t12a_units_hierarchy.tsv
+Independent primary experiments	1.0	results/phase5/t12a_units_hierarchy.tsv
+Cell lines	1.0	results/phase5/t12a_units_hierarchy.tsv
+Perturbation modalities	1.0	results/phase5/t12a_units_hierarchy.tsv
+"Preprocessed versions of Norman2019
+used as a primary dataset"	8.0	results/phase5/t12a_units_hierarchy.tsv
+…of which differ in content	7.0	results/phase5/t12a_units_hierarchy.tsv
+Triple-or-higher perturbations	0.0	results/phase5/t12a_units_hierarchy.tsv
+Norman2019 observed pair fraction	0.0239927	results/phase4/learning_curve/coverage_comparison.tsv
+papers sharing the GEARS preprocessing (content group N-GEARS)	9.0	results/phase5/t12b_norman_preprocessing_concentration.tsv

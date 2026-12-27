@@ -406,8 +406,8 @@ def fig2() -> None:
     fig = plt.figure(figsize=(FULL_W, 168 * MM))
     ax_a = fig.add_axes([0.225, 0.790, 0.235, 0.125])
     ax_b = fig.add_axes([0.715, 0.790, 0.265, 0.125])
-    ax_c = fig.add_axes([0.085, 0.445, 0.895, 0.160])
-    ax_d = fig.add_axes([0.085, 0.145, 0.895, 0.155])
+    ax_c = fig.add_axes([0.085, 0.470, 0.895, 0.150])
+    ax_d = fig.add_axes([0.085, 0.190, 0.895, 0.148])
 
     # ---------------- panel a : implementation provenance (axis A) ---------------------
     lab_a_en = {
@@ -526,18 +526,19 @@ def fig2() -> None:
     ax_c.set_ylim(0, 132)
     ax_c.set_yticks([0, 25, 50, 75, 100])
     ax_c.set_ylabel("% of the paper's own\ntest conditions covered")
-    ax_c.set_title(
-        "Additive baselines are applicable to only part of each paper's test set "
-        "(no average is taken across papers)", loc="left", fontsize=7.0)
-    ax_c.legend(loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.17))
-    panel_label(ax_c, "c", dx=-0.055)
-    ax_c.annotate(
-        "02 GEARS: NA\n(9–15 conditions\nper split; the\ndenominator varies\nbetween splits)",
-        xy=(1, 0), xytext=(1.9, 44), fontsize=5.7, color=C["verm"], ha="left",
-        arrowprops=dict(arrowstyle="->", lw=0.6, color=C["verm"]))
-    ax_c.annotate("only 01 and 17 reach 100%", xy=(16, 100), xytext=(11.4, 118),
-                  fontsize=6.0, ha="left",
+    ax_c.text(0.0, 1.28,
+              "Additive baselines are applicable to only part of each paper's test set "
+              "(no average is taken across papers)",
+              transform=ax_c.transAxes, fontsize=7.0, va="bottom", ha="left")
+    ax_c.legend(loc="lower center", ncol=2, bbox_to_anchor=(0.5, 1.06), fontsize=6.2)
+    panel_label(ax_c, "c", dx=-0.075, dy=1.28)
+    ax_c.annotate("only 01 CPA and 17 SAMS-VAE cover every test condition",
+                  xy=(16.3, 102), xytext=(8.0, 124), fontsize=6.0, ha="left",
                   arrowprops=dict(arrowstyle="->", lw=0.6, color=C["black"]))
+    ax_c.text(0.0, -0.64,
+              "02 GEARS is marked NA because its applicable set is 9–15 conditions per split: "
+              "the denominator itself varies between splits.",
+              transform=ax_c.transAxes, fontsize=5.9, color=C["verm"], ha="left", va="top")
     dump(appl, "fig2_c")
 
     # ---------------- panel d : three events ------------------------------------------
@@ -594,14 +595,15 @@ def fig2() -> None:
     ax_d.set_title("Three events, each with its own denominator "
                    "(E1/E2: 17 papers; E3: the 16 papers that claimed superiority)",
                    loc="left", fontsize=7.0)
-    ax_d.legend(loc="upper right", ncol=2, fontsize=6.2)
-    panel_label(ax_d, "d", dx=-0.075, dy=1.10)
-    ax_d.text(0.5, -0.56,
-              "E2 is “best among the comparators this study could reproduce and evaluate”, "
-              "not “best among all comparators”. The red-outlined bars are the subset in which "
-              "every comparator listed by the paper was re-run (01, 05, 13, 17).\n"
-              "E3 strict requires the claim itself to be overturned; E3 broad is a rank reversal "
-              "within the auditable evaluation units only, and is NOT “overall claim overturned”.",
+    ax_d.legend(loc="upper center", ncol=1, fontsize=6.2, bbox_to_anchor=(0.62, 1.02))
+    panel_label(ax_d, "d", dx=-0.075, dy=1.12)
+    ax_d.text(0.5, -0.80,
+              "E2 reads “best among the comparators this study could reproduce and evaluate”, "
+              "not “best among all comparators”.\n"
+              "Red outline: the subset in which every comparator the paper listed was re-run "
+              "(01 CPA, 05 scFoundation, 13 biolord, 17 SAMS-VAE).\n"
+              "E3 strict = the superiority claim itself is overturned.  E3 broad = a rank reversal "
+              "within the auditable evaluation units only; it is NOT “overall claim overturned”.",
               transform=ax_d.transAxes, ha="center", va="top", fontsize=5.9, linespacing=1.5)
     dd = pd.DataFrame(d_rows)
     dd["note"] = [
@@ -638,12 +640,11 @@ def fig3() -> None:
     t03b = pd.read_csv(P5 / "t03b_additive_baseline_definition.tsv", sep="\t")
     abl = pd.read_csv(P4 / "ablation_audit" / "ablation_item_summary.tsv", sep="\t")
 
-    fig = plt.figure(figsize=(FULL_W, 152 * MM))
-    gs = fig.add_gridspec(3, 2, height_ratios=[1.0, 1.0, 1.0], hspace=0.80, wspace=0.34)
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_b = fig.add_subplot(gs[0, 1])
-    ax_c = fig.add_subplot(gs[1, :])
-    ax_d = fig.add_subplot(gs[2, :])
+    fig = plt.figure(figsize=(FULL_W, 176 * MM))
+    ax_a = fig.add_axes([0.085, 0.805, 0.215, 0.135])
+    ax_b = fig.add_axes([0.470, 0.805, 0.510, 0.135])
+    ax_c = fig.add_axes([0.330, 0.390, 0.650, 0.180])
+    ax_d = fig.add_axes([0.085, 0.120, 0.895, 0.145])
 
     # ---------------- panel a : definition of the original additive baseline ----------
     def members(df, lab):
@@ -683,13 +684,13 @@ def fig3() -> None:
     ax_a.set_xticklabels(names, fontsize=5.8)
     ax_a.set_ylabel("papers (denominator = 17)")
     ax_a.set_ylim(0, 17.8)
-    ax_a.set_title("Which papers had an additive baseline, and was it defined additively?",
+    ax_a.set_title("Did the paper have an additive baseline,\nand was it defined additively?",
                    loc="left", fontsize=7.0)
-    ax_a.legend(loc="upper left", bbox_to_anchor=(-0.02, -0.30), fontsize=5.8)
-    panel_label(ax_a, "a", dx=-0.17)
-    ax_a.text(0.99, 0.98,
-              "The count is 6 / 17 or 10 / 17\ndepending on the definition used;\nboth are shown.",
-              transform=ax_a.transAxes, ha="right", va="top", fontsize=5.9,
+    ax_a.legend(loc="upper left", bbox_to_anchor=(-0.22, -0.42), fontsize=5.8)
+    panel_label(ax_a, "a", dx=-0.28, dy=1.22)
+    ax_a.text(-0.22, -1.02,
+              "The count is 6 / 17 or 10 / 17 depending on\nthe definition used; both are shown here.",
+              transform=ax_a.transAxes, ha="left", va="top", fontsize=5.9,
               bbox=dict(boxstyle="round,pad=0.25", facecolor=C["yellow"],
                         edgecolor=C["black"], linewidth=0.5))
     a_rows = pd.DataFrame(
@@ -730,17 +731,18 @@ def fig3() -> None:
         ax_b.bar([xi], [v], 0.62, color="none", edgecolor=C["black"], linewidth=0.0, hatch=h)
     ax_b.axhline(1.0, color=C["black"], lw=0.8)
     ax_b.axhline(0.90, color=C["purple"], lw=0.9, ls=(0, (4, 2)))
-    ax_b.text(len(bdf) - 0.4, 0.903, "pre-registered threshold 0.90", ha="right", va="bottom",
+    ax_b.text(-0.4, 0.862, "pre-registered threshold 0.90", ha="left", va="bottom",
               fontsize=5.9, color=C["purple"])
     ax_b.text(len(bdf) - 0.4, 1.003, "No-Change equals the original method", ha="right",
               va="bottom", fontsize=5.9)
     ax_b.set_xticks(x)
     ax_b.set_xticklabels(bdf.paper, rotation=50, ha="right", fontsize=5.5)
-    ax_b.set_ylim(0.86, 1.045)
-    ax_b.set_ylabel("No-Change / original method\n(raw Pearson, all genes)")
-    ax_b.set_title("M2: raw Pearson cannot tell No-Change from the original method "
-                   "(13 / 13 papers ≥ 0.98)", loc="left", fontsize=7.0)
-    panel_label(ax_b, "b", dx=-0.17)
+    ax_b.set_ylim(0.855, 1.045)
+    ax_b.set_ylabel("No-Change ÷ original method\n(raw Pearson, all genes)")
+    ax_b.set_title("M2: raw Pearson cannot separate No-Change from the paper's own method\n"
+                   "(ratio ≥ 0.98 in all 13 papers for which it could be computed)",
+                   loc="left", fontsize=7.0)
+    panel_label(ax_b, "b", dx=-0.115, dy=1.22)
     dump(bdf, "fig3_b")
 
     # ---------------- panel c : ablation items ----------------------------------------
@@ -780,9 +782,10 @@ def fig3() -> None:
     ax_c.get_yticklabels()[int(np.where(is_i07)[0][0])].set_fontweight("bold")
     ax_c.set_xlim(0, 100)
     ax_c.set_xlabel("% of the papers for which the item is applicable")
-    ax_c.set_title("Ablation items: no paper ablated the component that creates non-additivity "
-                   "(0 / 16 applicable, 0 / 17 papers)", loc="left", fontsize=7.0)
-    panel_label(ax_c, "c", dx=-0.37)
+    ax_c.set_title("Ablation items across the 17 papers: no paper ablated the component\n"
+                   "that creates non-additivity (0 of the 16 papers it applies to)",
+                   loc="left", fontsize=7.0)
+    panel_label(ax_c, "c", dx=-0.46, dy=1.18)
     dump(abl[["item", "item_en", "applicable", "done", "rate", "実施なし", "未確認", "該当しない"]],
          "fig3_c")
 
@@ -807,10 +810,10 @@ def fig3() -> None:
     ax_d.set_xticks(x)
     ax_d.set_xticklabels(per.paper, rotation=45, ha="right", fontsize=5.7)
     ax_d.set_ylim(0, 34)
-    ax_d.set_ylabel("% of method pairs whose order\nreverses under another metric")
+    ax_d.set_ylabel("% of method pairs that\nreverse order")
     ax_d.set_title("Changing the metric reverses the order of methods in all 16 audited papers "
                    "(rate > 0 everywhere)", loc="left", fontsize=7.0)
-    panel_label(ax_d, "d", dx=-0.055)
+    panel_label(ax_d, "d", dx=-0.075, dy=1.10)
     per_out = per[["paper_id", "paper", "n_swapped", "n_pairs", "pct"]].copy()
     per_out.loc[len(per_out)] = [np.nan, "ALL PAIRS POOLED (unfiltered file)", overall_n,
                                  overall_d, ov]
@@ -835,12 +838,11 @@ def fig5() -> None:
     ds = pd.read_csv(P4 / "noise_ceiling" / "downsample_summary.tsv", sep="\t")
     cm = pd.read_csv(P4 / "noise_ceiling" / "ceiling_vs_methods_summary.tsv", sep="\t")
 
-    fig = plt.figure(figsize=(FULL_W, 118 * MM))
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.0, 1.05], hspace=0.62, wspace=0.32)
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_b = fig.add_subplot(gs[0, 1])
-    ax_c1 = fig.add_subplot(gs[1, 0])
-    ax_c2 = fig.add_subplot(gs[1, 1])
+    fig = plt.figure(figsize=(FULL_W, 152 * MM))
+    ax_a = fig.add_axes([0.095, 0.690, 0.350, 0.230])
+    ax_b = fig.add_axes([0.620, 0.690, 0.360, 0.230])
+    ax_c1 = fig.add_axes([0.095, 0.130, 0.350, 0.330])
+    ax_c2 = fig.add_axes([0.620, 0.130, 0.360, 0.330])
 
     # ---------------- panel a : split-half reliability ---------------------------------
     quants = [("main_effect", "Main effect\nδA (singles)"),
@@ -875,10 +877,10 @@ def fig5() -> None:
     ax_a.set_xticklabels([l for _, l in quants], fontsize=6.0)
     ax_a.set_ylim(0, 1.08)
     ax_a.set_ylabel("split-half reliability\n(median Pearson, bars = 5–95%)")
-    ax_a.set_title("The non-additive effect is the least reliable quantity",
-                   loc="left", fontsize=7.0)
-    ax_a.legend(loc="lower left", ncol=1, fontsize=6.0)
-    panel_label(ax_a, "a", dx=-0.16)
+    ax_a.set_title("The non-additive effect is the least\nreliable quantity",
+                   loc="left", fontsize=7.0, pad=16)
+    ax_a.legend(loc="lower center", ncol=2, fontsize=6.0, bbox_to_anchor=(0.5, 1.01))
+    panel_label(ax_a, "a", dx=-0.21, dy=1.28)
     dump(adf, "fig5_a")
 
     # ---------------- panel b : cells per condition ------------------------------------
@@ -899,17 +901,19 @@ def fig5() -> None:
                               pearson_median=r.pearson_median, pearson_p5=r.pearson_p5,
                               pearson_p95=r.pearson_p95))
     ax_b.axhline(0.9, color=C["grey"], lw=0.7, ls=(0, (2, 2)))
-    ax_b.text(5.4, 0.912, "reliability 0.9", fontsize=5.8, color=C["grey"])
+    ax_b.text(5.2, 0.885, "reliability 0.9", fontsize=5.8, color=C["grey"],
+              ha="left", va="top")
     ax_b.set_xscale("log")
     ax_b.set_xticks([5, 10, 20, 50, 100, 200, 500])
     ax_b.set_xticklabels(["5", "10", "20", "50", "100", "200", "500"])
     ax_b.set_xlabel("cells per condition (down-sampled)")
     ax_b.set_ylabel("reliability between two\nindependent half-samples")
-    ax_b.set_ylim(0, 1.03)
-    ax_b.set_title("More cells buy reliability for main effects long before ε",
-                   loc="left", fontsize=7.0)
-    ax_b.legend(loc="lower right", fontsize=5.8)
-    panel_label(ax_b, "b", dx=-0.16)
+    ax_b.set_ylim(0, 1.40)
+    ax_b.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax_b.set_title("More cells buy reliability for main\neffects long before ε",
+                   loc="left", fontsize=7.0, pad=16)
+    ax_b.legend(loc="upper left", bbox_to_anchor=(-0.01, 1.01), fontsize=5.4)
+    panel_label(ax_b, "b", dx=-0.19, dy=1.28)
     dump(pd.DataFrame(brows), "fig5_b")
 
     # ---------------- panel c : noise floor vs methods ---------------------------------
@@ -921,39 +925,44 @@ def fig5() -> None:
             return "Additive-Regression"
         if m.startswith("Additive-Single"):
             return "Additive-Single"
-        if m in ("Ctrl", "GEARS", "GEARS (baseline)"):
-            return "reference / comparator"
+        if m in ("GEARS", "GEARS (baseline)"):
+            return "GEARS baseline"
+        if m == "Ctrl":
+            return "Ctrl reference"
         return "paper's own method"
 
     mse["kind"] = mse.method.map(kind)
     kinds = ["Additive-Regression", "Additive-Single", "paper's own method",
-             "reference / comparator"]
+             "GEARS baseline", "Ctrl reference"]
     kcol = {"Additive-Regression": C["orange"], "Additive-Single": C["blue"],
-            "paper's own method": C["green"], "reference / comparator": C["lgrey"]}
+            "paper's own method": C["green"], "GEARS baseline": C["purple"],
+            "Ctrl reference": C["lgrey"]}
     khat = {"Additive-Regression": "..", "Additive-Single": "//",
-            "paper's own method": "xx", "reference / comparator": ""}
+            "paper's own method": "xx", "GEARS baseline": "\\\\",
+            "Ctrl reference": ""}
     papers_mse = sorted(mse.paper.unique())
     x = np.arange(len(papers_mse))
-    wdt = 0.2
+    wdt = 0.17
     for k, kd in enumerate(kinds):
         vals, labs = [], []
         for p in papers_mse:
             r = mse[(mse.paper == p) & (mse.kind == kd)]
             vals.append(r.ratio_value_over_floor.max() if len(r) else np.nan)
             labs.append(";".join(r.method) if len(r) else "")
-        ax_c1.bar(x + (k - 1.5) * wdt, vals, wdt, color=kcol[kd], edgecolor=C["black"],
+        ax_c1.bar(x + (k - 2.0) * wdt, vals, wdt, color=kcol[kd], edgecolor=C["black"],
                   linewidth=0.6, hatch=khat[kd], label=kd)
     ax_c1.axhline(1.0, color=C["black"], lw=0.9)
-    ax_c1.text(-0.42, 1.12, "noise floor", fontsize=6.0)
+    ax_c1.text(-0.48, 1.08, "noise floor", fontsize=6.0, ha="left", va="bottom",
+               bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     ax_c1.set_yscale("log")
     ax_c1.set_ylim(0.8, 900)
     ax_c1.set_xticks(x)
     ax_c1.set_xticklabels([p.replace("_", " ") for p in papers_mse], fontsize=6.0)
     ax_c1.set_ylabel("MSE (top-20 DE) ÷ noise floor")
-    ax_c1.set_title("MSE: additive 10–42× the floor, the papers' own methods 45–122×",
+    ax_c1.set_title("MSE: the additive models sit 10–42× above the noise floor;\n"
+                    "the papers' own methods and the GEARS baselines, 45–122×",
                     loc="left", fontsize=7.0)
-    ax_c1.legend(loc="upper left", ncol=2, fontsize=5.6, bbox_to_anchor=(-0.02, 1.33))
-    panel_label(ax_c1, "c", dx=-0.16, dy=1.30)
+    panel_label(ax_c1, "c", dx=-0.21, dy=1.33)
 
     corr = sub[sub.metric.isin(["pearson_de_delta", "pearson_delta"])].copy()
     corr["kind"] = corr.method.map(kind)
@@ -961,29 +970,33 @@ def fig5() -> None:
               ("pearson_delta", "all-gene Pearson-delta")]
     papers_c = sorted(corr.paper.unique())
     x2 = np.arange(len(papers_c))
-    for k, kd in enumerate(kinds[:3]):
+    for k, kd in enumerate(kinds[:4]):
         for j, (met, _) in enumerate(cpairs):
             vals = []
             for p in papers_c:
                 r = corr[(corr.paper == p) & (corr.kind == kd) & (corr.metric == met)]
                 vals.append(100.0 * r.ratio_value_over_floor.max() if len(r) else np.nan)
-            off = (k - 1) * 0.26 + (j - 0.5) * 0.12
-            ax_c2.bar(x2 + off, vals, 0.11, color=kcol[kd], edgecolor=C["black"],
+            off = (k - 1.5) * 0.21 + (j - 0.5) * 0.10
+            ax_c2.bar(x2 + off, vals, 0.095, color=kcol[kd], edgecolor=C["black"],
                       linewidth=0.5, hatch=khat[kd] if j == 0 else "",
                       alpha=1.0 if j == 0 else 0.55,
                       label=kd if j == 0 else None)
     ax_c2.axhline(100, color=C["black"], lw=0.9)
-    ax_c2.text(-0.45, 101, "reliability ceiling", fontsize=6.0)
+    ax_c2.text(-0.45, 101, "reliability ceiling", fontsize=6.0,
+               bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
     ax_c2.set_xticks(x2)
     ax_c2.set_xticklabels([p.replace("_", " ") for p in papers_c], fontsize=6.0)
     ax_c2.set_ylim(0, 118)
     ax_c2.set_ylabel("% of the reliability ceiling attained")
-    ax_c2.set_title("Correlation: the additive models already reach 96–97% of the ceiling",
+    ax_c2.set_title("Correlation: the additive models already reach\n"
+                    "96–97% of the reliability ceiling (top-20 DE)",
                     loc="left", fontsize=7.0)
     hleg = [Patch(facecolor=kcol[k], edgecolor=C["black"], hatch=khat[k], label=k)
-            for k in kinds[:3]]
-    hleg += [Patch(facecolor=C["grey"], edgecolor=C["black"], label="solid: top-20 DE / pale: all genes")]
-    ax_c2.legend(handles=hleg, loc="upper left", ncol=2, fontsize=5.6, bbox_to_anchor=(-0.02, 1.33))
+            for k in kinds]
+    hleg += [Patch(facecolor=C["grey"], edgecolor=C["black"],
+                   label="right-hand panel — solid bar: top-20 DE, pale bar: all genes")]
+    fig.legend(handles=hleg, loc="upper center", ncol=3, fontsize=6.0,
+               bbox_to_anchor=(0.53, 0.600))
 
     cdump = sub[["paper", "space", "unit", "metric", "method", "scope", "n_cond", "value_mean",
                  "floor_or_ceiling_mean", "ratio_value_over_floor"]].copy()
@@ -1006,7 +1019,6 @@ def fig6() -> None:
                results/phase4/learning_curve/replogle_learning_curve_summary.tsv (Replogle2020)
                results/phase4/learning_curve/wessels_learning_curve_summary.tsv  (Wessels2023)
     panel c  : results/phase4/learning_curve/simulation_winner_by_structure.tsv
-               results/phase4/learning_curve/simulation_runs.tsv  (model levels only)
     panel d  : results/phase4/learning_curve/coverage_shape_hub_vs_spread.tsv
                results/phase4/learning_curve/coverage_shape_design.tsv
                results/phase4/learning_curve/coverage_shape_mechanism.tsv (predictor collinearity)
@@ -1020,21 +1032,26 @@ def fig6() -> None:
     shd = pd.read_csv(P4 / "learning_curve" / "coverage_shape_design.tsv", sep="\t")
     shm = pd.read_csv(P4 / "learning_curve" / "coverage_shape_mechanism.tsv", sep="\t")
 
-    fig = plt.figure(figsize=(FULL_W, 165 * MM))
-    gs = fig.add_gridspec(4, 3, height_ratios=[0.95, 1.0, 1.0, 1.0], hspace=0.78, wspace=0.40)
-    ax_a = fig.add_subplot(gs[0, 0])
-    ax_a2 = fig.add_subplot(gs[0, 1:])
-    ax_b = [fig.add_subplot(gs[1, i]) for i in range(3)]
-    ax_c1 = fig.add_subplot(gs[2, :2])
-    ax_c2 = fig.add_subplot(gs[2, 2])
-    ax_d1 = fig.add_subplot(gs[3, :2])
-    ax_d2 = fig.add_subplot(gs[3, 2])
+    fig = plt.figure(figsize=(FULL_W, 200 * MM))
+    ax_a = fig.add_axes([0.100, 0.855, 0.175, 0.095])
+    ax_a2 = fig.add_axes([0.345, 0.845, 0.640, 0.110])
+    ax_b = [fig.add_axes([0.115, 0.635, 0.235, 0.110]),
+            fig.add_axes([0.440, 0.635, 0.235, 0.110]),
+            fig.add_axes([0.755, 0.635, 0.225, 0.110])]
+    ax_c1 = fig.add_axes([0.215, 0.375, 0.420, 0.135])
+    ax_c2 = fig.add_axes([0.790, 0.375, 0.190, 0.135])
+    ax_d1 = fig.add_axes([0.085, 0.080, 0.500, 0.160])
+    ax_d2 = fig.add_axes([0.780, 0.080, 0.200, 0.160])
 
     short = {"Norman2019 (GEARS 版)": "Norman2019\nK562 CRISPRa",
              "Replogle2020 (2-gene, exp6)": "Replogle2020\nK562 CRISPRi",
              "Wessels2023 (CaRPool-seq)": "Wessels2023\nTHP-1 Cas13d"}
+    tiny = {"Norman2019 (GEARS 版)": "Norman\n2019",
+            "Replogle2020 (2-gene, exp6)": "Replogle\n2020",
+            "Wessels2023 (CaRPool-seq)": "Wessels\n2023"}
     cov = cov.copy()
     cov["short"] = cov.dataset.map(short)
+    cov["tiny"] = cov.dataset.map(tiny)
     cov = cov.set_index("dataset").loc[list(short)].reset_index()
 
     # ---------------- panel a : combination coverage -----------------------------------
@@ -1044,35 +1061,35 @@ def fig6() -> None:
              linewidth=0.6)
     for xi, (v, h) in enumerate(zip(pct, ["xx", "..", "//"])):
         ax_a.bar([xi], [v], 0.58, color="none", edgecolor=C["black"], linewidth=0.0, hatch=h)
-        ax_a.text(xi, v + 1.2, f"{v:.2f}%", ha="center", va="bottom", fontsize=6.2,
+        ax_a.text(xi, v + 1.4, f"{v:.2f}%", ha="center", va="bottom", fontsize=6.0,
                   fontweight="bold")
     ax_a.set_xticks(x)
-    ax_a.set_xticklabels(cov["short"], fontsize=5.9)
-    ax_a.set_ylim(0, 50)
-    ax_a.set_ylabel("% of gene pairs observed")
+    ax_a.set_xticklabels(cov["tiny"], fontsize=6.0)
+    ax_a.set_ylim(0, 52)
+    ax_a.set_ylabel("% of gene pairs\nobserved", fontsize=6.4)
     ax_a.set_title("Observed combination coverage", loc="left", fontsize=7.0)
-    panel_label(ax_a, "a", dx=-0.26)
+    panel_label(ax_a, "a", dx=-0.38, dy=1.08)
 
     # companion table of what the coverage is made of
     blank(ax_a2)
     hdr = ["dataset", "genes in\nsingles", "observed\ncombinations", "theoretical\npairs",
            "coverage", "median pairs\nper gene", "cells per\ncombination"]
-    colx = [0.00, 0.215, 0.335, 0.470, 0.600, 0.715, 0.860]
+    colx = [0.000, 0.278, 0.402, 0.530, 0.642, 0.732, 0.870]
     for cx, h in zip(colx, hdr):
-        ax_a2.text(cx, 0.86, h, fontsize=5.8, fontweight="bold", va="top", linespacing=1.2)
+        ax_a2.text(cx, 0.95, h, fontsize=5.3, fontweight="bold", va="top", linespacing=1.25)
+    ax_a2.plot([0, 1.0], [0.62, 0.62], color=C["black"], lw=0.6)
     for i, r in cov.iterrows():
-        y = 0.56 - i * 0.185
-        for cx, v in zip(colx, [r["short"].replace("\n", ", "), f"{r.n_single_genes}",
-                                f"{r.n_combo}", f"{r.theoretical_pairs}",
+        y = 0.50 - i * 0.165
+        for cx, v in zip(colx, [r["short"].replace("\n", " ("),
+                                f"{r.n_single_genes}", f"{r.n_combo}", f"{r.theoretical_pairs}",
                                 f"{r.observed_pair_fraction*100:.2f}%",
                                 f"{r.pairs_per_gene_median:g}",
                                 f"{r.cells_per_combo_median:g}"]):
-            ax_a2.text(cx, y, v, fontsize=5.8, va="center")
-        ax_a2.plot([0, 0.98], [y - 0.07, y - 0.07], color=C["lgrey"], lw=0.4)
-    ax_a2.plot([0, 0.98], [0.65, 0.65], color=C["black"], lw=0.6)
-    ax_a2.text(0.0, 0.02,
+            ax_a2.text(cx, y, v + ")" if cx == 0.0 else v, fontsize=5.6, va="center")
+        ax_a2.plot([0, 1.0], [y - 0.075, y - 0.075], color=C["lgrey"], lw=0.4)
+    ax_a2.text(0.0, 0.03,
                "Norman2019 — the primary dataset of all 17 audited papers — has the sparsest "
-               "coverage of the three.", fontsize=6.0, style="italic")
+               "coverage of the three.", fontsize=5.9, style="italic")
     dump(cov[["dataset", "short", "cell_line", "modality", "n_genes_eval", "n_single_genes",
               "n_combo", "theoretical_pairs", "observed_pair_fraction", "pairs_per_gene_median",
               "pairs_per_gene_min", "pairs_per_gene_max", "n_ctrl_cells",
@@ -1096,24 +1113,28 @@ def fig6() -> None:
             s = s_all[(s_all.model == key) & (s_all.n_train_combos > 0)].sort_values("n_train_combos")
             if len(s) == 0:
                 continue
-            ax.plot(s.n_train_combos, s.mse_mean, marker=mk, ms=2.6, lw=0.9, ls=ls, color=col,
+            ax.plot(s.n_train_combos, s.mse_mean, marker=mk, ms=2.4, lw=0.9, ls=ls, color=col,
                     label=lab, markeredgecolor=C["black"], markeredgewidth=0.25)
             for _, r in s.iterrows():
                 brows.append(dict(dataset=title, source_tsv=src, model=key, gene_set="all",
                                   n_train_combos=int(r.n_train_combos), mse_mean=r.mse_mean,
                                   mse_std=r.mse_std, n_rep=r.get("n_rep", np.nan)))
         ax.set_xscale("log")
-        ax.set_xlabel("training combinations")
+        ax.set_yscale("log")
+        ax.set_xlabel("training combinations", fontsize=6.4)
         ax.set_title(title, loc="left", fontsize=6.6)
         ax.tick_params(labelsize=5.8)
-    ax_b[0].set_ylabel("MSE, all genes\n(each panel has its own axis)")
-    ax_b[2].legend(loc="upper right", fontsize=5.3, ncol=1)
-    panel_label(ax_b[0], "b", dx=-0.42)
+    ax_b[0].set_ylabel("MSE, all genes (log scale;\neach panel has its own axis)", fontsize=6.3)
+    h_b, l_b = ax_b[2].get_legend_handles_labels()
+    fig.legend(h_b, l_b, loc="upper center", bbox_to_anchor=(0.53, 0.578), ncol=6,
+               fontsize=5.8)
+    panel_label(ax_b[0], "b", dx=-0.32, dy=1.18)
     ax_b[1].text(0.5, 1.30,
-                 "Separate panels with separate axes: the three datasets use different DE "
-                 "definitions and different gene spaces, so their curves must not be overlaid.",
+                 "Three separate panels with separate axes: the datasets use different DE "
+                 "definitions and different gene spaces,\nso their curves must not be overlaid "
+                 "and the top-20 DE numbers must not be compared across them.",
                  transform=ax_b[1].transAxes, ha="center", va="bottom", fontsize=5.9,
-                 style="italic")
+                 style="italic", linespacing=1.4)
     dump(pd.DataFrame(brows), "fig6_b")
 
     # ---------------- panel c : simulation ---------------------------------------------
@@ -1145,16 +1166,16 @@ def fig6() -> None:
     ax_c1.set_xticklabels([str(s) for s in sizes], fontsize=5.8)
     ax_c1.set_yticks(range(len(strs)))
     ax_c1.set_yticklabels([struct_en[s] for s in strs], fontsize=5.8)
-    ax_c1.set_xlabel("training combinations (simulated)")
-    ax_c1.set_title("MSE gain of the best model over Additive-Single (%); "
+    ax_c1.set_xlabel("training combinations (simulated)", fontsize=6.4)
+    ax_c1.set_title("Simulation: MSE gain of the best model over Additive-Single (%)\n"
                     "* = the winner is a non-additive model", loc="left", fontsize=6.8)
     for sp in ax_c1.spines.values():
         sp.set_visible(True)
         sp.set_linewidth(0.6)
-    cb = fig.colorbar(im, ax=ax_c1, fraction=0.030, pad=0.015)
-    cb.ax.tick_params(labelsize=5.6)
-    cb.set_label("% gain vs Additive-Single", fontsize=5.8)
-    panel_label(ax_c1, "c", dx=-0.19)
+    cb = fig.colorbar(im, ax=ax_c1, fraction=0.028, pad=0.018)
+    cb.ax.tick_params(labelsize=5.4)
+    cb.set_label("% gain vs Additive-Single", fontsize=5.6)
+    panel_label(ax_c1, "c", dx=-0.47, dy=1.14)
 
     crows = simw[["structure", "structure_en", "n_train_combos", "best_model_mse", "best_mse",
                   "additive_single_mse", "rel_gain_vs_additive_single", "best_eps_r2",
@@ -1167,19 +1188,21 @@ def fig6() -> None:
                         ("lowrank", C["blue"], "^"), ("sparse", C["green"], "v"),
                         ("random", C["purple"], "D")]:
         s = simw[simw.structure == st].sort_values("n_train_combos")
-        ax_c2.plot(s.n_train_combos, s.best_eps_r2, marker=mk, ms=2.6, lw=0.9, color=col,
+        ax_c2.plot(s.n_train_combos, s.best_eps_r2, marker=mk, ms=2.4, lw=0.9, color=col,
                    label=struct_en[st], markeredgecolor=C["black"], markeredgewidth=0.25)
     ax_c2.axhline(null_level, color=C["verm"], lw=1.0, ls=(0, (4, 2)))
-    ax_c2.text(11, null_level + 0.03,
+    ax_c2.text(9500, null_level - 0.11,
                f"null level {null_level:.2f}\n(ε = 0, noise only;\nAdditive-Regression)",
-               fontsize=5.4, color=C["verm"], va="bottom")
+               fontsize=5.0, color=C["verm"], va="top", ha="right")
     ax_c2.axhline(0, color=C["black"], lw=0.6)
     ax_c2.set_xscale("log")
-    ax_c2.set_xlabel("training combinations")
-    ax_c2.set_ylabel("best R² on ε")
-    ax_c2.set_ylim(-0.05, 0.78)
+    ax_c2.set_xlabel("training combinations", fontsize=6.4)
+    ax_c2.set_ylabel("best R² on ε", fontsize=6.4)
+    ax_c2.set_ylim(-0.05, 1.60)
+    ax_c2.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8])
+    ax_c2.tick_params(labelsize=5.8)
     ax_c2.set_title("A positive R² on ε does not\nmean ε was learned", loc="left", fontsize=6.6)
-    ax_c2.legend(loc="center left", fontsize=5.0, bbox_to_anchor=(0.0, 0.42))
+    ax_c2.legend(loc="upper left", bbox_to_anchor=(-0.02, 1.01), fontsize=4.9, ncol=1)
     dump(simw[["structure", "structure_en", "n_train_combos", "best_eps_r2",
                "best_eps_r2_model"]], "fig6_c2")
 
@@ -1199,23 +1222,24 @@ def fig6() -> None:
                   edgecolor=C["black"], linewidth=0.6, hatch=hat, label=lab)
     for i, r in enumerate(sel.itertuples()):
         pct = 100.0 * r.hub_minus_spread / as_mse
-        ax_d1.text(xd[i], max(r.hub_mean, r.spread_mean) * 1e3 + 0.045,
-                   f"hub−spread = {pct:.0f}% of\nAdditive-Single MSE"
-                   + ("\n(95% CI excludes 0)" if r.significant else "\n(CI includes 0)"),
-                   ha="center", va="bottom", fontsize=5.2, linespacing=1.2)
+        ax_d1.text(xd[i] - wdt, r.hub_mean * 1e3 + 0.035,
+                   f"+{pct:.0f}%" + ("*" if r.significant else ""),
+                   ha="center", va="bottom", fontsize=6.0, color=C["verm"], fontweight="bold")
     ax_d1.axhline(as_mse * 1e3, color=C["blue"], lw=0.9, ls=(0, (4, 2)))
-    ax_d1.text(len(sizes_d) - 0.45, as_mse * 1e3 + 0.02,
-               f"Additive-Single (shape-invariant by construction) = {as_mse*1e3:.2f}",
-               ha="right", va="bottom", fontsize=5.8, color=C["blue"])
+    ax_d1.text(len(sizes_d) - 0.55, 1.86,
+               f"Additive-Single = {as_mse*1e3:.2f} (shape-invariant by construction)",
+               ha="right", va="bottom", fontsize=5.7, color=C["blue"])
     ax_d1.set_xticks(xd)
     ax_d1.set_xticklabels([str(s) for s in sizes_d], fontsize=6.0)
-    ax_d1.set_xlabel("training combinations (held fixed within each group)")
-    ax_d1.set_ylabel("MSE, all genes ($\\times10^{-3}$)\nAdditive-Regression")
-    ax_d1.set_ylim(0, 2.45)
-    ax_d1.set_title("Holding the number of combinations fixed, the shape alone moves MSE by "
-                    "7–17%: spread > random > hub", loc="left", fontsize=6.8)
+    ax_d1.set_xlabel("training combinations (held fixed within each group)", fontsize=6.4)
+    ax_d1.set_ylabel("MSE, all genes ($\\times10^{-3}$)\nAdditive-Regression", fontsize=6.4)
+    ax_d1.set_ylim(0, 2.30)
+    ax_d1.set_title("Holding the number of combinations fixed, the shape alone moves\n"
+                    "MSE by 7–17%: spread \u2248 random, both better than hub  (red label =\n"
+                    "hub − spread as a % of the Additive-Single MSE; * = CI excludes 0)",
+                    loc="left", fontsize=6.8)
     ax_d1.legend(loc="upper right", ncol=3, fontsize=5.8)
-    panel_label(ax_d1, "d", dx=-0.19)
+    panel_label(ax_d1, "d", dx=-0.135, dy=1.30)
 
     dsel = sel[["model", "n_train_combos", "gene_set", "metric", "n_rep", "hub_mean",
                 "spread_mean", "random_mean", "hub_minus_spread", "ci_lo", "ci_hi",
@@ -1228,23 +1252,25 @@ def fig6() -> None:
     for strat, col, mk in [("hub", C["verm"], "x"), ("random", C["grey"], "o"),
                            ("spread", C["green"], "s")]:
         s = shd[shd.strategy == strat].sort_values("n_train_combos")
-        ax_d2.plot(s.frac_test_genes_in_train_pairs, s.pairs_per_gene_max, marker=mk, ms=3.2,
+        ax_d2.plot(s.frac_test_genes_in_train_pairs, s.pairs_per_gene_max, marker=mk, ms=3.0,
                    lw=0.9, color=col, label=strat, markeredgecolor=C["black"],
                    markeredgewidth=0.25)
         for _, r in s.iterrows():
             ax_d2.annotate(f"{int(r.n_train_combos)}",
                            (r.frac_test_genes_in_train_pairs, r.pairs_per_gene_max),
-                           textcoords="offset points", xytext=(3, 2.5), fontsize=4.8,
+                           textcoords="offset points", xytext=(3, 2.0), fontsize=4.6,
                            color=col)
     corrs = shm.corr_of_two_predictors.unique()
-    ax_d2.set_xlabel("fraction of test genes seen\nin a training pair")
-    ax_d2.set_ylabel("max pairs per gene")
-    ax_d2.set_title("hub and spread move the two coverage\nstatistics in opposite directions",
-                    loc="left", fontsize=6.6)
+    ax_d2.set_xlabel("fraction of test genes seen\nin a training pair", fontsize=6.4)
+    ax_d2.set_ylabel("max pairs per gene", fontsize=6.4)
+    ax_d2.tick_params(labelsize=5.8)
+    ax_d2.set_ylim(1.2, 11.5)
+    ax_d2.set_title("hub and spread move the two\ncoverage statistics in opposite\ndirections",
+                    loc="left", fontsize=6.4)
     ax_d2.legend(loc="upper left", fontsize=5.6)
-    ax_d2.text(0.98, 0.04,
-               f"collinearity of the two predictors:\nr = {min(corrs):.2f} to {max(corrs):.2f}",
-               transform=ax_d2.transAxes, ha="right", va="bottom", fontsize=5.4,
+    ax_d2.text(1.0, 0.02,
+               f"collinearity of the two\npredictors: r = {min(corrs):.2f} to {max(corrs):.2f}",
+               transform=ax_d2.transAxes, ha="right", va="bottom", fontsize=4.9,
                bbox=dict(boxstyle="round,pad=0.25", facecolor=C["yellow"],
                          edgecolor=C["black"], linewidth=0.4))
     d2 = shd.copy()
@@ -1253,6 +1279,7 @@ def fig6() -> None:
     dump(d2, "fig6_d2")
 
     save(fig, "fig6")
+
 
 
 # ======================================================================================

@@ -461,3 +461,101 @@ def test34_manuscript_states_what_the_study_does_not_show():
 def test35_manuscript_states_the_single_dataset_limitation():
     text = MS.read_text()
     assert "not 17 independent biological validations" in text
+
+
+# --------------------------------------------------------------------------
+# 9. 追加アブレーション C1（Phase 6 §2）
+# --------------------------------------------------------------------------
+
+
+def test36_biolord_control_run_reproduces_phase2_exactly():
+    """対照 run が Phase 2 の run と予測値まで一致することを固定する。
+
+    これが崩れたら、C1 のアブレーション差分は原著構成との差ではなくなる。
+    """
+    df = _read_tsv("results/phase6/13_biolord/control_run_identity.tsv")
+    assert not df.empty
+    assert (df["max_abs_pred_diff"].abs() < 1e-12).all(), "対照 run が Phase 2 を再現していない"
+
+
+def test37_biolord_go_removal_degrades_the_decoder_subgroups():
+    """GO 特徴が効いているという本文の主張（原著に有利な結果）を固定する。"""
+    df = _read_tsv("results/phase6/13_biolord/summary_by_config.tsv")
+    df = df.set_index(df.columns[0])
+    orig = [i for i in df.index if "ABL0" in str(i)]
+    gone = [i for i in df.index if "ABL1" in str(i)]
+    rand = [i for i in df.index if "ABL2" in str(i)]
+    assert orig and gone and rand
+
+    def point(row: str, col: str) -> float:
+        return float(str(df.loc[row, col]).split()[0])
+
+    for col in ("combo_seen0", "unseen_single"):
+        assert point(gone[0], col) > point(orig[0], col), f"{col} で GO 除去が悪化していない"
+        assert point(rand[0], col) > point(gone[0], col), f"{col} で乱数化が除去より悪くない"
+
+
+def test38_biolord_seen2_predictions_do_not_use_the_decoder():
+    """判定が不変だった理由（採点対象の条件がデコーダを通らない）を固定する。"""
+    df = _read_tsv("results/phase6/13_biolord/prediction_path.tsv")
+    seen2 = df[df["subgroup"] == "combo_seen2"]
+    assert not seen2.empty
+    obs_obs = seen2[seen2["obs_obs"].astype(str).str.lower() == "true"]
+    assert not obs_obs.empty
+    assert not obs_obs["has_decoder_term"].astype(str).str.lower().eq("true").any(), (
+        "観測×観測の combo_seen2 条件にデコーダ経路が混ざっている"
+    )
+
+
+def test39_ablation_item_07_was_unperformed_before_this_audit():
+    """「項目 07 の実施が 0/16」という前提が報告書に残っていること。"""
+    text = (ROOT / "docs" / "phase4b_ablation_audit.md").read_text()
+    assert "項目 07（非線形性の除去）は結果付きの実施が 0/16" in text
+
+
+# --------------------------------------------------------------------------
+# 10. 主図（Phase 6 §8）
+# --------------------------------------------------------------------------
+
+_FIGS = (1, 2, 3, 4, 5, 6)
+
+
+@pytest.mark.parametrize("n", _FIGS)
+def test40_every_main_figure_exists_in_three_formats(n: int):
+    for ext in ("png", "svg", "pdf"):
+        f = ROOT / "manuscript" / "figures" / f"fig{n}.{ext}"
+        assert f.exists(), f"{f} がない"
+        assert f.stat().st_size > 1024, f"{f} が小さすぎる"
+
+
+@pytest.mark.parametrize("n", _FIGS)
+def test41_every_main_figure_has_source_data_and_a_legend(n: int):
+    srcs = sorted((ROOT / "manuscript" / "tables" / "figure_source_data").glob(f"fig{n}_*.tsv"))
+    assert srcs, f"Figure {n} のソースデータがない"
+    legends = (ROOT / "manuscript" / "figure_legends.md").read_text()
+    assert f"## Figure {n}" in legends, f"Figure {n} のキャプションがない"
+
+
+def test42_figure4_panel_b_matches_its_source_table():
+    """キャプションの「14/14」「最大 2.2 倍」が図のソースデータと一致すること。"""
+    src = _read_tsv("manuscript/tables/figure_source_data/fig4_b.tsv")
+    assert len(src) == 14
+    assert (src["eps_r2_hi_cluster"] < 0).all()
+    assert (src["eps_r2_hi_naive"] < 0).all()
+    widen = src["ci_widening_factor"].max()
+    assert 2.1 <= widen < 2.3, widen
+    # 元表と突き合わせる（図が別経路で値を作っていないこと）
+    t1 = _read_tsv("results/phase6/nonadditive/t1_variant_units_and_cluster_ci.tsv")
+    assert sorted(src["variant"]) == sorted(t1["variant"])
+
+
+def test43_figure_legends_do_not_attribute_the_122x_to_a_paper_own_method():
+    """倍率 121x は比較手法 GEARS のものであり、原著手法のものではない。"""
+    cmp_ = _read_tsv("results/phase4/noise_ceiling/ceiling_vs_methods_summary.tsv")
+    cmp_ = cmp_[(cmp_["scope"] == "common_subset") & cmp_["metric"].str.contains("mse")]
+    own = cmp_[cmp_["method"].isin(["AttentionPert", "scFoundation", "AIDO.Cell(100M)+GEARS"])]
+    assert own["ratio_value_over_floor"].max() < 55, "原著手法の最大倍率が 55 を超えている"
+    for path in ("manuscript/figure_legends.md", "manuscript/manuscript.md"):
+        text = (ROOT / path).read_text()
+        assert "own methods and the\nGEARS baselines 45–122" not in text
+        assert "the original methods sit further away still (45–122" not in text

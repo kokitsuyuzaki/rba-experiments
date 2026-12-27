@@ -1,0 +1,109 @@
+dataset	source_tsv	model	gene_set	n_train_combos	mse_mean	mse_std	n_rep
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_single	all	5	0.00168675	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_single	all	10	0.00168675	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_single	all	20	0.00168675	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_single	all	40	0.00168675	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_single	all	60	0.00168675	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_single	all	91	0.00168675		1
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_regression	all	5	0.00179819	0.000172744	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_regression	all	10	0.00161183	8.15667e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_regression	all	20	0.00152872	6.75451e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_regression	all	40	0.00142517	5.52212e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_regression	all	60	0.00135458	4.994e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	additive_regression	all	91	0.00127357		1
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_ridge	all	5	0.00182024	0.000228724	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_ridge	all	10	0.00164374	7.08482e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_ridge	all	20	0.00154178	7.27682e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_ridge	all	40	0.00139984	5.38286e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_ridge	all	60	0.00132442	3.67788e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_ridge	all	91	0.00123704		1
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_knn	all	5	0.00214617	0.000247541	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_knn	all	10	0.0019073	0.000178727	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_knn	all	20	0.00178	0.000170878	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_knn	all	40	0.00158374	0.000101307	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_knn	all	60	0.00144821	5.14205e-05	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	interaction_knn	all	91	0.00131446		1
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	lowrank_r1	all	5	0.0172711	0.0565236	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	lowrank_r1	all	10	0.00916508	0.0157013	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	lowrank_r1	all	20	0.00727815	0.0237982	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	lowrank_r1	all	40	0.00168669	2.75953e-07	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	lowrank_r1	all	60	0.00168656	5.85107e-07	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	lowrank_r1	all	91	0.00168675		1
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	no_change	all	5	0.00720392	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	no_change	all	10	0.00720392	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	no_change	all	20	0.00720392	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	no_change	all	40	0.00720392	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	no_change	all	60	0.00720392	0.0	20
+Norman2019 (K562 CRISPRa)	learning_curve_summary.tsv	no_change	all	91	0.00720392		1
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_single	all	5	0.00641016	0.00171593	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_single	all	10	0.00641016	0.00171593	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_single	all	15	0.00641016	0.00171593	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_single	all	20	0.00641016	0.00171593	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_single	all	25	0.00641016	0.00207809	3
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_regression	all	5	0.00504445	0.00120737	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_regression	all	10	0.00461723	0.000960567	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_regression	all	15	0.00440724	0.000947268	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_regression	all	20	0.0041758	0.000717244	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	additive_regression	all	25	0.00398955	0.000756724	3
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_ridge	all	5	0.00516904	0.00126731	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_ridge	all	10	0.00466948	0.00102349	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_ridge	all	15	0.00442883	0.000992269	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_ridge	all	20	0.00417446	0.000772476	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_ridge	all	25	0.00399612	0.000895996	3
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_knn	all	5	0.00636145	0.00195797	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_knn	all	10	0.00549764	0.0015982	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_knn	all	15	0.00504316	0.00117156	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_knn	all	20	0.00483116	0.00115912	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	interaction_knn	all	25	0.00448533	0.00112805	3
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	lowrank_r1	all	5	0.208573	1.12697	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	lowrank_r1	all	10	0.394892	2.36366	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	lowrank_r1	all	15	0.0308033	0.151727	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	lowrank_r1	all	20	0.179499	0.942663	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	lowrank_r1	all	25	0.00639483	0.00128341	3
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	no_change	all	5	0.0212031	0.000601681	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	no_change	all	10	0.0212031	0.000601681	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	no_change	all	15	0.0212031	0.000601681	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	no_change	all	20	0.0212031	0.000601681	45
+Replogle2020 (K562 CRISPRi)	replogle_learning_curve_summary.tsv	no_change	all	25	0.0212031	0.000728672	3
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_single	all	5	0.0087264	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_single	all	10	0.0087264	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_single	all	20	0.0087264	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_single	all	40	0.0087264	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_single	all	60	0.0087264	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_single	all	80	0.0087264	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_single	all	118	0.0087264		1
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_regression	all	5	0.0047509	0.00040884	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_regression	all	10	0.00427602	0.00014426	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_regression	all	20	0.00390199	0.000109631	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_regression	all	40	0.00344815	7.47472e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_regression	all	60	0.00317908	5.49806e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_regression	all	80	0.00302526	3.06754e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	additive_regression	all	118	0.00287622		1
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_ridge	all	5	0.00475294	0.000153986	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_ridge	all	10	0.00430164	0.000147474	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_ridge	all	20	0.00390192	0.000109701	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_ridge	all	40	0.00344783	7.46134e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_ridge	all	60	0.00317864	5.48569e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_ridge	all	80	0.0030249	3.06358e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_ridge	all	118	0.00287582		1
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_knn	all	5	0.00968921	0.00048581	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_knn	all	10	0.00802331	0.000537346	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_knn	all	20	0.0062948	0.000289652	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_knn	all	40	0.0050449	0.000135222	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_knn	all	60	0.00464955	0.000146923	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_knn	all	80	0.00443868	4.20452e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	interaction_knn	all	118	0.00429784		1
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	lowrank_r1	all	5	0.267748	0.374087	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	lowrank_r1	all	10	0.0170186	0.0147484	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	lowrank_r1	all	20	0.00873932	4.7788e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	lowrank_r1	all	40	0.00870496	4.70629e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	lowrank_r1	all	60	0.00865848	8.661e-05	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	lowrank_r1	all	80	0.00855335	0.000224981	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	lowrank_r1	all	118	0.00862175		1
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	no_change	all	5	0.0104286	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	no_change	all	10	0.0104286	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	no_change	all	20	0.0104286	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	no_change	all	40	0.0104286	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	no_change	all	60	0.0104286	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	no_change	all	80	0.0104286	0.0	10
+Wessels2023 (THP-1 Cas13d)	wessels_learning_curve_summary.tsv	no_change	all	118	0.0104286		1

@@ -2,9 +2,9 @@
 
 *Retrospective benchmark audit of combinatorial genetic perturbation prediction*
 
-All analysis code, pre-registered criteria, per-paper audit reports and numerical outputs are in the
+All analysis code, the pre-specified analysis plan, per-paper audit reports and numerical outputs are in the
 repository `kokitsuyuzaki/rba-experiments`. File paths below are repository-relative.
-Pre-registration: `docs/experiment_plan.md` (version v0.4.1). Permanent working rules: `CLAUDE.md`.
+Pre-specified analysis plan: `docs/experiment_plan.md` (version v0.4.1; not deposited with an external pre-registration service — see S1). Permanent working rules: `CLAUDE.md`.
 
 ---
 
@@ -34,6 +34,13 @@ in the per-study literature reviews `docs/literature/NN_*.md` and `docs/literatu
 **No study was removed from the cohort.** Studies that could not be run are retained in every denominator
 with the reason recorded (S8).
 
+**Version audited.** Each study was audited in the version current when the cohort was fixed, and that
+version is the one cited in the text. One study has since appeared in a peer-reviewed journal: TxPert
+was published in Nature Biotechnology on 2026-05-01 [@txpert_wenkel_2026], with a different title and
+author order from the preprint we audited [@txpert_wenkel_2025]. **We have not compared the published
+version's claims against the preprint's, so we do not transfer any verdict in this audit to it.** Both
+records are in the bibliography, each noting the other.
+
 ---
 
 ## S2. Reproduction of the original benchmarks
@@ -62,7 +69,7 @@ merged into training), because this determines what information the additive bas
 
 ### S2.3 Classification of reproduction status — two axes, never merged
 
-The pre-registered categories (`docs/experiment_plan.md` §6.2) were separated into two orthogonal axes,
+The categories specified in advance (`docs/experiment_plan.md` §6.2) were separated into two orthogonal axes,
 because "the official code ran" and "the paper's conclusion reproduced" are different facts:
 
 - **Axis A, provenance of the implementation**: reproduced with the official implementation /
@@ -115,7 +122,7 @@ For every condition p in the training scope (control, single and multi), per out
 
     ȳ_p = μ + Σ_{g∈p} β_g + ε_p ,     ŷ(P) = μ̂ + Σ_{g∈P} β̂_g
 
-with **no interaction terms**. Estimation is ridge regression with an unpenalised intercept
+with **no interaction terms**. Estimation is ridge regression [@ridge_hoerl_1970] with an unpenalised intercept
 (λ = 0 gives the minimum-norm least-squares solution); conditions are equally weighted (cell-count
 weighting is a sensitivity analysis).
 
@@ -193,7 +200,7 @@ unconditionally.**
    same evaluation genes.
 2. **≥ 3 splits**: the per-split aggregate difference Δ_s is the unit; a t interval across splits (seeds
    averaged within a split first). Test conditions recurring across splits are recorded.
-3. **1–2 splits**: paired bootstrap over test conditions within a split (10,000 resamples), plus a
+3. **1–2 splits**: paired bootstrap [@bootstrap_efron_1979] over test conditions within a split (10,000 resamples), plus a
    **gene-cluster bootstrap** (resampling perturbed genes and admitting conditions whose constituent genes
    are all drawn, with multiplicity) as a sensitivity analysis for gene-sharing dependence.
 4. **Seeds only**: reported as training-randomness variation, explicitly distinguished from test-condition
@@ -205,12 +212,12 @@ unconditionally.**
 
 The metric and subgroup underlying the original claim were designated the **primary comparison** at the
 top of each notebook, before any verdict. Everything else is secondary and flagged as not corrected for
-multiplicity; Holm-corrected values are given alongside where relevant.
+multiplicity; Holm-corrected values [@holm_1979] are given alongside where relevant.
 
 ### S4.4 Equivalence is never claimed
 
 A confidence interval containing zero is reported as "no clear difference" and **never as equivalence**.
-No equivalence margin was pre-specified, so no TOST was performed. Cell split-half differences are
+No equivalence margin was specified in advance, so no two one-sided tests procedure [@tost_schuirmann_1987] was performed. Cell split-half differences are
 technical sampling variation and were not used as a surrogate for a biological-replicate margin.
 
 ---
@@ -307,7 +314,7 @@ same failure.
 
 ## S7. Evaluation-time use of test data vs leakage
 
-These were recorded separately, as the pre-registration requires.
+These were recorded separately, as the analysis plan requires.
 
 **Evaluation-time use (the original design; not called leakage).** Selection of evaluation genes from a
 differential-expression list computed on all cells, including test cells, applies identically to every
@@ -466,7 +473,7 @@ into re-parameterised main effects.
 
 ### S11.3 Coverage shape
 
-A pre-registered experiment held the **number** of training combinations fixed and varied only the
+An experiment specified in advance held the **number** of training combinations fixed and varied only the
 **shape** of coverage (hub-concentrated / random / broad-and-thin). Because hub concentration and test-gene
 coverage move two coverage measures in opposite directions and cannot be separated in Norman2019's pool of
 91 combinations (collinearity −0.75 to −0.90), **only the sign of the coefficients is trustworthy, not
@@ -500,7 +507,14 @@ Single machine; NVIDIA L40S (48 GB) ×1; GPU jobs serialised through a global fi
 65 jobs, 259.9 hours. Phase 4 onwards used **0 GPU hours** (CPU only). Conda environments under
 `/data/conda/envs`; large data on a dedicated 2.9 TB volume.
 
-When running several NumPy/SciPy processes in parallel, BLAS thread oversubscription slowed an identical
+The analyses in this study use NumPy [@numpy_harris_2020], SciPy [@scipy_virtanen_2020],
+pandas [@pandas_mckinney_2010], scikit-learn [@sklearn_pedregosa_2011],
+Matplotlib [@matplotlib_hunter_2007], Scanpy [@scanpy_wolf_2018] and AnnData [@anndata_virshup_2024].
+The reproduced methods additionally require PyTorch [@pytorch_paszke_2019],
+PyTorch Geometric [@pyg_fey_2019] and scvi-tools [@scvitools_gayoso_2022]; the exact version of every
+package used for each study is recorded in that study's locked environment file in the repository.
+
+When running several NumPy / SciPy processes in parallel, BLAS thread oversubscription slowed an identical
 computation by more than 20× (49 min unfinished → 139 s with `OMP_NUM_THREADS=1`); all multi-process
 analyses therefore set the BLAS thread environment variables to 1.
 
@@ -519,7 +533,7 @@ This study was carried out with an explicit division of labour, recorded in `CLA
   orchestrating agent with per-paper and per-phase subagents. The agent was bound by permanent rules
   including: do not fill unverifiable information by inference (write "unconfirmed" with the reason);
   attach a source (paper section / figure / table, or code file and function) to every factual statement;
-  do not change pre-registered criteria after seeing results; do not run experiments with a predetermined
+  do not change criteria after seeing results; do not run experiments with a predetermined
   conclusion; report conditions where the additive baselines lose.
 
 **Verification applied to agent output.** Each subagent's claims were checked file by file against the

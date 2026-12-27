@@ -1,0 +1,69 @@
+key	cited_in_text	title_ok	authors_ok	year_bib	year_authoritative	venue_ok	doi_or_url	source_checked	verdict	note
+cpa_lotfollahi_2023	yes	yes	yes	2023	2023	yes	10.15252/msb.202211517	Crossref api.crossref.org/works/10.15252/msb.202211517	confirmed	Crossref article-number は MSB202211517、誌面表記は e11517。2026-12-27 再照合
+gears_roohani_2024	yes	yes	yes	2024	2024	yes	10.1038/s41587-023-01905-6	Crossref api.crossref.org/works/10.1038/s41587-023-01905-6	confirmed	Crossref issued(online) 2023-07-17 / published-print 2024-06。誌面年 2024 を採用（既存方針）
+attentionpert_bai_2024	yes	yes	yes	2024	2024	yes	10.1093/bioinformatics/btae244	Crossref api.crossref.org/works/10.1093/bioinformatics/btae244	confirmed	
+scgpt_cui_2024	yes	yes	yes	2024	2024	yes	10.1038/s41592-024-02201-0	Crossref api.crossref.org/works/10.1038/s41592-024-02201-0	confirmed	
+scfoundation_hao_2024	yes	yes	yes	2024	2024	yes	10.1038/s41592-024-02305-7	Crossref api.crossref.org/works/10.1038/s41592-024-02305-7	confirmed	
+genecompass_yang_2024	yes	yes	yes	2024	2024	yes	10.1038/s41422-024-01034-y	Crossref api.crossref.org/works/10.1038/s41422-024-01034-y	confirmed	Crossref の著者 141 名（37 番目に団体著者 The X-Compass Consortium）。bib は全員を保持
+aidocell_ho_2024	yes	yes	yes	2024	2024	yes	10.1101/2024.11.28.625303	Crossref api.crossref.org/works/10.1101/2024.11.28.625303; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	bioRxiv API: version 1 のみ、published=NA（査読版なし、2026-12-27）
+scouter_zhu_2025	yes	yes	yes	2025	2025	yes	10.1038/s43588-025-00912-8	Crossref api.crossref.org/works/10.1038/s43588-025-00912-8	confirmed	Crossref は published-online 2025-12-05 のみ。巻号は 6(1):21-28（誌面は 2026 年 1 月号と推定されるが Crossref に print 日付なし＝未確認）。既存方針どおり 2025 を維持
+sclong_bai_2026	yes	yes	yes	2026	2026	yes	10.1038/s41467-026-69102-y	Crossref api.crossref.org/works/10.1038/s41467-026-69102-y	confirmed	Crossref published-online 2026-02-05。article-number 2380
+pertadapt_bai_2026	yes	yes	yes	2026	2026	yes	10.1093/bioinformatics/btag307	Crossref api.crossref.org/works/10.1093/bioinformatics/btag307	confirmed	Crossref published-print 2026-07-01。article-number btag307
+txpert_wenkel_2025	yes	yes	yes	2025	2025	yes	10.48550/arXiv.2505.14919	DataCite api.datacite.org + arXiv API export.arxiv.org	confirmed	**本研究が監査した版**（arXiv v1）。査読版 txpert_wenkel_2026 を Phase 7 で新規追加
+txpert_wenkel_2026	no	yes	yes	2026	2026	yes	10.1038/s41587-026-03113-4	Crossref api.crossref.org/works/10.1038/s41587-026-03113-4; PubMed E-utilities	confirmed	**Phase 7 で新規追加**。arXiv 版の査読出版版。題名と著者順が preprint と異なる。巻号頁は未付与（online-first）。出版社ページは HTTP 503 で未取得、Crossref 預託データと PubMed で確認
+sclambda_wang_2024	yes	yes	yes	2024	2024	yes	10.1101/2024.12.04.626878	Crossref api.crossref.org/works/10.1101/2024.12.04.626878; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	bioRxiv API: version 1 のみ、published=NA（2026-12-27）
+biolord_piran_2024	yes	yes	yes	2024	2024	yes	10.1038/s41587-023-02079-x	Crossref api.crossref.org/works/10.1038/s41587-023-02079-x	confirmed	
+genepert_chen_2024	yes	yes	yes	2024	2024	yes	10.1101/2024.10.27.620513	Crossref api.crossref.org/works/10.1101/2024.10.27.620513; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	bioRxiv API: version 1 のみ、published=NA（2026-12-27）
+scgenept_istrate_2024	yes	yes	yes	2024	2024	yes	10.1101/2024.10.23.619972	Crossref api.crossref.org/works/10.1101/2024.10.23.619972; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	bioRxiv API: version 1 のみ、published=NA（2026-12-27）
+scmamba2_zhao_2024	yes	yes	yes	2024	2024	yes	10.1101/2024.09.30.615775	Crossref api.crossref.org/works/10.1101/2024.09.30.615775; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	bioRxiv API: version 2（2024-10-26）、published=NA（2026-12-27）
+samsvae_bereket_2023	yes	yes	yes	2023	2023	yes	10.52202/075280-0001	Crossref api.crossref.org/works/10.52202/075280-0001	confirmed	Crossref event: NeurIPS 2023（New Orleans）、proceedings volume 36。pages 1-12 は Crossref の値
+cpa_lotfollahi_2021_preprint	no	yes	yes	2021	2021	yes	10.1101/2021.04.14.439903	Crossref api.crossref.org/works/10.1101/2021.04.14.439903; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	意図的に収録した preprint（査読版と題名が異なる）。bioRxiv API: v2、published=NA
+samsvae_bereket_2023_preprint	no	yes	yes	2023	2023	yes	10.48550/arXiv.2311.02794	DataCite api.datacite.org + arXiv API export.arxiv.org	confirmed	意図的に収録した preprint。arXiv comment に NeurIPS 2023 発表の記載
+norman_2019	yes	yes	yes	2019	2019	yes	10.1126/science.aax4438	Crossref api.crossref.org/works/10.1126/science.aax4438	confirmed	
+replogle_2020	yes	yes	yes	2020	2020	yes	10.1038/s41587-020-0470-y	Crossref api.crossref.org/works/10.1038/s41587-020-0470-y	confirmed	
+replogle_2022	no	yes	yes	2022	2022	yes	10.1016/j.cell.2022.05.013	Crossref api.crossref.org/works/10.1016/j.cell.2022.05.013	confirmed	
+wessels_2023	yes	yes	yes	2023	2023	yes	10.1038/s41592-022-01705-x	Crossref api.crossref.org/works/10.1038/s41592-022-01705-x	confirmed	Crossref published-print 2023-01 / issued(online) 2022-12-19。誌面年 2023 を採用
+wessels_2020	no	yes	yes	2020	2020	yes	10.1038/s41587-020-0456-9	Crossref api.crossref.org/works/10.1038/s41587-020-0456-9	confirmed	
+dixit_2016	yes	yes	yes	2016	2016	yes	10.1016/j.cell.2016.11.038	Crossref api.crossref.org/works/10.1016/j.cell.2016.11.038	confirmed	
+adamson_2016	yes	yes	yes	2016	2016	yes	10.1016/j.cell.2016.11.048	Crossref api.crossref.org/works/10.1016/j.cell.2016.11.048	confirmed	
+datlinger_2017	yes	yes	yes	2017	2017	yes	10.1038/nmeth.4177	Crossref api.crossref.org/works/10.1038/nmeth.4177	confirmed	
+scperturb_peidli_2024	no	yes	yes	2024	2024	yes	10.1038/s41592-023-02144-y	Crossref api.crossref.org/works/10.1038/s41592-023-02144-y	confirmed	
+ahlmanneltze_2025	yes	yes	yes	2025	2025	yes	10.1038/s41592-025-02772-6	Crossref api.crossref.org/works/10.1038/s41592-025-02772-6	confirmed	
+ahlmanneltze_2024_preprint	no	yes	yes	2024	2024	yes	10.1101/2024.09.16.613342	Crossref api.crossref.org/works/10.1101/2024.09.16.613342; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	意図的に収録した preprint（09/12/14 が引用）。bioRxiv API: v5、published=10.1038/s41592-025-02772-6
+perturbench_wu_2025	no	yes	yes	2025	2025	yes	10.52202/085713-3225	Crossref api.crossref.org/works/10.52202/085713-3225	confirmed	**Phase 7 で更新**: arXiv preprint → NeurIPS 2025 会議録。キーを perturbench_wu_2024 から改名
+csendes_2025	no	yes	yes	2025	2025	yes	10.1186/s12864-025-11600-2	Crossref api.crossref.org/works/10.1186/s12864-025-11600-2	confirmed	article-number 393
+gperturb_xing_2025	no	yes	yes	2025	2025	yes	10.1038/s41467-025-61165-7	Crossref api.crossref.org/works/10.1038/s41467-025-61165-7	confirmed	article-number 5423
+scelmo_liu_2026	no	yes	yes	2026	2026	yes	10.1016/j.patter.2025.101431	Crossref api.crossref.org/works/10.1016/j.patter.2025.101431; PubMed E-utilities	confirmed	**年は 2026 が正しい**（Crossref published-print 2026-02、PubMed PMID 41726097: epub 2026-01-30 / print 2026-02-13）。bib は修正不要。docs 側（C03）を修正した
+genept_chen_2024	no	yes	yes	2024	2024	yes	10.1038/s41551-024-01284-6	Crossref api.crossref.org/works/10.1038/s41551-024-01284-6	confirmed	Crossref は published-online 2024-12-06 のみだが巻号は 9(4):483-493（誌面は 2025 年と推定されるが print 日付なし＝未確認）。既存方針どおり 2024 を維持
+genept_chen_2023_preprint	no	yes	yes	2023	2023	yes	10.1101/2023.10.16.562533	Crossref api.crossref.org/works/10.1101/2023.10.16.562533; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	意図的に収録した preprint（GenePT 埋め込み配布物に対応）。bioRxiv API: v2、published=NA
+cole_2026	no	yes	yes	2026	2026	yes	10.64898/2026.02.18.706454	Crossref api.crossref.org/works/10.64898/2026.02.18.706454; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	bioRxiv API: version 2（2026-10-22）、published=NA
+systema_vinas_2026	no	yes	yes	2026	2026	yes	10.1038/s41587-025-02777-8	Crossref api.crossref.org/works/10.1038/s41587-025-02777-8	confirmed	**Phase 7 で新規追加**。Crossref published-online 2025-08-25 / published-print 2026-06。docs/literature_audit.md の「Nat Biotechnol 2025」はオンライン年。本文では未引用
+celloracle_kamimoto_2023	no	yes	yes	2023	2023	yes	10.1038/s41586-022-05688-9	Crossref api.crossref.org/works/10.1038/s41586-022-05688-9	confirmed	
+geneformer_theodoris_2023	no	yes	yes	2023	2023	yes	10.1038/s41586-023-06139-9	Crossref api.crossref.org/works/10.1038/s41586-023-06139-9	confirmed	
+numpy_harris_2020	no	yes	yes	2020	2020	yes	10.1038/s41586-020-2649-2	Crossref api.crossref.org/works/10.1038/s41586-020-2649-2	confirmed	
+scipy_virtanen_2020	no	yes	yes	2020	2020	yes	10.1038/s41592-019-0686-2	Crossref api.crossref.org/works/10.1038/s41592-019-0686-2	confirmed	Crossref の著者 112 名。bib は全員を保持
+pandas_mckinney_2010	no	yes	yes	2010	2010	yes	10.25080/Majora-92bf1922-00a	Crossref api.crossref.org/works/10.25080/Majora-92bf1922-00a	confirmed	Crossref の container-title は "Proceedings of the Python in Science Conference"（巻次なし）。bib の "9th" は SciPy proceedings の該当回
+sklearn_pedregosa_2011	no	yes	yes (JMLR 16 authors; arXiv record lists 19)	2011	2011	yes	10.48550/arXiv.1201.0490	jmlr.org/papers/v12/pedregosa11a.html; DataCite 10.48550/arXiv.1201.0490; arXiv API (journal_ref=JMLR 2011)	confirmed	DOI は同一論文の arXiv レコード（DataCite 2012、著者 19 名）。採用した書誌は JMLR 公表版 12(85):2825-2830, 2011、著者 16 名（jmlr.org）。arXiv journal_ref も "Journal of Machine Learning Research (2011)"
+matplotlib_hunter_2007	no	yes	yes	2007	2007	yes	10.1109/MCSE.2007.55	Crossref api.crossref.org/works/10.1109/MCSE.2007.55	confirmed	Crossref は HTML エンティティ "&amp;" を返す。bib は LaTeX の \&
+scanpy_wolf_2018	no	yes	yes	2018	2018	yes	10.1186/s13059-017-1382-0	Crossref api.crossref.org/works/10.1186/s13059-017-1382-0	confirmed	
+anndata_virshup_2024	no	yes	yes	2024	2024	yes	10.21105/joss.04371	Crossref api.crossref.org/works/10.21105/joss.04371	confirmed	
+pytorch_paszke_2019	no	yes	yes	2019	2019	yes	10.48550/arXiv.1912.01703	DataCite api.datacite.org + arXiv API export.arxiv.org	confirmed	NeurIPS 2019 会議録に Crossref DOI なし。DOI は arXiv レコード。頁番号は未確認のため未記載
+pyg_fey_2019	no	yes	yes	2019	2019	yes	10.48550/arXiv.1903.02428	DataCite api.datacite.org + arXiv API export.arxiv.org	confirmed	arXiv:1903.02428 v3（2019-04-25）。journal_ref 空。査読版の有無は未確認
+scvitools_gayoso_2022	no	yes	yes	2022	2022	yes	10.1038/s41587-021-01206-w	Crossref api.crossref.org/works/10.1038/s41587-021-01206-w	confirmed	
+ridge_hoerl_1970	no	yes	yes	1970	1970	yes	10.1080/00401706.1970.10488634	Crossref api.crossref.org/works/10.1080/00401706.1970.10488634	confirmed	
+bootstrap_efron_1979	no	yes	yes	1979	1979	yes	10.1214/aos/1176344552	Crossref api.crossref.org/works/10.1214/aos/1176344552	confirmed	
+bh_benjamini_1995	no	yes	yes	1995	1995	yes	10.1111/j.2517-6161.1995.tb02031.x	Crossref api.crossref.org/works/10.1111/j.2517-6161.1995.tb02031.x	confirmed	
+holm_1979	yes	yes	yes	1979	1979	yes	(no DOI) https://zbmath.org/3624650	zbMATH Open API (doc 3624650); OpenAlex W2121044470; Crossref journals/0303-6898 (0 hits for 1979)	confirmed_no_doi	**Phase 7 で新規追加**。DOI は存在しない（Crossref に ISSN 0303-6898 の 1979 年コンテンツ 0 件）。著者・題名・誌名・巻・頁・年を zbMATH Open（Zbl 0402.62058, doc 3624650）と OpenAlex（W2121044470）の 2 系統で確認。**号数（6(2) とされる）と JSTOR stable URL（4615733 とされる）は未確認**（JSTOR は匿名クライアントに bot チャレンジを返し、Wayback スナップショットも同じ。DOI 10.2307/4615733 は doi.org で 404）
+tost_schuirmann_1987	no	yes	yes	1987	1987	yes	10.1007/BF01068419	Crossref api.crossref.org/works/10.1007/BF01068419	confirmed	
+dacrema2019progress	yes	yes	yes	2019	2019	yes	10.1145/3298689.3347058	Crossref api.crossref.org/works/10.1145/3298689.3347058	confirmed	Crossref の container-title に "(RecSys '19)" の付記はない（bib 側は可読性のための付記）
+weber2019guidelines	yes	yes	yes	2019	2019	yes	10.1186/s13059-019-1738-8	Crossref api.crossref.org/works/10.1186/s13059-019-1738-8	confirmed	
+ebrahim2014reanalyses	yes	yes	yes	2014	2014	yes	10.1001/jama.2014.9646	Crossref api.crossref.org/works/10.1001/jama.2014.9646	confirmed	
+buchka2021optimistic	yes	yes	yes	2021	2021	yes	10.1186/s13059-021-02365-4	Crossref api.crossref.org/works/10.1186/s13059-021-02365-4	confirmed	
+wang2026reliable	yes	yes	yes	2026	2026	yes	10.64898/2026.08.11.744177	Crossref api.crossref.org/works/10.64898/2026.08.11.744177; bioRxiv/openRxiv API api.biorxiv.org/details	confirmed	
+shoeibi2026prereg	yes	yes	yes	2026	2026	yes	arXiv:2608.26170	DataCite api.datacite.org + arXiv API export.arxiv.org	confirmed	**Phase 7 で note 追記**: arXiv comment に SAC '27 採択の記載があるが会議録は未出版（Crossref に該当なし）。採択の事実は arXiv の著者記載以外では未確認
+pineau2021reproducibility	no	yes	yes	2021	2021	yes	(no DOI) https://www.jmlr.org/papers/v22/20-303.html	jmlr.org/papers/v22/20-303.html; DataCite 10.48550/arXiv.2003.12206; arXiv API	confirmed_no_doi	**Phase 7 で更新**: @misc / 2020 / arXiv のみ → JMLR 22(164):1-20, 2021（jmlr.org/papers/v22/20-303.html で確認）。arXiv:2003.12206 は note に残した
+kapoor2023leakage	no	yes	yes	2023	2023	yes	10.1016/j.patter.2023.100804	Crossref api.crossref.org/works/10.1016/j.patter.2023.100804	confirmed	
+niessl2022overoptimism	no	yes	yes	2022	2022	yes	10.1002/widm.1441	Crossref api.crossref.org/works/10.1002/widm.1441	confirmed	著者名 Nie{\ss}l は Crossref 表記 "Nießl" と一致（LaTeX エスケープのみの差）
+boulesteix2013plea	no	yes	yes	2013	2013	yes	10.1371/journal.pone.0061562	Crossref api.crossref.org/works/10.1371/journal.pone.0061562	confirmed	
+ioannidis2015metaresearch	no	yes	yes	2015	2015	yes	10.1371/journal.pbio.1002264	Crossref api.crossref.org/works/10.1371/journal.pbio.1002264	confirmed	
+souza2026simple	no	yes	yes	2026	2026	yes	arXiv:2602.16696	DataCite api.datacite.org + arXiv API export.arxiv.org	confirmed	**Phase 7 で note 追記**: 同題・同著者の bioRxiv 版（10.64898/2026.02.11.705358）が別に存在。査読版は未出版

@@ -527,18 +527,15 @@ def fig2() -> None:
     ax_c.set_yticks([0, 25, 50, 75, 100])
     ax_c.set_ylabel("% of the paper's own\ntest conditions covered")
     ax_c.text(0.0, 1.28,
-              "Additive baselines are applicable to only part of each paper's test set "
-              "(no average is taken across papers)",
-              transform=ax_c.transAxes, fontsize=7.0, va="bottom", ha="left")
+              "Additive baselines apply to only part of each paper's test set; no average is "
+              "taken across papers (NA: denominator varies by split)",
+              transform=ax_c.transAxes, fontsize=6.6, va="bottom", ha="left")
     ax_c.legend(loc="lower center", ncol=2, bbox_to_anchor=(0.5, 1.06), fontsize=6.2)
     panel_label(ax_c, "c", dx=-0.075, dy=1.28)
     ax_c.annotate("only 01 CPA and 17 SAMS-VAE cover every test condition",
                   xy=(16.3, 102), xytext=(8.0, 124), fontsize=6.0, ha="left",
                   arrowprops=dict(arrowstyle="->", lw=0.6, color=C["black"]))
-    ax_c.text(0.0, -0.64,
-              "02 GEARS is marked NA because its applicable set is 9–15 conditions per split: "
-              "the denominator itself varies between splits.",
-              transform=ax_c.transAxes, fontsize=5.9, color=C["verm"], ha="left", va="top")
+
     dump(appl, "fig2_c")
 
     # ---------------- panel d : three events ------------------------------------------
@@ -653,21 +650,37 @@ def fig3() -> None:
 
     strict = members(t03a, "実施あり（結果付き）")                    # 6 papers
     broad = members(t03b, "(b) 何らかの『加法的』基準を持つ論文")      # 10 papers
-    mis = members(t03b, "うち定義が加法でない（取り違え）")
-    unk = members(t03b, "うち定義を特定できない（未確認）")
+    # Phase 7 re-count. The Phase 5 table merges three different situations into
+    # "mis-specified"; they have different consequences, so they are drawn separately here.
+    #   - 11 TxPert is additive in form but EXTENDED by imputing unobserved singles; that is not
+    #     a mis-definition, and the imputation turns out to help the baseline (Results 4).
+    #   - 09 scLong's "ALM" has no definition in the paper, supplement or released code, so it
+    #     moves to "could not be determined": we do not assert that it is wrong.
+    EXTENDED = {"11"}          # additive in form, extended by imputation
+    UNDETERMINED_EXTRA = {"09"}  # merged into "could not be determined"
+    mis_raw = members(t03b, "うち定義が加法でない（取り違え）")
+    unk_raw = members(t03b, "うち定義を特定できない（未確認）")
+    mis = mis_raw - EXTENDED - UNDETERMINED_EXTRA
+    ext = mis_raw & EXTENDED
+    unk = unk_raw | (mis_raw & UNDETERMINED_EXTRA)
+    assert len(mis) == 3 and len(ext) == 1 and len(unk) == 3, (mis, ext, unk)
     stacks = {}
     for name, base in [("Reported an additive\ncomparison with results\n(6 / 17)", strict),
                        ("Has some “additive”\nbaseline anywhere\n(10 / 17)", broad)]:
-        ok = base - mis - unk
+        ok = base - mis - ext - unk
         stacks[name] = dict(correct=len(ok), misdefined=len(base & mis),
+                            extended=len(base & ext),
                             unidentifiable=len(base & unk), none=17 - len(base),
                             correct_members=";".join(sorted(ok)),
                             misdefined_members=";".join(sorted(base & mis)),
+                            extended_members=";".join(sorted(base & ext)),
                             unidentifiable_members=";".join(sorted(base & unk)))
     names = list(stacks)
-    segs = [("correct", "Definition is genuinely additive", C["green"], ""),
-            ("misdefined", "Definition is not additive (mis-specified)", C["verm"], "xx"),
-            ("unidentifiable", "Definition could not be identified", C["orange"], "\\\\"),
+    segs = [("correct", "A sum of single effects over the control", C["green"], ""),
+            ("misdefined", "Not a sum in expression space (a mean; a sum\n"
+                           "of embeddings; one guide orientation only)", C["verm"], "xx"),
+            ("extended", "A sum, extended by imputing unobserved singles", C["sky"], "//"),
+            ("unidentifiable", "Definition could not be determined", C["orange"], "\\\\"),
             ("none", "No additive baseline", C["lgrey"], "..")]
     bottom = np.zeros(len(names))
     for key, lab, col, hat in segs:
@@ -684,12 +697,15 @@ def fig3() -> None:
     ax_a.set_xticklabels(names, fontsize=5.8)
     ax_a.set_ylabel("papers (denominator = 17)")
     ax_a.set_ylim(0, 17.8)
-    ax_a.set_title("Did the paper have an additive baseline,\nand was it defined additively?",
+    ax_a.set_title("What the original studies called\nan additive baseline",
                    loc="left", fontsize=7.0)
-    ax_a.legend(loc="upper left", bbox_to_anchor=(-0.22, -0.42), fontsize=5.8)
+    ax_a.legend(loc="upper left", bbox_to_anchor=(-0.28, -0.44), fontsize=5.4,
+                handlelength=1.4, labelspacing=0.55, borderpad=0.4)
     panel_label(ax_a, "a", dx=-0.28, dy=1.22)
-    ax_a.text(-0.22, -1.02,
-              "The count is 6 / 17 or 10 / 17 depending on\nthe definition used; both are shown here.",
+    ax_a.text(-0.28, -1.40,
+              "6 / 17 or 10 / 17 depending on the definition used;\n"
+              "both are shown. Three of the ten could not be\n"
+              "determined and are NOT counted as mis-specified.",
               transform=ax_a.transAxes, ha="left", va="top", fontsize=5.9,
               bbox=dict(boxstyle="round,pad=0.25", facecolor=C["yellow"],
                         edgecolor=C["black"], linewidth=0.5))
@@ -731,7 +747,7 @@ def fig3() -> None:
         ax_b.bar([xi], [v], 0.62, color="none", edgecolor=C["black"], linewidth=0.0, hatch=h)
     ax_b.axhline(1.0, color=C["black"], lw=0.8)
     ax_b.axhline(0.90, color=C["purple"], lw=0.9, ls=(0, (4, 2)))
-    ax_b.text(-0.4, 0.862, "pre-registered threshold 0.90", ha="left", va="bottom",
+    ax_b.text(-0.4, 0.862, "threshold 0.90, set in advance", ha="left", va="bottom",
               fontsize=5.9, color=C["purple"])
     ax_b.text(len(bdf) - 0.4, 1.003, "No-Change equals the original method", ha="right",
               va="bottom", fontsize=5.9)
@@ -785,7 +801,7 @@ def fig3() -> None:
     ax_c.set_title("Ablation items across the 17 papers: no paper ablated the component\n"
                    "that creates non-additivity (0 of the 16 papers it applies to)",
                    loc="left", fontsize=7.0)
-    panel_label(ax_c, "c", dx=-0.46, dy=1.18)
+    panel_label(ax_c, "c", dx=-0.46, dy=1.30)
     dump(abl[["item", "item_en", "applicable", "done", "rate", "実施なし", "未確認", "該当しない"]],
          "fig3_c")
 
@@ -876,7 +892,7 @@ def fig5() -> None:
     ax_a.set_xticks(x)
     ax_a.set_xticklabels([l for _, l in quants], fontsize=6.0)
     ax_a.set_ylim(0, 1.08)
-    ax_a.set_ylabel("split-half reliability\n(median Pearson, bars = 5–95%)")
+    ax_a.set_ylabel("reliability between cell half-samples\n(median Pearson, bars = 5–95%)")
     ax_a.set_title("The non-additive effect is the least\nreliable quantity",
                    loc="left", fontsize=7.0, pad=16)
     ax_a.legend(loc="lower center", ncol=2, fontsize=6.0, bbox_to_anchor=(0.5, 1.01))
@@ -907,7 +923,7 @@ def fig5() -> None:
     ax_b.set_xticks([5, 10, 20, 50, 100, 200, 500])
     ax_b.set_xticklabels(["5", "10", "20", "50", "100", "200", "500"])
     ax_b.set_xlabel("cells per condition (down-sampled)")
-    ax_b.set_ylabel("reliability between two\nindependent half-samples")
+    ax_b.set_ylabel("reliability between two half-samples\nof the same cells")
     ax_b.set_ylim(0, 1.40)
     ax_b.set_yticks([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax_b.set_title("More cells buy reliability for main\neffects long before ε",
@@ -1235,7 +1251,7 @@ def fig6() -> None:
     ax_d1.set_ylabel("MSE, all genes ($\\times10^{-3}$)\nAdditive-Regression", fontsize=6.4)
     ax_d1.set_ylim(0, 2.30)
     ax_d1.set_title("Holding the number of combinations fixed, the shape alone moves\n"
-                    "MSE by 7–17%: spread \u2248 random, both better than hub  (red label =\n"
+                    "MSE by 7–17%: spread \u2248 random, both better than hub  (orange label =\n"
                     "hub − spread as a % of the Additive-Single MSE; * = CI excludes 0)",
                     loc="left", fontsize=6.8)
     ax_d1.legend(loc="upper right", ncol=3, fontsize=5.8)

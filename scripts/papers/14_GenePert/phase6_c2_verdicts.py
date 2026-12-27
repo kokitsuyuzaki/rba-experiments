@@ -4,7 +4,7 @@ Verdict rule (identical to Phase 3, results/14_GenePert/claims.tsv):
   sig = original_better       -> 優位性維持 if the additive model is ALSO worse than B* (best reproduced
                                  comparison method = GenePert GPT-3.5 of the same arm), else 優位性縮小
   sig = additive_better       -> 逆転
-  sig = no_clear_difference   -> 明確な差なし   ("同等" is never written: no TOST margin was pre-registered)
+  sig = no_clear_difference   -> 明確な差なし   ("同等" is never written: no TOST margin was specified in advance)
 Overall per additive model: the single label if both metrics agree, else 評価尺度によって異なる.
 E3 strict: overall == 逆転 AND the applicable subset covers >= 95% of the claim's evaluation unit
   (Table 3 doubles, n_total), the rule Phase 5 applied (129/131 covers, 91/131 does not).

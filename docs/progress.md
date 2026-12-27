@@ -1,6 +1,6 @@
 # Progress
 
-最終更新: 2026-12-27
+最終更新: 2026-12-27（Phase 7）
 
 | Phase | 状態 | 報告書 |
 |---|---|---|
@@ -14,14 +14,18 @@
 | 4D Noise Ceiling Audit | **完了（レビュー待ち）** | `docs/phase4d_noise_ceiling.md`, `notebooks/21_NoiseCeiling.ipynb` |
 | 4E Learning Curve・シミュレーション | **完了（レビュー待ち）** | `docs/phase4e_learning_curve.md`, `notebooks/22_LearningCurve.ipynb`, `notebooks/23_Simulation.ipynb` |
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
-| 6 最終検証・論文化 | **完了（レビュー待ち）** | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
+| 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
+| 7 投稿前最終修正 | **完了（レビュー待ち）** | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
 
 ## 現在の状況
-- 実験計画 **v0.4.1**（Phase 4 の事前登録を §9.1–§9.6 に追加済み）。17 論文すべてで Phase 2–6 を完了。
-- **Phase 6 完了（2026-12-27）**。追加実験 C1–C3（すべて CPU）、Phase 2–5 の最終修正、英文原稿、主図 6 枚、
-  補足表 21 本を作成した。報告は `docs/phase6_final_report.md`、詳細は `docs/phase6/` 以下の 10 本。
-  `pytest -q tests/` は **140 passed**（既存 76 + Phase 6 の 64）。**ChatGPT のレビュー待ち。**
-- Phase 4 以降で新たに使用した GPU は **0 時間**（すべて CPU）。
+- 実験計画 **v0.4.1**（Phase 4 の事前登録を §9.1–§9.6 に追加済み）。17 論文すべてで Phase 2–7 を完了。
+- **Phase 7 完了（2026-12-27）**。ChatGPT が指摘した 9 項目（§2.1–§2.9）の修正、原稿のブラッシュアップ、
+  Main Figure 1–6 の目視確認と修正、Supplementary Figures 18 枚の選定、書誌 65 件の照合、
+  投稿先候補 6 誌の調査、投稿用ファイル一式（docx / pdf / xlsx / supplementary_figures.pdf）の作成を行った。
+  報告は `docs/phase7_final_report.md`、訂正履歴は `docs/revision_notes.md` §M。**ChatGPT のレビュー待ち。**
+- **Phase 7 では新たな大規模計算・モデル開発を行っていない。** 追加 GPU 時間 0。
+  実行したのは `notebooks/18_MetricAudit.ipynb` の CPU 再実行のみ。
+- **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。
 - GPU 占有時間の実績: 65 ジョブ・**259.9 時間**（内訳は `docs/phase2_report.md` §2）。
@@ -45,21 +49,35 @@
 - ~~Phase 5 で見つかった本研究自身の記載の食い違い 2 件~~ → **Phase 6 §3.1 で解決。②「02 GEARS の正規化 MSE を再現できない」は本研究の再計算の誤りであり、旧報告値 0.220115 / 0.078104 / 0.059194 は正しかった。この主張は撤回した**（`docs/revision_notes.md` §E、`docs/phase6/gears_normalized_mse.md`）。
 - U10（遺伝子加法では表せない成分）→ **Phase 6 §3.4 で定量を確定。「約 13%」は縮約推定量間の交差評価スコア差であり、厳密な直交分解は 77.70% / 22.30% である**。両者は恒等式 0.2230 × 0.5995 = 0.1337 で結ばれる。**新規モデルの開発には着手していない**（CLAUDE.md §1）。
 - **Phase 4C の CI が狭すぎた**（Phase 6 §3.3）: 組合せをクラスタとすると CI 幅が最大 2.2 倍になる。主要所見（14/14 変種で CI 上限 < 0）は保たれる。
-- **Notebook の通し再実行は未実施**（GPU と長時間の計算が必要なため、Phase 6 の範囲では実施できなかった）。
+- **GPU を要する Notebook の通し再実行は依然として未実施**（指示により実施しない範囲）。
   静的検査は実施済み: 24 本すべてでコードセルが構文上有効、実行順が上から下、kernel が記録されている。
-  ただし **`notebooks/18_MetricAudit.ipynb` の DE 軸セル 3 件が実行記録・出力なしで commit されている**
-  （集計自体は `results/phase4/metric_audit/` にあり、原稿の数値の出典もそちら）。
-- `docs/literature_audit.md` §7 の書誌 2 件（Systema・scELMo の出版年）が Crossref と不一致。**未修正**。
+  ~~`notebooks/18_MetricAudit.ipynb` の DE 軸セル 3 件が未実行~~
+  → **Phase 7 で CPU 再実行して解決**（`docs/phase7/notebook_rerun.md`）。
+  再実行前後で `rank_changes.tsv.gz` ほかの**非圧縮内容のハッシュが一致**し、原稿の数値
+  （231,678 行・16 論文・12.14%・11.32%）は変わらなかった。
+- ~~`docs/literature_audit.md` §7 の書誌 2 件（Systema・scELMo の出版年）が Crossref と不一致~~
+  → **Phase 7 で照合・修正**（`docs/phase7/references_fixes.md`）。
 
 ## 次に必要な判断
-`docs/phase6_final_report.md` §7。要点:
-1. **Notebook の通し再実行**を行うか（GPU 時間の追加承認が必要）。
-2. `docs/literature_audit.md` の書誌 2 件（Systema・scELMo の年）を Crossref に合わせて修正してよいか。
-3. **題名**: 候補 2「Beyond Model Complexity: A Retrospective Benchmark Audit of Combinatorial Genetic Perturbation Prediction」を採用した。変更の要否。
-4. **RBA という名称を使い続けるか。** 研究形式としての新規性は主張できない（別分野に実質同一設計の Ferrari Dacrema et al. 2019 がある）が、記述上の名称としては問題ないと考える。
-5. AWS 費用の後始末（EBS 縮小 → S3 退避 → インスタンス終了）に着手してよいか。各操作は実施時に改めて承認が必要。
+`docs/phase7_final_report.md` §8。要点:
 
-**次の作業は ChatGPT による原稿および実験結果のレビューである。** Claude Code は Phase 6 の指示範囲を完了して停止した。
+1. **投稿先の決定。** `docs/journal_candidates.md` に 6 誌（+ 参考 1 誌）を調査した。
+   **本段階では確定しておらず、特定誌に合わせた大幅な変更も行っていない。**
+   最大の障害は語数: 本文約 10,300 語に対し Nature Methods の Analysis は 3,000 語（裁量 5,000 語）。
+   語数制限の無い Genome Biology / PLOS Computational Biology / eLife なら圧縮は不要。
+2. **出版社サイトの自動取得が広く拒否された**ため（nature.com・biomedcentral.com は 503、
+   cell.com・plos.org は 403）、Nature 系・BMC 系の情報は Wayback Machine のスナップショット
+   （出版社自身のページ、日付併記）に依拠している。投稿前に本人による一次確認が必要。
+3. **著者名・所属・謝辞・利益相反・Funding はプレースホルダーのまま。** 記入が必要。
+4. **Abstract が 295 語**で、指示の目安 250 語をやや超えている。さらに削るか、
+   語数制限の緩い誌を選ぶかの判断。
+5. AWS 費用の後始末（EBS 縮小 → S3 退避 → インスタンス終了）に着手してよいか。
+   **各操作は実施時に改めて承認が必要**（memory: rba-aws-cost-exit-plan）。
+
+### Phase 6 からの持ち越しで Phase 7 中に解決したもの
+- 題名は候補 2 を採用（Phase 7 指示で維持が確認された）。
+- RBA という名称は維持（Phase 7 指示で確認）。**研究形式そのものの新規性は主張しない**ことを本文に反映した。
+- 書誌 2 件（Systema・scELMo）は Phase 7 で照合・修正した。
 
 ## 論文別状況
 `docs/progress_table.md`、`docs/audits/NN_<Method>.md`、`results/NN_<Method>/status.json`。

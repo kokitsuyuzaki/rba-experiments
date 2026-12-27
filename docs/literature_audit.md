@@ -165,9 +165,20 @@ Phase 1 で 4 つの採用基準により調査した。結果と採否案は `d
 採用推奨: scLAMBDA, biolord（特殊例）, GenePert, scGenePT, SAMS-VAE。保留: SC-MAMBA2。情報不足: scELMo, GeneMamba。除外: GenBio FM 論文, GPerturb。
 **2026-12-10 ユーザー承認により、採用推奨 5 件と SC-MAMBA2 の計 6 件を正式採用（コホート 17）。** scELMo, GeneMamba, GenBio FM 論文, GPerturb は採用しない。
 
-関連する批判的ベンチマーク研究（監査対象ではなく文脈資料）: Ahlmann-Eltze et al. 2025; Csendes et al. 2025 BMC Genomics;
-PertEval-scFM; Systema (Nat Biotechnol 2025); "Deep learning perturbation models can outperform baselines on calibrated metrics"
-(Nat Biotechnol 2026); Diversity by Design (arXiv 2506.22641)。書誌の一部は未確認（04, 05 §19）。
+関連する批判的ベンチマーク研究（監査対象ではなく文脈資料）。書誌は 2026-12-27 に Crossref / arXiv API で再照合した
+（Phase 7 §3、`docs/phase7/references_fixes.md`）:
+
+| 文献 | 確定した書誌 | 出典 |
+|---|---|---|
+| Ahlmann-Eltze et al. | Nat Methods 22(8):1657–1661, 2025, doi 10.1038/s41592-025-02772-6 | Crossref |
+| Csendes et al. | BMC Genomics 26(1):393, 2025, doi 10.1186/s12864-025-11600-2 | Crossref |
+| PertEval-scFM | bioRxiv preprint, doi 10.1101/2024.10.02.616248（2024-10-03 投稿）。査読版は未確認 | Crossref |
+| Viñas Torné et al., *Systema* | **Nat Biotechnol 44(6):1050–1059, 2026**, doi 10.1038/s41587-025-02777-8（オンライン公開 2025-08-25、誌面 2026 年 6 月号）。著者 8 名 | Crossref（`published-print` 2026-06、`published-online` 2025-08-25） |
+| "Deep learning perturbation models can outperform baselines on calibrated metrics" | Nat Biotechnol, doi 10.1038/s41587-026-03307-w（オンライン公開 2026-10-01）。巻号頁は 2026-12-27 時点で未付与 | Crossref |
+| *Diversity by Design* (Mejia, Miller, Leblanc, Wang) | arXiv:2506.22641（2025-06-27 投稿）。査読版は未確認 | arXiv API |
+
+旧記載「Systema (Nat Biotechnol 2025)」はオンライン公開年であり、正式な巻号・掲載年は **2026** である（2026-12-27 修正）。
+04, 05 §19 に残る未確認の書誌は本表の対象外。
 
 ## 8. 将来の研究候補（記録のみ）
 - 非線形 decoder が出力空間で実際に非加法成分を生んでいるか（予測の加法残差 vs 真の残差）— 03, 09, 11 §19。

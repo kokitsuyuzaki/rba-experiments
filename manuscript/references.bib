@@ -1,9 +1,13 @@
 % references.bib -- Retrospective Benchmark Audit (RBA)
 % Every entry below was checked against Crossref (api.crossref.org/works/<DOI>),
-% DataCite (api.datacite.org, arXiv DOIs), the arXiv API or the publisher page on 2026-12-27.
+% DataCite (api.datacite.org, arXiv DOIs), the arXiv API, the bioRxiv/openRxiv API,
+% PubMed E-utilities, zbMATH Open, OpenAlex or the publisher page.
 % Title, author list, year, venue and DOI were all matched. Entries that could not be
 % confirmed are NOT included here; they are listed as 'unconfirmed' in
-% docs/phase6/references_verification.tsv.
+% docs/phase7/references_verification.tsv.
+% Last full re-check: 2026-12-27 (Phase 7 §3; see docs/phase7/references_fixes.md).
+% Phase 6 record (superseded): docs/phase6/references_verification.tsv,
+% docs/phase6/references_notes.md.
 
 % ============================================================================
 % (A) Audited cohort: 17 original papers on transcriptome prediction for multi-gene perturbation
@@ -134,7 +138,22 @@
   year      = {2025},
   doi       = {10.48550/arXiv.2505.14919},
   url       = {https://doi.org/10.48550/arXiv.2505.14919},
-  note      = {Preprint, arXiv:2505.14919}
+  note      = {Preprint, arXiv:2505.14919 v1 (20 May 2025). This is the version audited in this
+               study (docs/literature/11\_TxPert.md). A peer-reviewed version was published in
+               Nature Biotechnology with a different title and author order: txpert\_wenkel\_2026}
+}
+
+@article{txpert_wenkel_2026,
+  author    = {Wenkel, Frederik and Tu, Wilson and Masschelein, Cassandra and Shirzad, Hamed and Hodgson, Liam and Bendidi, Ihab and Eastwood, Cian and Whitfield, Shawn T. and Russell, Craig and El Mesbahi, Yassir and Ding, Jiarui and Fay, Marta M. and Earnshaw, Berton and Noutahi, Emmanuel and Denton, Alisandra K.},
+  title     = {{TxPert: using multiple knowledge graphs for prediction of transcriptomic perturbation effects}},
+  journal   = {Nature Biotechnology},
+  year      = {2026},
+  doi       = {10.1038/s41587-026-03113-4},
+  url       = {https://doi.org/10.1038/s41587-026-03113-4},
+  note      = {Published online 1 May 2026; no volume/issue/page numbers assigned as of
+               2026-12-27 (Crossref, PubMed PMID 42067667). Peer-reviewed version of
+               arXiv:2505.14919 (txpert\_wenkel\_2025); the title and the author order differ
+               from the preprint. The audit in this study used the preprint}
 }
 
 @article{sclambda_wang_2024,
@@ -362,14 +381,18 @@
   note      = {Preprint}
 }
 
-@article{perturbench_wu_2024,
+@inproceedings{perturbench_wu_2025,
   author    = {Wu, Yan and Wershof, Esther and Schmon, Sebastian M. and Nassar, Marcel and Osi{\'n}ski, B{\l}a{\.z}ej and Eksi, Ridvan and Yan, Zichao and Stark, Rory and Zhang, Kun and Graepel, Thore},
   title     = {{PerturBench: Benchmarking Machine Learning Models for Cellular Perturbation Analysis}},
-  journal   = {arXiv},
-  year      = {2024},
-  doi       = {10.48550/arXiv.2408.10609},
-  url       = {https://doi.org/10.48550/arXiv.2408.10609},
-  note      = {Preprint, arXiv:2408.10609}
+  booktitle = {Advances in Neural Information Processing Systems 38 (NeurIPS 2025)},
+  pages     = {106937--106977},
+  year      = {2025},
+  publisher = {Neural Information Processing Systems Foundation, Inc.},
+  doi       = {10.52202/085713-3225},
+  url       = {https://doi.org/10.52202/085713-3225},
+  note      = {Preprint: arXiv:2408.10609 (20 Aug 2024, last revised 24 Oct 2025),
+               doi 10.48550/arXiv.2408.10609. Key renamed from perturbench\_wu\_2024 in Phase 7
+               when the peer-reviewed version was found}
 }
 
 @article{csendes_2025,
@@ -438,6 +461,21 @@
   doi       = {10.64898/2026.02.18.706454},
   url       = {https://doi.org/10.64898/2026.02.18.706454},
   note      = {Preprint}
+}
+
+@article{systema_vinas_2026,
+  author    = {Vi{\~n}as Torn{\'e}, Ramon and Wiatrak, Maciej and Piran, Zoe and Fan, Shuyang and Jiang, Liangze and Teichmann, Sarah A. and Nitzan, Mor and Brbi{\'c}, Maria},
+  title     = {{Systema: a framework for evaluating genetic perturbation response prediction beyond systematic variation}},
+  journal   = {Nature Biotechnology},
+  volume    = {44},
+  number    = {6},
+  pages     = {1050--1059},
+  year      = {2026},
+  doi       = {10.1038/s41587-025-02777-8},
+  url       = {https://doi.org/10.1038/s41587-025-02777-8},
+  note      = {Published online 25 Aug 2025; print issue June 2026 (Crossref published-print).
+               Cited as "Nat Biotechnol 2025" in some of our own earlier notes -- that is the
+               online-publication year. Not read in full}
 }
 
 @article{celloracle_kamimoto_2023,
@@ -623,6 +661,25 @@
   url       = {https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}
 }
 
+@article{holm_1979,
+  author    = {Holm, Sture},
+  title     = {{A simple sequentially rejective multiple test procedure}},
+  journal   = {Scandinavian Journal of Statistics},
+  volume    = {6},
+  pages     = {65--70},
+  year      = {1979},
+  url       = {https://zbmath.org/3624650},
+  note      = {No DOI exists for this article: Crossref holds no content for this journal
+               (ISSN 0303-6898) from 1979 (journals/0303-6898/works, 1979 window: 0 results,
+               checked 2026-12-27). Author, title, journal, volume, page range and year were
+               confirmed from two independent bibliographic databases: zbMATH Open
+               (Zbl 0402.62058, document 3624650, "Scand. J. Stat., Theory Appl. 6, 65-70 (1979)")
+               and OpenAlex (W2121044470). The issue number and the JSTOR stable URL are widely
+               quoted as 6(2) and jstor.org/stable/4615733 but could NOT be confirmed from an
+               authoritative source (JSTOR returns a bot-challenge page to anonymous clients,
+               and so does its Wayback snapshot), so neither is stated here}
+}
+
 @article{tost_schuirmann_1987,
   author    = {Schuirmann, Donald J.},
   title     = {{A comparison of the Two One-Sided Tests Procedure and the Power Approach for assessing the equivalence of average bioavailability}},
@@ -695,16 +752,26 @@
   year         = {2026},
   eprint       = {2608.26170},
   archivePrefix= {arXiv},
-  note         = {事前登録した外部評価。共通条件型で、多重摂動と加法ベースラインは扱っていない（要旨で確認）}
+  note         = {事前登録した外部評価。共通条件型で、多重摂動と加法ベースラインは扱っていない（要旨で確認）。
+                  arXiv レコード（2026-07-21 投稿、2026-12-04 更新）の comment 欄に
+                  "Accepted as a full paper at the 42nd ACM/SIGAPP Symposium on Applied Computing (SAC '27)"
+                  とあるが、**会議録はまだ出版されておらず（Crossref に該当レコード無し、2026-12-27 照会）
+                  採択の事実も arXiv の著者記載以外では未確認**}
 }
 
-@misc{pineau2021reproducibility,
+@article{pineau2021reproducibility,
   author       = {Pineau, Joelle and Vincent-Lamarre, Philippe and Sinha, Koustuv and Larivi{\`e}re, Vincent and Beygelzimer, Alina and d'Alch{\'e}-Buc, Florence and Fox, Emily and Larochelle, Hugo},
   title        = {Improving Reproducibility in Machine Learning Research (A Report from the {NeurIPS} 2019 Reproducibility Program)},
-  year         = {2020},
+  journal      = {Journal of Machine Learning Research},
+  volume       = {22},
+  number       = {164},
+  pages        = {1--20},
+  year         = {2021},
   eprint       = {2003.12206},
   archivePrefix= {arXiv},
-  note         = {Journal of Machine Learning Research 22 (2021), paper 20-303 として掲載。JMLR は DOI を持たない。ページ番号は未確認}
+  url          = {https://www.jmlr.org/papers/v22/20-303.html},
+  note         = {JMLR assigns no DOI. Volume, paper number, pages and year confirmed on
+                  jmlr.org/papers/v22/20-303.html (2026-12-27). Preprint: arXiv:2003.12206}
 }
 
 @article{kapoor2023leakage,
@@ -757,5 +824,8 @@
   year         = {2026},
   eprint       = {2602.16696},
   archivePrefix= {arXiv},
-  note         = {本文未読}
+  note         = {本文未読。arXiv:2602.16696（2026-02-18 投稿、2026-11-06 更新）。
+                  同題・同著者の bioRxiv プレプリントも存在する（doi 10.64898/2026.02.11.705358、
+                  2026-02-13 投稿、v2 2026-11-10）。**査読版は未出版**（bioRxiv API の published は NA、
+                  arXiv の journal\_ref は空、2026-12-27 照会）}
 }

@@ -18,5 +18,5 @@ S7b	Non-additive skill score per variant, with clustered intervals	14	results/ph
 S7c	Own-single reference: scLAMBDA, both references on identical conditions	24	results/phase6/nonadditive/o4_sclambda_a_vs_b.tsv
 S8	Low-rankness: exact orthogonal decomposition and out-of-sample scores	9	results/phase6/lowrank/lowrank_insample_vs_outofsample.tsv
 S9	Noise floor and ceiling versus method performance	68	results/phase4/noise_ceiling/ceiling_vs_methods_summary.tsv
-S10	Claim-evidence matrix: every number in the manuscript and its source	68	docs/claim_evidence_matrix.tsv
+S10	Claim-evidence matrix: every number in the manuscript and its source	77	docs/claim_evidence_matrix.tsv
 S11	GEARS normalised MSE: evaluation-unit terminology	15	results/phase6/02_GEARS/unit_terminology.tsv

@@ -398,13 +398,23 @@ def test30_bibliography_keys_are_unique():
 
 
 def test31_verification_table_records_a_status_for_every_bib_entry():
+    """Phase 7 の照合表が現行。Phase 6 の表は履歴として残すが、現行の .bib と照合するのはこちら。"""
+    df = _read_tsv("docs/phase7/references_verification.tsv")
+    assert set(df["verdict"]) <= {"confirmed", "confirmed_no_doi", "unconfirmed"}
+    keys = _bib_keys()
+    listed = set(df["key"])
+    assert not (listed - keys), f"照合表にあって .bib に無い: {sorted(listed - keys)}"
+    assert not (keys - listed), f".bib にあって照合表に無い: {sorted(keys - listed)}"
+
+
+def test31b_the_phase6_verification_table_is_kept_as_history():
+    """Phase 6 の表は Phase 7 に置き換わったが、当時の判断を残すため削除しない。"""
     df = _read_tsv("docs/phase6/references_verification.tsv")
     assert "status" in df.columns
     assert set(df["status"]) <= {"confirmed", "mismatch_with_registry", "unconfirmed"}
-    confirmed = df[df["status"] == "confirmed"]
-    keys = _bib_keys()
-    not_in_bib = sorted(set(confirmed["bibkey"]) - keys)
-    assert not not_in_bib, f"confirmed なのに .bib に無い: {not_in_bib}"
+    # Phase 7 で改名・追加されたキーがあるので、現行の .bib との一致は要求しない。
+    superseded = sorted(set(df[df["status"] == "confirmed"]["bibkey"]) - _bib_keys())
+    assert superseded == ["perturbench_wu_2024"], superseded
 
 
 def test32_unconfirmed_references_are_not_in_the_bibliography():
@@ -451,16 +461,26 @@ def test33_manuscript_never_uses_forbidden_phrasing_affirmatively(phrase: str):
         )
 
 
+def _plain(text: str) -> str:
+    """強調記号と改行を落として、字面ではなく内容で照合できるようにする。"""
+    return " ".join(text.replace("**", "").replace("*", "").split())
+
+
 def test34_manuscript_states_what_the_study_does_not_show():
-    """「加法モデルが常に最良」等と読まれないための打ち消しが本文にあること。"""
-    text = MS.read_text()
-    assert "does **not** show that additive models are always best" in text
-    assert "complex models" in text and "future value" in text
+    """「加法モデルが常に最良」等と読まれないための打ち消しが本文にあること。
+
+    文面は推敲で変わるので、強調記号と改行を無視して内容で照合する。
+    """
+    text = _plain(MS.read_text())
+    assert "not show that additive models are always best" in text
+    assert "complex models have no future value" in text
 
 
 def test35_manuscript_states_the_single_dataset_limitation():
-    text = MS.read_text()
-    assert "not 17 independent biological validations" in text
+    """17 本を独立した生物学的検証として扱っていないことが明記されていること。"""
+    text = _plain(MS.read_text())
+    assert "17 benchmark designs applied to one experiment" in text
+    assert "rather than 17 independent validations" in text
 
 
 # --------------------------------------------------------------------------
@@ -674,18 +694,20 @@ def test49_every_notebook_parses_and_runs_top_to_bottom():
     assert not problems, problems
 
 
-def test50_the_unexecuted_metric_audit_cells_have_their_outputs_on_disk():
-    """18_MetricAudit の DE 軸セル 3 件は保存時に実行記録が無い。
+def test50_the_metric_audit_notebook_runs_top_to_bottom_with_its_outputs_on_disk():
+    """Phase 7 で 18_MetricAudit を CPU 再実行し、DE 軸セル 3 件の未実行を解消した。
 
-    これは記録しておくべき瑕疵だが、そのセルが作る集計そのものは results/ に存在し、
-    本文が引用している数値はそちらを出典にしている。両方を固定する。
+    このテストは逆戻りを防ぐ。未実行セルが再び現れたら落ちる。あわせて、そのセルが作る
+    集計が results/ に存在することも固定する（本文の数値の出典はそちら）。
     """
     import json
 
     doc = json.loads((ROOT / "notebooks" / "18_MetricAudit.ipynb").read_text())
     code = [c for c in doc["cells"] if c["cell_type"] == "code"]
     unexecuted = [i for i, c in enumerate(code) if not c.get("execution_count")]
-    assert len(unexecuted) == 3, f"未実行セルの数が変わった: {unexecuted}"
+    assert not unexecuted, f"未実行のコードセルが残っている: {unexecuted}"
+    counts = [c["execution_count"] for c in code]
+    assert counts == list(range(1, len(code) + 1)), "実行番号が 1..N の連番でない（通し実行の記録ではない）"
     for name in (
         "primary_axis_index.tsv",
         "primary_axis_reaggregation.tsv",

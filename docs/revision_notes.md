@@ -306,3 +306,200 @@ Phase 4C §6.3/§6.4 と合わせ **17 本中 12 本**で (b) を計算できた
 
 **未確認**: アブレーション側ハイパーパラメータの再最適化は未実施（範囲外と事前に宣言）、GPU 実行での値、
 ABL3b の seed 間変動。one-hot 版は未観測摂動を表現できないため適用不能。
+
+---
+
+## M. Phase 7（投稿前最終修正、2026-12-27）— 主張・数値・分母の訂正履歴
+
+ChatGPT によるコミット `17bc1fc` のレビュー指摘（Phase 7 指示 §2）への対応。
+本節は **修正前 → 修正後** を一行ずつ残すためのもので、各項目の根拠ファイルを併記する。
+図は生成コード（`scripts/phase6/make_figures.py`）を変更して作り直した。画像の手作業加工は行っていない。
+
+### M.1 Abstract の E3 件数が逆（指示 §2.1）
+
+| | 修正前 | 修正後 | 根拠 |
+|---|---|---|---|
+| E3 厳格 Additive-Single | 1 / 16 | **0 / 16** | `results/phase6/t10_three_events_final.tsv` |
+| E3 厳格 Additive-Regression | 0 / 16 | **1 / 16** | 同上 |
+
+Abstract は「Single, Regression」の順で "1 of 16 and 0 of 16" と書いており、モデルと件数の対応が
+入れ替わっていた。`t10_three_events_final.tsv` を直接読んで両方向を確認した。
+E3 広義（6/16, 9/16）、E1（7/17, 10/17）、E2（9/17, 10/17）、E2_all_rerun（4/17, 4/17）は変更なし。
+
+あわせて、Abstract・Results・Discussion・Figure 2d・Table 2 で、次の 4 つを別の量として書き分けた
+（以前は E3 の数が (c)(d) の意味で読まれうる書き方だった）:
+
+- (a) 加法モデルが原著手法より優れていた件数 → E1
+- (b) 評価できた比較手法群の中で加法モデルが最良だった件数 → E2（および全比較手法を再実行できた部分集合 E2_all_rerun）
+- (c) 原著の主張をカバーできた件数 → Figure 2c の適用率、および判定不能 5 件
+- (d) 原著の特定の主張が支持されなくなった件数 → E3 厳格
+
+### M.2 「原著手法が有意に優れていた事例は無い」は不正確（指示 §2.2）
+
+修正前: "In no study was the original method significantly better than either additive baseline."
+
+これは **論文単位の総合判定** としては正しい（`results/phase5/t06_significance_direction.tsv`:
+原著手法が有意に良い = 0 / 17、両モデルとも）が、**個別の評価尺度では誤り**。
+全 `results/*/claims.tsv` を走査した結果（13 論文が `sig_direction` 列を持つ。01_CPA と 05_scFoundation は
+別スキーマで、原著手法が良い行は無い）:
+
+| sig_direction | 行数 |
+|---|---|
+| additive_better | 167 |
+| no_clear_difference | 24 |
+| **original_better** | **17** |
+| no_applicable | 16 |
+| （判定不能） | 8 |
+| 合計 | 232 |
+
+`original_better` の 17 行は **2 論文** に集中する:
+
+- **12 scLAMBDA**: w2_hvg ×4, w2_deg ×2, rmse_magnitude ×4, rmse_model_fit ×2, rmse_similarity ×2。
+  w2_hvg で 13.2589 対 Additive-Single 16.8876、差 3.6286、95% CI [3.5119, 3.7454]。
+  → 判定を「明確な差なし」から **「評価尺度によって異なる」** に変更した。
+- **14 GenePert**: rmse ×2, corr ×1。Norman の rmse（二重摂動）で 3.7296 対 Additive-Single 4.1646、
+  差 0.4350、CI [0.0491, 0.7937]。他の 2 行は Wessels で「判定不能（再現不能）」。
+
+新規に Results 3 に小節 "Where the original methods do win" を追加し、
+「claim 単位の表を作れた 13 論文のうち 2 論文、232 行中 17 行」という分母つきで報告した。
+**03 AttentionPert は原著手法の勝ちではない**（`sig_direction` の内訳は no_applicable 16,
+additive_better 6, no_clear_difference 2）。これは「逆転」と「明確な差なし」の間であり、
+加法モデルが負けた事例として数えてはならない。この区別も本文に明記した。
+
+### M.3 Metric Audit の分母が 16 / 17 で混在（指示 §2.3）
+
+`results/phase4/metric_audit/rank_changes.tsv.gz` の `paper_id` は {1–10, 12–17} = **16 論文**。
+**11 TxPert は実行できなかったため不在。** 修正前の本文・キャプションは「all 17 studies」と書いていた。
+
+| 集計 | 行数 | 逆転 | 率 |
+|---|---|---|---|
+| ファイル全体（フィルタ無し） | 231,678 | 28,136 | **12.14%** |
+| Figure 3d が使う部分（`agg_stat=="mean"` かつ `subgroup=="__pooled__"`） | 48,567 | 5,497 | **11.32%** |
+
+修正前は 2 つの分母を混ぜて「12.1%」だけを示していた。修正後は Abstract・Results（M1 段落）・
+Discussion の仮説表・Table 2 項目 8・Figure 3d キャプションのすべてで
+**両方の分母を明示し、「all 16 studies for which it is defined」** と書いた。
+判定不能の理由（TxPert は公式実装を動かせなかった）も併記した。
+
+### M.4 「3 つの細胞株」は誤り（指示 §2.4）
+
+| | 修正前 | 修正後 |
+|---|---|---|
+| 学習曲線で使った 3 データセット | three cell lines | **three experiments, two cell lines (K562 and THP-1) and three perturbation modalities (CRISPRa, CRISPRi and Cas13d)** |
+
+Norman2019 = K562 CRISPRa、Replogle2020 = **K562** CRISPRi、Wessels2023 = THP-1 Cas13d。
+細胞株は 2 つしかない。本文 1 箇所（旧 547 行）を修正。
+Figure 6a の表は元から細胞株と摂動方式を正しく並べていたため変更不要。
+**監査対象 17 本がすべて Norman2019 を使うという記述は維持した**（Figure 1c, Abstract, Discussion の限界）。
+
+### M.5 加法ベースラインの定義を 6 区分に分解（指示 §2.5）
+
+修正前は `results/phase5/t03b_additive_baseline_definition.tsv` の
+「うち定義が加法でない（取り違え）= 5」をそのまま「mis-defined 5 件」と書いていた。
+この 5 件は性質の異なる 3 種類を混ぜている。Phase 7 で次のように数え直した
+（分母は「何らかの『加法的』基準を持つ」10 / 17 論文）:
+
+| 区分 | 件数 | 論文 | 根拠 |
+|---|---|---|---|
+| (1) 正しく定義されている（対照＋単独効果の和） | 3 | 02 GEARS, 08 Scouter, 15 scGenePT | `t03b` |
+| (2) 単独の**平均** | 1 | 01 CPA | `docs/audits/01_CPA.md` |
+| (4) **埋め込み空間**での加法 | 1 | 14 GenePert | `docs/audits/14_GenePert.md` |
+| (5) 観測値の**集約の仕方が違う**（片方の guide 向きのみ） | 1 | 13 biolord | `docs/phase4b_ablation_audit.md` §2.3 |
+| (3) 加法だが**未観測条件を補完して拡張** | 1 | 11 TxPert | `results/phase6/11_TxPert/` |
+| (6) **定義・実装を確認できない** | 3 | 04 scGPT (LR), 09 scLong (ALM), 17 SAMS-VAE (naive linear) | `docs/audits/09_scLong.md` ほか |
+
+主な訂正:
+
+- **09 scLong の ALM を「誤った加法モデル」と断定しない。** ALM の定義は本文・Supplementary・
+  公開コードのいずれにも無い（`docs/audits/09_scLong.md`）。「確認できない」に移した。
+  報告値 MSE 0.135 と我々の Additive-Single 0.069 の差は記録するが、
+  この差を「定義が間違っているから」と帰属させない。
+- **11 TxPert を「不当に弱いベースライン」と結論づけない。** global mean Δ による補完は、
+  同一条件でゼロ代替と比較すると **ベースラインを改善する**（+0.0431, CI [+0.0147, +0.0715]）。
+- **0.8673 → 0.9176 は評価条件集合の違いを伴う**ので、補完処理の純粋な効果として解釈してはならない。
+  補完規則だけを切り分けるのは上記の対応のある +0.0431 の比較である。この但し書きを本文に明記した。
+- 「mis-defined」の数え直し: **5 → 3**（確認できない 2 件を除外し、TxPert を別区分に移した）。
+
+Figure 3a も 4 区分から **5 区分**に描き直した（`make_figures.py` の `segs`、
+`EXTENDED` / `UNDETERMINED_EXTRA` による再分類。`assert len(mis)==3 and len(ext)==1 and len(unk)==3` で固定）。
+
+### M.6 非加法的効果と測定ノイズの表現を弱めた（指示 §2.6）
+
+| 修正前 | 修正後 |
+|---|---|
+| "Non-additive effects are not noise" | "not accounted for by cell-sampling error alone" |
+| "Measurement noise does not explain the result" | "Cell-sampling error does not account for the residual" |
+| "All remaining signal is in principle predictable" | 削除。代わりに 2 つの留保を明記 |
+
+明記した留保:
+
+1. ここで推定したノイズは主として **同一実験における細胞のサンプリング誤差**である。
+   Norman2019 は単一のプール型スクリーンであり、**独立した生物学的レプリケートが無い。**
+   バッチ・コンストラクト由来の変動は検出限界以下（≤ 0.006）だったが、細胞サンプリング誤差と
+   分離できていない（`results/phase4/noise_ceiling/fig2_batch_and_construct.png`）。
+   したがって本研究の信頼性の値とノイズ床は**楽観的**である。
+2. ノイズ補正後の ‖ε‖² が 131 / 131 で正であることは**点推定の記述**であり、
+   **全 131 組で統計的有意性を確認したことではない。**
+3. **ノイズ床を超える信号があることは、未観測条件からそれを予測できることを保証しない。**
+   ノイズ床は技術的変動・バッチ変動を含んでいない。
+
+Figure 5 の軸ラベルも "reliability between two **independent** half-samples" →
+"reliability between **cell** half-samples" に変更した（「independent」は独立レプリケートと誤読される）。
+
+### M.7 遺伝子加法空間と低ランク構造（指示 §2.7）
+
+Phase 6 の値を採用: 直交分解で **77.70% / 22.30%**、cross-fit スコア差 **0.1337**。
+
+**数式と文章の不一致を修正した。** `scripts/phase6/lowrank_orthogonal_decomposition.py`
+（38–44 行、85–89 行）を読んで確認した実際の定義は次のとおり:
+
+- `M` は **131 × 73** の二値デザイン行列（組み合わせ × 摂動された遺伝子）
+- `Q = Um[:, :71]` は col(M) の正規直交基底、`rank_of_design_M = 71`
+- `Π = QQᵀ` は **組み合わせ軸**に作用する。**発現軸ではない。**
+- 等方性ノイズ下の帰無値は 71 / 131 = **0.5420**（`lowrank_verification.json`）
+
+修正前の本文は部分空間を「発現ベクトル空間における主効果の部分空間」と読める書き方をしていた。
+修正後は E が 131 × 5,045、X が 131 × 73 であることと、部分空間が **col(X)（組み合わせ空間、ランク 71）**
+であることを数式で明示した。あわせて、低ランク近似 / 観測済み条件への縮約 / 未観測条件への予測 を
+区別して書いた（in-sample・cross-fit・held-out を別の量として報告）。**新規モデルの開発は行っていない。**
+
+### M.8 事前登録に関する表現（指示 §2.8）
+
+本計画は **外部の事前登録サービスに登録していない。** したがって "pre-registered" は使わない。
+
+| 修正前 | 修正後 | 件数 |
+|---|---|---|
+| pre-registered | pre-specified analysis plan / pre-specified evaluation criteria / documented before the corresponding analyses | manuscript.md 12 件、supplementary_methods.md 4 件、figure_legends.md 1 件、Figure 3b の図中ラベル 1 件 |
+
+**1 件のみ残した**: `@shoeibi2026prereg` という**他研究**の "pre-registered replication categories" を
+指す箇所。これは当該研究の正しい記述である。
+
+本文に「外部サービスへの登録は行っていない」ことを明記し、計画の改訂履歴（v0.2 で判定基準、
+v0.4.1 で後続の解析を追加）を示して、**追加解析を当初の計画と区別**した。
+
+### M.9 その他の過剰な主張の削除（指示 §2.9）
+
+削除・修正した主張:
+
+- 「すべての原著ベンチマークを完全に再現した」→ 実際は Axis A（実装の出所）と Axis B（結論が再現したか）の
+  2 軸で、両軸とも clean なのは 6 / 17（Figure 2a, 2b）。
+- 「原著と完全に同一条件で比較した」→ 維持できた条件と、できなかった条件を区別して記述。
+- 「加法モデルが原理的にすべての未知遺伝子に適用できない」→ これは**分割の性質**であって、
+  加法モデル一般の性質ではない。その旨を明記。
+- 「既存モデルは遺伝子間相互作用を一切学習していない」→ 削除。
+- 「データを拡充すれば複雑なモデルが必ず勝つ」→ 削除（シミュレーションで勝つのは 111 設定中 24、
+  うち相互作用の学習に相当するのは 1 設定のみ）。
+- 「現在の全ベンチマークで学習曲線が飽和していない」→ 測定した 3 データセットの測定範囲内での記述に限定。
+  範囲外への外挿は行っていないと明記。
+- 「RBA という研究形式自体が新規である」→ 削除。研究形式そのものの新規性は主張しない。
+
+**Additive-Single の適用条件と Additive-Regression の識別可能性を別々に記述した**:
+
+- Additive-Single: 両方の単独摂動**と対照**が学習範囲にあることが必要（実質 `combo_seen2`）。
+- Additive-Regression: 学習デザイン行列において対象行が **OLS 推定可能**であることが必要。
+
+`results/phase5/t04b_applicability_per_paper.tsv` によれば、両者の適用率は **17 論文中 16 論文で一致**する。
+唯一の例外は **08 Scouter**（Single 71/71・0/48・0/6 に対し Regression 71/71・44/48・4/6）。
+初稿では「Regression の方が適用範囲が広く、より多くの判定を覆す」と書いていたが、**これは誤り**。
+Regression がより多くの判定を覆すのは適用範囲が広いからではなく、
+**両方が適用できる条件において、より精度の高い推定量だから**である。この点を訂正した。

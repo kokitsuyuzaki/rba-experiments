@@ -30,3 +30,6 @@ __pycache__/
 .claude/settings.local.json
 .pytest_cache/
 envs/mamba*
+
+# pandoc build intermediates (manuscript.md is the master copy)
+manuscript/.build/

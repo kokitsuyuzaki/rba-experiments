@@ -64,14 +64,17 @@ Additive-Single and Additive-Regression are shown as separate bars throughout; n
 ## Figure 3
 
 **Figure 3 | Three recurring defects in the benchmark designs themselves.**
-**(a)** Whether each paper had an additive baseline, and whether that baseline was actually defined additively.
+**(a)** What each paper called an additive baseline, classified into five categories.
 **The count depends on the definition used — 6 / 17 papers report an additive comparison with results, while
-10 / 17 have some "additive" baseline somewhere in the paper — and both denominators are shown.** Under either
-definition, more papers mis-specify the baseline (3 and 5 respectively, e.g. a *mean* rather than a *sum* of the
-two single-perturbation profiles) than define it correctly (2 and 3).
+10 / 17 have some "additive" baseline somewhere in the paper — and both denominators are shown.** Of the ten,
+three are a sum of single effects over the control (02 GEARS, 08 Scouter, 15 scGenePT); three are demonstrably
+not a sum in expression space (01 CPA takes a *mean*; 14 GenePert sums *embeddings*; 13 biolord uses one guide
+orientation only); one (11 TxPert) is a sum extended by imputing single effects absent from training, which
+helps rather than weakens that baseline (Results 4); and **three (04 scGPT, 09 scLong, 17 SAMS-VAE) could not be
+determined from the paper, its supplement or its released code, and are therefore NOT counted as mis-specified.**
 **(b)** Raw Pearson correlation over all genes cannot separate a No-Change prediction from the paper's own
-method: the ratio is at least 0.98 in all 13 packs for which it could be computed, far above the pre-registered
-0.90 threshold, and in 05 scFoundation and 07 AIDO.Cell No-Change is the better of the two. This is defect M2.
+method: the ratio is at least 0.98 in all 13 packs for which it could be computed, far above the
+0.90 threshold set in advance, and in 05 scFoundation and 07 AIDO.Cell No-Change is the better of the two. This is defect M2.
 The papers' *primary* metrics (MSE or Pearson-delta on the top-20 DE genes) are not affected by this failure.
 **(c)** Eleven ablation items across the 17 papers, as a fraction of the papers each item applies to.
 **No paper ablated the component that creates the non-additivity its method is built to capture
@@ -79,7 +82,13 @@ The papers' *primary* metrics (MSE or Pearson-delta on the top-20 DE genes) are 
 per ablation.
 **(d)** Fraction of method pairs whose order reverses when the paper's primary metric is replaced by another
 metric. The rate is above zero in all 16 audited packs, from 29.2% (01 CPA) to 2.2% (10 PertAdapt); pooled over
-all 231,678 pairs it is 12.1% (28,136 pairs). **This is M1 — the metrics measure different aspects of the
+all 231,678 method-pair comparisons it is 12.1% (28,136). Restricted to the per-paper slice the bars are drawn
+from (mean aggregation, pooled subgroup) the pooled rate is 11.3% (5,497 of 48,567). **11 TxPert is absent from
+both denominators because it could not be run, so the denominator here is 16 papers, not 17. In three further
+packs (06 GeneCompass, 09 scLong, 10 PertAdapt) the study's own method could not be run either, so their bars
+rank only the additive baselines against the reference models; these are the three lowest bars (2.2%–3.0%).
+Over the 13 packs that do contain the study's own method the pooled rate is 12.2% and the range is
+4.0%–29.2%.** **This is M1 — the metrics measure different aspects of the
 prediction — and is not on its own evidence that the papers' metrics are inappropriate.**
 
 ---
@@ -128,11 +137,14 @@ top-20 DE genes ε improves to 0.858. The quantity every non-additive method is 
 reliably measured one.
 **(b)** The same reliability as a function of the number of cells per condition. Main effects pass reliability
 0.9 at a few hundred cells per condition, while ε over all genes is still at 0.57 at 200 cells.
-**(c)** Where the methods sit relative to that noise. On MSE over the top-20 DE genes (left, log axis) the
-additive models sit 10–42× above the noise floor, the papers' own methods 44.6–51.7× and the
-GEARS baselines they compare against 53× and 121×,
-so no method is close to the floor. On correlation (right) the same additive models already attain 96–97% of
-the reliability ceiling on the top-20 DE genes (92% over all genes). **The two metrics therefore support
+**(c)** Where the methods sit relative to that noise. **Only studies whose error could be recomputed on
+the conditions the floor is defined for appear here: 3 studies for MSE (AttentionPert, scFoundation,
+AIDO.Cell) and 3 for correlation (AttentionPert, scGPT, SC-MAMBA2). The ranges below are the spread over
+those three, not an audit-wide rate.** On MSE over the top-20 DE genes (left, log axis) the additive
+models sit 10–42× above the noise floor, those studies' own methods 44.6–51.7× and the GEARS baselines
+they compare against 53× and 121×, so no method is close to the floor. On correlation (right) the same
+additive models already attain 96–97% of the reliability ceiling on the top-20 DE genes (92% over all
+genes). **The two metrics therefore support
 opposite conclusions about how much room is left, and the figure shows both.**
 **Norman2019 contains no independent biological replicates. The floor and the ceiling shown here were computed
 by splitting the cells of a single experiment, so they reflect cell-sampling error only and are optimistic:

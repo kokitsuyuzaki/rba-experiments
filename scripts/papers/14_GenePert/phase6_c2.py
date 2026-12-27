@@ -1,7 +1,7 @@
 """RBA Phase 6 C2 (14 GenePert): outer-fold predictions for every candidate model, inner-CV model
 selection (leakage-free), and the `interaction=True` feature ablation.
 
-Design (pre-registered in docs/phase6/ablation_c2_genepert.md §1):
+Design (specified in advance in docs/phase6/ablation_c2_genepert.md §1):
   * The outer 5-fold CV is exactly the original one (KFold(5, shuffle=True, random_state=2024) on
     adata.obs['condition'].unique()), and the features/targets are built the same way as
     GenePertExperiment.populate_X_y (replicated here so that both the ORIGINAL (shifted) and the CORRECT

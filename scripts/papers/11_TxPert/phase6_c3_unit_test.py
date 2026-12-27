@@ -2,7 +2,7 @@
 
 Verifies, on a hand-computable 4-gene toy dataset, that the OFFICIAL, UNMODIFIED
 `gspp.models.baselines.MeanBaseline` behaves as the audit describes, and that the two
-ablation variants are implemented exactly as pre-registered (docs/phase6/ablation_c3_txpert.md §0.2):
+ablation variants are implemented exactly as specified in advance (docs/phase6/ablation_c3_txpert.md §0.2):
 
   V1 'global'  : official code, unmodified -> unseen single gets global_delta['single']
   V3 'zero'    : after prepare_baseline, global_delta[ct]['single'] vector is replaced by zeros

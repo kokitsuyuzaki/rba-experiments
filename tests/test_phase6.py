@@ -365,7 +365,10 @@ def _bib_keys() -> set[str]:
 
 
 def test28_every_citation_in_the_manuscript_is_in_the_bibliography():
-    cited = set(re.findall(r"@([A-Za-z][A-Za-z0-9_]*)", MS.read_text()))
+    # "@key" preceded by a word character, a dot or a hyphen is not a citation: it is the local
+    # part of an e-mail address. The corresponding author's address is in the title block, so a
+    # naive pattern reports "gmail" as a missing bibliography key (Phase 7e).
+    cited = set(re.findall(r"(?<![\w.@-])@([A-Za-z][A-Za-z0-9_]*)", MS.read_text()))
     keys = _bib_keys()
     missing = sorted(c for c in cited if c not in keys)
     assert not missing, f"references.bib に無い引用キー: {missing}"
@@ -413,8 +416,12 @@ def test31b_the_phase6_verification_table_is_kept_as_history():
     assert "status" in df.columns
     assert set(df["status"]) <= {"confirmed", "mismatch_with_registry", "unconfirmed"}
     # Phase 7 で改名・追加されたキーがあるので、現行の .bib との一致は要求しない。
+    # Keys renamed after Phase 6, with the reason:
+    #   perturbench_wu_2024 -> perturbench_wu_2025 (Phase 7)
+    #   scouter_zhu_2025    -> scouter_zhu_2026    (Phase 7e: the issue of record is
+    #                          Nat Comput Sci 6(1):21-28, January 2026; 2025 was the online year)
     superseded = sorted(set(df[df["status"] == "confirmed"]["bibkey"]) - _bib_keys())
-    assert superseded == ["perturbench_wu_2024"], superseded
+    assert superseded == ["perturbench_wu_2024", "scouter_zhu_2025"], superseded
 
 
 def test32_unconfirmed_references_are_not_in_the_bibliography():

@@ -1,10 +1,12 @@
 # Beyond Model Complexity: A Retrospective Benchmark Audit of Combinatorial Genetic Perturbation Prediction
 
-[AUTHORS — to be completed]
+Koki Tsuyuzaki^1,2^ (ORCID: 0000-0003-3797-2148)
 
-[AFFILIATIONS — to be completed]
+^1^ Data Science Core, Chiba University, 1-8-1 Inohana, Chuo, Chiba, Chiba 260-8670, Japan.
 
-Correspondence: [EMAIL — to be completed]
+^2^ Omics AI Research Team, Advanced General Intelligence in Science Program (AGIS), TRIP Headquarters, RIKEN, 2-1 Hirosawa, Wako, Saitama 351-0198, Japan.
+
+**Corresponding author:** Koki Tsuyuzaki (koki.tsuyuzaki@gmail.com)
 
 ---
 
@@ -35,7 +37,7 @@ Learning curves do not saturate, and all 17 studies audit one experiment.
 ## Introduction
 
 Pooled single-cell CRISPR screens [@dixit_2016; @adamson_2016; @datlinger_2017] made it possible to read a transcriptome-wide response for each of
-thousands of genetic perturbations in one experiment. Combinatorial screens, in which two perturbations are
+tens to hundreds of genetic perturbations in one experiment, and genome-scale screens followed. Combinatorial screens, in which two perturbations are
 delivered to the same cell, extended this to interactions, and the Norman2019 CRISPRa screen in K562 cells [@norman_2019]
 — 105 single-gene and 131 two-gene perturbations — has become the reference dataset for the task of
 *predicting* the response to a combination that was never measured.
@@ -97,7 +99,7 @@ are reported whether or not they were found.
 
 ### 1. A retrospective benchmark audit of 17 studies
 
-**Cohort** (Supplementary Tables S1, S1b). We audited 17 studies in two strata: an initial 11 [@cpa_lotfollahi_2023; @gears_roohani_2024; @attentionpert_bai_2024; @scgpt_cui_2024; @scfoundation_hao_2024; @genecompass_yang_2024; @aidocell_ho_2024; @scouter_zhu_2025; @sclong_bai_2026; @pertadapt_bai_2026; @txpert_wenkel_2025] and 6 added later as studies that explicitly evaluate multi-gene perturbations [@sclambda_wang_2024; @biolord_piran_2024; @genepert_chen_2024; @scgenept_istrate_2024; @scmamba2_zhao_2024; @samsvae_bereket_2023]. **The two strata were selected by different criteria and are reported separately throughout; we
+**Cohort** (Supplementary Tables S1, S1b). We audited 17 studies in two strata: an initial 11 [@cpa_lotfollahi_2023; @gears_roohani_2024; @attentionpert_bai_2024; @scgpt_cui_2024; @scfoundation_hao_2024; @genecompass_yang_2024; @aidocell_ho_2024; @scouter_zhu_2026; @sclong_bai_2026; @pertadapt_bai_2026; @txpert_wenkel_2025] and 6 added later under a criterion that required explicit evaluation of multi-gene perturbations [@sclambda_wang_2024; @biolord_piran_2024; @genepert_chen_2024; @scgenept_istrate_2024; @scmamba2_zhao_2024; @samsvae_bereket_2023]. **The two strata were selected by different criteria and are reported separately throughout; we
 do not treat the 17 as a random sample of the literature.** No study was dropped from the cohort: studies
 that could not be run remain in the denominator of every verdict, with the reason recorded (Fig. 1b).
 Several later quantities are nevertheless restricted by what could be computed rather than by the cohort
@@ -139,6 +141,8 @@ shared evaluation pipelines rather than spread over 17 independent ones.
 
 Consequently, every aggregate below is a count over benchmark designs applied to one experiment, not a
 count of independent biological evidence.
+
+<!-- FIGURE 1 -->
 
 ### 2. Reproducibility of published benchmarks
 
@@ -242,7 +246,7 @@ three events with their own denominators.
 **Table 1 | The three events, each with its own denominator.**
 
 | Event | Additive-Single | Additive-Regression |
-|---|---|---|
+|:--------------------------------------------------------|:----------------------|:----------------------|
 | **E1** the additive baseline beat the original method | **7 / 17** | **10 / 17** |
 | **E2** best among the comparators this study could reproduce and evaluate | **9 / 17** | **10 / 17** |
 | — of which: every original comparator was re-run | **4 / 17** | **4 / 17** |
@@ -320,6 +324,8 @@ Three points of scope qualify this table.
 Stratifying by cohort, reversals were 5/11 (initial) and 2/6 (added) for Additive-Single and 6/11 and 4/6
 for Additive-Regression; this difference was not tested, and the two strata were selected by different
 criteria.
+
+<!-- FIGURE 2 -->
 
 ### 4. Limitations of evaluation metrics and ablation designs
 
@@ -458,7 +464,7 @@ consequences and only some are errors.
 **Table 2 | What the original studies called an additive baseline.**
 
 | What the baseline is | Studies | Consequence |
-|---|---|---|
+|:------------------------------|:----------------|:------------------------------------------------------|
 | Correctly defined as a sum of single-gene effects over the control | 3 (GEARS, Scouter, scGenePT) | Comparable to Additive-Single |
 | Defined as the *average* of two single effects | 1 (CPA) | Systematically weaker than a sum |
 | Additive in one space but not in expression space | 1 (GenePert) | A sum of *embeddings*, sub-additive in output space by a factor 1/√(2 + 2cos θ) |
@@ -551,6 +557,8 @@ benchmark verdict untouched because the ablated component does not participate i
 scored, rather than because it does not matter.
 Second, in the 26 `combo_seen2` conditions that *do* use the decoder, the original biolord (0.485) is worse
 than GEARS (0.389), and removing the GO features *improves* the point estimate (0.462).
+
+<!-- FIGURE 3 -->
 
 ### 5. Magnitude and predictability of non-additive effects
 
@@ -701,6 +709,8 @@ determined by the observed matrix, however low its rank. **We did not extrapolat
 would be needed to recover the 22.30% component, and we did not build a tensor-regression or low-rank
 prediction model**; both are recorded as separate research questions.
 
+<!-- FIGURE 4 -->
+
 ### 6. Measurement noise and achievable prediction accuracy
 
 **Reliability** (Fig. 5a, Supplementary Figure 8). Splitting cells within each condition in half 100 times, mean expression itself
@@ -748,6 +758,8 @@ ratio of L2 norms respectively, both estimated within one screen, so they cannot
 biological variation. Cell split-half is not a biological replicate, so **this ceiling reflects cell
 sampling error only and is optimistic.**
 
+<!-- FIGURE 5 -->
+
 ### 7. Learning curves and the importance of perturbation coverage
 
 **No curve saturates** (Fig. 6b). In Norman2019, error decreases monotonically up to the maximum 91
@@ -791,20 +803,54 @@ Additive-Regression reaches an ε R² of 0.533 at 1,000 training combinations an
 positive value below that is uninformative. The other winning settings are ε absorbable into main
 effects, ε absent, high noise, or ε confined to very few pairs.
 
+<!-- FIGURE 6 -->
+
 ---
 
 ## Discussion
 
+Auditing 17 published benchmarks in the conditions in which they were published gives a picture that a
+unified comparison cannot: the overall verdict of a study changes far more readily than its specific
+published claims do. Adding the two additive baselines reversed the overall verdict in 7 and 10 of 17
+studies, yet only 0 and 1 of 16 specific superiority claims ceased to be supported. That gap is not a
+contradiction. It is coverage: a published claim is usually scoped to a subgroup and a metric on which
+the additive baselines either do not apply or were never the relevant comparator, so the audit can
+overturn the summary verdict while leaving the sentence the paper actually wrote intact. The practical
+consequence for a reader is that the headline ranking in these papers is the fragile part, and the
+scope of any ranking — which conditions, which metric, which comparators — is what determines whether
+it survives.
+
+The second finding is about the quantity these models exist to predict. Non-additive effects are not
+small (median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430 over all genes), but none of the 14 audited method variants
+predicts them better than the baseline that assumes they are zero, and the one manipulation that does
+improve on that baseline — scaling the additive prediction down by a fixed 20% — contains no
+interaction term at all. The models are not failing to capture a subtle interaction; on this data they
+are not capturing interaction in any measurable sense.
+
 ### Why do current models not beat an additive baseline?
 
-We evaluated seven candidate explanations; **they are not mutually exclusive, and more than one is
-supported.**
+We evaluated seven candidate explanations. They are not mutually exclusive, and more than one is
+supported. The first is that **non-additive effects are small** enough to ignore; the evidence supports
+this only weakly, because ε is 0.430 of the additive main effects over all genes and still 0.259 on the
+gene set these benchmarks actually score. The second is that **measurement noise prevents estimation**
+of ε at all; this is partly true — ε is far less reliably measured than main effects — but cell-sampling
+error accounts for only 2.4–9.5% of the additive residual in the three studies placed on a common scale.
+The third is that there are **too few combinations** to learn from; no learning curve saturates, yet a
+5–8× increase in coverage produced no pair-specific learning, so scarcity alone does not explain the
+result. The fourth concerns the **models' hypothesis space**: ε is low-rank but not bilinear, which is
+consistent with the architectures being mis-matched to the structure, though we did not isolate that
+cause. The remaining three are supported. **Evaluation metrics** determine the ranking: ranks change
+with the metric in all 16 studies for which rank tables exist. **Baseline selection** determines the
+verdict: a correctly defined additive comparator appears in a minority of the cohort. And **missing
+ablations** mean that no reported number separates the component responsible for non-additivity from
+the rest of the architecture. Table 3 states each explanation, our verdict on it, and the principal
+evidence.
 
 **Table 3 | Seven candidate explanations. The verdict column is our overall judgement, not a
 pre-specified decision rule; the pre-specified rules govern the evidence column only.**
 
 | Explanation | Verdict | Principal evidence |
-|---|---|---|
+|:-------------------------|:----------------------|:-----------------------------------------------------|
 | Non-additive effects are small | **Weakly supported only** | Median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430; smaller (0.259) on the scored gene set but not small |
 | Measurement noise prevents estimation | **Partly supported** | ε split-half r = 0.544 over all genes but 0.858 on top-20 DE; noise explains only 2.4–9.5% of the additive residual |
 | Too few combinations | **Partly supported** | No curve saturates in three experiments; but 5–8× coverage produced no pair-specific learning |
@@ -830,22 +876,6 @@ no reported number in these studies separates the non-linear or interaction comp
 the architecture, the original results alone cannot say whether that component contributes to predicting
 non-additive effects.
 
-### What this does not show
-
-- It does not show that additive models are always best. The additive baselines lose on effect-magnitude
-  calibration, they are inapplicable to the majority of the test conditions these benchmarks emphasise, and
-  in simulation they are beaten whenever ε is genuinely bilinear and enough combinations are available.
-- It does not show that complex models have no future value. **No audited study was tested on the
-  regime where interaction could be learned**, because no available dataset reaches it.
-- It does not show that more data will necessarily improve performance. Curves do not saturate, but the
-  improvement observed within the measured range comes from better main-effect estimates, not from learning
-  interactions.
-- For 5 of 17 studies it shows nothing at all, because the original benchmark could not be reproduced.
-- It does not replicate anything independently. Seventeen is a count of benchmark designs, not of
-  independent validations, and those designs are themselves concentrated on a small number of shared
-  pipelines (Results 1). Repeating this audit on a second combinatorial experiment is the necessary next
-  step, and nothing here anticipates its result.
-
 ### Recommendations
 
 Table 4 lists what a benchmark of combinatorial perturbation prediction should report. Items 1–14 each
@@ -856,10 +886,10 @@ otherwise easy to pass over: a metric whose normalisation lives only in plotting
 from the released evaluation function (item 9), and an ablation is uninformative unless the reader can
 tell whether the ablated component is on the prediction path for the conditions being scored (item 4).
 
-**Table 4 | Recommended reporting for benchmarks of combinatorial perturbation prediction.**
+**Table 4 | Recommended reporting for benchmarks of combinatorial perturbation prediction (items 1–8 of 15).**
 
 | # | Report this | Why — the defect observed in this audit |
-|---|---|---|
+|:-----|:----------------------------------------|:-------------------------------------------------------|
 | 1 | **Additive-Single and Additive-Regression as comparators**, separately, neither chosen on the test set | An additive comparison appears in 6/17 studies (10/17 under a looser definition); an additive baseline reversed the overall verdict in 7/17 and 10/17 |
 | 2 | **Additive baselines defined as a sum in expression space**, with the control term and the aggregation written out | Of the 10 studies with an "additive" baseline, 3 are demonstrably not a sum of single effects in expression space and 3 more could not be classified at all from the paper, supplement or released code |
 | 3 | **No-Change and Train Mean**, to locate the floor of each metric | Raw Pearson cannot separate No-Change from the proposed method in 13/13 studies where it could be computed; in 2, No-Change scores better |
@@ -868,6 +898,11 @@ tell whether the ablated component is on the prediction path for the conditions 
 | 6 | **The evaluation set re-aggregated identically** for the proposed method and every comparator | Where a baseline covers fewer conditions, comparing it against a method scored on all conditions changes the ranking |
 | 7 | **Main effects and non-additive effects scored separately** | ε is 0.430 of the main effects in norm but the two do not add in norm (median cos = −0.420), so a single aggregate score hides which part failed |
 | 8 | **More than one metric**, with the aspect each one measures stated | Ranks reverse between metrics in all 16 studies for which rank tables could be built (12.1% of 231,678 method pairs); this reflects metrics measuring different things rather than a defect, and is legible only if more than one is reported |
+
+**Table 4 (continued) | Recommended reporting for benchmarks of combinatorial perturbation prediction (items 9–15 of 15).**
+
+| # | Report this | Why — the defect observed in this audit |
+|:-----|:----------------------------------------|:-------------------------------------------------------|
 | 9 | **The evaluation-gene list and its construction** | Swapping `rank_genes_groups_cov_all[:20]` for `top_non_dropout_de_20` takes degenerate conditions — every scored gene with a true mean of exactly zero — from 15 to 0 |
 | 10 | **An ablation of the component that generates non-additivity** | Removal of non-linearity has a reported result in 0 of the 16 applicable studies; removal of the interaction term in 2 of 10 |
 | 11 | **Hyperparameters re-tuned for each ablated model** | Done in 1 of 14 studies; reusing the full model's settings biases the ablation towards showing the removed component mattered |
@@ -884,7 +919,7 @@ original claim.
 **Table 5 | Six study designs, separated by what they do with the original evaluation conditions.**
 
 | Design | Unifies conditions? | Re-runs the computation? | Adds missing baselines? | Tests each paper's own claim? | Unit |
-|---|---|---|---|---|---|
+|:--------------------------|:-------------|:---------------|:--------------|:------------------|:--------------|
 | Conventional benchmark study | yes | yes | sometimes | no | method |
 | Neutral comparison study | yes | yes | recommended | no | method |
 | Reproducibility / replication study | no | yes | no | yes | paper |
@@ -902,18 +937,72 @@ study design, but that search did not cover Scopus, Web of Science or arXiv full
 negative search result and not a demonstration of novelty.
 
 Two recent works overlap partially and should be read alongside this one. One re-scores published
-perturbation benchmarks on their original metrics, but from the authors' published result tables rather
-than by re-running the computation, and takes benchmark studies rather than method papers as its unit
-[@wang2026reliable]. The other applies pre-registered replication categories to three transcriptomic foundation
+perturbation benchmarks on their original metrics, using the authors' published per-perturbation results
+rather than re-running the models for that re-scoring, and takes benchmark studies rather than method
+papers as its unit [@wang2026reliable]. The other applies pre-registered replication categories to three transcriptomic foundation
 models, but under unified conditions, on single perturbations only, and without additive baselines
 [@shoeibi2026prereg]. Neither performs the audit done here, and both arrive at conclusions consistent with it.
 
-The audit has costs that a unified benchmark does not: it requires one environment per study, it inherits
-every ambiguity in the original evaluation design, and its verdicts have narrow and unequal scope — in this
-cohort, the additive comparison covered the full scope of the original claim in only 3 of 17 studies. It
-also has a property a unified benchmark cannot have: it tests the claims that were actually published, in
-the conditions in which they were published. We suggest the two designs be used together, and that the
-scope of every audit verdict be reported as explicitly as its value.
+The audit has a property a unified benchmark cannot have: it tests the claims that were actually
+published, in the conditions in which they were published. It also has costs a unified benchmark does
+not, set out under Limitations below. We suggest the two designs be used together, and that the scope
+of every audit verdict be reported as explicitly as its value.
+
+### Limitations
+
+**One experiment, and no independent replication.** All 17 studies evaluate on Norman2019, a single
+K562 CRISPRa experiment. Seventeen is a count of benchmark designs, not of independent validations, and
+those designs are themselves concentrated on a small number of shared preprocessing pipelines and split
+definitions (Results 1): 8 preprocessing variants reducible to 7 distinct contents. Errors in the shared
+pipeline, and peculiarities of this one cell line, modality and perturbation library, propagate to every
+verdict here. No triple-or-higher perturbation appears anywhere in the cohort. Repeating this audit on a
+second combinatorial experiment is the necessary next step, and nothing here anticipates its result.
+
+**No biological replicates, so every reliability figure is optimistic.** Norman2019 has no biological
+replicates. The noise floor and the reliability ceiling in Results 6 are estimated from random split-halves
+of cells within one experiment, which capture cell-sampling variation only and not biological or batch
+variation. A split-half of cells is not a substitute for an independent replicate, so the ceiling we report
+is an upper bound on what is achievable only under the assumption that estimation error is uncorrelated
+across cells and scales as 1/n. This is also why item 15 of Table 4 is marked as recommended but not
+verified here.
+
+**Five of seventeen studies could not be audited**, because the original benchmark could not be reproduced.
+They remain in the denominator of every verdict with the reason recorded, which makes the rates reported
+here conservative rather than selective, but for those five the audit shows nothing at all. The cohort
+itself was assembled in two strata by different criteria and is not a random sample of the literature; the
+strata are reported separately throughout.
+
+**The additive baselines do not apply everywhere, and where they do not, no verdict is drawn.** Additive-Single
+requires both constituent single perturbations in the training information, so it is applicable predominantly
+on `combo_seen2` and not on the subgroups several of these benchmarks emphasise. In this cohort the additive
+comparison covered the full scope of the original claim in only 3 of 17 studies. Every restricted comparison
+in this paper names its denominator; none of them should be read as an audit-wide rate.
+
+**What the audit does not show.** It does not show that additive models are always best: they lose on
+effect-magnitude calibration, they are inapplicable to the majority of the test conditions these benchmarks
+emphasise, and in simulation they are beaten whenever ε is genuinely bilinear and enough combinations are
+available. It does not show that complex models have no future value — no audited study was tested in the
+regime where interaction could be learned, because no available dataset reaches it. And it does not show
+that more data will necessarily help: curves do not saturate, but the improvement observed within the
+measured range comes from better main-effect estimates, not from learning interactions.
+
+**Estimation and sensitivity.** Uncertainty intervals use the estimator pre-specified for each situation —
+a t interval across splits where there are at least three, a paired condition bootstrap where there are one
+or two. The gene-cluster bootstrap, which widens intervals by up to 2.2× by treating perturbation
+combinations as the resampling unit, is reported throughout as a sensitivity analysis and not as the primary
+estimator; the principal finding survives it, and where a verdict does not, we say so. The verdicts in Table 1
+follow criteria fixed before the results were seen, and were not revised afterwards. The search in Results 5
+for conditions where the audited methods do predict ε was post hoc, is labelled as such, and one of its two
+counts does not clear its own null.
+
+**Costs of this study design.** The audit requires one software environment per study, it inherits every
+ambiguity in the original evaluation design rather than resolving it, and its verdicts have narrow and
+unequal scope. Three definitions of an "additive" baseline in the cohort could not be classified at all from
+the paper, its supplement or its released code, and are reported as undetermined rather than as errors.
+
+**Generalisability.** Every quantity here is specific to combinatorial transcriptome prediction on this
+dataset. We do not claim that the pattern — a reversible overall verdict alongside intact specific claims —
+holds in other benchmarking literatures, only that the design that detects it is transferable.
 
 ---
 
@@ -1013,3 +1102,21 @@ human verification**, and we claim neither. The author read and is responsible f
 reports and numerical outputs: `https://github.com/kokitsuyuzaki/rba-experiments`. Primary data:
 GEO GSE133344 (Norman2019). Additional analyses: Replogle2020 (GEO GSM4367984) and Wessels2023 (GEO GSE213957, obtained through
 scPerturb v1.4, Zenodo 13350497).
+
+---
+
+## Declarations
+
+**Funding.** This work was supported by JSPS KAKENHI (grant numbers 23K11312, 24K02011 and 24K21269) and
+JST A-STEP (grant number JPMJTR25UJ).
+
+**Acknowledgements.** The author thanks the Data Science Core, and in particular Tomoyuki Nezu, for
+providing the AWS computing environment used for this study.
+
+**Competing interests.** The author declares no competing interests.
+
+**Author contributions.** K.T. is the sole author: he conceived and designed the study, performed the
+audit and all analyses, and wrote the manuscript.
+
+**Ethics approval.** Not applicable. This study reanalyses publicly available data and involves no new
+experiments on humans or animals.

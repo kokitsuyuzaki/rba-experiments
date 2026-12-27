@@ -16,6 +16,7 @@
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
 | 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
 | 7 投稿前最終修正 | 完了（レビュー済み） | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
+| 7e 著者情報・レイアウト・引用監査 | **完了。** 著者/ORCID/Funding/謝辞/利益相反を記載、Caveat を Discussion の Limitations に統合、Figure 1–6 を本文内へ、Table 4 の重ね刷りを修正、被引用 45 件を全件監査（ハルシネーション 0、訂正 7 件適用） | `docs/phase7/manuscript_layout_report.md`, `docs/phase7/reference_audit.tsv` |
 | 7d 研究用 EBS 移行（3000→1000 GiB） | **移行完了・全数検証 PASS・`/data` 切替済み。旧 EBS は無傷で保持（削除は未承認・未実施）** | `docs/phase7/ebs_migration_report.md`, `docs/phase7/ebs_new_volume_question.md` |
 | 7c 最終訂正・成果物バックアップ | **原稿訂正は完了（レビュー待ち）／バックアップは未完了（IAM ロール待ち）** | `docs/phase7/final_correction.md`, `docs/phase7/backup_report.md`, `docs/phase7/data_preservation.md` |
 | 7b 残存査読コメント対応・投稿前検証 | 完了（レビュー待ち） | `docs/phase7_final_revision_report.md`, `docs/phase7/final_response_to_reviewers.md`, `docs/phase7/verdict_robustness.md`, `docs/phase7/denominator_recompute.md`, `docs/phase7/notebook_rerun_2.md`, `docs/phase7/data_preservation.md` |
@@ -69,6 +70,31 @@
     **切り離し・削除は行っておらず、上記の検証結果を示して別途明示承認を得るまで行わない。
     切り離しだけでは容量料金は減らない（削除して初めて減る）。これは別の判断である。**
     S3 への独立バックアップは依然として未完了のため、旧 EBS を削除すると研究データのコピーは新 EBS 1 本だけになる。
+- **Phase 7e（2026-12-27）**: ユーザーの指摘にもとづく投稿前の最終修正。研究結果・タイトル・主要結論は変更していない。
+  - **著者情報**: 単著・両所属・ORCID 0000-0003-3797-2148・連絡先を表題ページに記載。
+    原稿に無かった **Declarations**（Funding: JSPS KAKENHI 23K11312/24K02011/24K21269, JST A-STEP JPMJTR25UJ、
+    謝辞、利益相反なし、著者貢献、倫理）をユーザー提供の情報で新設した。**残存プレースホルダー 0 件。**
+  - **Discussion の再構成**: 冒頭に主な発見と解釈の 2 段落を新設し、7 つの説明を文章で導入してから Table 3 を配置。
+    `What this does not show` を廃し **`Limitations`**（8 項目）に統合した。Table 3・4・5 の数字と番号は不変。
+    なお「Caveat」という見出しは原稿に元から存在しなかった。
+  - **Figure 1–6 を本文内へ**（各 Results 節の直後、p4/8/14/18/20/22）。末尾の図一覧を削除。
+    Caption を panel・軸・n・不確実性に絞って書き直し、**移した解釈は 1 文も捨てずに
+    Supplementary Methods S14 に全文を保存**した。6 図すべてが Caption ごと 1 ページに収まる。
+  - **Table 4 は見切れではなく重ね刷りだった**（項目 9–15 が同一行に重複印字）。原因は Typst の
+    `figure` ブロックが既定で改ページ不可なこと。生成系に Typst プリアンブルを足して breakable にし、
+    ヘッダーを再掲、`Table 4 (continued)` に分割、列幅指定、インラインコードの折り返しを導入。
+    **全 15 項目が読める。**
+  - **引用文献の全件監査**: 被引用 **45 件**を 4 グループに分けて一次情報で確認。
+    **ハルシネーション 0 件**、書誌 42 confirmed / 3 corrected / 0 unverified、
+    主張 41 supported / 4 partially_supported / 0 not_supported。**訂正 7 件をすべて適用**
+    （scouter の誌面年 2026 とキー改名、ebrahim の頁範囲、pyg の venue、sklearn の url、
+    wang2026reliable の限定句、Introduction の "thousands" → "tens to hundreds"）。
+    記録は `docs/phase7/reference_audit.tsv`（45 行）とグループ別 notes。
+  - **PDF 全 32 ページを画像化して目視確認**（修正前 31 ページ）。Word 版も XML を直接検査し、
+    画像 6 点・表 6 個・全 15 項目を確認。
+  - **新規**: `supplementary_methods.pdf`（15 ページ）。同ファイルの 15 件の引用はこれまで一度も
+    組版されておらず生の `[@key]` のままだった。
+  - `pytest -q tests/` **141 passed**（テスト 2 件を修正。理由は報告書 §8）。
 - **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。

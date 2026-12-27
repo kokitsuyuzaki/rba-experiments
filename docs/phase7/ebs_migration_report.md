@@ -2,10 +2,12 @@
 
 - 作業日: 2026-12-27
 - 対象コミット: `b9c7d83`（Phase 7c）
-- **状態: 移行前の確認とスクリプト整備まで完了。データコピーは未実施。**
-  理由は §3（新 EBS が空ではなく、初期化がユーザーの明示承認待ちであるため）。
-- **旧 EBS は無傷。アンマウント・初期化・削除・切り離しのいずれも行っていない。
-  root ボリューム・EC2 インスタンス・GPU・OS・Conda 環境・Git リポジトリも変更していない。**
+- **状態: 移行完了。新 EBS `vol05510f0c23797ccf6` を `/data` として稼働中。全数検証 PASS。**
+  経過は §3（初期化を一度止めた理由と、ユーザー承認による再開）→ §7（コピー）→ §8（検証）→ §9（切替）→ §10（切替後の動作確認）。
+- **旧 EBS `vol0d7e441eb9675f00d` はデータを保持したまま無傷でアタッチされている。
+  初期化・削除・切り離しのいずれも行っていない**（アンマウントのみ。再マウントで即座に戻せる）。
+- **root ボリューム・EC2 インスタンス・GPU・OS・Conda 環境・Git リポジトリは変更していない。**
+  `/data` という絶対パスも維持した。Conda 環境の再構築・大規模計算・再起動も行っていない。
 
 ## 1. 移行前の実測状態（2026-12-27、nvme 番号ではなくボリューム ID で確認）
 
@@ -98,7 +100,7 @@ UUID=a7b3e4f4-42be-484d-aa6a-2c25db7cec5f /data ext4 defaults,nofail,x-systemd.d
 別マウントへ越境しない。コピー対象は `/data/` 全体で、`/data/rba`・`/data/conda`（envs / pkgs /
 miniforge3）・`/data/tmp`（phase7c マニフェストを含む）・`lost+found`・隠しファイルをすべて含む。
 
-## 3. 作業を止めている理由 — 新 EBS が空ではない
+## 3. 初期化を一度止めた理由 — 新 EBS が空ではなかった（2026-12-27、承認後に解消）
 
 `vol05510f0c23797ccf6` を初期化する前に中身を確認したところ、**空ではなかった。**
 
@@ -125,19 +127,36 @@ ext4 で初期化すればこの内容は復元できない。ユーザー提供
 
 → 確認用の質問文を `docs/phase7/ebs_new_volume_question.md` に用意した。
 
+### 3.1 解消 — AWS 公式仕様による説明とユーザーの承認
+
+ユーザーより、AWS 公式ドキュメント *Data protection in Amazon EBS* に
+**「新規 EBS ボリュームはゼロまたは暗号学的疑似乱数で初期化される」** と記載があるとの指摘を受けた。
+上記の観測（先頭・末尾がゼロ、その間が一様・非圧縮・再現性のあるデータ）はこの仕様と整合する。
+したがって**第三者のデータが残っているのではなく、AWS による初期化の結果である。**
+
+この説明のうえで、ユーザーが `vol05510f0c23797ccf6` の ext4 フォーマットを明示承認した
+（「今回新規作成した 1000 GiB の EBS vol-05510f0c23797ccf6 の ext4 フォーマットを承認します。
+データ移行と整合性確認を進めてください。旧 EBS はまだ削除しないでください。」）。
+→ §7 以降を実行した。
+
+**上の表の観測そのものは訂正しない。** 読み出しは実際にそうであり、
+誤っていたのは「新規 gp3 は全域ゼロとして読める」という当方の前提のほうである。
+なお、最初に行った判定（`dd | tr -d '\000' | wc -c`）は手法として不適切だったため、
+`cmp -n <size> /dev/nvme4n1 /dev/zero` と `od` による走査でやり直している（結論は変わらない）。
+
 ## 4. 旧 EBS とバックアップの状態
 
 | 項目 | 状態 |
 |---|---|
-| 旧 EBS `vol0d7e441eb9675f00d` | **`/data` にマウントされたまま。無傷。** 唯一の原本である |
+| 旧 EBS `vol0d7e441eb9675f00d` | **アタッチされたまま、データを保持して無傷**（§9 の切替でアンマウントのみ。初期化・削除・切り離しはしていない）。現時点でも唯一の独立したコピー元である |
 | S3 への独立バックアップ | **未完了。** IAM インスタンスプロファイルが無く、AWS CLI も boto3 も無い（`docs/phase7/backup_report.md` §4） |
 | EBS スナップショット | **未確認。** 照会する手段が無い。作成もしていない（費用が発生するため承認が必要） |
 | phase7c マニフェスト | `/data/tmp/phase7c_backup/`（22,478 ファイル・260.0 GB の SHA-256。現在の状態と一致） |
 | バックアップ用スクリプト | `scripts/phase7c/` に保持。後日 IAM ロール付与後に再開できる |
 
 **S3 を後回しにすることと、データを未検証のまま消してよいことは別である。**
-旧 EBS の削除は、移行の全数検証が通り、その結果をユーザーが確認して
-**改めて明示承認を得た後でなければ行わない。**
+旧 EBS の削除は、移行の全数検証が通り（§8 で PASS）、その結果をユーザーが確認して
+**改めて明示承認を得た後でなければ行わない。本フェーズでは行っていない。**
 
 ### 4.1 スナップショットについて（提案のみ、作成はしていない）
 
@@ -149,14 +168,13 @@ EBS スナップショットを 1 本取る方法がある。スナップショ�
 
 ## 5. 未達項目
 
-1. **新 EBS の初期化**（§3 の確認待ち）。
-2. データコピー、全数検証、`/data` の切替、Conda 環境の動作確認 — いずれも 1 の後。
-3. 旧 EBS の切り離しと削除 — 検証結果の提示と**別途の明示承認**が前提。
+1. **S3 への独立バックアップ** — IAM インスタンスプロファイルが無いため未実施（`docs/phase7/backup_report.md` §4.1 のコンソール操作待ち）。
+2. **EBS スナップショットの有無の確認**、および保険としてのスナップショット作成の可否 — AWS API を呼べないため**未確認**。作成は費用が発生するため未実施。
+3. **旧 EBS `vol0d7e441eb9675f00d` の切り離しと削除** — 本報告書の検証結果をユーザーが確認し、**別途の明示承認**を得た後でなければ行わない。
    切り離しただけでは容量料金は減らない（削除して初めて減る）。これは別の判断である。
-4. S3 への独立バックアップ（IAM ロール待ち）。
-5. EBS スナップショットの有無の確認、および保険としてのスナップショット作成の可否。
-6. 新 EBS の IOPS・スループット設定が旧 EBS と同等かの確認（gp3 の既定は 3,000 IOPS /
-   125 MiB/s。旧 EBS の設定値は AWS API を呼べないため**未確認**）。
+4. 新 EBS の IOPS・スループット設定が旧 EBS と同等かの確認（gp3 の既定は 3,000 IOPS / 125 MiB/s。
+   どちらの設定値も AWS API を呼べないため**未確認**。コピー時の実測は 124〜130 MB/s で、gp3 既定の 125 MiB/s と整合する）。
+5. `/mnt/rba-new` は空ディレクトリとして root 上に残っている（アンマウント済み）。削除は今回の承認範囲外のため行っていない。
 
 ## 6. ロールバック
 
@@ -168,4 +186,143 @@ bash scripts/phase7d/05_rollback.sh
 
 これは `/home/ubuntu/fstab.before-migration`（root ボリューム上の退避版）を `/etc/fstab` に戻し、
 `/data` を旧 EBS `vol0d7e441eb9675f00d` に再マウントする。`04_switch.sh` は実行前に
-`/etc/fstab.bak.<UTC タイムスタンプ>` も作る。
+`/etc/fstab.bak.<UTC タイムスタンプ>` も作る（今回は `/etc/fstab.bak.20261227T104710Z`）。
+
+**切替後も有効である。** 旧 EBS は無傷でアタッチされたままであり、
+`05_rollback.sh` を実行すれば `/data` は旧 EBS に戻る。
+
+## 7. 初期化とコピー（実行済み）
+
+### 7.1 初期化
+
+```
+RBA_CONFIRM_FORMAT=vol05510f0c23797ccf6 bash scripts/phase7d/01_format_new_ebs.sh
+```
+
+§2 の安全装置 5 点をすべて通過したうえで実行。終了コード 0。
+
+| 項目 | 値 |
+|---|---|
+| ツール | `mke2fs 1.47.2` |
+| デバイス | `/dev/nvme4n1`（シリアル `vol05510f0c23797ccf6` で同定） |
+| FS / LABEL | ext4 / `rba-data` |
+| **UUID** | **`c98c150f-36ef-43c4-b26a-dec3603d9d5d`** |
+| ブロック数 / inode 数 | 262,144,000（4 KiB）/ 65,536,000 |
+| 予約ブロック | 0（`-m 0`） |
+| その他 | `-E lazy_itable_init=0,lazy_journal_init=0`（初回書き込みの遅延を避ける） |
+
+初期化したのは**この 1 本だけ**である。旧 EBS・root・instance store には一切触れていない。
+
+### 7.2 コピー
+
+```
+bash scripts/phase7d/02_copy.sh      # /mnt/rba-new にマウントしてから rsync
+```
+
+| 項目 | 値 |
+|---|---|
+| コマンド | `sudo rsync -aHAX --numeric-ids --one-file-system --info=progress2 /data/ /mnt/rba-new/` |
+| 開始 / 終了 | 2026-12-27T06:59Z 頃 / **2026-12-27T07:51:24Z**（約 52 分） |
+| 転送量 | **386,129,585,026 B** |
+| 残ファイル | **`to-chk=0/1961894`**（走査対象を全件処理） |
+| 転送ファイル数 | `xfr#1106297` |
+| 実測速度 | 124〜130 MB/s |
+| エラー行 | **0**（`rsync:` / `rsync error` / `failed` / `cannot` / `Permission denied` / `No such` のいずれも 0 件） |
+
+- マウント先が `/data` とは**別デバイス**であることを実行前に確認している（`02_copy.sh` の事前条件）。
+- `--delete` は使用していない。シンボリックリンクは辿らずリンクのままコピーしている。
+- **コピー中の作業ログの扱い**: `copy.log` を `/data/tmp/phase7c_backup/` に書いたため、
+  このファイル自身がコピー元の中で成長し続けていた。研究データではないが差分判定を汚すので、
+  コピー完了後に `/data` の外（セッション用スクラッチ）へ gz 退避し、両側から削除した。
+  そのうえで `/data/tmp/` を再同期し、差分 0 を確認してから §8 の検証に入っている。
+
+## 8. 全数検証（実行済み、3 パスすべて PASS）
+
+```
+bash scripts/phase7d/03_verify_copy.sh
+```
+
+終了コード **0**。所要 約 1 時間 20 分（363 GiB を複数回読み直すため）。
+
+### A. 内容の全数比較（`rsync --checksum` dry-run）
+
+```
+sudo rsync -aHAXn --numeric-ids --one-file-system --checksum --itemize-changes /data/ /mnt/rba-new/
+```
+
+**差分行数: 0。** 両側の全ファイルについて、サイズ・時刻だけでなく**中身のチェックサムが一致**した。
+
+### B. 件数・バイト数・リンク
+
+| 側 | files | dirs | symlinks | bytes |
+|---|---|---|---|---|
+| `/data`（旧） | 1,721,022 | 194,986 | 45,885 | 423,140,693,013 |
+| `/mnt/rba-new`（新） | **1,721,022** | **194,986** | **45,885** | **423,140,693,013** |
+
+4 指標すべて完全一致。
+（この件数は `/data` 全体＝`conda` を含む。Phase 7c マニフェストの 22,478 ファイルは `/data/rba` のみを対象とした別の数である。）
+
+### C. Phase 7c マニフェストによる SHA-256 照合
+
+コピー**元**のマニフェスト `/data/tmp/phase7c_backup/sha256_raw.txt` を使い、
+新ボリューム側でハッシュを再計算して突き合わせた（コピー先の控えを使うと、
+控えごと壊れていた場合に自己矛盾なく「一致」と出てしまうため）。
+
+| 項目 | 値 |
+|---|---|
+| 照合したファイル | **22,478** |
+| 不一致・欠落 | **0** |
+
+→ `=== 全検証 PASS ===`
+
+## 9. `/data` の切替（実行済み）
+
+```
+bash scripts/phase7d/04_switch.sh
+```
+
+終了コード 0。手順と結果:
+
+| 手順 | 結果 |
+|---|---|
+| 使用中プロセスの確認 | `fuser -vm /data` ・ `lsof +D /data` ともに該当なし |
+| アンマウント | `/mnt/rba-new` → `/data` の順に成功 |
+| 未マウント `/data` の状態 | 空、かつ **`----i---------e-------`＝`chattr +i` が維持されている** |
+| fstab 退避 | `/etc/fstab.bak.20261227T104710Z` |
+| fstab 書き換え | **`/data` の 1 行の UUID のみ**。root・`/boot`・`/boot/efi` の LABEL 指定 3 行は無変更 |
+| `findmnt --verify` | 0 parse errors, 0 errors（警告は daemon-reload 前のもので、直後に実行済み） |
+| 再マウント | `/data` ← `/dev/nvme4n1` ext4 `rw,relatime` |
+| ボリューム ID の確認 | `lsblk -dno SERIAL` ＝ **`vol05510f0c23797ccf6`**（期待どおり） |
+
+切替後の fstab:
+
+```
+LABEL=cloudimg-rootfs	/	 ext4	discard,commit=30,errors=remount-ro	0 1
+LABEL=BOOT	/boot	ext4	defaults	0 2
+LABEL=UEFI	/boot/efi	vfat	umask=0077	0 1
+UUID=c98c150f-36ef-43c4-b26a-dec3603d9d5d /data ext4 defaults,nofail,x-systemd.device-timeout=10s 0 2
+```
+
+**再起動は行っていない。**
+
+## 10. 切替後の動作確認（すべて通過）
+
+| 確認項目 | 結果 |
+|---|---|
+| `findmnt /data` | `/dev/nvme4n1` ext4（シリアル `vol05510f0c23797ccf6`） |
+| `df -h /data` | **984G 中 363G 使用（37%）、621G 空き** |
+| `df -h /` | 96G 中 5.0G 使用（6%）— root は移行前と同じ |
+| 容量内訳 | `/data/rba` 243G、`/data/conda` 120G、`/data/tmp` 1,004M — **移行前と一致** |
+| 壊れたシンボリックリンク | **2 件**（`cache/04_scGPT/cuda_runfile/extract/.../include/include` と `.../lib/lib64`）— Phase 7c で確認した 2 件と同一。移行で増えていない |
+| Conda 環境数 | **22**（移行前と同じ） |
+| `rba-additive` | numpy 1.26.4 / scipy 1.17.1 / pandas 2.2.3 / anndata 0.12.19 / scikit-learn 1.9.1 / openpyxl / pypdf すべて import 成功 |
+| `rba-jupyter` | jupyterlab 4.6.7 起動可能（import 成功） |
+| `rba-doc` | pandoc 3.15 / typst 0.15.1 |
+| `rba-aido-cell`（PyTorch 環境） | `torch.load` で `models/04_scGPT/scGPT_human/best_model.pt`（205 MB）を読み込み成功、163 キー |
+| 予測行列 `.npz` | 3 件（`runs/**/test_means.npz`）読み込み成功 |
+| 前処理済み `.h5ad` | `Norman2019_prep_new.h5ad` (108497, 5000)、`perturb_processed.h5ad` (91205, 5045) ×2 読み込み成功 |
+| `.pkl` | `essential_all_data_pert_genes.pkl`（ndarray）、`gene2go_all.pkl`（dict）読み込み成功 |
+| GPU ロック・キュー | `/data/rba/locks/{conda,gpu}.lock` 健在、`gpu_queue.tsv` 最終行 2026-12-21T08:40:07Z `END rc=0` |
+| **テストスイート** | **`pytest -q tests/` → 141 passed**（`OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1`、CPU のみ） |
+
+GPU 計算は行っていない（CLAUDE.md の `scripts/gpu_run.sh` 経由の原則に該当する処理を発生させていない）。

@@ -11,12 +11,13 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 | デバイス | 容量 | 種別 | マウント | 内容 |
 |---|---|---|---|---|
 | `nvme0n1` | 100 GB | **EBS（ルート）** | `/`, `/boot`, `/boot/efi` | OS、ホームディレクトリ、Git 作業ツリー |
-| `nvme1n1` | 2.9 TB | **EBS（研究用）** | `/data` | 生データ・前処理・モデル・実行結果・conda 環境 |
+| `nvme1n1` | 2.9 TB | **EBS（旧・研究用）** | **未マウント** | **【Phase 7d】`vol0d7e441eb9675f00d`。2026-12-27 に `vol05510f0c23797ccf6` へ全量移行。データを保持したままアタッチされており、削除・初期化はしていない（下記 §3.2）** |
 | `nvme2n1` | 419.1 GB | **instance store（確認済み）** | 未マウント | 未使用。研究データは置いていない |
 | `nvme3n1` | 419.1 GB | **instance store（確認済み）** | 未マウント | 未使用。研究データは置いていない |
-| `nvme4n1` | 1000 GiB | **EBS（新・研究用）** | 未マウント | **【Phase 7d 追加】`vol05510f0c23797ccf6`。3000 GiB → 1000 GiB 移行の移行先としてユーザーが作成・アタッチ。ファイルシステム未作成。初期化は保留中（下記 §3.2）** |
+| `nvme4n1` | 1000 GiB | **EBS（現・研究用）** | **`/data`** | **【Phase 7d】`vol05510f0c23797ccf6`。ext4 / UUID `c98c150f-36ef-43c4-b26a-dec3603d9d5d` / LABEL `rba-data`。2026-12-27 に旧 EBS から全量移行し、全数検証 PASS のうえ `/data` として稼働中（下記 §3.2）** |
 
-- `findmnt /data` → `/dev/nvme1n1 ext4 rw,relatime`。**マウント済みであることを確認した。**
+- `findmnt /data` → **`/dev/nvme4n1 ext4 rw,relatime`（Phase 7d の切替後）**。マウント済みであることを確認した。
+  （Phase 7c 時点では `/dev/nvme1n1`。nvme 番号は再起動で入れ替わるため、以後もボリューム ID で同定する。）
 - **【Phase 7c 更新】`nvme2n1` / `nvme3n1` の種別は確定した。** `lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT,MODEL`
   の MODEL 列が `Amazon EC2 NVMe Instance Storage` であり（EBS の 2 本は
   `Amazon Elastic Block Store`）、**instance store（エフェメラル）である**。前回「未確認」としていた
@@ -41,7 +42,7 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 | `/data/rba/raw/` | 31 GB | 生データ（外部配布物） | 入れない |
 | `/data/rba/logs/` | 1.5 GB | 実行ログ | 入れない |
 | `/data/conda/` | 120 GB | conda 環境・パッケージキャッシュ | 入れない（`envs/*.yml` と `*.lock.yml` のみ Git） |
-| `/data` 合計 | 363 GB 使用 / 2.9 TB | | |
+| `/data` 合計 | 363 GB 使用 / **984 GB（Phase 7d 移行後の新 EBS）** | | |
 | リポジトリ `results/` | 589 MB | 集計表・図 | **入れる**（10 MB 超は `.gitignore`） |
 | リポジトリ `.git/` | 131 MB | | |
 | ルートボリューム `/` | 5.0 GB 使用 / 96 GB | | |
@@ -57,7 +58,11 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 | EBS スナップショット | **未確認** | AWS API を呼ぶ手段がこのインスタンスに無い（下記） |
 | S3 への退避 | **未実施（Phase 7c で準備完了、実行は IAM ロール待ち）** | `docs/phase7/backup_report.md` |
 
-**したがって、`/data`（2.9 TB EBS, `nvme1n1`）が依然として唯一のコピーである。**
+**【Phase 7d 更新】** 移行により、研究データは **新 EBS `vol05510f0c23797ccf6`（現 `/data`）と
+旧 EBS `vol0d7e441eb9675f00d`（アタッチ済み・未マウント）の 2 本**に存在する（§3.2）。
+旧 EBS は検証済みのコピー元であり削除していないため、現時点では二重化されている。
+**ただしこれは同一 AZ・同一インスタンスに依存した冗長であって、独立バックアップではない。
+旧 EBS を削除すればコピーは 1 本に戻る。S3 退避とスナップショットは依然として未完了・未確認である。**
 
 ### 3.1 【Phase 7c】独立バックアップの準備状況（2026-12-27）
 
@@ -77,26 +82,37 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 ロールを作り、インスタンス `i-0b49cbdd1596cc582` にアタッチする（再起動不要、長期アクセスキーは作らない）。
 手順は `docs/phase7/backup_report.md` §4.1。
 
-### 3.2 【Phase 7d】研究用 EBS の移行（3000 GiB → 1000 GiB）— 保留中
+### 3.2 【Phase 7d】研究用 EBS の移行（3000 GiB → 1000 GiB）— 完了（2026-12-27）
 
 ユーザー指示（2026-12-27）により、S3 バックアップより先にディスク容量と維持費の削減に着手した。
-同一 AZ（`ap-northeast-1c`）に 1000 GiB gp3（`vol05510f0c23797ccf6`）を作成・アタッチ済み。
+同一 AZ（`ap-northeast-1c`）に 1000 GiB gp3（`vol05510f0c23797ccf6`）を作成・アタッチし、全量を移行した。
 
-**移行は開始していない。** 初期化の直前に新 EBS の中身を確認したところ、
-**先頭・末尾 4 KiB を除く約 1000 GiB 全域が圧縮できない一様乱数で埋まっており、空ではなかった**
-（新規作成の gp3 は全域ゼロで読めるのが EBS の仕様）。素性が確認できるまで初期化もコピーも行わない。
-詳細と確認方法は `docs/phase7/ebs_migration_report.md` §3、
-ChatGPT への質問文は `docs/phase7/ebs_new_volume_question.md`。
+初期化の直前に新 EBS の中身を確認したところ、**先頭・末尾 4 KiB を除く約 1000 GiB 全域が
+圧縮できない一様データで埋まっており、空ではなかった**ため、いったん作業を止めた。
+その後ユーザーより、AWS 公式 *Data protection in Amazon EBS* に
+**「新規 EBS ボリュームはゼロまたは暗号学的疑似乱数で初期化される」** とある旨の指摘を受け、
+観測が仕様と整合することを確認し、**ユーザーの明示承認を得てフォーマットを実行した。**
+経緯は `docs/phase7/ebs_migration_report.md` §3・§3.1、質問文は `docs/phase7/ebs_new_volume_question.md`。
 
 | 項目 | 状態 |
 |---|---|
-| 旧 EBS `vol0d7e441eb9675f00d`（3000 GiB） | **`/data` にマウントされたまま無傷。唯一の原本** |
-| 新 EBS `vol05510f0c23797ccf6`（1000 GiB） | アタッチ済み・未初期化・未マウント |
-| fstab 退避 | `/home/ubuntu/fstab.before-migration`（root ボリューム上）と `/data/tmp/phase7c_backup/fstab.before-migration` |
-| 移行スクリプト | `scripts/phase7d/01`〜`05`（初期化は `RBA_CONFIRM_FORMAT` が無いと中止する） |
-| 旧 EBS の切り離し・削除 | **行っていない。** 全数検証の結果をユーザーに示し、別途明示承認を得た後にのみ判断する | この EBS ボリュームを削除すると、
+| 新 EBS `vol05510f0c23797ccf6`（1000 GiB） | **`/data` として稼働中。** ext4 / UUID `c98c150f-36ef-43c4-b26a-dec3603d9d5d` / LABEL `rba-data`。984G 中 363G 使用（37%） |
+| 旧 EBS `vol0d7e441eb9675f00d`（3000 GiB） | **アタッチされたまま、データを保持して無傷。** アンマウントのみ。初期化・削除・切り離しはしていない。**現時点で唯一の独立したコピー元である** |
+| コピー | `rsync -aHAX --numeric-ids --one-file-system`、386,129,585,026 B、`to-chk=0/1961894`、エラー 0 件 |
+| 検証 A（内容の全数比較） | `rsync --checksum` dry-run の**差分 0 行** |
+| 検証 B（件数・バイト数） | files 1,721,022 / dirs 194,986 / symlinks 45,885 / bytes 423,140,693,013 — **両側完全一致** |
+| 検証 C（SHA-256 照合） | Phase 7c マニフェスト 22,478 ファイル、**不一致・欠落 0** |
+| 切替後の動作確認 | Conda 22 環境健在、`torch.load` で 205 MB の重み読み込み成功、`.npz`/`.h5ad`/`.pkl` 読み込み成功、壊れたリンクは移行前と同じ 2 件、**`pytest -q tests/` 141 passed** |
+| fstab | `/data` の 1 行の UUID のみ書き換え。退避版 `/home/ubuntu/fstab.before-migration`（root 上）・`/etc/fstab.bak.20261227T104710Z`。root・`/boot`・`/boot/efi` は無変更 |
+| `chattr +i`（未マウント時の root 誤書き込み防止） | **維持を実測確認**（アンマウント中の `/data` が `----i---------e-------`） |
+| ロールバック | `bash scripts/phase7d/05_rollback.sh` で旧 EBS に戻る。**切替後も有効** |
+| 旧 EBS の切り離し・削除 | **行っていない。** 検証結果（上記）をユーザーに示し、別途明示承認を得た後にのみ判断する。**切り離しだけでは容量料金は減らない。削除は別の判断である** |
+
+この EBS ボリュームを削除すると、
 生データ（外部から再取得可能）、前処理データ・学習済み重み・予測行列（再計算に GPU 259.9 時間相当）は
 失われる。GitHub 上には集計表・図・コード・環境定義のみが存在する。
+**S3 への独立バックアップは依然として未完了であり（§3.1）、
+旧 EBS を削除すると研究データのコピーは新 EBS の 1 本だけになる。**
 
 ## 4. 復元可能性
 

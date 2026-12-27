@@ -16,7 +16,7 @@
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
 | 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
 | 7 投稿前最終修正 | 完了（レビュー済み） | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
-| 7d 研究用 EBS 移行（3000→1000 GiB） | **保留中（新 EBS の素性確認待ち）** | `docs/phase7/ebs_migration_report.md`, `docs/phase7/ebs_new_volume_question.md` |
+| 7d 研究用 EBS 移行（3000→1000 GiB） | **移行完了・全数検証 PASS・`/data` 切替済み。旧 EBS は無傷で保持（削除は未承認・未実施）** | `docs/phase7/ebs_migration_report.md`, `docs/phase7/ebs_new_volume_question.md` |
 | 7c 最終訂正・成果物バックアップ | **原稿訂正は完了（レビュー待ち）／バックアップは未完了（IAM ロール待ち）** | `docs/phase7/final_correction.md`, `docs/phase7/backup_report.md`, `docs/phase7/data_preservation.md` |
 | 7b 残存査読コメント対応・投稿前検証 | 完了（レビュー待ち） | `docs/phase7_final_revision_report.md`, `docs/phase7/final_response_to_reviewers.md`, `docs/phase7/verdict_robustness.md`, `docs/phase7/denominator_recompute.md`, `docs/phase7/notebook_rerun_2.md`, `docs/phase7/data_preservation.md` |
 
@@ -49,16 +49,26 @@
   ユーザーによる IAM ロールのアタッチ待ち（`docs/phase7/backup_report.md` §4）。
   **研究用 EBS は保持している。インスタンスの停止・終了、EBS の削除・縮小は行っていない。**
 - **Phase 7d（2026-12-27）**: ユーザー指示により、S3 バックアップより先に研究用 EBS を
-  3000 GiB → 1000 GiB へ移行する作業に着手した。新 EBS `vol05510f0c23797ccf6`（1000 GiB gp3、
-  `ap-northeast-1c`）はアタッチ済み。移行前の確認（インスタンス・AZ・ボリューム ID・UUID・
-  使用量 363 GiB・静止状態・入れ子マウント無し）と、初期化/コピー/全数検証/切替/ロールバックの
-  スクリプト 5 本を用意した。fstab は root ボリューム上に退避済み。
-  **ただし移行は開始していない。** 初期化直前の確認で、**新 EBS の約 1000 GiB 全域が
-  圧縮できない一様乱数で埋まっており、空ではなかった**（新規作成の gp3 は全域ゼロで読めるのが仕様）。
-  ext4 化すると復元できないため、素性がはっきりするまで初期化もコピーも行わない
-  （`docs/phase7/ebs_migration_report.md` §3）。
-  **旧 EBS は `/data` にマウントされたまま無傷で、研究データ 363 GiB の唯一の原本である。
-  切り離し・削除は行っておらず、全数検証の結果を示して別途明示承認を得るまで行わない。**
+  3000 GiB → 1000 GiB へ移行した。**移行は完了し、全数検証を通過して `/data` を切り替えた。**
+  新 EBS `vol05510f0c23797ccf6`（1000 GiB gp3、`ap-northeast-1c`、ext4、
+  UUID `c98c150f-36ef-43c4-b26a-dec3603d9d5d`、LABEL `rba-data`）が現在の `/data`（984G 中 363G 使用、37%）。
+  - 初期化直前の確認で**新 EBS の約 1000 GiB 全域が圧縮できない一様データで埋まっていた**ためいったん中断したが、
+    AWS 公式 *Data protection in Amazon EBS* の「新規 EBS はゼロまたは暗号学的疑似乱数で初期化される」という
+    仕様（ユーザーからの指摘）と整合することを確認し、**ユーザーの明示承認を得てフォーマットした**
+    （`docs/phase7/ebs_migration_report.md` §3・§3.1）。
+  - コピー: `rsync -aHAX --numeric-ids --one-file-system`、386,129,585,026 B、`to-chk=0/1961894`、エラー 0 件。
+  - 検証 3 パスすべて PASS: `rsync --checksum` dry-run の**差分 0 行** / 件数・バイト数・リンクが
+    **両側完全一致**（files 1,721,022、dirs 194,986、symlinks 45,885、bytes 423,140,693,013） /
+    Phase 7c マニフェスト **22,478 ファイルの SHA-256 で不一致・欠落 0**。
+  - 切替後の動作確認: Conda 22 環境健在、`torch.load` で 205 MB の重み読み込み成功、`.npz`/`.h5ad`/`.pkl` 読み込み成功、
+    壊れたリンクは移行前と同じ 2 件、**`pytest -q tests/` 141 passed**。
+    fstab は `/data` の 1 行の UUID のみ書き換え（root・`/boot`・`/boot/efi` は無変更）、`chattr +i` の維持も実測確認。
+    再起動・GPU 計算・Conda 再構築・EC2 停止は行っていない。
+  - **旧 EBS `vol0d7e441eb9675f00d` はデータを保持したままアタッチされており無傷**（アンマウントのみ）。
+    `bash scripts/phase7d/05_rollback.sh` で `/data` を旧 EBS に戻せる。
+    **切り離し・削除は行っておらず、上記の検証結果を示して別途明示承認を得るまで行わない。
+    切り離しだけでは容量料金は減らない（削除して初めて減る）。これは別の判断である。**
+    S3 への独立バックアップは依然として未完了のため、旧 EBS を削除すると研究データのコピーは新 EBS 1 本だけになる。
 - **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。
@@ -95,6 +105,9 @@
 - **NaN→0 置換が実際に動かした公表値は特定できていない。**
 - **subgroup 定義の同一性**は、ラベル表記の一致しか機械的に確認できていない。
   同じ `combo_seen2` が論文間で同一の条件集合を指すかは cell-gears の版・GO フィルタの有無で異なる。
+- **S3 への独立バックアップは未完了**（IAM インスタンスプロファイルが無い。`docs/phase7/backup_report.md` §4.1）。
+  **EBS スナップショットの有無も未確認**（AWS API を呼べない）。
+  **旧 EBS の IOPS・スループット設定と新 EBS の設定の比較も未確認**（同じ理由。コピー時の実測は 124〜130 MB/s で gp3 既定の 125 MiB/s と整合）。
 - **GPU を要する Notebook の通し再実行は依然として未実施**（指示により実施しない範囲）。
   静的検査は実施済み: 24 本すべてでコードセルが構文上有効、実行順が上から下、kernel が記録されている。
   ~~`notebooks/18_MetricAudit.ipynb` の DE 軸セル 3 件が未実行~~
@@ -124,10 +137,17 @@
 6. **追加計算を行うか。** 実施しなかったもののうち、判定に関わるのは
    (a) 17 SAMS-VAE の条件単位 ATE 再推論、(b) 02/03/04/08/13/15/16 の `combo_seen2` における
    「モデル自身の単独予測」基準（GPU 24〜26 時間）。いずれも限界として本文に明記済み。
-7. AWS 費用の後始末（EBS 縮小 → S3 退避 → インスタンス終了）に着手してよいか。
+7. AWS 費用の後始末（EBS 縮小 → S3 退避 → インスタンス終了）。
    **各操作は実施時に改めて承認が必要**（memory: rba-aws-cost-exit-plan）。
-   成果物の保全状況は `docs/phase7/data_preservation.md`。**`/data`（2.9 TB EBS）が唯一のコピーであり、
-   バックアップも S3 退避も存在しない。**
+   成果物の保全状況は `docs/phase7/data_preservation.md`。
+   - **EBS 縮小は Phase 7d で完了**（3000 GiB → 1000 GiB、全数検証 PASS、`/data` 切替済み）。
+   - **次に必要な判断: 旧 EBS `vol0d7e441eb9675f00d`（3000 GiB）を削除してよいか。**
+     削除は不可逆である。削除するとデータのコピーは新 EBS `vol05510f0c23797ccf6` の 1 本だけになる
+     （**S3 への独立バックアップは未完了、EBS スナップショットの有無も未確認**）。
+     切り離しただけでは容量料金は減らず、削除して初めて減る。これは別の判断である。
+     保険としてスナップショットを 1 本取る選択肢があるが、費用が発生するため未作成。
+   - S3 退避は IAM インスタンスプロファイルが無いため未着手（`docs/phase7/backup_report.md` §4.1）。
+   - インスタンス終了は未着手。
 
 ### Phase 6 からの持ち越しで Phase 7 中に解決したもの
 - 題名は候補 2 を採用（Phase 7 指示で維持が確認された）。
@@ -149,4 +169,4 @@
 | `/data/rba/runs/<NN_Method>/` | 学習・予測結果 |
 | `/data/rba/logs/` | GPU キュー記録とジョブログ |
 
-使用量: `/data` 350 GB / 2.9 TB（13%、2026-12-21 時点）。
+使用量: `/data` 363 GB / 984 GB（37%、2026-12-27 の Phase 7d 移行後）。

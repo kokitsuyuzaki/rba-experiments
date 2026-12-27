@@ -298,4 +298,12 @@ mamba create -p /data/conda/envs/rba-gears --file manifest/env_specs/rba-gears/c
    バックアップ完了報告をユーザーと ChatGPT が確認した後、改めて承認を得てから。
    `memory/rba-aws-cost-exit-plan.md` の手順はまだ 1 段階も実行していない。
 
-**バックアップが完了するまで、研究用 EBS（`nvme1n1`, 2.9 TB）はそのまま保持する。**
+**バックアップが完了するまで、研究データを保持する EBS はそのまま保持する。**
+
+**【Phase 7d 追記（2026-12-27）】** 本報告書 §1 のブロックデバイス表は Phase 7c 時点のものである。
+その後ユーザー指示により研究用 EBS を 3000 GiB → 1000 GiB へ移行した。現在の `/data` は
+新 EBS `vol05510f0c23797ccf6`（`nvme4n1`、984 GB 中 363 GB 使用）であり、
+旧 EBS `vol0d7e441eb9675f00d`（`nvme1n1`、2.9 TB）はデータを保持したままアタッチされている（未マウント・未削除）。
+**本報告書の S3 バックアップの状況（未完了、IAM ロール待ち）は変わっていない。**
+復元手順 §6 の「2.9 TB 以上の空き」という前提も、必要なのは実データ 363 GiB 分であり、
+現行の 1000 GiB ボリュームで足りる。詳細は `docs/phase7/ebs_migration_report.md`。

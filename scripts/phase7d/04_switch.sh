@@ -12,7 +12,14 @@ echo "旧 UUID: $OLD_UUID"
 echo "新 UUID: $NEW_UUID"
 
 echo "--- 使用中のプロセスが無いことを確認 ---"
-sudo fuser -vm /data 2>&1 | grep -v 'kernel mount' | grep -q . && { echo "中止: /data を使っているプロセスがある"; exit 1; }
+# fuser -vm は先頭に "USER PID ACCESS COMMAND" という見出し行を必ず出す。これを数えると
+# 使用中のプロセスが無くても中止になるので、見出し行と kernel mount の行を除いて判定する。
+if sudo fuser -vm /data 2>&1 | grep -v 'kernel mount' | grep -vE '^ *USER +PID +ACCESS +COMMAND *$' | grep -q '[^[:space:]]'; then
+  echo "中止: /data を使っているプロセスがある"; sudo fuser -vm /data 2>&1; exit 1
+fi
+if sudo lsof +D /data 2>/dev/null | grep -q .; then
+  echo "中止: /data 配下に開かれたファイルがある"; sudo lsof +D /data 2>/dev/null | head; exit 1
+fi
 
 echo "--- アンマウント ---"
 sudo umount /mnt/rba-new

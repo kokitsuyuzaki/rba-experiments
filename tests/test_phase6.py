@@ -605,3 +605,92 @@ def test47_reproduction_counts_in_the_reporting_table_match_the_ledger():
     text = (ROOT / "manuscript" / "manuscript.md").read_text()
     assert "only 7 of 17 studies ran on their official implementation unmodified" in text
     assert "11 of 17 studies required substituted" not in text
+
+
+def test48_every_figure_panel_is_cited_in_the_text():
+    """キャプションに書いたパネルがすべて本文から参照されていること。"""
+    import re
+
+    text = (ROOT / "manuscript" / "manuscript.md").read_text()
+    legends = (ROOT / "manuscript" / "figure_legends.md").read_text()
+    cited = set(re.findall(r"Fig\. (\d)([a-z])", text))
+    # "Fig. 2a, b" のような並記も拾う
+    for m in re.finditer(r"Fig\. (\d)([a-z])((?:,\s*[a-z])+)", text):
+        for extra in re.findall(r"[a-z]", m.group(3)):
+            cited.add((m.group(1), extra))
+    missing = []
+    for block in legends.split("## Figure ")[1:]:
+        n = block.split("\n", 1)[0].strip()
+        for panel in sorted(set(re.findall(r"\*\*\(([a-z](?:,\s*[a-z])*)\)\*\*", block))):
+            for letter in re.findall(r"[a-z]", panel):
+                if (n, letter) not in cited:
+                    missing.append(f"Fig. {n}{letter}")
+    assert not missing, f"本文から参照されていないパネル: {missing}"
+
+
+# --------------------------------------------------------------------------
+# 12. Notebook の構造（Phase 6 §11「Notebook が再実行可能か確認する」の静的部分）
+# --------------------------------------------------------------------------
+
+
+_MAGIC = re.compile(r"^\s*(?:%{1,2}[A-Za-z_]|![^=])")
+
+
+def test49_every_notebook_parses_and_runs_top_to_bottom():
+    """全 Notebook のコードセルが構文として有効で、実行順が上から下であること。
+
+    通し再実行そのものは GPU と長時間の計算を要するため本フェーズでは行っていない
+    （docs/phase6_final_report.md §5.1）。ここで固定するのは静的な性質だけである。
+    """
+    import ast
+    import json
+
+    nbs = sorted((ROOT / "notebooks").glob("*.ipynb"))
+    assert len(nbs) >= 24, f"Notebook が {len(nbs)} 本しかない"
+    problems = []
+    for nb in nbs:
+        doc = json.loads(nb.read_text())
+        code = [c for c in doc["cells"] if c["cell_type"] == "code"]
+        for i, cell in enumerate(code):
+            src = "".join(cell["source"])
+            try:
+                ast.parse(src)
+            except SyntaxError:
+                # IPython マジック（%…, !…）を含むセルは素の Python としては解析できない。
+                # 行頭のマジックだけを落として再試行する（"%" や "!" が式の途中に現れる行は
+                # 落とさないよう、行頭マジックに限定する）。
+                stripped = "\n".join(
+                    "" if _MAGIC.match(line) else line for line in src.splitlines()
+                )
+                try:
+                    ast.parse(stripped)
+                except SyntaxError as exc:
+                    problems.append(f"{nb.name} cell {i}: {exc}")
+        counts = [c["execution_count"] for c in code if c.get("execution_count")]
+        if counts != sorted(counts):
+            problems.append(f"{nb.name}: 実行順が上から下でない")
+        if not doc.get("metadata", {}).get("kernelspec", {}).get("name"):
+            problems.append(f"{nb.name}: kernel が記録されていない")
+    assert not problems, problems
+
+
+def test50_the_unexecuted_metric_audit_cells_have_their_outputs_on_disk():
+    """18_MetricAudit の DE 軸セル 3 件は保存時に実行記録が無い。
+
+    これは記録しておくべき瑕疵だが、そのセルが作る集計そのものは results/ に存在し、
+    本文が引用している数値はそちらを出典にしている。両方を固定する。
+    """
+    import json
+
+    doc = json.loads((ROOT / "notebooks" / "18_MetricAudit.ipynb").read_text())
+    code = [c for c in doc["cells"] if c["cell_type"] == "code"]
+    unexecuted = [i for i, c in enumerate(code) if not c.get("execution_count")]
+    assert len(unexecuted) == 3, f"未実行セルの数が変わった: {unexecuted}"
+    for name in (
+        "primary_axis_index.tsv",
+        "primary_axis_reaggregation.tsv",
+        "primary_axis_winner_comparison.tsv",
+        "degenerate_de_scan.tsv",
+        "degenerate_de_nondropout_19264.tsv",
+    ):
+        assert (ROOT / "results" / "phase4" / "metric_audit" / name).exists(), name

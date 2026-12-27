@@ -102,7 +102,8 @@ are reported whether or not they were found.
 
 **Cohort.** We audited 17 studies in two strata: an initial 11 [@cpa_lotfollahi_2023; @gears_roohani_2024; @attentionpert_bai_2024; @scgpt_cui_2024; @scfoundation_hao_2024; @genecompass_yang_2024; @aidocell_ho_2024; @scouter_zhu_2025; @sclong_bai_2026; @pertadapt_bai_2026; @txpert_wenkel_2025] and 6 added later as studies that explicitly evaluate multi-gene perturbations [@sclambda_wang_2024; @biolord_piran_2024; @genepert_chen_2024; @scgenept_istrate_2024; @scmamba2_zhao_2024; @samsvae_bereket_2023]. **The two strata were selected by different criteria and are reported separately throughout; we
 do not treat the 17 as a random sample of the literature.** No study was dropped from the cohort: studies
-that could not be run remain in every denominator, with the reason recorded.
+that could not be run remain in every denominator, with the reason recorded (Fig. 1b), so no rate in this
+paper is computed over "the studies that worked".
 
 **The audit design** (Fig. 1a). A conventional benchmark study collects methods into one common evaluation
 — common data, common split, common metric — and reports a ranking. A retrospective benchmark audit
@@ -116,7 +117,7 @@ benchmark.
 **all 17 studies use Norman2019 (K562 CRISPRa, GEO GSE133344) as their primary evaluation data** [@norman_2019]. Across
 the cohort there is one cell line, one perturbation modality, and **no triple-or-higher perturbation
 anywhere**. Norman2019's two-gene coverage is 2.40% of the pairs that could be formed from its 105
-single-gene perturbations (5.0% restricted to the 73 genes that appear in a pair). The 17 studies use 8
+single-gene perturbations (Fig. 6a) (5.0% restricted to the 73 genes that appear in a pair). The 17 studies use 8
 distinct preprocessing variants of this one experiment, reducible to 7 distinct contents (10 files and 8
 contents including data prepared for comparator methods); **we do not count these as 8 datasets.** Two
 further experiments (Replogle2020, K562 CRISPRi [@replogle_2020]; Wessels2023, THP-1 Cas13d
@@ -293,7 +294,7 @@ the 31 located official implementations, **11 of 17 studies contain this substit
 affects: in our 15 evaluation packs, a top-20 DE Pearson-delta is undefined **only for the reference models
 (No-Change, No-Perturb, control) and for every one of their conditions** (107/107 for GEARS, 116/116 for
 scGPT); it never occurs for a trained method. The substitution therefore pins the floor of the comparison
-at "zero correlation", systematically and in one direction. GEARS's Fig. 2f normalises by the No-Perturb
+at "zero correlation", systematically and in one direction. GEARS's own Figure 2f normalises by the No-Perturb
 model, so the model supplying the denominator is the sole target of the substitution.
 
 **M5 — test information in training or model selection** is a design defect, not a metric defect.
@@ -427,8 +428,8 @@ correlation 0.29–0.53), and the over-estimation is what destroys squared error
    studies**; the remaining five either have no stored predictions or would require GPU re-inference of
    training-side singles, which we did not run.
 
-   This distinction matters, and one study settles how much. scLAMBDA is the only method for which all 234
-   conditions are stored, so both references can be computed on identical conditions. Where the constituent
+   This distinction matters, and one study settles how much (Fig. 4c). scLAMBDA is the only method for which
+   all 234 conditions are stored, so both references can be computed on identical conditions. Where the constituent
    singles are **not** in training, the two diverge sharply (−2.42 vs −0.22): most of the negative score
    comes from the model's own single-perturbation error, not from its handling of interaction. **Where both
    singles are in training — the condition set on which our primary judgement rests — the two agree
@@ -514,11 +515,15 @@ reproduces almost perfectly (r > 0.997), but subtracting the control collapses t
 r = 0.906 and total effects 0.937 over all 5,045 genes, while **ε reaches only 0.544**, with a relative L2
 error of 1.09 — the difference between two independent estimates of ε exceeds ε itself. **On the top-20 DE
 genes, however, ε reaches 0.858**, i.e. ε is poorly measured per gene across the whole transcriptome but
-adequately measured where these benchmarks score.
+adequately measured where these benchmarks score. The same reliability as a function of cells per
+condition (Fig. 5b) shows main effects passing 0.9 at a few hundred cells, while ε over all genes is
+still at 0.57 at 200 cells per condition — the quantity every non-additive method is built to predict
+is the least reliably measured one.
 
 **Noise does not explain the result** (Fig. 5c). The additive model's residual MSE sits **10–42× above the
 noise floor**, and measurement noise accounts for only **2.4–9.5%** of it; the papers' own methods sit
-further away still (44.6–51.7×), as do the GEARS baselines they compare against (53× and 121×). Excluding the degenerate conditions of Results 4 **strengthens** this: the
+further away still (44.6–51.7×), as do the GEARS baselines they compare against (53× and 121×).
+Excluding the degenerate conditions of Results 4 **strengthens** this: the
 noise-explained fraction falls to 2.4–7.5% and the number of conditions below the floor becomes zero.
 Because the additive model's residual *is* ε, the gap between the additive model and the noise floor is
 non-additive signal, not noise — and in principle predictable.

@@ -20,7 +20,7 @@
 - 実験計画 **v0.4.1**（Phase 4 の事前登録を §9.1–§9.6 に追加済み）。17 論文すべてで Phase 2–6 を完了。
 - **Phase 6 完了（2026-12-27）**。追加実験 C1–C3（すべて CPU）、Phase 2–5 の最終修正、英文原稿、主図 6 枚、
   補足表 21 本を作成した。報告は `docs/phase6_final_report.md`、詳細は `docs/phase6/` 以下の 10 本。
-  `pytest -q tests/` は **137 passed**（既存 76 + Phase 6 の 61）。**ChatGPT のレビュー待ち。**
+  `pytest -q tests/` は **140 passed**（既存 76 + Phase 6 の 64）。**ChatGPT のレビュー待ち。**
 - Phase 4 以降で新たに使用した GPU は **0 時間**（すべて CPU）。
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。
@@ -46,6 +46,9 @@
 - U10（遺伝子加法では表せない成分）→ **Phase 6 §3.4 で定量を確定。「約 13%」は縮約推定量間の交差評価スコア差であり、厳密な直交分解は 77.70% / 22.30% である**。両者は恒等式 0.2230 × 0.5995 = 0.1337 で結ばれる。**新規モデルの開発には着手していない**（CLAUDE.md §1）。
 - **Phase 4C の CI が狭すぎた**（Phase 6 §3.3）: 組合せをクラスタとすると CI 幅が最大 2.2 倍になる。主要所見（14/14 変種で CI 上限 < 0）は保たれる。
 - **Notebook の通し再実行は未実施**（GPU と長時間の計算が必要なため、Phase 6 の範囲では実施できなかった）。
+  静的検査は実施済み: 24 本すべてでコードセルが構文上有効、実行順が上から下、kernel が記録されている。
+  ただし **`notebooks/18_MetricAudit.ipynb` の DE 軸セル 3 件が実行記録・出力なしで commit されている**
+  （集計自体は `results/phase4/metric_audit/` にあり、原稿の数値の出典もそちら）。
 - `docs/literature_audit.md` §7 の書誌 2 件（Systema・scELMo の出版年）が Crossref と不一致。**未修正**。
 
 ## 次に必要な判断

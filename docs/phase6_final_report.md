@@ -19,7 +19,7 @@
 - **「約 13%」は直交分解による成分比率ではなく、縮約推定量間の交差評価スコア差だった。** 厳密な直交分解は
   77.70% / 22.30% である（§2.4）。
 - **RBA という研究形式の新規性は主張できない。** 別分野（推薦システム）に実質的に同一設計の先行研究がある（§3）。
-- 英文原稿・主図 6 枚・補足表 21 本・参考文献 65 件を作成した（§4）。`pytest -q tests/` は **137 passed**。
+- 英文原稿・主図 6 枚・補足表 21 本・参考文献 65 件を作成した（§4）。`pytest -q tests/` は **140 passed**。
 
 ---
 
@@ -205,7 +205,7 @@ M4（未定義値の扱い）/ M5（test 情報の漏れ、**尺度ではなく�
 
 | 検査 | 結果 |
 |---|---|
-| `pytest -q tests/` | **137 passed**（既存 76 + Phase 6 の 61） |
+| `pytest -q tests/` | **140 passed**（既存 76 + Phase 6 の 64） |
 | 原稿の数値と元 TSV の一致 | Phase 6 のテスト群が claim matrix の全出典表の実在、3 事象、E2 の内訳、E3 の分母、適用可能性、GEARS 正規化 MSE、直交分解の和、恒等式 0.2230 × 0.5995 = 0.1337、GenePert の 0 効果、TxPert の 64/561 を突合 |
 | 参考文献 | 引用キーの全件が .bib に存在、全件が DOI または arXiv ID を持つ、キーの重複なし、未確認文献が .bib に無いことをテスト |
 | 図と本文とキャプションの整合 | 図のソースデータと元 TSV を突合（test42）。図のキャプションの「14/14」「最大 2.2 倍」は作図コード内の `assert` でも固定 |
@@ -213,11 +213,26 @@ M4（未定義値の扱い）/ M5（test 情報の漏れ、**尺度ではなく�
 | 不一致の訂正履歴 | `docs/revision_notes.md` §E–§L。該当する旧報告書（`docs/phase3_report.md` §3/§4、`docs/phase5_report.md` §3.2/§4.5/§4.9/§8.1、`docs/phase4a_metric_audit.md` §8.2、`docs/phase4b_ablation_audit.md` §2.1/§2.3/§4.1）に追記ブロックを入れた |
 | 17 論文が同一データであることの明示 | 原稿の Abstract・Results 1・Discussion・`manuscript/figure_legends.md` の冒頭注記に記載。**17 個の独立した生物学的検証として扱っていない** |
 
-### 5.1 まだ実施していない検査
+### 5.1 Notebook の再実行可能性 — 静的検査のみ実施
 
-- **Notebook の通し再実行は未実施。** 24 本の Notebook のうち重い処理を含むものがあり、
-  再実行には GPU と長時間の計算が必要なため、**本フェーズの範囲（GPU 追加実験なし）で実施できなかった**。
-  中間結果の保存により途中から再開できる構成にはなっている。**ユーザーの判断が必要な事項**（§7）。
+**通し再実行は未実施である。** 24 本のうち重い処理を含むものがあり、再実行には GPU と長時間の計算が必要なため、
+**本フェーズの範囲（GPU 追加実験なし）では実施できなかった**。代わりに静的検査を行い、
+`tests/test_phase6.py::test49` に固定した:
+
+| 検査 | 結果 |
+|---|---|
+| Notebook 本数 | 24（`00`, `01`–`17`, `18`, `20`–`24`。**`19` は欠番**） |
+| 全コードセルが Python として構文上有効 | **全 24 本で問題なし**（IPython マジック行を除去したうえで `ast.parse`） |
+| 実行順が上から下か（`execution_count` が単調増加） | **全 24 本で単調増加** |
+| kernel が記録されているか | 全 24 本で記録あり。すべて `envs/` に対応する登録済み環境 |
+
+**瑕疵 1 件（`tests/test_phase6.py::test50` に記録）**: `notebooks/18_MetricAudit.ipynb` の
+DE 軸再集計のセル 3 件が、**実行記録も出力も保存されていない状態**で commit されている。
+そのセルが生成する集計そのものは `results/phase4/metric_audit/primary_axis_*.tsv` と
+`results/phase4/metric_audit/de_axis/` に存在し、**原稿が引用している退化条件の数値（19,264 遺伝子空間で 15 → 0、
+5,045 遺伝子空間で 8 → 0）の出典は `degenerate_de_scan.tsv` / `degenerate_de_nondropout_19264.tsv` である**。
+すなわち数値の裏付けはあるが、Notebook だけを上から実行した人には、このセルが実行済みかどうかが分からない。
+**ユーザーの判断が必要な事項**（§7）。
 
 ---
 
@@ -237,6 +252,8 @@ M4（未定義値の扱い）/ M5（test 情報の漏れ、**尺度ではなく�
 ## 7. ユーザーの判断が必要な事項
 
 1. **Notebook の通し再実行を行うか。** 行う場合は GPU 時間の追加承認が必要である（§5.1）。
+   あわせて、`notebooks/18_MetricAudit.ipynb` の DE 軸セル 3 件を実行済みの状態で保存し直してよいか
+   （数値は変わらないが、Notebook の差分が大きくなる）。
 2. **`docs/literature_audit.md` の書誌 2 件（Systema / scELMo の年）を Crossref に合わせて修正してよいか。**
 3. **題名**: 候補 2「Beyond Model Complexity: A Retrospective Benchmark Audit of Combinatorial Genetic
    Perturbation Prediction」を採用した。変更の要否。

@@ -1,0 +1,29 @@
+{
+ "n_unique_conditions": 113,
+ "n_conditions_with_any_variant_positive": 22,
+ "n_conditions_with_majority_positive": 6,
+ "n_conditions_all_variants_positive": 1,
+ "bootstrap_over_conditions": {
+  "eps_r2_mean_over_variants": {
+   "mean": -1.9753992718984437,
+   "lo": -2.3377267779608353,
+   "hi": -1.638847723841904,
+   "n_conditions": 113,
+   "median": -1.585753170119462
+  },
+  "frac_variants_eps_r2_gt0": {
+   "mean": 0.07890855457227137,
+   "lo": 0.04528023598820059,
+   "hi": 0.11843657817109145,
+   "n_conditions": 113,
+   "median": 0.0
+  },
+  "eps_r2_pooled": {
+   "mean": -1.9276871631690686,
+   "lo": -2.308742808099257,
+   "hi": -1.5792273634536034,
+   "n_conditions": 113,
+   "median": -1.4235152266632656
+  }
+ }
+}

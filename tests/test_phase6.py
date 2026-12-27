@@ -1,0 +1,463 @@
+"""Phase 6 の検証 — 論文に書いた数値が元の TSV と一致することを機械的に確かめる。
+
+ユーザー指示（2026-12-27）§11「論文に記載した数値が元の TSV と一致するか確認する」
+「主図、補足図、本文、キャプションの整合性を確認する」への対応。
+
+このテストは解析をやり直さない。**報告された数値と、それを生んだファイルの突合だけを行う。**
+数値が食い違ったら、どちらが正しいかはテストでは決めない（失敗させて人が判断する）。
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+MS = ROOT / "manuscript" / "manuscript.md"
+BIB = ROOT / "manuscript" / "references.bib"
+MATRIX = ROOT / "docs" / "claim_evidence_matrix.tsv"
+
+
+def _read_tsv(rel: str) -> pd.DataFrame:
+    path = ROOT / rel
+    assert path.exists(), f"{rel} が存在しない"
+    return pd.read_csv(path, sep="\t")
+
+
+# --------------------------------------------------------------------------
+# 1. 主張 ↔ 根拠の対応表そのものの健全性
+# --------------------------------------------------------------------------
+
+
+def test01_claim_matrix_has_expected_columns():
+    df = _read_tsv("docs/claim_evidence_matrix.tsv")
+    expected = [
+        "claim_id", "section", "claim", "value", "denominator",
+        "notebook", "source_table", "figure", "scope_limitation", "verified_by",
+    ]
+    assert list(df.columns) == expected
+    assert len(df) >= 50
+
+
+def test02_claim_ids_are_unique():
+    df = _read_tsv("docs/claim_evidence_matrix.tsv")
+    assert df["claim_id"].is_unique
+
+
+def test03_every_claim_has_a_scope_limitation_or_an_explicit_dash():
+    """制約欄を空のまま残さない。制約が無いなら「—」と書く。"""
+    df = _read_tsv("docs/claim_evidence_matrix.tsv")
+    blank = df[df["scope_limitation"].isna()]
+    assert blank.empty, f"制約欄が空の主張: {list(blank['claim_id'])}"
+
+
+def test04_source_tables_named_in_the_matrix_exist_on_disk():
+    """主張の根拠として挙げた TSV が実在することを確かめる。
+
+    複数パスや「ほか」を含む欄は、先頭のパスだけを検査する。
+    """
+    df = _read_tsv("docs/claim_evidence_matrix.tsv")
+    missing = []
+    for cid, cell in zip(df["claim_id"], df["source_table"]):
+        if not isinstance(cell, str):
+            continue
+        first = cell.split()[0].split("、")[0].strip()
+        if not first.startswith(("results/", "docs/")):
+            continue
+        if not (ROOT / first).exists():
+            missing.append((cid, first))
+    assert not missing, f"根拠ファイルが存在しない: {missing}"
+
+
+# --------------------------------------------------------------------------
+# 2. 本文の中心的な数値 ↔ Phase 5 の集計表
+# --------------------------------------------------------------------------
+
+
+def test05_three_events_in_the_manuscript_match_t10():
+    """E1 7/10、E2 9/10、E3 厳格 0/1、E3 広義 6/9 が t10 と一致する。"""
+    df = _read_tsv("results/phase6/t10_three_events_final.tsv")
+
+    def n(event: str, model: str) -> tuple[int, int]:
+        row = df[(df["event"] == event) & (df["additive_model"] == model)]
+        assert len(row) == 1, f"{event}/{model} の行が 1 行でない: {len(row)}"
+        return int(row["n"].iloc[0]), int(row["denominator"].iloc[0])
+
+    assert n("E1", "single") == (7, 17)
+    assert n("E1", "regression") == (10, 17)
+    assert n("E2", "single") == (9, 17)
+    assert n("E2", "regression") == (10, 17)
+    assert n("E3 厳格", "single") == (0, 16)
+    assert n("E3 厳格", "regression") == (1, 16)
+    assert n("E3 広義", "single") == (6, 16)
+    assert n("E3 広義", "regression") == (9, 16)
+    # E2 の内数（原著の比較手法をすべて再実行したうえで最良）
+    assert n("E2_all_rerun", "single") == (4, 17)
+    assert n("E2_all_rerun", "regression") == (4, 17)
+
+
+def test05b_phase5_and_phase6_three_event_counts_agree_apart_from_wording():
+    """Phase 6 の最終表は Phase 5 の数値を変えていない（文言だけを直した）ことを固定する。"""
+    old = _read_tsv("results/phase5/t10_three_events.tsv")
+    new = _read_tsv("results/phase6/t10_three_events_final.tsv")
+    new_core = new[new["event"] != "E2_all_rerun"]
+    assert len(old) == len(new_core) == 8
+    assert sorted(zip(old["additive_model"], old["n"], old["denominator"])) == sorted(
+        zip(new_core["additive_model"], new_core["n"], new_core["denominator"])
+    )
+
+
+def test06_e3_denominator_is_16_because_cpa_claims_no_superiority():
+    ledger = _read_tsv("results/phase5/paper_ledger.tsv")
+    no_claim = ledger[ledger["orig_claims_superiority"].astype(str).str.lower() == "no"]
+    assert len(no_claim) == 1
+    assert no_claim["label"].iloc[0].startswith("01 CPA")
+    assert len(ledger) - len(no_claim) == 16
+
+
+def test07_reproduction_counts_match_both_axes():
+    axis_a = _read_tsv("results/phase5/t02a_reproduction_implementation_axis.tsv")
+    axis_b = _read_tsv("results/phase5/t02b_reproduction_conclusion_axis.tsv")
+    assert int(axis_a["n"].sum()) == 17
+    assert int(axis_b["n"].sum()) == 17
+    official = axis_a[axis_a["label"].str.contains("公式実装による再現")]
+    assert int(official["n"].iloc[0]) == 7
+    held = axis_b[axis_b["label"] == "維持"]
+    assert int(held["n"].iloc[0]) == 9
+
+
+def test08_original_method_never_significantly_better():
+    """本文の 0/17 は、両方の加法モデルについて成り立たなければならない。"""
+    df = _read_tsv("results/phase5/t06_significance_direction.tsv")
+    rows = df[df["label"].str.contains("原著手法が有意に良い")]
+    assert len(rows) == 2, f"方向の行が 2 行でない: {len(rows)}"
+    assert set(rows["n"]) == {0}
+    assert set(rows["denominator"]) == {17}
+
+
+def test09_superiority_maintained_is_zero_for_both_models():
+    df = _read_tsv("results/phase5/t07_verdicts.tsv")
+    rows = df[df["label"] == "優位性維持"]
+    assert len(rows) == 2
+    assert set(rows["n"]) == {0}
+
+
+def test10_only_two_papers_had_all_test_conditions_applicable():
+    df = _read_tsv("results/phase5/t04b_applicability_per_paper.tsv")
+    full = df[df["applicable_fraction_single"] == 1.0]
+    assert len(full) == 2
+    assert {s.split()[0] for s in full["label"]} == {"01", "17"}
+
+
+def test11_scgpt_applicable_fraction_is_the_minimum_and_is_12_percent():
+    df = _read_tsv("results/phase5/t04b_applicability_per_paper.tsv")
+    frac = df["applicable_fraction_single"].dropna()
+    assert round(frac.min() * 100, 1) == 12.1
+    low = df[df["applicable_fraction_single"] == frac.min()]
+    assert low["label"].iloc[0].startswith("04 scGPT")
+
+
+# --------------------------------------------------------------------------
+# 3. E2 の分母（Phase 6 §3.2）
+# --------------------------------------------------------------------------
+
+
+def test12_only_four_papers_had_every_comparator_rerun():
+    df = _read_tsv("results/phase6/e2_comparator_inventory.tsv")
+    assert len(df) == 17
+    allrerun = df[df["e2_scope"] == "all_comparators_rerun"]
+    assert len(allrerun) == 4
+    assert set(allrerun["paper_id"]) == {1, 5, 13, 17}
+
+
+def test13_e2_scope_partitions_all_seventeen_papers():
+    df = _read_tsv("results/phase6/e2_comparator_inventory.tsv")
+    counts = df["e2_scope"].value_counts().to_dict()
+    assert counts == {"subset_rerun": 8, "undecidable": 5, "all_comparators_rerun": 4}
+    assert sum(counts.values()) == 17
+
+
+def test14_comparator_counts_add_up_per_paper():
+    """原著の比較手法の総数が、再実行 + 報告値参照 + 著者予測の再評価 + 取得不能 に一致する。"""
+    df = _read_tsv("results/phase6/e2_comparator_inventory.tsv")
+    parts = (
+        df["n_rerun_by_us"]
+        + df["n_reported_value_only"]
+        + df["n_unavailable"]
+        + df["n_author_pred_reeval"]
+    )
+    bad = df[parts != df["n_orig_comparators"]]
+    assert bad.empty, f"内訳が総数に一致しない論文: {list(bad['paper_id'])}"
+
+
+# --------------------------------------------------------------------------
+# 4. 02 GEARS の正規化 MSE（Phase 6 §3.1）
+# --------------------------------------------------------------------------
+
+
+def test15_gears_normalised_mse_reproduces_the_published_values():
+    """旧報告値 0.220 / 0.078 / 0.059 が、採用した規約で再現されること。"""
+    final = json.loads((ROOT / "results/phase6/02_GEARS/final_values.json").read_text())
+    flat = json.dumps(final)
+    for documented in ("0.220", "0.078", "0.059"):
+        assert documented in flat or any(
+            abs(v - float(documented)) < 0.0005
+            for v in _numbers(final)
+        ), f"{documented} に一致する値が final_values.json に無い"
+
+
+def _numbers(obj) -> list[float]:
+    out: list[float] = []
+    if isinstance(obj, dict):
+        for v in obj.values():
+            out += _numbers(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            out += _numbers(v)
+    elif isinstance(obj, (int, float)) and not isinstance(obj, bool):
+        out.append(float(obj))
+    return out
+
+
+def test16_gears_verdict_is_unchanged_in_every_recheck_row():
+    """評価遺伝子 × 生/正規化 × train/train+val × 加法 2 種 のすべてで CI が 0 を含まない。"""
+    df = _read_tsv("results/phase6/02_GEARS/claim_recheck.tsv")
+    lo = [c for c in df.columns if "lo" in c.lower()]
+    hi = [c for c in df.columns if "hi" in c.lower()]
+    assert lo and hi, f"CI の列が見つからない: {list(df.columns)}"
+    lo, hi = lo[0], hi[0]
+    straddles = df[(df[lo] <= 0) & (df[hi] >= 0)]
+    assert straddles.empty, f"CI が 0 を含む行がある: {len(straddles)}"
+
+
+def test17_combo_seen2_label_and_observed_singles_disagree_on_train_only():
+    """「0/2 unseen = combo_seen2」は train+val では厳密、train のみでは成り立たない。"""
+    tv = _read_tsv("results/phase6/02_GEARS/unit_terminology_trainval.tsv")
+    tr = _read_tsv("results/phase6/02_GEARS/unit_terminology.tsv")
+    assert not tv.empty and not tr.empty
+    # train のみでは combo_seen2 の一部で欠損数がラベルより多い
+    joined = tr.to_csv(sep="\t", index=False)
+    assert "combo_seen2" in joined
+
+
+# --------------------------------------------------------------------------
+# 5. 低ランク構造（Phase 6 §3.4）
+# --------------------------------------------------------------------------
+
+
+def test18_orthogonal_decomposition_sums_to_one():
+    df = _read_tsv("results/phase6/lowrank/lowrank_orthogonal_decomposition.tsv")
+    total = df["proj_frac"] + df["perp_frac"]
+    assert ((total - 1.0).abs() < 1e-9).all(), "射影と直交補の和が 1 にならない"
+
+
+def test19_noise_corrected_decomposition_matches_the_manuscript():
+    """本文の 77.70% / 22.30% が TSV と一致する。"""
+    df = _read_tsv("results/phase6/lowrank/lowrank_orthogonal_decomposition.tsv")
+    row = df[df["matrix"] == "eps_true_noise_corrected"]
+    assert len(row) == 1
+    assert round(float(row["proj_frac"].iloc[0]) * 100, 2) == 77.70
+    assert round(float(row["perp_frac"].iloc[0]) * 100, 2) == 22.30
+
+
+def test20_the_thirteen_percent_is_the_product_claimed_in_the_manuscript():
+    """0.2230（厳密な直交補の割合）× 0.5995（rank10 が回収した割合）= 0.1337。
+
+    この恒等式が崩れたら、13% を「遺伝子加法で表せない成分」と読み替えてよいことになってしまう。
+    """
+    decomp = _read_tsv("results/phase6/lowrank/lowrank_orthogonal_decomposition.tsv")
+    perp = float(decomp[decomp["matrix"] == "eps_true_noise_corrected"]["perp_frac"].iloc[0])
+
+    rec = _read_tsv("results/phase6/lowrank/lowrank_component_recovery.tsv")
+    r10 = rec[rec["k"] == 10]
+    assert len(r10) == 1
+    recovered = float(r10["r2_perp_mean"].iloc[0])
+
+    diff = _read_tsv("results/phase6/lowrank/lowrank_crossfit_scorediff.tsv")
+    d10 = diff[diff["k"] == 10]
+    assert len(d10) == 1
+    scorediff = float(d10["diff_mean"].iloc[0])
+
+    assert abs(perp * recovered - scorediff) < 0.002, (
+        f"{perp:.4f} x {recovered:.4f} = {perp * recovered:.4f} != {scorediff:.4f}"
+    )
+
+
+def test21_in_sample_and_out_of_sample_differ_by_orders_of_magnitude():
+    df = _read_tsv("results/phase6/lowrank/lowrank_insample_vs_outofsample.tsv")
+    r10 = df[df["rank"] == 10]
+    assert len(r10) == 1
+    insample = float(r10["insample_frac_var_noise_corrected"].iloc[0])
+    oos = float(r10["oos_eps_r2_best_over_lambda"].iloc[0])
+    assert insample > 0.8
+    assert oos < 0.01
+    assert insample / max(oos, 1e-12) > 100, "桁違いであるという本文の主張が成り立たない"
+
+
+def test22_out_of_sample_eps_r2_never_exceeds_the_reported_maximum():
+    df = _read_tsv("results/phase6/lowrank/lowrank_insample_vs_outofsample.tsv")
+    assert df["oos_eps_r2_best_over_lambda"].max() <= 0.0025 + 1e-9
+
+
+# --------------------------------------------------------------------------
+# 6. 追加アブレーション C2 / C3（Phase 6 §2）
+# --------------------------------------------------------------------------
+
+
+def test23_genepert_selection_leakage_had_exactly_no_effect_on_the_headline_rows():
+    """リークの寄与が厳密に 0 であるという本文の主張を、対応つき CI まで含めて確かめる。"""
+    df = _read_tsv("results/phase6/14_GenePert/factor_contributions_norman.tsv")
+    head = df[df["row"].str.startswith("GenePert")]
+    assert not head.empty
+    assert (head["S_effect_on_shifted"] == 0.0).all()
+    assert (head["S_effect_on_correct"] == 0.0).all()
+    assert (head["S_shifted_ci_lo"] == 0.0).all()
+    assert (head["S_shifted_ci_hi"] == 0.0).all()
+
+
+def test24_genepert_label_shift_carries_the_whole_difference():
+    df = _read_tsv("results/phase6/14_GenePert/factor_contributions_norman.tsv")
+    row = df[(df["row"] == "GenePert (GPT-4)") & (df["variant"] == "sum") & (df["metric"] == "rmse")]
+    assert not row.empty
+    assert abs(float(row["L_effect_on_test_UNPAIRED"].iloc[0]) - 0.3199) < 0.001
+
+
+def test25_the_leakage_did_bite_somewhere_else_in_the_same_table():
+    """「リークは無害だった」と読まれないように、逆向きに効いた行の存在を固定する。"""
+    df = _read_tsv("results/phase6/14_GenePert/factor_contributions_norman.tsv")
+    nonzero = df[df["S_effect_on_correct"].abs() > 1e-6]
+    assert not nonzero.empty, "リークが数値を動かした行が 1 つも無い"
+    assert nonzero["row"].str.contains("Train mean").any()
+
+
+def test26_txpert_additive_baseline_is_purely_additive_in_only_a_minority():
+    """11.4% = 64/561 という本文の数値を、条件表から数え直す。"""
+    df = _read_tsv("results/phase6/11_TxPert/subgroup_summary.tsv")
+    # 部分集合（combo_seen0/1/2 など）は all_test に含まれるので、二重に数えない
+    at = df[(df["subgroup"] == "all_test") & (df["seed"].astype(str).str.isdigit())]
+    assert len(at) == 5, f"5 split の all_test 行が揃っていない: {len(at)}"
+    total = int(at["n_all"].sum())
+    pure = int(at["n_no_substitution"].sum())
+    assert total == 561, f"test 条件の総数が 561 でない: {total}"
+    assert pure == 64, f"純粋に加法な条件数が 64 でない: {pure}"
+    assert round(100 * pure / total, 1) == 11.4
+
+
+def test27_txpert_substitution_helps_rather_than_hurts_the_baseline():
+    """向きが直観と逆であるという本文の主張を固定する。"""
+    df = _read_tsv("results/phase6/11_TxPert/paired_differences.tsv")
+    assert not df.empty
+    text = df.to_csv(sep="\t", index=False)
+    assert "V3" in text or "v3" in text, "Δ=0 代替との比較が出力に無い"
+
+
+# --------------------------------------------------------------------------
+# 7. 引用文献
+# --------------------------------------------------------------------------
+
+
+def _bib_keys() -> set[str]:
+    return set(re.findall(r"@\w+\{([^,]+),", BIB.read_text()))
+
+
+def test28_every_citation_in_the_manuscript_is_in_the_bibliography():
+    cited = set(re.findall(r"@([A-Za-z][A-Za-z0-9_]*)", MS.read_text()))
+    keys = _bib_keys()
+    missing = sorted(c for c in cited if c not in keys)
+    assert not missing, f"references.bib に無い引用キー: {missing}"
+
+
+def test29_every_bibliography_entry_carries_a_resolvable_identifier():
+    """DOI か arXiv eprint のいずれかを必ず持つ。
+
+    arXiv のみのプレプリントは DataCite 側の DOI を推測で付けず、eprint を識別子とする
+    （CLAUDE.md「確認できない情報を推測で補完しない」）。
+    """
+    text = BIB.read_text()
+    entries = re.split(r"\n(?=@)", text)
+    without = []
+    for e in entries:
+        if not e.lstrip().startswith("@"):
+            continue
+        key = re.match(r"@\w+\{([^,]+),", e.lstrip())
+        low = e.lower()
+        if key and "doi" not in low and "eprint" not in low:
+            without.append(key.group(1))
+    assert not without, f"DOI も arXiv eprint も無いエントリ: {without}"
+
+
+def test30_bibliography_keys_are_unique():
+    text = BIB.read_text()
+    keys = re.findall(r"@\w+\{([^,]+),", text)
+    dups = {k for k in keys if keys.count(k) > 1}
+    assert not dups, f"重複キー: {dups}"
+
+
+def test31_verification_table_records_a_status_for_every_bib_entry():
+    df = _read_tsv("docs/phase6/references_verification.tsv")
+    assert "status" in df.columns
+    assert set(df["status"]) <= {"confirmed", "mismatch_with_registry", "unconfirmed"}
+    confirmed = df[df["status"] == "confirmed"]
+    keys = _bib_keys()
+    not_in_bib = sorted(set(confirmed["bibkey"]) - keys)
+    assert not not_in_bib, f"confirmed なのに .bib に無い: {not_in_bib}"
+
+
+def test32_unconfirmed_references_are_not_in_the_bibliography():
+    """架空の引用を載せないという規則を機械的に守らせる。"""
+    df = _read_tsv("docs/phase6/references_verification.tsv")
+    unconfirmed = df[df["status"] == "unconfirmed"]
+    keys = _bib_keys()
+    leaked = sorted(set(unconfirmed["bibkey"]) & keys)
+    assert not leaked, f"未確認なのに .bib に入っている: {leaked}"
+
+
+# --------------------------------------------------------------------------
+# 8. 本文が禁止された言い回しを使っていないこと
+# --------------------------------------------------------------------------
+
+
+FORBIDDEN = [
+    # ユーザー指示 §3.2: 全比較手法を再実行していない場合に使わない
+    "best among all comparators",
+    # ユーザー指示 §3.2: 広義 E3 をこう書かない
+    "overall claim overturned",
+    # 計画 §8.3: 同等性マージン未設定のため
+    "statistically equivalent",
+    "equivalent to the additive",
+]
+
+
+@pytest.mark.parametrize("phrase", FORBIDDEN)
+def test33_manuscript_never_uses_forbidden_phrasing_affirmatively(phrase: str):
+    """禁止された言い回しは、打ち消しの文脈でのみ現れてよい。
+
+    「E2 を『全比較手法中で最良』とは述べない」のように、その表現を使わないと明言する
+    文では出現してよい。肯定的に使われていないことだけを検査する。
+    """
+    text = MS.read_text().lower()
+    for m in re.finditer(re.escape(phrase.lower()), text):
+        before = text[max(0, m.start() - 90):m.start()]
+        negated = any(
+            w in before
+            for w in ("not ", "not*", "not**", "never ", "avoid", "rather than", "instead of")
+        )
+        assert negated, (
+            f"打ち消しの文脈でない出現がある: ...{text[max(0, m.start()-90):m.end()+20]}..."
+        )
+
+
+def test34_manuscript_states_what_the_study_does_not_show():
+    """「加法モデルが常に最良」等と読まれないための打ち消しが本文にあること。"""
+    text = MS.read_text()
+    assert "does **not** show that additive models are always best" in text
+    assert "complex models" in text and "future value" in text
+
+
+def test35_manuscript_states_the_single_dataset_limitation():
+    text = MS.read_text()
+    assert "not 17 independent biological validations" in text

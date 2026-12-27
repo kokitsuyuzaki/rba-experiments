@@ -1,0 +1,52 @@
+paper	method_or_run	file	n_conditions	n_singles	n_doubles	n_genes	n_doubles_with_both_singles	b_computable	note
+01	CPA	/data/rba/runs/01_CPA/eval/*.tsv					0	no	条件×遺伝子の予測行列が保存されていない（指標 TSV のみ）。再生成には CPA の再推論(GPU)が必要
+02	GEARS	/data/rba/runs/02_GEARS/gears_seed1/test_means.npz	97.0	26.0	71.0	5045.0	9	yes	test 条件のみ。train の単独摂動の予測は保存されていない（再推論=GPU が必要）
+02	GEARS	/data/rba/runs/02_GEARS/gears_seed2/test_means.npz	106.0	26.0	80.0	5045.0	12	yes	test 条件のみ。train の単独摂動の予測は保存されていない（再推論=GPU が必要）
+02	GEARS	/data/rba/runs/02_GEARS/gears_seed3/test_means.npz	100.0	26.0	74.0	5045.0	4	yes	test 条件のみ。train の単独摂動の予測は保存されていない（再推論=GPU が必要）
+02	GEARS	/data/rba/runs/02_GEARS/gears_seed4/test_means.npz	100.0	26.0	74.0	5045.0	4	yes	test 条件のみ。train の単独摂動の予測は保存されていない（再推論=GPU が必要）
+02	GEARS	/data/rba/runs/02_GEARS/gears_seed5/test_means.npz	103.0	26.0	77.0	5045.0	3	yes	test 条件のみ。train の単独摂動の予測は保存されていない（再推論=GPU が必要）
+03	AttentionPert	/data/rba/runs/03_AttentionPert/preds/split1_rep0.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+03	AttentionPert	/data/rba/runs/03_AttentionPert/preds/split2_rep0.npz	104.0	27.0	77.0	5045.0	7	yes	test 条件のみ
+03	AttentionPert	/data/rba/runs/03_AttentionPert/preds/split3_rep0.npz	91.0	27.0	64.0	5045.0	2	yes	test 条件のみ
+03	AttentionPert	/data/rba/runs/03_AttentionPert/preds/split4_rep0.npz	98.0	27.0	71.0	5045.0	6	yes	test 条件のみ
+03	AttentionPert	/data/rba/runs/03_AttentionPert/preds/split5_rep0.npz	111.0	27.0	84.0	5045.0	10	yes	test 条件のみ
+04	04 scgpt	/data/rba/runs/04_scGPT/scgpt_seed0/test_condition_means.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+04	04 gears	/data/rba/runs/04_scGPT/gears_seed0/test_condition_means.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+05	gears_baseline_seed1	/data/rba/runs/05_scFoundation/gears_baseline_seed1/test_res_best/pred_mean_by_pert.npy	109.0	25.0	84.0	19264.0	10	yes	test 条件のみだが unseen_single 25 条件を含む → combo_seen0 で (b) 計算可
+05	scfoundation_seed1	/data/rba/runs/05_scFoundation/scfoundation_seed1/test_res_best/pred_mean_by_pert.npy	109.0	25.0	84.0	19264.0	10	yes	test 条件のみだが unseen_single 25 条件を含む → combo_seen0 で (b) 計算可
+06	GeneCompass	/data/rba/runs/06_GeneCompass/					0	no	GeneCompass 本体の予測行列は保存されていない（Phase 2 で再現不成立）
+06	GEARS 0.0.3 比較手法（06 環境、GeneCompass 本体ではない）	/data/rba/runs/06_GeneCompass/gears003_seed1/pred_all_perts.pkl	230.0	102.0	128.0	3040.0	128	yes	model.predict() を全ラベルに適用。全条件の予測あり。ただし 06 の原著手法ではなく、3,040 遺伝子空間の pseudobulk を新規に作る必要があるため本作業では計算していない
+07	aido_bs30_lr1e-2_seed1	/data/rba/runs/07_AIDO.Cell/aido_bs30_lr1e-2_seed1/rba_test_results.pkl	109.0	25.0	84.0	19264.0	10	yes	test 条件のみだが unseen_single 25 条件を含む → combo_seen0 で (b) 計算可
+07	gears_baseline_seed1	/data/rba/runs/07_AIDO.Cell/gears_baseline_seed1/rba_test_results.pkl	109.0	25.0	84.0	19264.0	10	yes	test 条件のみだが unseen_single 25 条件を含む → combo_seen0 で (b) 計算可
+07	gears_baseline_seed1_torch1	/data/rba/runs/07_AIDO.Cell/gears_baseline_seed1_torch1/rba_test_results.pkl	109.0	25.0	84.0	19264.0	10	yes	test 条件のみだが unseen_single 25 条件を含む → combo_seen0 で (b) 計算可
+08	Scouter (genept_v1)	/data/rba/runs/08_Scouter/scouter_genept_v1/pred_means_1.pkl	47.0	21.0	26.0	5045.0	2	yes	test 条件のみ
+08	Scouter (scelmo)	/data/rba/runs/08_Scouter/scouter_scelmo/pred_means_1.pkl	47.0	21.0	26.0	5045.0	2	yes	test 条件のみ
+09	scLong	/data/rba/runs/09_scLong/					0	no	学習未実施（ユーザー判断）。予測値が存在しない
+10	PertAdapt	/data/rba/runs/10_PertAdapt/					0	no	学習未実施。予測値が存在しない
+11	TxPert	/data/rba/runs/11_TxPert/					0	no	コード非公開で再現不能。予測値が存在しない
+12	scLAMBDA seed0	/data/rba/runs/12_scLAMBDA/main/seed0/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed1	/data/rba/runs/12_scLAMBDA/main/seed1/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed2	/data/rba/runs/12_scLAMBDA/main/seed2/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed3	/data/rba/runs/12_scLAMBDA/main/seed3/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed4	/data/rba/runs/12_scLAMBDA/main/seed4/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed5	/data/rba/runs/12_scLAMBDA/main/seed5/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed6	/data/rba/runs/12_scLAMBDA/main/seed6/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed7	/data/rba/runs/12_scLAMBDA/main/seed7/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed8	/data/rba/runs/12_scLAMBDA/main/seed8/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+12	scLAMBDA seed9	/data/rba/runs/12_scLAMBDA/main/seed9/pred_{generate,predict}_mean.npy	234.0	104.0	130.0	5044.0	130	yes	**全 234 条件（train/val/test の別を問わず）の予測を保存**。(b) を全 130 組合せで計算可
+13	biolord seed0	/data/rba/runs/13_biolord/biolord/cpu_lr0.1_seed0/pred_split1_*.pkl	97.0	26.0	71.0	5045.0	9	yes	test 条件のみ（unseen_single を含む）→ combo_seen0 で (b) 計算可
+13	biolord seed1	/data/rba/runs/13_biolord/biolord/cpu_lr0.1_seed1/pred_split1_*.pkl	97.0	26.0	71.0	5045.0	9	yes	test 条件のみ（unseen_single を含む）→ combo_seen0 で (b) 計算可
+13	biolord seed2	/data/rba/runs/13_biolord/biolord/cpu_lr0.1_seed2/pred_split1_*.pkl	97.0	26.0	71.0	5045.0	9	yes	test 条件のみ（unseen_single を含む）→ combo_seen0 で (b) 計算可
+14	GenePert norman fold0	/data/rba/runs/14_GenePert/norman/_fold0_keys.json	56.0	32.0	23.0	5045.0	2	yes	5-fold CV。各 fold の test に単独摂動も含まれる → 同一 fold に両単独が揃う組合せで (b) 計算可
+14	GenePert norman fold1	/data/rba/runs/14_GenePert/norman/_fold1_keys.json	56.0	28.0	28.0	5045.0	4	yes	5-fold CV。各 fold の test に単独摂動も含まれる → 同一 fold に両単独が揃う組合せで (b) 計算可
+14	GenePert norman fold2	/data/rba/runs/14_GenePert/norman/_fold2_keys.json	57.0	23.0	34.0	5045.0	2	yes	5-fold CV。各 fold の test に単独摂動も含まれる → 同一 fold に両単独が揃う組合せで (b) 計算可
+14	GenePert norman fold3	/data/rba/runs/14_GenePert/norman/_fold3_keys.json	55.0	32.0	23.0	5045.0	3	yes	5-fold CV。各 fold の test に単独摂動も含まれる → 同一 fold に両単独が揃う組合せで (b) 計算可
+14	GenePert norman fold4	/data/rba/runs/14_GenePert/norman/_fold4_keys.json	54.0	31.0	23.0	5045.0	3	yes	5-fold CV。各 fold の test に単独摂動も含まれる → 同一 fold に両単独が揃う組合せで (b) 計算可
+15	scgenept_go_all_gpt_concat	/data/rba/runs/15_scGenePT/published_seed42/scgenept_go_all_gpt_concat/rba_published_condmeans.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+15	scgenept_go_c_gpt_concat	/data/rba/runs/15_scGenePT/published_seed42/scgenept_go_c_gpt_concat/rba_published_condmeans.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+15	scgenept_go_f_gpt_concat	/data/rba/runs/15_scGenePT/published_seed42/scgenept_go_f_gpt_concat/rba_published_condmeans.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+15	scgenept_go_p_gpt_concat	/data/rba/runs/15_scGenePT/published_seed42/scgenept_go_p_gpt_concat/rba_published_condmeans.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+15	scgenept_ncbi+uniprot_gpt	/data/rba/runs/15_scGenePT/published_seed42/scgenept_ncbi+uniprot_gpt/rba_published_condmeans.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+15	scgpt	/data/rba/runs/15_scGenePT/published_seed42/scgpt/rba_published_condmeans.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ
+16	SC-MAMBA2 seed0	/data/rba/runs/16_SC-MAMBA2/full_ps_seed0/test_res.npz	106.0	27.0	79.0	5045.0	9	yes	test 条件のみ（細胞単位の予測を条件平均に集約）
+17	SAMS-VAE (ATE)	/data/rba/runs/17_SAMS-VAE/ate	236.0		131.0		131	yes（Phase 4C §6.4 で実施済み）	全 236 摂動の average treatment effect が保存されており (a)/(b) とも計算可。本作業では再計算せず Phase 4C §6.4 の結果を引用する（100 個の h5ad）

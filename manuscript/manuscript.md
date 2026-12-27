@@ -24,8 +24,10 @@ additive baselines are, by definition, inapplicable to exactly the subgroups the
 statements with very different counts, and the difference is coverage, not performance.**
 
 Non-additive effects are not small (median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430) and are not a noise artefact (the
-noise-corrected magnitude is positive in 131/131 combinations). None of 14 audited method variants predicts
-them better than assuming they are zero. Measurement noise explains only 2.4–9.5% of the additive model's
+noise-corrected magnitude is positive in 131/131 combinations). None of the 14 audited method variants —
+7 algorithms, from 7 of the 17 studies — predicts them better than assuming they are zero, and that holds
+when uncertainty is clustered on perturbation combinations or on genes rather than on method–condition
+rows. Measurement noise explains only 2.4–9.5% of the additive model's
 residual error. Learning curves do not saturate in any of three experiments, and holding the number of
 training combinations fixed while changing only the *shape* of coverage moves error by 7–17%.
 
@@ -38,9 +40,9 @@ do not show that additive models are always best, nor that complex models lack f
 
 ## Introduction
 
-Pooled single-cell CRISPR screens made it possible to read a transcriptome-wide response for each of
+Pooled single-cell CRISPR screens [@dixit_2016; @adamson_2016; @datlinger_2017] made it possible to read a transcriptome-wide response for each of
 thousands of genetic perturbations in one experiment. Combinatorial screens, in which two perturbations are
-delivered to the same cell, extended this to interactions, and the Norman2019 CRISPRa screen in K562 cells
+delivered to the same cell, extended this to interactions, and the Norman2019 CRISPRa screen in K562 cells [@norman_2019]
 — 105 single-gene and 131 two-gene perturbations — has become the reference dataset for the task of
 *predicting* the response to a combination that was never measured.
 
@@ -51,7 +53,7 @@ benchmark showing that it outperforms the relevant prior work.
 
 Several studies have asked whether this progress is real. The most direct precedent compares deep
 perturbation-response models against simple baselines on common data and finds the simple baselines
-competitive [Ahlmann-Eltze 2025]. **That work is the starting point of this study, not a reason to
+competitive [@ahlmanneltze_2025]. **That work is the starting point of this study, not a reason to
 abandon the question.** What such a comparison establishes is a ranking of methods under a single, newly
 chosen set of conditions. What it cannot establish is whether each published paper's own conclusion, drawn
 under that paper's own conditions, was correct — because once the conditions are unified, the original
@@ -77,12 +79,12 @@ stated explicitly; and it deliberately preserves, rather than removes, the heter
 **The design is not new.** Ferrari Dacrema and colleagues refactored recommender-system implementations
 specifically so that *each paper's own evaluation procedure* could be applied — explicitly rejecting a
 common evaluation environment because it would not reproduce what the original papers reported — and then
-added the simple baselines those papers had omitted [Ferrari Dacrema 2019]. That is the same design in a
+added the simple baselines those papers had omitted [@dacrema2019progress]. That is the same design in a
 different field. Reproducibility and replication studies supply the reproduce-and-test-the-claim element;
 benchmarking guidelines in computational biology already recommend including simple baselines
-[Weber 2019]; clinical-trial reanalyses already report what fraction of published conclusions change
-[Ebrahim 2014]; and the self-assessment bias that motivates all of this has been quantified
-[Buchka 2021]. What we claim is narrower: to our knowledge this is the first application of that design
+[@weber2019guidelines]; clinical-trial reanalyses already report what fraction of published conclusions change
+[@ebrahim2014reanalyses]; and the self-assessment bias that motivates all of this has been quantified
+[@buchka2021optimistic]. What we claim is narrower: to our knowledge this is the first application of that design
 to combinatorial perturbation prediction, at the scale of 17 studies, under pre-registered verdict
 criteria. Its relation to neutral comparison studies, reproducibility studies, meta-research and benchmark
 critiques is set out in Results 1 and in `docs/phase6/rba_positioning.md`.
@@ -98,10 +100,7 @@ are reported whether or not they were found.
 
 ### 1. A retrospective benchmark audit of 17 studies
 
-**Cohort.** We audited 17 studies in two strata: an initial 11 (CPA, GEARS, AttentionPert, scGPT,
-scFoundation, GeneCompass, AIDO.Cell, Scouter, scLong, PertAdapt, TxPert) and 6 added later as studies
-that explicitly evaluate multi-gene perturbations (scLAMBDA, biolord, GenePert, scGenePT, SC-MAMBA2,
-SAMS-VAE). **The two strata were selected by different criteria and are reported separately throughout; we
+**Cohort.** We audited 17 studies in two strata: an initial 11 [@cpa_lotfollahi_2023; @gears_roohani_2024; @attentionpert_bai_2024; @scgpt_cui_2024; @scfoundation_hao_2024; @genecompass_yang_2024; @aidocell_ho_2024; @scouter_zhu_2025; @sclong_bai_2026; @pertadapt_bai_2026; @txpert_wenkel_2025] and 6 added later as studies that explicitly evaluate multi-gene perturbations [@sclambda_wang_2024; @biolord_piran_2024; @genepert_chen_2024; @scgenept_istrate_2024; @scmamba2_zhao_2024; @samsvae_bereket_2023]. **The two strata were selected by different criteria and are reported separately throughout; we
 do not treat the 17 as a random sample of the literature.** No study was dropped from the cohort: studies
 that could not be run remain in every denominator, with the reason recorded.
 
@@ -114,13 +113,14 @@ designs answer different questions and are complementary; the audit is not a sub
 benchmark.
 
 **One experiment, seventeen designs** (Fig. 1c). Before any result is interpreted, one fact must be stated:
-**all 17 studies use Norman2019 (K562 CRISPRa, GEO GSE133344) as their primary evaluation data.** Across
+**all 17 studies use Norman2019 (K562 CRISPRa, GEO GSE133344) as their primary evaluation data** [@norman_2019]. Across
 the cohort there is one cell line, one perturbation modality, and **no triple-or-higher perturbation
 anywhere**. Norman2019's two-gene coverage is 2.40% of the pairs that could be formed from its 105
 single-gene perturbations (5.0% restricted to the 73 genes that appear in a pair). The 17 studies use 8
 distinct preprocessing variants of this one experiment, reducible to 7 distinct contents (10 files and 8
 contents including data prepared for comparator methods); **we do not count these as 8 datasets.** Two
-further experiments (Replogle2020, K562 CRISPRi; Wessels2023, THP-1 Cas13d) appear in this work only as
+further experiments (Replogle2020, K562 CRISPRi [@replogle_2020]; Wessels2023, THP-1 Cas13d
+[@wessels_2023]) appear in this work only as
 additional analyses, never as reproductions of a published benchmark.
 
 Consequently, every aggregate below is **a count over benchmark designs applied to one experiment**, not a
@@ -383,7 +383,9 @@ Second, on the top-20 DE genes that the original studies actually score, the rat
 
 **Predictability** (Fig. 4b). Scoring each method's predicted ε against the measured ε with a skill score
 whose zero point is Additive-Single, **all 14 audited method variants have a 95% confidence interval below
-zero** — none predicts the non-additive component better than assuming it is zero. The failure is specific:
+zero** — none predicts the non-additive component better than assuming it is zero. The 14 variants come
+from 7 of the 17 studies; the other 10 studies either have no recoverable predictions or were not run (see
+"units of aggregation" below for the full set of denominators). The failure is specific:
 the predicted ε has roughly the right shape but is **1.4–2.1× too large** (magnitude ratio 1.38–2.06, ε
 correlation 0.29–0.53), and the over-estimation is what destroys squared error.
 
@@ -391,9 +393,21 @@ correlation 0.29–0.53), and the over-estimation is what destroys squared error
 
 1. **The reference point is Additive-Single.** A negative skill score means the model's double-perturbation
    prediction has larger error than the sum of observed single effects. **It does not, by itself, establish
-   that a model has learned nothing about gene–gene interaction.** Where stored predictions allow, we report
-   the complementary score computed against each model's *own* predicted single effects.
-   **[pending: §3.3 own-single-reference results]**
+   that a model has learned nothing about gene–gene interaction.** We therefore also score each model
+   against its *own* predicted single effects, wherever stored predictions allow — now in **12 of the 17
+   studies**; the remaining five either have no stored predictions or would require GPU re-inference of
+   training-side singles, which we did not run.
+
+   This distinction matters, and one study settles how much. scLAMBDA is the only method for which all 234
+   conditions are stored, so both references can be computed on identical conditions. Where the constituent
+   singles are **not** in training, the two diverge sharply (−2.42 vs −0.22): most of the negative score
+   comes from the model's own single-perturbation error, not from its handling of interaction. **Where both
+   singles are in training — the condition set on which our primary judgement rests — the two agree
+   (−0.166 [−0.318, −0.028] vs −0.197 [−0.334, −0.068]).** So the main result is not an artefact of the
+   reference point. One verdict does soften: for scGPT, the own-single score with clustered uncertainty
+   gives [−0.839, +0.080], i.e. **no clear difference** rather than a negative score. biolord's own-single
+   score is exactly zero, but that is structural — its combination prediction *is* the sum of its own single
+   predictions — and is not a measure of skill.
 2. **A positive ε correlation is not evidence of skill.** No-Change — which predicts nothing — attains an ε
    correlation of 0.329 because cos(δ_A+δ_B, ε) < 0, and on synthetic data in which ε is exactly zero,
    Additive-Regression reaches an ε R² of up to 0.58. Every positive value is calibrated against these
@@ -404,10 +418,31 @@ correlation 0.29–0.53), and the over-estimation is what destroys squared error
    currently predictable is therefore "additive effects are uniformly about 20% too large", not
    combination-specific interaction.
 
-**Units of aggregation** are reported separately and never pooled: method variants, studies, datasets,
-unique perturbation combinations, and repeated splits/seeds. The same combinations are evaluated
-repeatedly across methods and splits, so combination-level and gene-level sensitivity analyses with
-clustered uncertainty accompany the method-level result. **[pending: §3.3 unit table and sensitivity]**
+**Units of aggregation are reported separately and never pooled into one ratio.** The "14/14" above counts
+**method variants**. Behind those 14 variants there are **7 distinct algorithms** (GEARS and scGPT each
+appear as two variants from different studies' environments), **7 of the 17 studies**, **1 experiment**, a
+**single preprocessing variant**, **113 unique perturbation combinations** (86.3% of Norman2019's 131),
+69 genes appearing in those combinations, 23 splits, 70 runs, and **968 method × condition rows — which are
+not 968 independent samples**: each combination contributes 8.6 rows on average.
+
+Because the same combinations recur across methods and splits, we repeated the analysis with uncertainty
+clustered on the unit that actually repeats. **Clustering on combinations, all 14 variants still have an
+upper confidence bound below zero** — but the intervals widen by up to **2.2×**, so the intervals reported
+in the earlier phase were correspondingly too narrow. Giving each combination one vote, the share of
+variants with a positive ε R² is 7.9% [4.5, 11.8]. Dropping the ten most influential combinations changes
+nothing. **Clustering on genes, all 14 variants again have an upper bound below zero** (pooled across
+variants, −1.259 [−1.415, −1.119]). The result is not driven by a few genes; if anything the reverse, since
+removing the genes that contribute most of ε makes the scores *worse* (−4.42 after removing the top 360).
+The negative values come from excessive variation on the many genes where ε ≈ 0: on the 347 genes that
+enter a top-20 DE list the pooled score is −0.496, against −2.676 on the other 4,698.
+
+**We searched for conditions where the audited methods do predict ε, and found some.** Thirteen of the 14
+variants have a positive ε R² in at least one condition, 22 of the 113 combinations have at least one
+variant positive, and these concentrate on combinations containing CEBPE or CEBPB (for CEBPE+ZC3HAV1,
+8 of 10 variants are positive). At gene level, **76 of 5,045 genes — carrying 23.6% of the total ε energy —
+have a positive pooled R²**, many of them consistently across 9–14 variants (LST1 +0.40, AIF1 +0.48,
+MSN +0.45, LMO4 +0.39). **What we searched for and did not find is any original method variant whose score
+clears zero under combination clustering, gene clustering or influential-combination removal: zero of 14.**
 
 **Low-rank structure, and what it does and does not imply** (Fig. 4d). The non-additive effect matrix is
 low-rank: after correcting for the sampling noise in ε, the effective rank falls to a participation ratio
@@ -581,9 +616,9 @@ negative search result and not a demonstration of novelty.
 Two recent works overlap partially and should be read alongside this one. One re-scores published
 perturbation benchmarks on their original metrics, but from the authors' published result tables rather
 than by re-running the computation, and takes benchmark studies rather than method papers as its unit
-[Wang 2026]. The other applies pre-registered replication categories to three transcriptomic foundation
+[@wang2026reliable]. The other applies pre-registered replication categories to three transcriptomic foundation
 models, but under unified conditions, on single perturbations only, and without additive baselines
-[Shoeibi 2026]. Neither performs the audit done here, and both arrive at conclusions consistent with it.
+[@shoeibi2026prereg]. Neither performs the audit done here, and both arrive at conclusions consistent with it.
 
 The audit has costs that a unified benchmark does not: it requires one environment per study, it inherits
 every ambiguity in the original evaluation design, and its verdicts have narrow and unequal scope — in this

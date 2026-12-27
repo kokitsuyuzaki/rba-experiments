@@ -14,6 +14,7 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 | `nvme1n1` | 2.9 TB | **EBS（研究用）** | `/data` | 生データ・前処理・モデル・実行結果・conda 環境 |
 | `nvme2n1` | 419.1 GB | **instance store（確認済み）** | 未マウント | 未使用。研究データは置いていない |
 | `nvme3n1` | 419.1 GB | **instance store（確認済み）** | 未マウント | 未使用。研究データは置いていない |
+| `nvme4n1` | 1000 GiB | **EBS（新・研究用）** | 未マウント | **【Phase 7d 追加】`vol05510f0c23797ccf6`。3000 GiB → 1000 GiB 移行の移行先としてユーザーが作成・アタッチ。ファイルシステム未作成。初期化は保留中（下記 §3.2）** |
 
 - `findmnt /data` → `/dev/nvme1n1 ext4 rw,relatime`。**マウント済みであることを確認した。**
 - **【Phase 7c 更新】`nvme2n1` / `nvme3n1` の種別は確定した。** `lsblk -o NAME,SIZE,FSTYPE,MOUNTPOINT,MODEL`
@@ -74,7 +75,26 @@ Phase 7 追加指示 §6「AWS 上の大容量データ・予測・チェック�
 
 **ユーザーに実施してもらうこと**: `scripts/phase7c/iam_policy_rba_backup.json` の内容で IAM ポリシーと
 ロールを作り、インスタンス `i-0b49cbdd1596cc582` にアタッチする（再起動不要、長期アクセスキーは作らない）。
-手順は `docs/phase7/backup_report.md` §4.1。 この EBS ボリュームを削除すると、
+手順は `docs/phase7/backup_report.md` §4.1。
+
+### 3.2 【Phase 7d】研究用 EBS の移行（3000 GiB → 1000 GiB）— 保留中
+
+ユーザー指示（2026-12-27）により、S3 バックアップより先にディスク容量と維持費の削減に着手した。
+同一 AZ（`ap-northeast-1c`）に 1000 GiB gp3（`vol05510f0c23797ccf6`）を作成・アタッチ済み。
+
+**移行は開始していない。** 初期化の直前に新 EBS の中身を確認したところ、
+**先頭・末尾 4 KiB を除く約 1000 GiB 全域が圧縮できない一様乱数で埋まっており、空ではなかった**
+（新規作成の gp3 は全域ゼロで読めるのが EBS の仕様）。素性が確認できるまで初期化もコピーも行わない。
+詳細と確認方法は `docs/phase7/ebs_migration_report.md` §3、
+ChatGPT への質問文は `docs/phase7/ebs_new_volume_question.md`。
+
+| 項目 | 状態 |
+|---|---|
+| 旧 EBS `vol0d7e441eb9675f00d`（3000 GiB） | **`/data` にマウントされたまま無傷。唯一の原本** |
+| 新 EBS `vol05510f0c23797ccf6`（1000 GiB） | アタッチ済み・未初期化・未マウント |
+| fstab 退避 | `/home/ubuntu/fstab.before-migration`（root ボリューム上）と `/data/tmp/phase7c_backup/fstab.before-migration` |
+| 移行スクリプト | `scripts/phase7d/01`〜`05`（初期化は `RBA_CONFIRM_FORMAT` が無いと中止する） |
+| 旧 EBS の切り離し・削除 | **行っていない。** 全数検証の結果をユーザーに示し、別途明示承認を得た後にのみ判断する | この EBS ボリュームを削除すると、
 生データ（外部から再取得可能）、前処理データ・学習済み重み・予測行列（再計算に GPU 259.9 時間相当）は
 失われる。GitHub 上には集計表・図・コード・環境定義のみが存在する。
 

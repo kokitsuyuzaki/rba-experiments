@@ -16,6 +16,7 @@
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
 | 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
 | 7 投稿前最終修正 | 完了（レビュー済み） | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
+| 7d 研究用 EBS 移行（3000→1000 GiB） | **保留中（新 EBS の素性確認待ち）** | `docs/phase7/ebs_migration_report.md`, `docs/phase7/ebs_new_volume_question.md` |
 | 7c 最終訂正・成果物バックアップ | **原稿訂正は完了（レビュー待ち）／バックアップは未完了（IAM ロール待ち）** | `docs/phase7/final_correction.md`, `docs/phase7/backup_report.md`, `docs/phase7/data_preservation.md` |
 | 7b 残存査読コメント対応・投稿前検証 | 完了（レビュー待ち） | `docs/phase7_final_revision_report.md`, `docs/phase7/final_response_to_reviewers.md`, `docs/phase7/verdict_robustness.md`, `docs/phase7/denominator_recompute.md`, `docs/phase7/notebook_rerun_2.md`, `docs/phase7/data_preservation.md` |
 
@@ -47,6 +48,17 @@
   **このインスタンスには IAM インスタンスプロファイルが無く、AWS CLI も boto3 も無いため S3 に転送できない。**
   ユーザーによる IAM ロールのアタッチ待ち（`docs/phase7/backup_report.md` §4）。
   **研究用 EBS は保持している。インスタンスの停止・終了、EBS の削除・縮小は行っていない。**
+- **Phase 7d（2026-12-27）**: ユーザー指示により、S3 バックアップより先に研究用 EBS を
+  3000 GiB → 1000 GiB へ移行する作業に着手した。新 EBS `vol05510f0c23797ccf6`（1000 GiB gp3、
+  `ap-northeast-1c`）はアタッチ済み。移行前の確認（インスタンス・AZ・ボリューム ID・UUID・
+  使用量 363 GiB・静止状態・入れ子マウント無し）と、初期化/コピー/全数検証/切替/ロールバックの
+  スクリプト 5 本を用意した。fstab は root ボリューム上に退避済み。
+  **ただし移行は開始していない。** 初期化直前の確認で、**新 EBS の約 1000 GiB 全域が
+  圧縮できない一様乱数で埋まっており、空ではなかった**（新規作成の gp3 は全域ゼロで読めるのが仕様）。
+  ext4 化すると復元できないため、素性がはっきりするまで初期化もコピーも行わない
+  （`docs/phase7/ebs_migration_report.md` §3）。
+  **旧 EBS は `/data` にマウントされたまま無傷で、研究データ 363 GiB の唯一の原本である。
+  切り離し・削除は行っておらず、全数検証の結果を示して別途明示承認を得るまで行わない。**
 - **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。

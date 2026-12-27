@@ -16,6 +16,7 @@
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
 | 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
 | 7 投稿前最終修正 | 完了（レビュー済み） | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
+| 7f Genome Biology 投稿規定への準拠 | **完了。** Abstract を Background/Results/Conclusions に構造化（248 語）、Keywords・Conclusions・Abbreviations・Supplementary information を新設、Declarations を BMC の 8 項目に改稿、生成 AI 開示をモデル名・確認範囲つきで Methods と Declarations に、引用を Vancouver へ、曖昧な記述 2 件を修正 | `docs/phase7/manuscript_final_report.md` |
 | 7e 著者情報・レイアウト・引用監査 | **完了。** 著者/ORCID/Funding/謝辞/利益相反を記載、Caveat を Discussion の Limitations に統合、Figure 1–6 を本文内へ、Table 4 の重ね刷りを修正、被引用 45 件を全件監査（ハルシネーション 0、訂正 7 件適用） | `docs/phase7/manuscript_layout_report.md`, `docs/phase7/reference_audit.tsv` |
 | 7d 研究用 EBS 移行（3000→1000 GiB） | **移行完了・全数検証 PASS・`/data` 切替済み。旧 EBS は無傷で保持（削除は未承認・未実施）** | `docs/phase7/ebs_migration_report.md`, `docs/phase7/ebs_new_volume_question.md` |
 | 7c 最終訂正・成果物バックアップ | **原稿訂正は完了（レビュー待ち）／バックアップは未完了（IAM ロール待ち）** | `docs/phase7/final_correction.md`, `docs/phase7/backup_report.md`, `docs/phase7/data_preservation.md` |
@@ -103,6 +104,34 @@
   `/data/rba/fonts/` に置き Git に入れていない。**Bold ウェイトがディスク上に無く、
   太字は細い輪郭線で代用している**（入手すれば差し替え可能）。詳細は
   `docs/phase7/manuscript_layout_report.md` §11。
+- **Phase 7f（2026-12-27）**: Genome Biology への投稿を想定した最終整形。
+  研究結果・主要結論・タイトルは変更していない。
+  - **投稿規定の確認**: 作業時点で **Springer Nature のサイト全体が HTTP 503 で停止**していたため、
+    Internet Archive の保存版を一次情報とした。**記事タイプ別規定の保存日は 2025-10-31（約 14 か月前）**で、
+    現行版である保証はない。**投稿前に公式サイトで再確認が必要。**
+  - **構成の変更**: Abstract を Background / Results / Conclusions に構造化（**248 語**、上限 250）、
+    Keywords（8 個）、`Introduction` → `Background`、**Conclusions** を独立節として新設、
+    Methods を Conclusions の後に、**Supplementary information**（Additional file 1–3）、
+    **Abbreviations** を新設。
+  - **Declarations** を BMC の必須 8 項目（Ethics approval / Consent for publication /
+    Availability of data and materials / Competing interests / Funding / Authors' contributions /
+    Acknowledgements）に所定の順序で改稿し、`Data and code availability` をここに統合した。
+  - **生成 AI の開示**: ユーザー提供の情報にもとづき、ChatGPT（モデル 6.2 Sol）と
+    Claude Code（Claude Opus 5 を含む複数の Claude モデル）のモデル名・用途・
+    **著者の確認範囲（全文通読／方針とコホートの承認／数値と図表の出力ファイルとの照合／コードの検証）**・
+    責任の所在を Methods と Declarations の両方に明記。AI レビューが査読でも独立した人間による検証でも
+    ないことを明示。規定は**モデル名の記載までは要求していない**（未確認）ことも報告書に記録した。
+  - **引用形式を Vancouver（番号・角括弧）に変更**。同誌の公式 CSL を `manuscript/csl/` に置いた。
+    30 件すべてが本文から引用され、欠番なし。
+  - **曖昧な記述 2 件を修正**（数値は不変）。GenePert の「7.009 → 6.927」は出力ファイルで
+    7.009 = test フォールド選択・6.927 = 入れ子選択と確認し、矢印の向きと差の符号を明示。
+    「Three reference models」は名称 4 つ・予測 2 つであることを明記。
+  - **末尾の空白ページは存在しなかった。** Phase 7e 報告書の記述が誤りで、
+    目視に使ったコンタクトシートの余白マスを PDF の空白ページと取り違えていた。訂正済み。
+  - ページ数: 英語版 32 → **34**、日本語版 35 → **37**。全ページを目視確認。`pytest` **141 passed**。
+  - **著者確認事項**: 投稿規定の再確認、記事タイプ（Research / Methodology / Software）の選択、
+    BMC Minimum Standards of Reporting Checklist（未対応）、図の個別ファイルでのアップロード、
+    Table 4 の配置、ChatGPT のモデル名表記。詳細は報告書 §6。
 - **投稿は実行していない。投稿先も確定していない。**
 - 論文別の状態は `docs/progress_table.md`（`scripts/update_progress.py` が `results/*/status.json` から自動生成）。全 17 本が「Baseline Audit 完了」以上、実行中ジョブ 0。
 - GPU ジョブは全完了。最終ジョブは 2026-12-21T08:40:07Z の `15_scGenePT/full_scgenept_ncbi+uniprot_gpt_s12`（rc=0）。

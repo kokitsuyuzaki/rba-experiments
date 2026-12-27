@@ -12,29 +12,36 @@ Koki Tsuyuzaki^1,2^ (ORCID: 0000-0003-3797-2148)
 
 ## Abstract
 
-Models predicting transcriptome-wide responses to genetic perturbation combinations have
-proliferated, each evaluated in a benchmark of its own design. We audited 17 such studies
-retrospectively: rather than pool the methods into one comparison, we reproduced each study's own
+**Background.** Models predicting transcriptome-wide responses to genetic perturbation combinations have
+proliferated, each evaluated in its own benchmark. We audited 17 such studies
+retrospectively: rather than pooling methods into one comparison, we reproduced each study's own
 benchmark and added the additive baselines it omitted, under that study's own split, preprocessing,
 expression space, evaluation genes and metric.
 
-Five studies could not be audited. Adding the sum of observed single-gene effects and a ridge
-main-effects model reversed the overall verdict in 7 and 10 of 17 studies. In the 12 auditable studies no
-study's own method beat both baselines overall where the baselines apply — predominantly `combo_seen2`,
-not the subgroup these benchmarks emphasise — though two won on particular metrics. Far fewer specific published claims ceased to be supported (0 and 1 of 16, the latter not robust
-to a stricter dependence assumption); that gap is coverage, not performance.
+**Results.** Five studies could not be audited. Adding the sum of observed single-gene effects and a
+ridge main-effects model reversed the overall verdict in 7 and 10 of 17 studies. In the 12 auditable
+studies no study's method beat both baselines where they apply — predominantly `combo_seen2`, not
+the subgroup these benchmarks emphasise — though two won on particular metrics. Far fewer specific
+published claims failed (0 and 1 of 16, the latter not robust to a stricter dependence assumption); that
+gap is coverage, not performance. Non-additive effects are not small (median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430 over
+all genes, 0.259 on the top-20 differentially expressed genes scored), and stay positive in all 131
+combinations after subtracting expected cell-sampling error (point estimates, not per-combination
+tests). Yet none of 14 audited method variants predicts ε better than Additive-Single, which assumes it
+is zero.
 
-Non-additive effects are not small (median ‖ε‖₂/‖δ_A+δ_B‖₂ = 0.430 over all genes, 0.259 on the top-20
-differentially expressed genes these benchmarks score), and their point estimates stay positive in all
-131 combinations after subtracting expected cell-sampling error — point estimates, not
-per-combination tests. Yet none of 14 audited method variants predicts ε better than Additive-Single, the baseline that
-assumes it is zero. In 3 studies placed on a common scale, cell-sampling error explains only 2.4–9.5%
-of the additive residual, and that floor, estimated without biological replicates, is optimistic.
+**Conclusions.** Published gains mostly survive, but no audited method beats an additive
+baseline where one applies. On a common scale, cell-sampling error explains only 2.4–9.5% of the
+additive residual in 3 studies, and that floor, estimated without biological replicates, is optimistic.
 Learning curves do not saturate, and all 17 studies audit one experiment.
+
+## Keywords
+
+Benchmarking; Combinatorial genetic perturbation; Perturb-seq; Additive baseline; Gene interaction;
+Single-cell transcriptomics; Reproducibility; Research on research
 
 ---
 
-## Introduction
+## Background
 
 Pooled single-cell CRISPR screens [@dixit_2016; @adamson_2016; @datlinger_2017] made it possible to read a transcriptome-wide response for each of
 tens to hundreds of genetic perturbations in one experiment, and genome-scale screens followed. Combinatorial screens, in which two perturbations are
@@ -192,10 +199,12 @@ multi-gene conditions included, so it can absorb the gene-additive part of ε in
 effects and its ε̂ is not identically zero (Results 5 and 7 quantify this). Where the distinction matters
 we therefore name the baseline rather than writing "the additive baselines".
 
-Three reference models recur below and are defined once here: **No-Change** predicts the control mean for
-every condition (equivalently, zero effect); **No-Perturb** is the same prediction under the name used in
-the GEARS lineage, where it supplies the denominator of the normalised MSE; **Ctrl** is the label the
-released evaluation code uses for it. **Train Mean** predicts the mean over the training conditions.
+Two distinct reference predictions recur below, under four names, and are defined once here. The first
+predicts the control mean for every condition (equivalently, zero effect): we call it **No-Change**, and the
+identical prediction appears as **No-Perturb** in the GEARS lineage, where it supplies the denominator of
+the normalised MSE, and as **Ctrl** in the released evaluation code. The second, **Train Mean**, predicts the
+mean over the training conditions. Where we quote a study's own table we keep that study's name for the
+first prediction, so all four names appear below; only two predictions do.
 
 **Applicability** (Fig. 2c, Supplementary Table S3). The additive baselines could be *computed* for at
 least one test condition in 17/17 studies, and for all test conditions in only 2/17 (CPA and SAMS-VAE).
@@ -496,8 +505,10 @@ attributable to the condition-naming mismatch (+0.0032 RMSE; unpaired interval [
 RMSE values in this paragraph are on the same scale as the 3.73/4.16 figures above).
 The selection on test is real, but the inference that GenePert's reported performance was inflated by it
 does not follow for this paper — λ sat at the edge of the candidate grid, where the choice is stable across folds.
-The leakage did bite elsewhere in the same table: for the Train-mean row selected on RMSE, test-fold
-selection is *worse* than nested selection (7.009 → 6.927, interval [−0.118, −0.047]). GenePert's
+The leakage did bite elsewhere in the same table: for the Train-mean row selected on RMSE, selecting on the
+test fold gives a *worse* (higher) RMSE than nested selection — 7.009 with test-fold selection against 6.927
+with nested selection, a difference of −0.082 (nested minus test-fold; interval [−0.118, −0.047]; lower RMSE
+is better). GenePert's
 `interaction=True` option cannot be run as published (the feature matrix is ragged, and the public
 driver never forwards the flag); with the minimal fix, it makes Norman2019 results worse (RMSE 3.768 →
 3.941). Re-comparing on the corrected conditions, Additive-Regression still beats GenePert (3.459 vs
@@ -1006,6 +1017,29 @@ holds in other benchmarking literatures, only that the design that detects it is
 
 ---
 
+---
+
+## Conclusions
+
+Across 17 published benchmarks reproduced in their own conditions, adding the additive baselines those
+benchmarks omitted reverses the overall verdict in 7 and 10 of 17 studies, while 0 and 1 of 16 specific
+published superiority claims cease to be supported. The headline ranking is the fragile part; the scope
+of a ranking — which conditions, which metric, which comparators — determines whether it survives. Where
+the additive baselines apply, no audited method beats both of them overall, and none of the 14 audited
+method variants predicts the non-additive component better than the baseline that assumes it is zero,
+even though that component is not small. On this data the models are not capturing interaction in any
+measurable sense, and the measurement floor, the amount of training data and the coverage of the
+perturbation space are each sufficient on their own to limit what could be learned.
+
+For the field this has two practical consequences. First, a combinatorial-perturbation benchmark that
+omits an additive baseline cannot establish that a model has learned interaction, whatever its reported
+correlation; Table 4 lists the reporting items that would make such a claim checkable. Second, the
+audit's own gap between overturned verdicts and surviving claims shows that a unified re-benchmark and a
+retrospective audit answer different questions, and that the second is needed to judge what a paper
+actually claimed. We make no claim that the additive baselines are good models of combinatorial
+perturbation; they are the comparison these benchmarks should have included, and on this evidence
+they have not yet been surpassed.
+
 ## Methods
 
 See Supplementary Methods for full detail; this section states what is necessary to interpret the results.
@@ -1083,40 +1117,97 @@ performed.**
 **Compute.** One NVIDIA L40S (48 GB), GPU jobs serialised by a global lock; 65 jobs, 259.9 GPU hours in
 total; all analyses from the metric audit onwards used CPU only.
 
-**Use of generative AI and coding agents.** The research direction, cohort approval and all
-compute-intensive and irreversible decisions were made by the human author. A large language model was used
-to draft the plan and review intermediate outputs; a coding agent implemented environments, data handling,
-reproductions, baselines, metrics, statistics, figures and reports under permanent rules requiring sourced
-statements, explicit "unconfirmed" markers, no post-hoc changes to criteria set in advance, and active
-search for conditions where the additive baselines lose. Each quantitative statement in this manuscript is
-tied to a named output file in a claim-evidence table (Supplementary Table S10), and an automated test suite
-re-checks the figures, the supplementary tables and the principal counts against those files. That
-re-checking is itself automated; it is not an independent human recomputation, and we do not claim one.
-The errors it has caught — including two of this study's own, retracted above and in Supplementary
-Methods — are recorded with their superseded values. Before submission the manuscript was also reviewed
-against the output files by a separate language-model agent acting in a referee role; its report and a
-point-by-point response are in the repository. **That review is not peer review and is not an independent
-human verification**, and we claim neither. The author read and is responsible for all content.
+**Use of generative AI and coding agents.** Two systems were used: ChatGPT (model 6.2 Sol), for drafting
+the analysis plan, reviewing intermediate outputs and generating work instructions; and Claude Code
+(several Claude models, including Claude Opus 5), as a coding agent that implemented environments, data
+handling, reproductions, baselines, metrics, statistics, figures and reports. The research direction,
+the cohort, the verdict criteria and all compute-intensive or irreversible decisions were made by the
+author. The agent operated under standing rules in the repository requiring sourced statements, explicit
+"unconfirmed" markers, no post-hoc changes to criteria fixed in advance, and active search for
+conditions in which the additive baselines lose.
 
-**Data and code availability.** All analysis code, notebooks, the pre-specified analysis plan, per-study audit
-reports and numerical outputs: `https://github.com/kokitsuyuzaki/rba-experiments`. Primary data:
-GEO GSE133344 (Norman2019). Additional analyses: Replogle2020 (GEO GSM4367984) and Wessels2023 (GEO GSE213957, obtained through
-scPerturb v1.4, Zenodo 13350497).
+Verification. Every quantitative statement is tied to a named output file in a claim-evidence table
+(Supplementary Table S10), and an automated test suite re-checks the figures, the supplementary tables
+and the principal counts against those files. That suite is itself automated and is not an independent
+recomputation. The errors it caught, including two of this study's own, are retracted above and in
+Supplementary Methods with their superseded values. Before submission a separate language-model agent
+reviewed the manuscript against the output files in a referee role; its report and a point-by-point
+response are in the repository. **That review is not peer review and is not independent human
+verification.** The author read the full manuscript, approved the research direction, cohort selection
+and the principal decisions, cross-checked the reported numbers and figures against the output files,
+and read and verified the code. The author is responsible for all content.
 
 ---
 
+---
+
+---
+
+## Supplementary information
+
+The submission carries three additional files. Each is cited in the text at the point where it is used.
+
+**Additional file 1.** `supplementary_methods.pdf` (PDF, 0.2 MB).
+*Supplementary Methods.* Sections S1–S14: cohort selection and the audit protocol, per-study
+preprocessing and splits, the additive baseline definitions and applicability rules, the uncertainty
+estimators and verdict criteria, the non-additive decomposition, the noise-floor and learning-curve
+analyses, the post hoc condition-swap null, and extended notes on the main figures.
+
+**Additional file 2.** `supplementary_figures.pdf` (PDF, 1.6 MB).
+*Supplementary Figures S1–S12 with legends.* Per-study reproduction and additive-baseline comparisons,
+applicability and coverage diagnostics, metric-disagreement and ablation panels, and sensitivity
+analyses supporting the main figures.
+
+**Additional file 3.** `supplementary_tables.xlsx` (XLSX, 0.2 MB).
+*Supplementary Tables S1–S10.* The audit registry and cohort, reproduction outcomes, applicability by
+condition, per-condition comparisons, the GenePert and TxPert factorial re-analyses, metric
+disagreement counts, noise-floor estimates, learning-curve points, the condition-swap null, and the
+claim–evidence table that ties every quantitative statement in the manuscript to a named output file.
+
+## Abbreviations
+
+CRISPRa: CRISPR activation; CRISPRi: CRISPR interference; CI: confidence interval; DE: differentially
+expressed; FDR: false discovery rate; LLM: large language model; MSE: mean squared error; RBA:
+retrospective benchmark audit; RMSE: root mean squared error; TOST: two one-sided tests.
+
 ## Declarations
 
+**Ethics approval and consent to participate.** Not applicable. This study reanalyses publicly available
+data and involves no new experiments on humans or animals, and no human participants, human material or
+human data were collected by the author.
+
+**Consent for publication.** Not applicable. This manuscript contains no data from any individual
+person.
+
+**Availability of data and materials.** All analysis code, notebooks, the pre-specified analysis plan,
+per-study audit reports and numerical outputs generated in this study are available in the
+rba-experiments repository, `https://github.com/kokitsuyuzaki/rba-experiments`. The primary dataset is
+Norman2019, available in the Gene Expression Omnibus under accession GSE133344
+(`https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE133344`). Additional analyses use Replogle2020
+(GEO accession GSM4367984) and Wessels2023 (GEO accession GSE213957), the latter obtained through
+scPerturb v1.4 (Zenodo, `https://doi.org/10.5281/zenodo.13350497`). No new data were generated.
+
+**Competing interests.** The author declares that there are no competing interests.
+
 **Funding.** This work was supported by JSPS KAKENHI (grant numbers 23K11312, 24K02011 and 24K21269) and
-JST A-STEP (grant number JPMJTR25UJ).
+JST A-STEP (grant number JPMJTR25UJ). Neither funder had any role in the design of the study, in the
+collection, analysis or interpretation of the data, or in writing the manuscript.
+
+**Authors' contributions.** K.T. is the sole author. K.T. conceived and designed the study, performed
+the audit and all analyses, prepared the figures and tables, and wrote the manuscript. K.T. read and
+approved the final manuscript.
 
 **Acknowledgements.** The author thanks the Data Science Core, and in particular Tomoyuki Nezu, for
 providing the AWS computing environment used for this study.
 
-**Competing interests.** The author declares no competing interests.
+**Use of generative AI and AI-assisted technologies.** ChatGPT (model 6.2 Sol) was used to draft the
+analysis plan, review intermediate outputs and generate work instructions. Claude Code (several Claude
+models, including Claude Opus 5) was used as a coding agent to implement environments, data handling,
+reproductions, baselines, metrics, statistics, figures and reports. A separate language-model agent
+reviewed the manuscript against the output files in a referee role before submission; that review is
+not peer review and is not independent human verification. No AI system is an author. The author read
+the full manuscript, approved the research direction, cohort selection and the principal decisions,
+cross-checked the reported numbers and figures against the output files, read and verified the code,
+and is fully responsible for the content, including its accuracy and integrity. The Methods section
+states the scope of this use and of the author's verification in full.
 
-**Author contributions.** K.T. is the sole author: he conceived and designed the study, performed the
-audit and all analyses, and wrote the manuscript.
-
-**Ethics approval.** Not applicable. This study reanalyses publicly available data and involves no new
-experiments on humans or animals.

@@ -87,6 +87,10 @@ COMMON=(
   --from=markdown+tex_math_dollars+pipe_tables+raw_tex
   --citeproc
   --bibliography=references.bib
+  # Genome Biology uses Springer NLM/Vancouver, numeric, bracketed in-text citations. Its own
+  # entry in the CSL repository (csl/genome-biology.csl) is a dependent style, and pandoc's
+  # citeproc does not resolve a dependent style's parent, so the parent is passed directly.
+  --csl=csl/springer-vancouver-brackets.csl
   --metadata=link-citations:true
   --resource-path="$MS"
 )

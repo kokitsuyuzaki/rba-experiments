@@ -106,6 +106,7 @@ PATH="$DOC:$PATH" "$DOC/pandoc" \
   --from=markdown+tex_math_dollars+pipe_tables+raw_tex \
   --citeproc \
   --bibliography=references.bib \
+  --csl=csl/springer-vancouver-brackets.csl \
   --metadata=link-citations:true \
   --metadata=lang:ja \
   --resource-path="$MS" \

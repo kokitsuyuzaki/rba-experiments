@@ -63,6 +63,11 @@ PY
 # That is what cut off Table 4 (items 9-15 printed on top of one another) and the ends of the long
 # figure captions. Making the blocks breakable fixes both.
 cat > "$BUILD/preamble.typ" <<'TYP'
+// Figures and tables must be able to split across a page boundary: a block taller than the space
+// left on the page is overprinted, not moved, which is what once cut off the end of Table 4 and of
+// the long figure captions. Pandoc emits a table.header row, so Typst repeats the column headings
+// on the continuation page. Making tables unbreakable instead was tried and reinstated the Table 4
+// overprint, because that table is taller than one page.
 #show figure: set block(breakable: true)
 #set table(inset: 5pt)
 // Ragged-right inside table cells: justification in a narrow column opens large gaps.

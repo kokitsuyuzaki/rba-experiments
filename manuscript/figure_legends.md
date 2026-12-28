@@ -60,9 +60,10 @@ Results 3 and Table 1.
 **Figure 3 | Three recurring defects in the benchmark designs themselves.**
 **(a)** What each paper called an additive baseline, in five categories; bar heights are counts of papers.
 Two denominators are shown because the count depends on the definition: 6 / 17 report an additive
-comparison with results, 10 / 17 have some "additive" baseline anywhere in the paper. **(b)** Defect M2.
-Ratio of a No-Change prediction's raw Pearson correlation to the paper's own method's, over all genes with
-subgroups pooled and mean aggregation; one point per study, n = 13 studies for which it could be computed.
+comparison with results, 10 / 17 have some "additive" baseline anywhere in the paper. **(b)** Whether the accuracy
+measure can separate a method from a prediction of no change at all. Ratio of a No-Change prediction's raw
+all-gene correlation to the paper's own method's, with subgroups pooled and mean aggregation; one point per
+study, n = 13 studies for which it could be computed.
 The dashed line is the 0.90 non-discrimination threshold set in advance. **(c)** Eleven pre-specified
 ablation items, as the fraction of the papers each item applies to in which that ablation is reported;
 the applicable denominator is printed on each bar. **(d)** Fraction of method pairs whose order reverses
@@ -75,37 +76,39 @@ papers (11 TxPert could not be run; 14 GenePert contributes one pack per dataset
 ## Figure 4
 
 **Figure 4 | Non-additive effects: magnitude, predictability, and what low-rankness does not buy.**
-**(a)** Magnitude of ε = μ_AB − μ_A − μ_B + μ_0, as ‖ε‖₂/‖δ_A+δ_B‖₂, over the 131 decomposable
-Norman2019 combinations on four preprocessing scales. Violins are the distribution across combinations;
-point and bar are the median and interquartile range. **(b)** Skill score for ε, one row per audited
-method variant (n = 14 variants, 7 algorithms from 7 of the 17 studies). Zero is Additive-Single, which
-predicts ε = 0; negative is worse. Grey bars are 95% intervals over method × condition rows, blue bars
+**(a)** Size of the departure from additivity,
+$\varepsilon = \mu_{AB} - \mu_A - \mu_B + \mu_0$, relative to the summed single-gene effects, as
+$\lVert \varepsilon \rVert_2 / \lVert \delta_A + \delta_B \rVert_2$ over the 131 decomposable Norman2019
+combinations on four preprocessing scales. Violins are the distribution across combinations;
+point and bar are the median and interquartile range. **(b)** Skill score for that departure, one row per
+audited method variant (n = 14 variants, 7 algorithms from 7 of the 17 studies). Zero is Additive-Single,
+which predicts no departure at all; negative is worse. Grey bars are 95% intervals over method × condition rows, blue bars
 95% intervals clustered on perturbation combinations. **(c)** The same skill score for scLAMBDA, the one
 method with predictions stored for all 234 conditions, against two reference points: (a) the observed
 single effects, (b) the model's own predicted singles. x axis: number of constituent singles present in
-training (0, 1 or 2 of 2). Error bars are 95% intervals clustered on combinations. **(d)** Low-rankness
-in sample against predictability out of sample for the same ε matrix. x axis is the truncation rank k
-(log scale); y axis is the fraction of noise-corrected variance (in-sample and cross-fitted curves) or the
-held-out R² for unseen combinations. The inset gives the exact orthogonal decomposition of the same matrix
-(77.70% ± 0.15 inside the gene-additive subspace, 22.30% outside).
+training (0, 1 or 2 of 2). Error bars are 95% intervals clustered on combinations. **(d)** Low-rank structure in
+sample against predictability out of sample, for the matrix of departures from additivity. x axis is the
+truncation rank (log scale); y axis is the fraction of noise-corrected variance (in-sample and
+cross-fitted curves) or the held-out R² for unseen combinations. The inset gives the exact orthogonal
+decomposition of the same matrix: 77.70% ± 0.15 reproducible from per-gene contributions, 22.30% not.
 
 ---
 
 ## Figure 5
 
 **Figure 5 | Measurement noise, and the ceiling it places on predictive performance.**
-**(a)** Split-half reliability of three quantities estimated from the same cells: the main effect δ_A, the
-total combination effect, and the non-additive effect ε, each over all 5,045 genes and over the top-20 DE
-genes. Bars are the median Pearson correlation across conditions (n = 131 combination conditions, 105
+**(a)** Reliability between two half-samples of the same cells, for three quantities: the single-gene
+effect, the total effect of a combination, and the departure from additivity, each over all 5,045 genes and
+over the top-20 differentially expressed genes. Bars are the median Pearson correlation across conditions (n = 131 combination conditions, 105
 single conditions) with 5th–95th percentiles. **(b)** The same reliability against the number of cells per
 condition; the dashed line marks reliability 0.9. **(c)** Where the audited methods sit relative to that
 noise, on two metrics. Left (log axis): MSE over the top-20 DE genes as a multiple of the cell-sampling
 MSE floor; n = 3 studies (AttentionPert, scFoundation, AIDO.Cell). Right: correlation as a fraction of the
 reliability ceiling; n = 3 studies (AttentionPert, scGPT, SC-MAMBA2). Only studies whose error could be
 recomputed on the conditions the floor is defined for appear; the spread shown is over those three studies
-and is not an audit-wide rate. **Norman2019 contains no independent biological replicates: the floor and
+and is not an audit-wide rate. Norman2019 contains no independent biological replicates: the floor and
 ceiling were computed by splitting the cells of a single experiment, reflect cell-sampling error only, and
-are therefore optimistic.**
+are therefore optimistic.
 
 ---
 
@@ -119,8 +122,8 @@ panels with separate axes; the datasets are not overlaid because their DE defini
 differ. Lines are the mean over 20 repetitions per training size; shading is
 the interquartile range. **(c)** Simulation. Left: percentage by which the best of seven models beats
 Additive-Single in MSE, for each generative process (rows) and training size (columns); an asterisk marks
-the cells where the winner is a non-additive model. Right: the best R² attained on ε, same layout; the
-dashed line is the null level reached with ε = 0. **(d)** The shape of the coverage, with the number of
+the cells where the winner is a non-additive model. Right: the best R² attained on the departure from
+additivity, same layout; the dashed line is the null level reached when that departure is exactly zero. **(d)** The shape of the coverage, with the number of
 training combinations held fixed. Left: Additive-Single MSE for hub-concentrated, spread and random
 selection of the training pairs, at each training size. Right: the two coverage statistics — fraction of
 test genes seen in a training pair, and maximum pairs per gene — against each other, with their

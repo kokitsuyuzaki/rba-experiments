@@ -1,6 +1,6 @@
 # Progress
 
-最終更新: 2026-12-27（Phase 7）
+最終更新: 2026-12-28（Phase 7g）
 
 | Phase | 状態 | 報告書 |
 |---|---|---|
@@ -16,6 +16,7 @@
 | 5 統合解析 | **完了（レビュー済み）** | `docs/phase5_report.md`, `notebooks/24_IntegratedAnalysis.ipynb` |
 | 6 最終検証・論文化 | 完了（レビュー済み） | `docs/phase6_final_report.md`, `docs/phase6/*.md`, `manuscript/` |
 | 7 投稿前最終修正 | 完了（レビュー済み） | `docs/phase7_final_report.md`, `docs/phase7/*`, `docs/journal_candidates.md` |
+| 7g 可読性・組版・用語の全面改稿 | **完了。** 題名から「モデルの複雑さを超えて」を削除、Abstract を平易な文章に全面書き直し（250 語）、背景を「背景→問題→本研究」の順に再構成、監査設計とコホート構成を Results から Methods へ移動、数式をすべて LaTeX 化して組版崩れと文字サイズの乱れを解消、表外の長い太字を 83 → 28 箇所に削減、`combo_seen2`・M1–M5・ファイル名・コード片を本文から全廃。**日英両版で実施。数値・判定は不変** | `docs/phase7/manuscript_readability_report.md` |
 | 7f Genome Biology 投稿規定への準拠 | **完了。** Abstract を Background/Results/Conclusions に構造化（248 語）、Keywords・Conclusions・Abbreviations・Supplementary information を新設、Declarations を BMC の 8 項目に改稿、生成 AI 開示をモデル名・確認範囲つきで Methods と Declarations に、引用を Vancouver へ、曖昧な記述 2 件を修正 | `docs/phase7/manuscript_final_report.md` |
 | 7e 著者情報・レイアウト・引用監査 | **完了。** 著者/ORCID/Funding/謝辞/利益相反を記載、Caveat を Discussion の Limitations に統合、Figure 1–6 を本文内へ、Table 4 の重ね刷りを修正、被引用 45 件を全件監査（ハルシネーション 0、訂正 7 件適用） | `docs/phase7/manuscript_layout_report.md`, `docs/phase7/reference_audit.tsv` |
 | 7d 研究用 EBS 移行（3000→1000 GiB） | **移行完了・全数検証 PASS・`/data` 切替済み。旧 EBS は無傷で保持（削除は未承認・未実施）** | `docs/phase7/ebs_migration_report.md`, `docs/phase7/ebs_new_volume_question.md` |
@@ -24,6 +25,14 @@
 
 ## 現在の状況
 - 実験計画 **v0.4.1**（Phase 4 の事前登録を §9.1–§9.6 に追加済み）。17 論文すべてで Phase 2–7 を完了。
+- **Phase 7g 完了（2026-12-28）**。ユーザーの指摘（「人間が読む文章になっていない」）に基づき、
+  原稿の文章・組版・用語を日英両版で全面改稿した。**研究結果・数値・科学的結論は一切変更していない**
+  （英日の数値トークンの差分 0、`pytest` 141 passed）。英語版 33 ページ、日本語版 36 ページ。
+  - **語数はほとんど減っていない**（15,401 → 15,389 語）。短縮分と、符丁を平易な表現に置き換えた分が
+    相殺したためである。これ以上の短縮には、どの数値を補足資料へ移すかの著者判断が必要。
+  - **Genome Biology の投稿規定を再確認できなかった。** 2026-12-28 時点で biomedcentral.com と
+    link.springer.com は HTTP 503、Internet Archive 自体も "Temporarily Offline" であった。
+    本文語数の上限は依然「確認できず」であり、**「上限なし」とは扱っていない**。
 - **Phase 7b 完了（2026-12-27）**。模擬査読報告 `docs/phase7/referee_review.md` の全 **37 件**
   （Major 10 / Moderate 11 / Minor 16）を実ファイルと照合し、**35 件に対応、2 件はユーザー判断待ち**。
   対応表は `docs/phase7/final_response_to_reviewers.md`、改訂報告は `docs/phase7_final_revision_report.md`、
